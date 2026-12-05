@@ -2,7 +2,7 @@
 // their name comes from their ID, so the same secret phrase gives the same starting name on every device.
 // Names are not unique and prove nothing: records and trust rest on the ID.
 
-import { fromBase32 } from "./keys.js";
+import { fromBase32, isId } from "./keys.js";
 
 // 64 friendly words each (4096 names), chosen so that no pairing reads as rude.
 const ADJECTIVES = (
@@ -40,3 +40,15 @@ export function tidyName(name) {
 }
 
 export const NAME_WORDS = { ADJECTIVES, NOUNS };
+
+/**
+ * A game's site, short enough for a person to compare on two screens: the address's host (and port), with
+ * an ID at its start, as a relay gives each game, cut to its first and last four characters, such as
+ * "abcd...wxyz.relay.endlessmind.com". Any other site is shown as it is.
+ * @param {string} address
+ */
+export function shortSite(address) {
+  const host = new URL(address).host;
+  const first = host.split(".")[0];
+  return isId(first) ? `${first.slice(0, 4)}...${first.slice(-4)}${host.slice(first.length)}` : host;
+}

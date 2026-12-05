@@ -11,7 +11,7 @@
 import { checkWords, fromBase64url, hex, isId, newWords, signerFromPrivateKey, signerFromWords } from "../shared/keys.js";
 import { addSignature, canonical, isComplete, signedBytes, validNotes, validSigners } from "../shared/signed.js";
 import { qrSvg } from "../shared/qr.js";
-import { defaultName, tidyName } from "../shared/names.js";
+import { defaultName, shortSite, tidyName } from "../shared/names.js";
 
 const JOIN_MS = 2 * 60 * 1000; // a join code works once, for two minutes
 const CLOCK_MS = 2 * 60 * 1000; // how far a sign-in note's time may be from this realm's clock
@@ -238,7 +238,8 @@ export class Realm {
   // ---- signing in ----
 
   /**
-   * A one-time join code for the page to show. With `rename`, a signed-in player wants to change their
+   * A one-time join code for the page to show, with the realm card's name and the short site, which the
+   * player's phone shows too when it reads the card. With `rename`, a signed-in player wants to change their
    * name: the code opens their own EntryPortal with the name box, and signing in again brings the name.
    * @param {Request} request
    * @param {boolean} rename
@@ -253,7 +254,7 @@ export class Realm {
     const player = rename ? await this.player(request) : null;
     const portal = (player && this.data.players[player]?.portal) || this.portal;
     const link = this.#portalLink(address, portal) + (rename ? "&rename" : "");
-    return { code, token, address, link, typed: typedAddress(address), qr: qrSvg(link), expires: this.now() + JOIN_MS };
+    return { code, token, address, link, typed: typedAddress(address), qr: qrSvg(link), expires: this.now() + JOIN_MS, name: this.card.name, site: shortSite(this.base) };
   }
 
   /** @param {string} code @param {Request} request */

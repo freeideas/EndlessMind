@@ -24,7 +24,7 @@ from typing import Any, Awaitable, Callable, Iterable, Mapping, Protocol, Union
 from urllib.parse import parse_qsl, quote, urlsplit
 
 from .keys import check_words, from_base64url, is_id, new_words, signer_from_private_key, signer_from_words
-from .names import default_name, tidy_name
+from .names import default_name, short_site, tidy_name
 from .qr import qr_svg
 from .signed import MAX_SAFE, add_signature, canonical, is_complete, parse_json, signed_bytes, to_json, u16len, valid_notes, valid_signers
 
@@ -259,8 +259,9 @@ class Realm:
     # ---- signing in ----
 
     async def _start_join(self, headers: Headers, rename: bool, back: str = "") -> dict:
-        """A one-time join code for the page to show. With `rename`, a signed-in player wants to change
-        their name: the code opens their own EntryPortal with the name box. `back` is the page under the
+        """A one-time join code for the page to show, with the realm card's name and the short site,
+        which the player's phone shows too when it reads the card. With `rename`, a signed-in player wants
+        to change their name: the code opens their own EntryPortal with the name box. `back` is the page under the
         realm's address the code was asked for from, to lead back to."""
         self._forget_old()
         code = self._new_code()
@@ -270,7 +271,7 @@ class Realm:
         player = await self.player(headers) if rename else None
         portal = (player and (self.data["players"].get(player) or {}).get("portal")) or self.portal
         link = self._portal_link(address, portal) + ("&rename" if rename else "")
-        return {"code": code, "token": token, "address": address, "link": link, "typed": _typed(address), "qr": qr_svg(link), "expires": self.now() + JOIN_MS}
+        return {"code": code, "token": token, "address": address, "link": link, "typed": _typed(address), "qr": qr_svg(link), "expires": self.now() + JOIN_MS, "name": self.card["name"], "site": short_site(self.base)}
 
     async def _join_post(self, code: str, headers: Headers, body: bytes) -> Response:
         form = _read_form(headers, body)

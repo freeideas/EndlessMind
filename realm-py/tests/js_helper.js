@@ -3,7 +3,7 @@
 
 import { signerFromWords } from "../../shared/keys.js";
 import { addNote, addSignature, canonical, validNotes, validSigners } from "../../shared/signed.js";
-import { defaultName, tidyName } from "../../shared/names.js";
+import { defaultName, shortSite, tidyName } from "../../shared/names.js";
 import { qrSvg } from "../../shared/qr.js";
 import { fileStore, memoryStore, openRealm } from "../../realm/realm.js";
 
@@ -23,6 +23,7 @@ const commands = {
   notes: async (records) => Promise.all(records.map((/** @type {any} */ r) => validNotes(r))),
   names: async (ids) => ids.map((/** @type {string} */ id) => defaultName(id)),
   tidy: async (names) => names.map((/** @type {unknown} */ n) => tidyName(n)),
+  sites: async (sites) => sites.map((/** @type {string} */ s) => shortSite(s)),
   qr: async (texts) => texts.map((/** @type {string} */ t) => qrSvg(t)),
   card: async ({ base, card, words, now }) => (await openRealm({ base, card, words, store: memoryStore(), now: () => now })).card,
   // Open a realm on a data file written by the Python version, and say what it knows.

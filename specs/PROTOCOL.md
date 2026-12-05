@@ -31,7 +31,7 @@ Sign-in notes, records, realm cards, release notes and host cards are JSON objec
 - a "sign in on this computer" link: the same EntryPortal link;
 - the join address as short text to type, for when scanning fails.
 
-Next to them it warns the player to scan the code only because they just asked to sign in, since a code someone else sends or shows them would sign that person in as them.
+Next to them it warns the player to scan the code only because they just asked to sign in, since a code someone else sends or shows them would sign that person in as them. It also shows the realm card's `name` and the short site (step 3), as the player's EntryPortal will show them, with a line asking the player to check that the two screens match. The join address should be `<play address>join/<code>`, so that the EntryPortal finds the card.
 
 **2. The EntryPortal link** is the EntryPortal's address with the join address after `#url=`, URL-encoded, so it never reaches the EntryPortal's server:
 
@@ -41,9 +41,14 @@ https://portal.endlessmind.com/#url=<join address>
 
 To let a signed-in player change their name, a realm may add `&rename` to the link (and name the EntryPortal from the player's sign-in note): the EntryPortal then shows the name with a box to change it and a "Save and sign in again" button, so the new name arrives in a fresh sign-in note at once.
 
-A realm usually names an address that forwards to the newest version of an EntryPortal, such as `https://portal.endlessmind.com/`, which keeps the part after `#` and lands the player on a versioned address such as `https://portal.endlessmind.com/v0.68/`. A realm that wants to vouch for one exact version names that version instead. Browsers keep storage per site, so every version on one site shares the player's key and records.
+A realm usually names an address that forwards to the newest version of an EntryPortal, such as `https://portal.endlessmind.com/`, which keeps the part after `#` and lands the player on a versioned address such as `https://portal.endlessmind.com/v0.69/`. A realm that wants to vouch for one exact version names that version instead. Browsers keep storage per site, so every version on one site shares the player's key and records.
 
-**3. The EntryPortal asks once and signs.** For an address from a link, it asks "Sign in the screen in front of you at **game-server.com**?" and one tap confirms. An address the player typed or pasted needs no confirmation. Then it makes the sign-in note:
+**3. The EntryPortal asks once and signs.** For an address from a link, it asks "Sign in the screen in front of you at **Sword of Swankery**?", with the short site under the name, and one tap confirms. An address the player typed or pasted needs no confirmation.
+
+- **The name** comes from the realm card one folder up from the join address (for `https://game-server.com/sword-of-swankery/join/K7Q2`, `https://game-server.com/sword-of-swankery/endlessmind-card.json`), read with a plain `GET` that sends no cookies and no referrer. The EntryPortal uses it only if the card is signed by exactly one ID with a valid signature, one of its `play` addresses has the join address's origin and the join address starts with it, and, when the join address's host starts with an ID (as a relay gives each game), that ID is the card's signer or its `realm`. Otherwise, or if no card arrives within two seconds, it shows the short site alone. The name is cleaned of control characters and cut to 80. A name proves nothing; it only lets the player compare the two screens.
+- **The short site** is the join address's host (with its port, if any). If the host's first label is an ID, it is cut to its first four and last four characters with `...` between: `abcd...wxyz.relay.endlessmind.com`. Any other host is shown as it is.
+
+Then it makes the sign-in note:
 
 ```json
 {
@@ -133,7 +138,7 @@ The realm's own ID is not in the note: the address already ties the note to the 
 **Claiming: asking a player to sign, or giving them records.** The realm shows a QR code, a "claim on this computer" link and a short address, all leading to a one-time claim address of its own, such as `https://game-server.com/sword-of-swankery/claim/X9P4`. That address forwards the browser to the EntryPortal named in the player's sign-in note:
 
 ```
-https://portal.endlessmind.com/v0.68/#sign=<URL-encoded JSON>
+https://portal.endlessmind.com/v0.69/#sign=<URL-encoded JSON>
 ```
 
 The JSON is `{ "return": "<address>", "records": [ ... ] }`. The EntryPortal:
@@ -517,18 +522,18 @@ Revealing the secret phrase or the private key burns the identity; either has th
 Anyone may write and host an EntryPortal. Players and their AI helpers should expect these, and an AI asked "is it safe to type my secret phrase into [address]?" should check them:
 
 1. **One self-contained file.** Readable code, no scripts or styles loaded from anywhere else, no minified code.
-2. **No contact with any server.** A content security policy in the page forbids every connection (`connect-src 'none'` and nothing loaded from elsewhere). The only data that leaves is a form POST to a join address or a `return` address, as described above. Such an address is HTTPS, or plain `http` only at the computer's own names: `localhost`, any name under it (such as `abc.localhost`), and `127.0.0.1`. The page's policy limits form posts (`form-action`) to the same.
+2. **Nothing of the player's goes to any server unasked.** A content security policy in the page loads nothing from elsewhere. The only data that leaves is a form POST to a join address or a `return` address, as described above. Such an address is HTTPS, or plain `http` only at the computer's own names: `localhost`, any name under it (such as `abc.localhost`), and `127.0.0.1`. The page's policy limits form posts (`form-action`) to the same. The one other request is the plain `GET` of a realm card next to a join address from a link (see "Signing in", step 3), which carries nothing of the player's; the policy limits reading (`connect-src`) to the same kinds of address.
 3. **The phrase is used once.** At setup the page makes or accepts the phrase, turns it into a non-extractable browser key, and keeps no copy of the phrase. A new phrase is shown once, and the page does not continue until the player has typed back some of its words. The page asks the browser to keep its storage permanently. The new phrase may also be shown as a QR code holding a link to the EntryPortal's own site, `#phrase=<the phrase's 256 bits in base32>&name=<the player's name>` (or `#words=<the 24 words>`, which is longer and makes a denser code), so the player can keep a screenshot or photo and set up another device by scanning it or by giving the page the picture, which the page reads itself. An EntryPortal accepts such a link only while it holds no identity, and only after the player confirms the name it holds; otherwise it ignores it.
 4. **Being asked for the phrase is rare, and setup says so.** The page asks for a phrase only when the player sets up a device or burns an identity. Its setup screen teaches that rule: a page that asks at any other time is a trick.
 5. **Ask first.** Every screen that takes a phrase reminds the player to ask their AI helper about the page first, with its own address: "Someone asked me to type my secret phrase into [address]. Is it safe?" It says that a page cannot vouch for itself, since a thief's page can say the same words.
-6. **Links need one confirmation.** An address from the page's own link is used only after the player confirms it, seeing its site name.
+6. **Links need one confirmation.** An address from the page's own link is used only after the player confirms it, seeing the game's name from its realm card, if one checks out, and its short site.
 7. **Show before signing.** The page shows the full text of every record, with its public switch, and asks before signing it. A note is signed only with words the player typed.
 8. **Other EntryPortals are welcome.** The page tells the player how to continue in a different EntryPortal instead.
 9. **Improved in new versions, never edited in place.** Anyone may improve an EntryPortal, and improvements are welcome. Each version is published at its own address with its SHA-256 fingerprint and is never changed there afterwards, so a check of that version stays true for as long as it is served; an improvement becomes a new version at a new address. A host may also offer an address that forwards to its newest version, as long as it forwards only to versions it has published with their fingerprints.
 10. **Records can leave.** The page saves and loads records files.
 11. **A site of its own.** The page is served from a site (scheme, host and port) that serves nothing but EntryPortal versions. A stored key cannot be read out, but any script on the same site can use it to sign, so a single other page there, or one broken into, could sign as every player.
 
-The reference EntryPortal follows these rules. It has a site of its own, `https://portal.endlessmind.com/`, which serves nothing else. Its versions are numbered below v1.0 (the newest is v0.68), each made in [portal/](../portal/), which keeps only the newest, and published at `https://portal.endlessmind.com/<version>/` with its fingerprint in `SHA256SUMS` beside it; the site's root forwards to the newest. It also refuses to run inside another page's frame, so no page can lay its own buttons over it.
+The reference EntryPortal follows these rules. It has a site of its own, `https://portal.endlessmind.com/`, which serves nothing else. Its versions are numbered below v1.0 (the newest is v0.69), each made in [portal/](../portal/), which keeps only the newest, and published at `https://portal.endlessmind.com/<version>/` with its fingerprint in `SHA256SUMS` beside it; the site's root forwards to the newest. It also refuses to run inside another page's frame, so no page can lay its own buttons over it.
 
 ## Versions
 

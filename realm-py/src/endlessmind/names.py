@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from urllib.parse import urlsplit
 
-from .keys import from_base32
+from .keys import from_base32, is_id
 
 # The same words, in the same order, as shared/names.js (tests/test_cross.py checks the names match).
 ADJECTIVES = (
@@ -49,3 +50,15 @@ def tidy_name(name: object) -> str:
     if len(units) == 80 and 0xD800 <= int.from_bytes(units[78:80], "little") <= 0xDBFF:
         units = units[:78]  # JavaScript would keep half of a character here; drop it instead
     return units.decode("utf-16-le", "surrogatepass").strip(_SPACE)
+
+
+def short_site(address: str) -> str:
+    """A game's site, short enough for a person to compare on two screens: the address's host (and port),
+    with an ID at its start, as a relay gives each game, cut to its first and last four characters, such
+    as "abcd...wxyz.relay.endlessmind.com". Any other site is shown as it is."""
+    parts = urlsplit(address)
+    host = parts.hostname or ""
+    if parts.port is not None and parts.port != {"http": 80, "https": 443}.get(parts.scheme):
+        host += f":{parts.port}"
+    first = host.split(".")[0]
+    return f"{first[:4]}...{first[-4:]}{host[len(first):]}" if is_id(first) else host

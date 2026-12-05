@@ -17,7 +17,7 @@ import {
   wordsFromEntropy,
 } from "../shared/keys.js";
 import { addSignature, canonical, isComplete, validNotes, validSigners } from "../shared/signed.js";
-import { defaultName, tidyName } from "../shared/names.js";
+import { defaultName, shortSite, tidyName } from "../shared/names.js";
 
 const fromHex = (/** @type {string} */ s) => Uint8Array.from(s.match(/../g) ?? [], (b) => parseInt(b, 16));
 const ZERO_WORDS = Array(23).fill("abandon").concat("art").join(" ");
@@ -102,6 +102,14 @@ Deno.test("names: a starting name from the ID, and tidy chosen names", async () 
   assert.equal(tidyName("  Moon \u0000 Pie\n "), "Moon Pie");
   assert.equal(tidyName("x".repeat(60)).length, 40);
   assert.equal(tidyName(7), "");
+});
+
+Deno.test("short sites: an ID at the start of a site is cut to its first and last four characters", async () => {
+  const id = (await signerFromWords(ZERO_WORDS)).id;
+  assert.equal(shortSite(`https://${id}.relay.endlessmind.com/join/K7Q2`), `${id.slice(0, 4)}...${id.slice(-4)}.relay.endlessmind.com`);
+  assert.equal(shortSite("https://game-server.com/sword-of-swankery/join/K7Q2"), "game-server.com");
+  assert.equal(shortSite("http://localhost:8000/"), "localhost:8000");
+  assert.equal(shortSite("https://abc.relay.example/"), "abc.relay.example");
 });
 
 Deno.test("the compact phrase for QR codes gives back the same words", async () => {

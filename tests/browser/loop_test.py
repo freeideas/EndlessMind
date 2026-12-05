@@ -14,7 +14,7 @@ own under the host's, with the host's EntryPortal and the number a phone shows t
 found on the host's board and wished for. Run: uv run tests/browser/loop_test.py [--headed]
 (it fetches the browser it needs first, which takes a while only the first time and after an update)
 """
-import base64, functools, http.client, http.server, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
+import base64, functools, http.client, http.server, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.parse
 from pathlib import Path
 
 import cv2
@@ -179,8 +179,9 @@ def set_up_new_phrase(phone, portal: str) -> tuple[str, str, str, str, bytes]:
         label.locator("input").fill(words[n - 1])
     phone.get_by_role("button", name="Check").click()
     expect(phone.locator("#home-name")).to_have_text(name)
-    blocked = phone.evaluate("fetch('https://example.com/', { mode: 'no-cors' }).then(() => 'allowed', () => 'blocked')")
-    assert blocked == "blocked", "the EntryPortal's security policy must forbid connections"
+    # It reads realm cards only from https sites or this computer's own names, as it posts forms.
+    blocked = phone.evaluate("fetch('http://example.com/', { mode: 'no-cors' }).then(() => 'allowed', () => 'blocked')")
+    assert blocked == "blocked", "the EntryPortal's security policy must forbid plain http elsewhere"
     return " ".join(words), phone.locator("#home-id").text_content(), name, setup_link, picture
 
 
@@ -222,15 +223,31 @@ def type_number(pc, phone) -> None:
     pc.get_by_role("button", name="Finish signing in").click()
 
 
-def sign_in_by_code(pc, phone, portal: str, site: str, shot=no_shot, number: bool = False) -> None:
+def short_site(site: str) -> str:
+    """A site as both screens show it: an ID at its start, as a relay gives each game, cut short."""
+    first, _, rest = site.partition(".")
+    return f"{first[:4]}...{first[-4:]}.{rest}" if re.fullmatch(r"[a-z2-7]{52}", first) and rest else site
+
+
+def same_game_on_both(pc, phone, name: str, site: str) -> None:
+    """The screen beside its code and the phone asking to sign in show the same game name and short site."""
+    expect(pc.locator(".em-game-name")).to_have_text(name)
+    expect(pc.locator(".em-game-site")).to_have_text(short_site(site))
+    expect(pc.get_by_text("Check that your phone shows this same name and site.")).to_be_visible()
+    expect(phone.locator("#enter-site")).to_have_text(name)
+    expect(phone.locator("#enter-where")).to_have_text(short_site(site))
+    expect(phone.locator("#enter-match")).to_have_text("Check that the game's screen shows this same name and site.")
+
+
+def sign_in_by_code(pc, phone, portal: str, site: str, shot=no_shot, number: bool = False, name: str = "Endless Maze") -> None:
     """The screen shows a sign-in code; the phone scans it and confirms, and with `number` the player
-    types the number the phone then shows."""
+    types the number the phone then shows. Both name the game `name` at `site`."""
     pc.get_by_role("button", name="Sign in").click()
     link = read_qr(pc)
     shot(pc, "1-pc-sign-in-code")
     assert link.startswith(portal + "#url=")
     phone.goto(link)
-    expect(phone.locator("#enter-site")).to_have_text(site)
+    same_game_on_both(pc, phone, name, site)
     expect(phone.locator("#enter-visits")).to_be_checked()  # public visits are on until the player turns them off
     shot(phone, "2-phone-confirm-sign-in")
     phone.locator("#enter-ok").click()
@@ -279,7 +296,7 @@ def public_record(pc, maze: str, player: str, words: str) -> dict:
     return record
 
 
-def wrong_number_then_right(pc, phone, portal: str, site: str) -> None:
+def wrong_number_then_right(pc, phone, portal: str, site: str, name: str = "Endless Maze") -> None:
     """A wrong number stops the sign-in; starting again with the right one lets the screen in."""
     pc.get_by_role("button", name="Sign in").click()
     phone.goto(read_qr(pc))
@@ -289,7 +306,7 @@ def wrong_number_then_right(pc, phone, portal: str, site: str) -> None:
     pc.get_by_role("button", name="Finish signing in").click()
     expect(pc.get_by_text("so this sign-in was stopped")).to_be_visible()
     pc.get_by_role("button", name="Cancel").click()
-    sign_in_by_code(pc, phone, portal, site, number=True)
+    sign_in_by_code(pc, phone, portal, site, number=True, name=name)
 
 
 def tied_loop(browser, watch, realm: str) -> None:
@@ -300,7 +317,7 @@ def tied_loop(browser, watch, realm: str) -> None:
     _, player, name, _, _ = set_up_new_phrase(phone, PORTAL)
     pc.goto(realm)
     expect(pc.get_by_text("Playing as a guest.")).to_be_visible()
-    wrong_number_then_right(pc, phone, PORTAL, site)
+    wrong_number_then_right(pc, phone, PORTAL, site, "Tied Garden")
     expect(pc.locator(".em-name")).to_have_text(name)
     assert pc.request.get(realm + "endlessmind/me").json()["player"] == player
     phone.context.close()
@@ -339,7 +356,7 @@ def relayed_loop(browser, watch, maze: str, portal: str, host: str) -> None:
     expect(game).to_contain_text("No host runs this game yet.")
     expect(game).to_contain_text("1 player has 1 public record here. 1 player came by in the last week. 0 wishes.")
     expect(game.locator("blockquote")).to_have_text("Relayed, and still mine.")
-    sign_in_by_code(pc, phone, portal, host.split("/")[2])
+    sign_in_by_code(pc, phone, portal, host.split("/")[2], name=host.split("/")[2])
     game.get_by_role("button", name="Wish for this game").click()
     claim = read_qr(pc)
     assert claim.startswith(host + "claim/")
@@ -441,6 +458,14 @@ def main() -> None:
             expect(phone.get_by_role("heading", name="You're in")).to_be_visible()
             expect(pc.locator(".em-name")).to_have_text("Star Fish")
 
+            print("phone: a code whose realm card is missing or is not this site's shows the site alone")
+            for site in (f"127.0.0.1:{PORTAL_PORT}", f"{player}.localhost:{MAZE_PORT}"):
+                phone.goto(PORTAL + "#url=" + urllib.parse.quote(f"http://{site}/join/ABCD", safe=""))
+                expect(phone.locator("#enter-site")).to_have_text(short_site(site))
+                expect(phone.locator("#enter-where")).to_be_hidden()
+                expect(phone.locator("#enter-match")).to_have_text("Check that the game's screen shows this same site.")
+                phone.locator("#enter-cancel").click()
+
             print("pc: run levels 2 and 3 and claim the record with the phone, adding words of the player's own")
             claim_with_words(pc, phone, MAZE, f"localhost:{MAZE_PORT}", "Three mazes before breakfast.", shot)
             shot(phone, "5-phone-home")
@@ -484,7 +509,7 @@ def main() -> None:
             with pc2.expect_popup() as popup:
                 pc2.get_by_role("link", name="Sign in on this computer").click()
             portal2 = popup.value
-            expect(portal2.locator("#enter-site")).to_have_text(f"localhost:{MAZE_PORT}")
+            expect(portal2.locator("#enter-site")).to_have_text("Endless Maze")
             portal2.locator("#enter-ok").click()
             expect(portal2.get_by_role("heading", name="You're in")).to_be_visible()
             expect(pc2.locator(".em-name")).to_have_text(start_name)
@@ -533,7 +558,7 @@ def main() -> None:
             setup_screen = solo.screenshot()
             solo.get_by_role("button", name="I have kept them").click()
             solo.locator("#picture-input").set_input_files(files=[{"name": "IMG.png", "mimeType": "image/png", "buffer": setup_screen}])
-            expect(solo.locator("#enter-site")).to_have_text(f"localhost:{MAZE_PORT}")
+            expect(solo.locator("#enter-site")).to_have_text("Endless Maze")
             solo.locator("#enter-ok").click()
             solo.get_by_role("link", name="Play Endless Maze here").click()
             expect(solo.locator(".em-name")).to_be_visible()

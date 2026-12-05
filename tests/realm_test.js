@@ -312,3 +312,12 @@ Deno.test("the device that signs in gets a session too, and a link to play there
     assert.equal(other.cookieName, "endlessmind", base);
   }
 });
+
+Deno.test("a join code comes with the game's name and short site, as the player's phone shows them", async () => {
+  const { realm } = await setup();
+  const code = await (await call(realm, "endlessmind/start", { method: "POST" })).json();
+  assert.equal(code.name, "Test Realm");
+  assert.equal(code.site, "garden.example");
+  // The EntryPortal reads the card one folder up from the join address.
+  assert.equal(new URL("../endlessmind-card.json", code.address).href, BASE + "endlessmind-card.json");
+});

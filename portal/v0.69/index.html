@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c4KbatoMPYl2DY2kitk2dTDpa2lXpt8zhvX2X/LwGvE='; style-src 'sha256-JtZ1q202v0JiP3rIK6mgJFpi2gwqixWqCrdYF+HmmE4='; form-action https: http://localhost:* http://*.localhost:* http://127.0.0.1:*; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X8VipDw9tjI8smtfuJeBrDHZKTdlrigOJWf1NDQR4EQ='; style-src 'sha256-FrgyMk2wCyUPBxan360PUg+sJla366cxPSk7EaQ7e4U='; connect-src https: http://localhost:* http://*.localhost:* http://127.0.0.1:*; form-action https: http://localhost:* http://*.localhost:* http://127.0.0.1:*; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>EntryPortal | Endless Mind</title>
 <!--
-  Endless Mind EntryPortal, version 0.68. https://github.com/freeideas/EndlessMind
+  Endless Mind EntryPortal, version 0.69. https://github.com/freeideas/EndlessMind
   Served at https://portal.endlessmind.com/, a site that serves nothing else: any script on the same
   site could use the stored key, so nothing else may ever run there.
 
   This page keeps your secret phrase on this device. If you are checking whether it is safe, see
   "Rules for EntryPortals" in specs/PROTOCOL.md. In short:
-  - Everything is in this one file. The security policy above forbids every connection to any server
-    (no connect-src at all) and runs only the script and style below, matched by their SHA-256 hashes.
+  - Everything is in this one file. The security policy above loads nothing from anywhere else and runs
+    only the script and style below, matched by their SHA-256 hashes.
   - The only thing that ever leaves is a form POST to a sign-in or claim address the player confirmed,
     holding a sign-in note or records, or a burn notice the player asked to send. Such an address is
     https, or plain http only at this computer's own names (localhost, names under it, 127.0.0.1).
+  - The one other request is a plain GET, with no cookies and nothing of the player's, for the game's
+    realm card next to a sign-in address from a link (see gameName), so the page can show the game's
+    name. The policy's connect-src allows only the same kinds of address as its form-action.
   - The phrase is turned into a browser key that cannot be read back out ("non-extractable"), stored in
     this browser's IndexedDB, and the phrase itself is not kept.
   - The setup screen also shows the new phrase as a QR code: a link to this site with the phrase after
@@ -48,7 +51,8 @@ textarea { min-height: 7rem; }
 label { display: block; margin: .5rem 0; }
 label.check { display: flex; gap: .5rem; align-items: center; }
 .id { font: .95rem/1.5 ui-monospace, Menlo, monospace; word-break: break-all; background: var(--card); padding: .5rem .7rem; border-radius: 8px;  white-space: pre-wrap; }
-.site { font-size: 1.5rem; font-weight: 700; word-break: break-all; }
+.site { font-size: 1.7rem; font-weight: 700; line-height: 1.25; margin-bottom: .2rem; }
+.where { font-size: 1rem; color: var(--muted); margin-top: 0; }
 ol.words { columns: 3; column-gap: .4rem; padding-left: 2.1rem; font: .85rem/1.65 ui-monospace, Menlo, monospace; background: var(--card); border-radius: 10px; padding-top: .6rem; padding-bottom: .6rem; }
 .record { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: .7rem .9rem; margin: .7rem 0; }
 .record .text { white-space: pre-wrap; font-weight: 600; }
@@ -68,7 +72,7 @@ summary { cursor: pointer; font-weight: 600; }
 </head>
 <body>
 <main>
-<div class="brand">Endless Mind EntryPortal, version 0.68</div>
+<div class="brand">Endless Mind EntryPortal, version 0.69</div>
 <p class="warn" id="in-app" hidden>This page is open inside another app, whose browser may forget your identity. Open it in your usual browser instead: look in this app's menu for "Open in browser" or "Open in Safari".</p>
 
 <input type="file" id="picture-input" accept="image/*" hidden>
@@ -188,13 +192,15 @@ summary { cursor: pointer; font-weight: 600; }
 <section id="s-enter" hidden>
   <h1 id="enter-title">Sign in the screen in front of you at</h1>
   <p class="site" id="enter-site"></p>
-  <p class="muted" id="enter-address"></p>
+  <p class="where" id="enter-where"></p>
+  <p id="enter-match"></p>
   <label id="enter-rename" hidden>Your name, as games show it:
     <input type="text" id="enter-name" maxlength="40" autocomplete="off"></label>
   <p class="warn" id="enter-warn"></p>
   <label class="check"><input type="checkbox" id="enter-visits"> Public visit: anyone may see that I signed in here, and when</label>
   <button id="enter-ok">Sign in</button>
   <button id="enter-cancel" class="plain">Cancel</button>
+  <details><summary>Full address</summary><p class="muted" id="enter-address"></p></details>
 </section>
 
 <section id="s-sign" hidden>
@@ -561,6 +567,18 @@ function tidyName(name) {
 }
 
 const NAME_WORDS = { ADJECTIVES, NOUNS };
+
+/**
+ * A game's site, short enough for a person to compare on two screens: the address's host (and port), with
+ * an ID at its start, as a relay gives each game, cut to its first and last four characters, such as
+ * "abcd...wxyz.relay.endlessmind.com". Any other site is shown as it is.
+ * @param {string} address
+ */
+function shortSite(address) {
+  const host = new URL(address).host;
+  const first = host.split(".")[0];
+  return isId(first) ? `${first.slice(0, 4)}...${first.slice(-4)}${host.slice(first.length)}` : host;
+}
 // ---- end shared/names.js ----
 // ---- begin shared/qrcodegen.js ----
 // @ts-nocheck
@@ -6432,10 +6450,17 @@ async function showEnter(address, rename = false) {
   } catch (e) {
     return message("Not a sign-in address", (e instanceof Error ? e.message : String(e)) + " Nothing was signed.");
   }
+  // The game's name from its realm card, with its short site under it, as the game's own screen shows
+  // them beside the code. Without a card that checks out, the short site alone.
+  const site = shortSite(checked);
+  const name = await gameName(checked);
   $("enter-title").textContent = rename ? "Change your name at" : "Sign in the screen in front of you at";
-  $("enter-site").textContent = new URL(checked).host;
+  $("enter-site").textContent = name || site;
+  $("enter-where").textContent = name ? site : "";
+  $("enter-where").hidden = !name;
+  $("enter-match").textContent = `Check that the game's screen shows this same ${name ? "name and site" : "site"}.`;
   $("enter-warn").textContent =
-    `Did you just press "${rename ? "Change name" : "Sign in"}" on ${new URL(checked).host} yourself? ` +
+    `Did you just press "${rename ? "Change name" : "Sign in"}" ${name ? "in" : "on"} ${name || site} yourself? ` +
     "If someone sent or showed you this code, stop here: it would sign them in as you.";
   $("enter-address").textContent = checked;
   $("enter-rename").hidden = !rename;
@@ -6454,6 +6479,40 @@ async function showEnter(address, rename = false) {
   if (rename) $("enter-name").select();
 }
 $("enter-cancel").onclick = () => showHome();
+
+/**
+ * The game's name, read from the realm card next to a join address (for .../join/K7Q2, the
+ * endlessmind-card.json one folder up), or "" if there is none that checks out within two seconds. The
+ * card must be signed by one ID, name an address the join address starts with, and, when the site
+ * starts with an ID (as a relay gives each game), be signed by that ID or name it as its realm (as a
+ * host running a release of that realm does). A name proves nothing more: anyone may call a game
+ * anything. It only helps the player notice they scanned a different game from the one in front of them.
+ * Fetching it sends nothing: no cookies, no referrer, and the address it asks for is the game's own.
+ * @param {string} address
+ */
+async function gameName(address) {
+  const read = async () => {
+    const answer = await fetch(new URL("../endlessmind-card.json", address), {
+      credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(2000),
+    });
+    const text = answer.ok ? await answer.text() : "";
+    if (!text || text.length > 128 * 1024) return "";
+    const card = JSON.parse(text);
+    if (!card || card.v !== 1 || card.type !== "card" || typeof card.name !== "string" || !Array.isArray(card.signers) ||
+      card.signers.length !== 1 || !Array.isArray(card.play)) return "";
+    const origin = new URL(address).origin;
+    const covers = (/** @type {unknown} */ p) => typeof p === "string" && address.startsWith(p) && new URL(p).origin === origin;
+    if (!card.play.some(covers)) return "";
+    const [signer] = card.signers;
+    const first = new URL(address).hostname.split(".")[0];
+    if (isId(first) && first !== signer && first !== card.realm) return "";
+    if (!(await validSigners(card)).includes(signer)) return "";
+    return card.name.replace(/[\p{Cc}\p{Cf}]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80).trim();
+  };
+  /** @type {Promise<string>} */
+  const late = new Promise((done) => setTimeout(() => done(""), 2000));
+  return Promise.race([read().catch(() => ""), late]);
+}
 
 /** Make a sign-in note for the address and send the browser there with it. @param {string} address */
 async function signIn(address) {

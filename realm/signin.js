@@ -7,6 +7,7 @@
 //
 // It shows "playing as a guest" with a sign-in button, or the player ID with any records waiting to be
 // claimed. Signing in and claiming each show a QR code, a link for this computer and a short address.
+// Beside a sign-in code it shows the game's name and short site, which the player's phone shows too.
 // A realm that asks for it lets the screen in only once the player types the number their phone shows.
 
 const BASE = new URL("../", import.meta.url).href;
@@ -48,6 +49,8 @@ const STYLE = `
 .em-box summary { cursor: pointer; }
 .em-qr { width: 220px; max-width: 100%; aspect-ratio: 1; }
 .em-qr svg { width: 100%; height: 100%; display: block; border-radius: 6px; }
+.em-game { margin: .6rem 0; }
+.em-game strong { display: block; font-size: 1.25em; }
 .em-typed { font-family: ui-monospace, Menlo, monospace; font-size: .9em; word-break: break-all; user-select: all; }
 .em-small { font-size: .85em; opacity: .8; }
 .em-box button { font: inherit; cursor: pointer; padding: .35rem .9rem; border-radius: 8px; border: 1px solid currentColor; background: transparent; color: inherit; }
@@ -158,6 +161,12 @@ export function mountSignIn(box, options = {}) {
       el("h3", { textContent: words[0] }),
       el("p", { textContent: words[1] }),
       qr,
+      // The phone names the game and its site too, from the realm card, so the player can compare them.
+      ...(join && code.name ? [el("div", { className: "em-game" }, [
+        el("strong", { className: "em-game-name", textContent: code.name }),
+        el("span", { className: "em-small em-game-site", textContent: code.site }),
+        el("p", { className: "em-small", textContent: "Check that your phone shows this same name and site." }),
+      ])] : []),
       el("p", {
         className: "em-small",
         textContent: "Scan this code only because you just pressed a button here. If someone sent or showed you a code, do not scan it: it would sign them in as you.",
