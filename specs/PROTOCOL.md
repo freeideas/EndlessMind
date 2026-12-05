@@ -318,7 +318,7 @@ A relay lets players reach a game that runs on a computer they cannot connect to
 
 An ID that asks again takes the place of its earlier connection. A relay that is also a host refuses an ID whose name it already uses for a release. The game is at its address for as long as the connection stays open. The host sends `{ "t": "ping" }` after 20 quiet seconds and the relay answers `{ "t": "pong" }`; a host that has heard nothing for 45 seconds takes the connection for dead and dials again.
 
-**Finding a relay.** A host that relays says so in its host card (see "Hosts"), so a game that is told of no relay reads the cards of the hosts it knows and asks each one that relays, in turn, until one says `ready`.
+**Finding a relay.** A host that relays says so in its host card (see "Hosts"), so a game that is told of no relay reads the cards of the hosts it knows and asks each one that relays, in turn, until one says `ready`. The reference host program asks its starting hosts first, in the order given, then the others by when it first kept a card from their address, longest known first. A game whose found relay has not carried it for ten minutes (no `ready` and nothing heard on an accepted connection) leaves that relay and finds another the same way, asking the one it left last; its address then holds the new relay's name. A relay that was named is never left.
 
 **Passing players through.** The relay gives each request and each display's line a number, `n`.
 

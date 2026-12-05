@@ -7,7 +7,7 @@
 //
 //   hosts.known()       the cards of the hosts known now
 //   hosts.card()        this host's own card, signed, or null for a program with no address
-//   hosts.relays()      the addresses of the known hosts that relay
+//   hosts.relays()      the addresses of the known hosts that relay, those known longest first
 //   hosts.releases(realm)  the releases of a realm the known hosts offer, and where to fetch each
 //   hosts.place(card, address)  a game's address from a card, if the card's host may speak for it
 //   hosts.refresh()     read the known hosts' lists, then send them this host's card
@@ -112,6 +112,18 @@ export async function each(items, work) {
 }
 
 /**
+ * The order in which a game asks relays: the starting hosts in the order given, then the others by when
+ * this program first knew them, longest first.
+ * @param {string[]} relays @param {string[]} start @param {Map<string, number>} since
+ */
+export function relayOrder(relays, start, since) {
+  const first = (/** @type {string} */ address) => since.get(address) ?? Infinity;
+  const starting = start.filter((address) => relays.includes(address));
+  const rest = relays.filter((address) => !start.includes(address)).sort((a, b) => first(a) - first(b));
+  return [...starting, ...rest];
+}
+
+/**
  * @param {{
  *   store: string,
  *   start?: string[],
@@ -150,6 +162,12 @@ export async function openHosts(options) {
    * @type {Map<string, number>}
    */
   const seen = new Map();
+  /**
+   * When this program first kept a card from each address in `seen`. A host that appeared moments ago
+   * is asked to relay a game only after those known longer.
+   * @type {Map<string, number>}
+   */
+  const since = new Map();
   /** @type {HostCard | null} */
   let mine = null;
   let stale = true;
@@ -178,12 +196,13 @@ export async function openHosts(options) {
   function forget() {
     for (const [id, card] of known) if (card.time <= now() - DAY) known.delete(id);
     for (const [address, time] of seen) if (time <= now() - REMEMBER) seen.delete(address);
+    for (const address of since.keys()) if (!seen.has(address)) since.delete(address);
   }
 
   function save() {
     saving = saving.then(async () => {
       await Deno.mkdir(options.store, { recursive: true });
-      await Deno.writeTextFile(file + ".new", JSON.stringify({ v: 1, type: "hosts", hosts: [...known.values()], seen: Object.fromEntries(seen) }));
+      await Deno.writeTextFile(file + ".new", JSON.stringify({ v: 1, type: "hosts", hosts: [...known.values()], seen: Object.fromEntries(seen), since: Object.fromEntries(since) }));
       await Deno.rename(file + ".new", file);
     }).catch((error) => log(`The known hosts could not be saved. ${error instanceof Error ? error.message : error}`));
     return saving;
@@ -207,9 +226,11 @@ export async function openHosts(options) {
   function see(address, time) {
     seen.delete(address);
     seen.set(address, Math.max(time, seen.get(address) ?? 0));
+    if (!since.has(address)) since.set(address, now());
     for (const [oldest] of seen) {
       if (seen.size <= MAX_KNOWN) break;
       seen.delete(oldest);
+      since.delete(oldest);
     }
   }
 
@@ -346,6 +367,9 @@ export async function openHosts(options) {
 
   try {
     const kept = JSON.parse(await Deno.readTextFile(file));
+    for (const [address, time] of Object.entries(kept.since ?? {})) {
+      if (hostAddress(address, local) === address && Number.isSafeInteger(time)) since.set(address, Math.min(/** @type {number} */ (time), now()));
+    }
     for (const [address, time] of Object.entries(kept.seen ?? {})) {
       if (hostAddress(address, local) === address && Number.isSafeInteger(time)) see(address, Math.min(/** @type {number} */ (time), now()));
     }
@@ -371,10 +395,15 @@ export async function openHosts(options) {
       return [...known.values()];
     },
     card,
-    /** The addresses of the known hosts that relay, after reading their lists if that was not just done. */
+    /**
+     * The addresses of the known hosts that relay, after reading their lists if that was not just done,
+     * in the order a game asks them: the starting hosts as given, then the rest by how long this
+     * program has known them, longest first. So a host that appeared moments ago gets a stranger's game
+     * only when every host known longer is full or gone.
+     */
     async relays() {
       await fresh();
-      return [...known.values()].filter((other) => other.relay).map((other) => other.address);
+      return relayOrder([...known.values()].filter((other) => other.relay).map((other) => other.address), start, since);
     },
     /**
      * The releases of a realm that the known hosts offer, by ID: the newest `time` a host's card gives

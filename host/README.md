@@ -87,7 +87,16 @@ A game on a computer at home cannot be reached from outside. A relay is a comput
 deno task run <folder> --relay
 ```
 
-It uses the first known host that relays and has room; `--relay https://relay.example/` names one instead. The link it prints, `https://<realm ID>.relay.example/`, works for anyone, for as long as this computer stays on and connected. With the same relay it is the same link every time, since it holds the realm's ID, and the relay gives it only to whoever holds the realm's secret phrase. A relay can read and change what passes through it, so name one you trust if that matters.
+It uses the first known host that relays and has room, asking the starting hosts first and then the others by how long this computer has known them, so a host that appeared moments ago is asked last; `--relay https://relay.example/` names one instead. The link it prints, `https://<realm ID>.relay.example/`, works for anyone, for as long as this computer stays on and connected. With the same relay it is the same link every time, since it holds the realm's ID, and the relay gives it only to whoever holds the realm's secret phrase. A relay can read and change what passes through it, so name one you trust if that matters.
+
+If a relay that was found stops answering, the game keeps trying it for ten minutes, so a relay that restarts keeps the same link. After that the game moves to another relay, and since the link holds the relay's name, the link changes. The program prints:
+
+```
+The relay at https://relay.example/ has not answered for 10 minutes, so this game is moving to another relay.
+Play at https://<realm ID>.other.example/ from now on. The old link, https://<realm ID>.relay.example/, no longer works: send the new one to everyone you gave the old one to.
+```
+
+Send the new link to your players: the old one stays dead even if the old relay comes back. (The old relay is asked too, last, so if it is back before another has room, the link stays as it was.) A relay named with `--relay` is never left; the game waits for it however long it takes. Players signed in through the old link sign in again at the new one, with the same player IDs and records.
 
 A game run this way is packed as it starts, and prints its release's ID. While it is running, any host can fetch that release and run it, given only the realm's ID.
 

@@ -26,6 +26,8 @@ const SHARE_MS = 30 * 1000;
 const SHARE_CHECK_MS = 5000; // how often its use of the processor is measured
 const PENALTY_MS = 5 * 60 * 1000; // the longest a game server stopped for that waits before starting again
 const RELAY_MS = 5000; // how long starting waits for a relay before carrying on, or trying the next one
+const LEAVE_MS = 10 * 60 * 1000; // a relay that was found and has not answered for this long is left for another
+const AGAIN_MS = 60 * 1000; // how long a game with no relay that has room waits before asking them all again
 const MAX_MESSAGE = 64 * 1024; // the longest message a display or a game server may send, in characters
 const MAX_DATA = 4 * 1024 * 1024; // the most a game server may keep with save(), as JSON
 const SEAL = ["--no-prompt", "--no-remote", "--no-npm", "--no-config", "--no-lock"]; // and no --allow flags at all
@@ -67,13 +69,15 @@ const TYPES = {
  *   idle?: number,
  *   share?: { part: number, over: number, every: number },
  *   watch?: boolean,
+ *   leaveRelay?: number,
  *   log?: (text: string) => void,
  * }} GameOptions
  * `folder` holds the game: `game.js` or `game.wasm` (the game server), `card.json` (its name and description) and the
  * display's files, starting at `index.html`. `base` is the address players use, ending in "/". `relay`
  * is the address of a relay to be reached through instead: it gives the game an address of its own, so
  * players anywhere can join a game on this computer. With `relay` true, the first relay among the
- * known `hosts` that has room is used. `data` is where the realm's secret phrase and everything the
+ * known `hosts` that has room is used, and when it has not answered for `leaveRelay` milliseconds (ten
+ * minutes unless given) the game moves to another, which gives it a new address. `data` is where the realm's secret phrase and everything the
  * game saves are kept: `.data/` in the folder unless given. `watch` restarts the game server when a
  * file in the folder changes. `store` is the folder where releases are kept: with it, a game from a
  * folder is packed as it starts, its realm card names that release, and the game hands its release to
@@ -85,6 +89,12 @@ const TYPES = {
  * @typedef {import("./relay.js").Line} Line
  * @typedef {import("./relay.js").Seat} Seat
  */
+
+/** A length of time in words. @param {number} ms */
+const span = (ms) => {
+  const [n, unit] = ms >= 60 * 1000 ? [Math.round(ms / 60000), "minute"] : [Math.round(ms / 1000), "second"];
+  return `${n} ${unit}${n === 1 ? "" : "s"}`;
+};
 
 /** @param {string} path a name with a part that starts with a dot is never served and never loaded */
 const hidden = (path) => path.split(/[\\/]/).some((part) => part.startsWith("."));
@@ -145,7 +155,10 @@ export async function runGame(options) {
   }
   return {
     realm: game.realm,
-    base: game.base,
+    /** The address players use. A game that moved to another relay has a new one. */
+    get base() {
+      return game.base;
+    },
     release: game.release,
     /** Whether the game server is running now. */
     get awake() {
@@ -205,27 +218,77 @@ export async function openGame(options) {
   const open = new Promise((done) => (isOpen = done));
   /** @type {ReturnType<typeof dial> | null} */
   let relayed = null;
-  if (options.relay) {
-    const signer = await signerFromWords(await secretWords(secretFile));
-    const found = options.relay === true;
-    const relays = options.relay === true ? ((await options.hosts?.relays()) ?? []) : [options.relay];
+  const found = options.relay === true;
+  const leaveAfter = options.leaveRelay ?? LEAVE_MS;
+  const signer = options.relay ? await signerFromWords(await secretWords(secretFile)) : null;
+
+  /**
+   * Dial each relay in turn, and return the line to the first that takes this game, or null. A relay
+   * that was named is waited for; one that was found and is full or gone gives way to the next.
+   * @param {string[]} relays
+   */
+  async function reach(relays) {
     for (const relay of relays) {
-      const line = dial({ relay, signer, patient: !found, answer: async (request) => (await open, answer(request)), seat: async (request) => (await open, seat(request)), log });
+      const line = dial({
+        relay,
+        signer: /** @type {import("../shared/keys.js").Signer} */ (signer),
+        patient: !found,
+        // Only a relay that was found is ever left: a named one is the maker's choice.
+        ...(found ? { leaveAfter, left: () => move(relay) } : {}),
+        answer: async (request) => (await open, answer(request)),
+        seat: async (request) => (await open, seat(request)),
+        log,
+      });
       // Wait a little for the relay, so that the address is good by the time it is shown.
       /** @type {ReturnType<typeof setTimeout> | undefined} */
       let slow;
       const ready = await Promise.race([line.ready, new Promise((later) => (slow = setTimeout(() => later(false), RELAY_MS)))]);
       clearTimeout(slow);
       if (line.refused && !found) throw new Error(`The relay at ${relay} does not relay this game: its admin relays only games they chose, or none.`);
-      relayed = line;
-      // A relay that was named is waited for. One that was found and is full or gone gives way to the next.
-      if (ready || !found) break;
+      if (ready || !found) return line;
       line.stop();
-      relayed = null;
     }
+    return null;
+  }
+
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let pause;
+  /**
+   * The relay this game was found at has not answered for `leaveAfter`: move to another. The address
+   * holds the relay's name, so it changes, and the maker is told the new one.
+   * @param {string} from
+   */
+  async function move(from) {
+    await open;
+    if (stopped) return;
+    const old = base;
+    log(`The relay at ${from} has not answered for ${span(leaveAfter)}, so this game is moving to another relay.`);
+    for (let said = false; ; said = true) {
+      const relays = ((await options.hosts?.relays()) ?? []).filter((relay) => relay !== from);
+      // The relay just left is asked last, in case it is back and no other has room.
+      const line = await reach([...relays, from]).catch(() => null);
+      if (stopped) return line?.stop();
+      if (line) {
+        relayed = line;
+        if (line.base === old) return log(`The relay at ${from} is answering again, so the link is unchanged: ${old}`);
+        base = line.base;
+        // A relayed game's address is always a site's root, so only the name changes, and the realm card names the new one.
+        realm.base = base;
+        await realm.signCard();
+        log(`Play at ${base} from now on. The old link, ${old}, no longer works: send the new one to everyone you gave the old one to.`);
+        return;
+      }
+      if (!said) log(`No known relay has room for this game now. Asking them all again every ${span(AGAIN_MS)}.`);
+      await new Promise((later) => (pause = setTimeout(later, AGAIN_MS)));
+      if (stopped) return;
+    }
+  }
+
+  if (options.relay) {
+    relayed = await reach(options.relay === true ? ((await options.hosts?.relays()) ?? []) : [options.relay]);
     if (!relayed) throw new Error("No known host has room to relay this game now. Name a relay with --relay <address>, or hosts to ask with --hosts <addresses>.");
   }
-  const base = relayed?.base ?? /** @type {string} */ (options.base);
+  let base = relayed?.base ?? /** @type {string} */ (options.base);
 
   const basePath = new URL(base).pathname;
 
@@ -574,7 +637,10 @@ export async function openGame(options) {
   isOpen();
   return {
     realm,
-    base,
+    /** The address players use. A game that moved to another relay has a new one. */
+    get base() {
+      return base;
+    },
     /** The release this game hands to other hosts, or null. */
     release: shared,
     handle,
@@ -588,6 +654,7 @@ export async function openGame(options) {
       clearInterval(pinging);
       clearInterval(sharing);
       clearTimeout(ringing);
+      clearTimeout(pause);
       watcher?.close();
       relayed?.stop();
       for (const line of [...seated.values()]) line.close(1001, "the game is closing");

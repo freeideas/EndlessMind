@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { runGame } from "../host/host.js";
 import { runHost } from "../host/hosting.js";
-import { hostAddress, openHosts } from "../host/hosts.js";
+import { hostAddress, openHosts, relayOrder } from "../host/hosts.js";
 import { relayedBase } from "../host/relay.js";
 import { newWords, signerFromWords } from "../shared/keys.js";
 import { addSignature, isComplete } from "../shared/signed.js";
@@ -234,6 +234,46 @@ Deno.test("a game at home finds a relay among the known hosts, passing over one 
       await gone.stop();
       await free.stop();
       await full.stop();
+    }
+  });
+});
+
+Deno.test("a game asks the starting hosts first, then the others by how long it has known them", () => {
+  const since = new Map([["https://old.example/", 1000], ["https://new.example/", 9000], ["https://mid.example/", 5000], ["https://b.example/", 9999]]);
+  const relays = ["https://new.example/", "https://b.example/", "https://old.example/", "https://a.example/", "https://mid.example/"];
+  assert.deepEqual(relayOrder(relays, ["https://a.example/", "https://b.example/", "https://gone.example/"], since), [
+    "https://a.example/",
+    "https://b.example/",
+    "https://old.example/",
+    "https://mid.example/",
+    "https://new.example/",
+  ]);
+  assert.deepEqual(relayOrder([], ["https://a.example/"], since), []);
+});
+
+Deno.test("a host that appeared after the others is asked to relay last, also after a restart", async () => {
+  await withTemp(async (temp) => {
+    const starting = await hosting(temp);
+    const early = await hosting(temp, { hosts: [starting.base] });
+    const store = join(temp, "home");
+    let now = Date.now();
+    /** @type {Awaited<ReturnType<typeof runHost>> | null} */
+    let late = null;
+    try {
+      const home = await openHosts({ store, start: [starting.base], now: () => now });
+      assert.deepEqual(await home.relays(), [starting.base, early.base]);
+      late = await hosting(temp, { hosts: [starting.base] });
+      now += 2 * 60 * 1000;
+      assert.deepEqual(await home.relays(), [starting.base, early.base, late.base]);
+      await home.stop();
+      // Started again with another starting host, it still knows which of the rest it knew first.
+      const again = await openHosts({ store, start: [early.base], now: () => now });
+      assert.deepEqual(await again.relays(), [early.base, starting.base, late.base]);
+      await again.stop();
+    } finally {
+      await late?.stop();
+      await early.stop();
+      await starting.stop();
     }
   });
 });

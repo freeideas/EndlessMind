@@ -326,11 +326,15 @@ export function openRelay(options) {
  *   answer: (request: Request) => Promise<Response>,
  *   seat: (request: Request) => Promise<Response | Seat>,
  *   patient?: boolean,
+ *   leaveAfter?: number,
+ *   left?: () => void,
  *   log?: (text: string) => void,
  * }} options
  * `answer` answers a player's request; `seat` accepts or refuses a display's line. Unless `patient` is
  * false, a relay that is full or not answering is tried again for as long as it takes; with it false,
- * the dialing ends there if the relay has never yet accepted this game.
+ * the dialing ends there if the relay has never yet accepted this game. With `leaveAfter`, a relay that
+ * accepted this game and has not answered for that many milliseconds since is left for good, and
+ * `left` is called, so that the game can find another.
  */
 export function dial(options) {
   const relay = new URL(options.relay).href;
@@ -347,6 +351,9 @@ export function dial(options) {
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let again;
   let heardAt = Date.now();
+  /** When the relay last carried this game: when it said `ready`, or anything after, on a connection it accepted. */
+  let carriedAt = Date.now();
+  let carrying = false;
   /** @type {(accepted: boolean) => void} */
   let isReady = () => {};
   /** @type {Promise<boolean>} */
@@ -399,6 +406,8 @@ export function dial(options) {
         return mine.close();
       }
       if (quiet) log("Connected to the relay again.");
+      carrying = true;
+      carriedAt = Date.now();
       wait = 500;
       quiet = false;
       accepted = true;
@@ -461,6 +470,7 @@ export function dial(options) {
     mine.onmessage = (event) => {
       if (mine !== socket) return;
       heardAt = Date.now();
+      if (carrying) carriedAt = heardAt;
       try {
         hear(mine, JSON.parse(event.data));
       } catch {
@@ -476,7 +486,8 @@ export function dial(options) {
     for (const entry of seats.values()) entry.seat.then((seat) => seat?.close());
     seats.clear();
     answering.clear();
-    if (stopped) return;
+    carrying = false;
+    if (stopped || leaving()) return;
     if (!patient && !accepted) {
       stopped = true;
       return isReady(false);
@@ -488,12 +499,27 @@ export function dial(options) {
   }
   open();
 
+  /** Leave a relay that has not carried this game for `leaveAfter`. Returns whether it was left. */
+  function leaving() {
+    if (stopped || !accepted || carrying || options.leaveAfter === undefined || Date.now() - carriedAt < options.leaveAfter) return false;
+    stop();
+    options.left?.();
+    return true;
+  }
+
+  function stop() {
+    stopped = true;
+    clearTimeout(again);
+    clearInterval(checking);
+    socket.close();
+  }
+
   // A connection can die without closing, when a network between here and the relay forgets it: the
   // relay would still list the game, and players would reach nothing. So a quiet connection asks
   // whether the relay still hears it, and one that stays quiet is replaced.
   const checking = setInterval(() => {
     const mine = socket;
-    if (stopped || mine.readyState !== WebSocket.OPEN) return;
+    if (stopped || leaving() || mine.readyState !== WebSocket.OPEN) return;
     const quietFor = Date.now() - heardAt;
     if (quietFor >= QUIET_MS) {
       mine.onclose = null;
@@ -511,11 +537,6 @@ export function dial(options) {
     get refused() {
       return refused;
     },
-    stop() {
-      stopped = true;
-      clearTimeout(again);
-      clearInterval(checking);
-      socket.close();
-    },
+    stop,
   };
 }

@@ -29,8 +29,8 @@ async function relaying(games = 20) {
 }
 
 /**
- * A game reached through `relay`, made here unless `folder` names one.
- * @param {string} relay @param {{ folder?: string, server?: string, data?: string }} [game]
+ * A game reached through `relay`, made here unless `folder` names one. With `relay` true, it is found among `hosts`.
+ * @param {string | true} relay @param {{ folder?: string, server?: string, data?: string, hosts?: { relays(): Promise<string[]> }, leaveRelay?: number }} [game]
  */
 async function relayed(relay, game = {}) {
   const temp = await Deno.makeTempDir();
@@ -50,7 +50,7 @@ async function relayed(relay, game = {}) {
   /** @type {Awaited<ReturnType<typeof runGame>>} */
   let host;
   try {
-    host = await runGame({ folder, port, relay, data, log: (text) => said.push(text) });
+    host = await runGame({ folder, port, relay, data, hosts: game.hosts, leaveRelay: game.leaveRelay, log: (text) => said.push(text) });
   } catch (error) {
     // A relay that refuses the game, or none at all: nothing is left behind.
     await Deno.remove(temp, { recursive: true });
@@ -326,5 +326,47 @@ Deno.test("a relayed game is gone while its computer is off, and back at the sam
     await game.stop();
     await relay.stop();
     await Deno.remove(data, { recursive: true });
+  }
+});
+
+Deno.test("a game whose relay was found moves to another once it is gone a while, and says the new link; a named relay is kept", async () => {
+  const first = await relaying();
+  const second = await relaying();
+  let firstUp = true;
+  const hosts = { relays: async () => (firstUp ? [first.base, second.base] : [second.base]) };
+  const found = await relayed(true, { hosts, leaveRelay: 1500 });
+  const named = await relayed(first.base, { leaveRelay: 1500 });
+  try {
+    const old = found.base;
+    assert.equal(old, relayedBase(first.base, found.host.realm.id));
+    assert.equal(await status(old), 200);
+    await first.relay.stop();
+    firstUp = false;
+
+    // While the relay is merely gone for a moment, the game keeps dialing it.
+    await until(() => found.said.some((text) => /not answering/.test(text)));
+    assert.equal(found.host.base, old);
+
+    // Gone for longer, the game moves, and its link changes, since it holds the relay's name.
+    await until(() => found.said.some((text) => text.startsWith("Play at ")));
+    const now = relayedBase(second.base, found.host.realm.id);
+    assert.equal(found.host.base, now);
+    assert.deepEqual(second.relay.games(), [found.host.realm.id]);
+    assert(found.said.includes(`Play at ${now} from now on. The old link, ${old}, no longer works: send the new one to everyone you gave the old one to.`), found.said.join("\n"));
+    assert.match(await (await fetch(now)).text(), /Test/);
+    const card = await (await fetch(now + "endlessmind-card.json")).json();
+    assert.deepEqual(card.play, [now], "the realm card names the new address");
+    const line = await display(now);
+    line.send("who");
+    assert.match(String(await line.next()), /^guest:/);
+    await line.close();
+
+    // A relay the maker named is never left.
+    assert(!named.said.some((text) => /moving/.test(text)));
+    assert.equal(named.host.base, relayedBase(first.base, named.host.realm.id));
+  } finally {
+    await found.stop();
+    await named.stop();
+    await second.relay.stop();
   }
 });
