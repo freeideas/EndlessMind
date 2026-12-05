@@ -4,6 +4,8 @@ The script of one video, 4 minutes 44 seconds long. It says every word that is s
 
 The video project is in [explainer/](explainer/): `script.md` (the narration, with the marks the pictures are timed to), `scenes.js` (the drawings) and `video.json` (voice and look). The "Show" lines below are the brief; `scenes.js` is what is drawn. To render it, run `uv run ../../VidFact/tools/explainer/explainroo.py render explainer` in this folder; the video lands in `explainer/out/video.mp4`.
 
+Posted (public, English subtitles, channel trailer) at <https://youtu.be/Pr8rEnrSkzg> on the YouTube channel EndlessMind, @EndlessMindCom, <https://www.youtube.com/@EndlessMindCom> (channel id `UC9Ci3vPWzPWRHHWIIOBc_Qg`), in the same Google account as BaitBuster's channel, driven from EmeraldVM-EndlessMind. YouTube refused "EndlessMind.com" as the channel name.
+
 ## The plan
 
 - **Who it is for:** someone who can make a game with an AI coding agent, or can imagine doing it, and has never heard of Endless Mind.
