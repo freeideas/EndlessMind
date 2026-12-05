@@ -1,5 +1,7 @@
 # Shared Button
 
+AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#making-realms).
+
 A tiny example game with a game server written in Rust and compiled to WebAssembly. Everyone presses one shared button and sees the count, which is kept across restarts. It shows `game.wasm` in place of `game.js`; the display is plain JavaScript as in any game.
 
 | File          | What it is                                                                         |

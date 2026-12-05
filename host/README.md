@@ -43,6 +43,8 @@ It prints the address to open, and starts the game server again whenever a file 
 
 ## A game's folder
 
+The folder can be anywhere on the computer: give its path to `run`. The `import("../../host/sealed.js")` type comments in the examples only help an editor check types; outside this repository, drop them or fix the path.
+
 | File          | What it is                                                             |
 | ------------- | ---------------------------------------------------------------------- |
 | `game.js`     | The game server. It may import other files in the folder               |
