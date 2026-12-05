@@ -13,6 +13,12 @@ the heart of the loop again through a host: a game on "another computer" relayed
 own under the host's, with the host's EntryPortal and the number a phone shows to finish signing in, then
 found on the host's board and wished for. Run: uv run tests/browser/loop_test.py [--headed]
 (it fetches the browser it needs first, which takes a while only the first time and after an update)
+
+The phone runs in Chromium only. Playwright's WebKit on macOS (WebKit 27.2) freezes the page for good when
+it stores a CryptoKey in IndexedDB, which the EntryPortal does at the end of setup, so a WebKit phone stalls
+after "Check that you kept them". Everything before it works there (Ed25519 keys, plain IndexedDB, storage
+requests), and Safari itself stores such keys, so this is the test tool, not the EntryPortal; check iPhones
+on a real one.
 """
 import base64, functools, http.client, http.server, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.parse
 from pathlib import Path
