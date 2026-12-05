@@ -1,7 +1,7 @@
 // What `endlessmind setup` would write for given answers.
 
 import assert from "node:assert/strict";
-import { caddyfile, caddyInstaller, describe, freeAddress, normalizeBase, serviceUnit } from "../host/setup.js";
+import { afterwards, caddyfile, caddyInstaller, describe, freeAddress, normalizeBase, serviceUnit } from "../host/setup.js";
 
 Deno.test("the free name is made from the server's number", () => {
   assert.equal(freeAddress("203.0.113.7"), "https://203-0-113-7.sslip.io/");
@@ -17,7 +17,7 @@ Deno.test("the web address is a site's root", () => {
 
 Deno.test("Caddy is installed with the first package manager the system has", () => {
   assert.deepEqual(caddyInstaller((name) => name === "pacman"), ["pacman", "-S", "--noconfirm", "caddy"]);
-  assert.deepEqual(caddyInstaller(() => true), ["apt-get", "install", "-y", "caddy"]);
+  assert.deepEqual(caddyInstaller(() => true), ["apt-get", "-o", "DPkg::Lock::Timeout=600", "install", "-y", "caddy"]);
   assert.equal(caddyInstaller(() => false), undefined);
 });
 
@@ -48,4 +48,11 @@ Deno.test("the plan says plainly what will change", () => {
   // Relaying lends the owner's name to strangers' pages, and the plan says so and how to limit it.
   assert.ok(lines.some((line) => line.includes("served under your name") && line.includes("block every name of a.example")));
   assert.ok(lines.some((line) => line.includes("--relay-only") && line.includes("--no-relay") && line.includes("endlessmind refuse <ID> --store /var/lib/endlessmind/.endlessmind")));
+});
+
+Deno.test("at the end, setup says what to keep and how to change the host", () => {
+  const lines = afterwards("/var/lib/endlessmind/maze");
+  assert.ok(lines.some((line) => line.includes("/var/lib/endlessmind/maze/.data/realm-secret.txt")));
+  assert.ok(lines.some((line) => line.includes("--load <realm ID>")));
+  assert.ok(lines.some((line) => line.includes("systemctl daemon-reload") && line.includes("systemctl restart endless-host")));
 });

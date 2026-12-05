@@ -395,8 +395,11 @@ export async function openHosts(options) {
       };
       for (const other of known.values()) for (const run of other.runs) if (run.realm === realm) add(run.release, run.time, other.address);
       // A game on its maker's computer is relayed under its realm's ID, and its realm card names its
-      // release. A relay speaks only for the names under its own.
-      const games = [...known.values()].flatMap((other) => (other.relays ?? []).filter((game) => game.id === realm).map((game) => place(other, game.play)));
+      // release. A relay speaks only for the names under its own. This host's own relay counts too.
+      const games = [
+        ...(own ? (options.offers?.().relays ?? []).filter((game) => game.id === realm).map((game) => game.play) : []),
+        ...[...known.values()].flatMap((other) => (other.relays ?? []).filter((game) => game.id === realm).map((game) => place(other, game.play))),
+      ];
       await each(games, async (play) => {
         if (!play) return;
         const realmCard = await ask(play + "endlessmind-card.json", MAX_REALM_CARD).catch(() => null);

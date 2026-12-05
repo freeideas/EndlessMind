@@ -173,6 +173,8 @@ Deno.test("a game on its maker's computer is found by its realm's ID and fetched
       assert.deepEqual(card.relays, [{ id: home.realm.id, play: home.base }]);
       assert.deepEqual(card.runs, []);
       assert(await isComplete(card));
+      // The relay itself finds the release too, so it can be told to run the game by its realm's ID.
+      assert.deepEqual([...(await relay.hosts.releases(home.realm.id))], [[id, { time: null, from: [home.base] }]]);
 
       // Another host is given the realm's ID and nothing else but the relay's address to start from.
       other = await hosting(temp, { load: [home.realm.id], hosts: [relay.base] });

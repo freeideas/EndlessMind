@@ -9,7 +9,7 @@
 
 import { Buffer } from "node:buffer";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { extname, join, sep } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 import { isId, signerFromWords } from "../shared/keys.js";
 import { DEFAULT_PORTAL, openRealm, secretWords } from "../realm/realm.js";
 import { dial } from "./relay.js";
@@ -154,7 +154,8 @@ export async function openGame(options) {
   if (!release === !options.folder) throw new Error("A game is a folder or a release: give one of them.");
   if (release && !(options.data && options.secretFile)) throw new Error("A release needs somewhere to keep its data, and its host's secret phrase.");
   const folder = await Deno.realPath(release?.folder ?? /** @type {string} */ (options.folder));
-  const data = options.data ?? join(folder, ".data");
+  // Absolute, since the sealed process runs in the game's folder and is given a path in here.
+  const data = resolve(options.data ?? join(folder, ".data"));
   await Deno.mkdir(data, { recursive: true });
   const log = options.log ?? ((text) => console.log(text));
   const encoder = new TextEncoder();

@@ -26,6 +26,7 @@ import { findRelease, newerRelease, removeRelease, serveRelease } from "./releas
 const PORTAL_NAME = "eportal"; // the EntryPortal's name under the host's own
 const PORTAL_FILES = new URL("../portal/", import.meta.url);
 const ROUND_MS = 10 * 60 * 1000; // how often a host that loads games by itself chooses again
+const MISSING_MS = 60 * 1000; // how soon a host looks again for a named realm that no known host offered
 const REFUSED_MS = 2000; // how often a host looks whether its admin refused another ID
 
 /**
@@ -141,7 +142,23 @@ export async function runHost(options) {
   }
   /** The realms the admin named, which run whatever is wished. */
   const named = options.load ?? [];
-  for (const realm of named) await open(await findRelease({ store, realm, hosts }));
+  /** Named realms not running yet, since no known host offered a release of one: looked for again every minute. */
+  const missing = new Set(named);
+  /** Run each named realm that is not running yet, if a release of it can be had now. Returns whether any started. */
+  async function fetchMissing() {
+    let started = false;
+    for (const realm of [...missing]) {
+      try {
+        await open(await findRelease({ store, realm, hosts }));
+        missing.delete(realm);
+        started = true;
+        log(`Realm ${realm} runs at ${own.protocol}//${realm}.${own.host}/`);
+      } catch (error) {
+        log(`Realm ${realm} does not run yet: ${error instanceof Error ? error.message : error} Looking again in a minute.`);
+      }
+    }
+    return started;
+  }
 
   /** Releases found to be no newer than the one running, or not their realm's: never fetched again. @type {Set<string>} */
   const passed = new Set();
@@ -268,6 +285,9 @@ export async function runHost(options) {
 
   // Now that this host answers at its address, the hosts it knows are told of it.
   await hosts.refresh();
+  // A named realm whose release no host offers now, such as a game relayed through this very host
+  // that has not come back since it restarted, must not keep the rest from running: it is looked for again.
+  if (await fetchMissing()) await hosts.refresh();
 
   /** Choose again which games to run by demand, move each realm to its newest release, and tell the known hosts if that changed anything. */
   async function round() {
@@ -282,7 +302,18 @@ export async function runHost(options) {
     await round().catch((error) => log(`This round of choosing games did not finish. ${error instanceof Error ? error.message : error}`));
     if (!stopped) next = setTimeout(rounds, ROUND_MS * (1 + Math.random() / 10));
   }
-  if (auto > 0 || hosted.size) await rounds();
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let retry;
+  /** Until every named realm runs, look for the missing ones every minute. */
+  function lookAgain() {
+    if (stopped || !missing.size) return;
+    retry = setTimeout(async () => {
+      if (await fetchMissing().catch(() => false)) await hosts.refresh().catch(() => {});
+      lookAgain();
+    }, MISSING_MS);
+  }
+  lookAgain();
+  if (auto > 0 || named.length || hosted.size) await rounds();
 
   return {
     base: own.href,
@@ -314,6 +345,7 @@ export async function runHost(options) {
       stopped = true;
       clearInterval(watching);
       clearTimeout(next);
+      clearTimeout(retry);
       await demand.stop();
       await board.stop();
       await hosts.stop();

@@ -258,3 +258,43 @@ Deno.test("a game with a WebAssembly server packs and checks like any other, but
     await Deno.remove(temp, { recursive: true });
   }
 });
+
+Deno.test("a host named a realm that no known host offers yet runs everything else, and says it will look again", async () => {
+  const temp = await Deno.makeTempDir();
+  const folder = await gameFolder(temp);
+  const port = nextPort++;
+  const realm = (await signerFromWords(await newWords())).id;
+  /** @type {string[]} */
+  const said = [];
+  const host = await runHost({ base: `http://localhost:${port}/`, port, game: folder, store: join(temp, "store"), load: [realm], hosts: [], relay: false, entryPortal: false, log: (text) => said.push(text) });
+  try {
+    assert.deepEqual(host.hosted(), []);
+    assert.equal(await status(host.base), 200);
+    assert(said.some((text) => text.includes(`Realm ${realm} does not run yet`) && text.includes("Looking again in a minute")));
+  } finally {
+    await host.stop();
+    await Deno.remove(temp, { recursive: true });
+  }
+});
+
+Deno.test("a host whose store is given as a relative path runs a game fetched by its realm's ID", async () => {
+  const temp = await Deno.realPath(await Deno.makeTempDir());
+  const folder = await gameFolder(temp);
+  const ports = [nextPort++, nextPort++];
+  const jane = await runHost({ base: `http://localhost:${ports[0]}/`, port: ports[0], game: folder, store: join(temp, "jane"), relay: false, entryPortal: false, log() {} });
+  const here = Deno.cwd();
+  /** @type {Awaited<ReturnType<typeof runHost>> | null} */
+  let other = null;
+  try {
+    // As on a server set up by `endlessmind setup`, which starts the host in its home with the store left at .endlessmind.
+    Deno.chdir(temp);
+    other = await runHost({ base: `http://localhost:${ports[1]}/`, port: ports[1], store: ".endlessmind", load: [/** @type {string} */ (jane.realm?.id)], hosts: [jane.base], relay: false, entryPortal: false, log() {} });
+    const [hosted] = other.hosted();
+    assert.equal((await ask(hosted.base, "far")).said, "hello far");
+  } finally {
+    Deno.chdir(here);
+    await other?.stop();
+    await jane.stop();
+    await Deno.remove(temp, { recursive: true });
+  }
+});

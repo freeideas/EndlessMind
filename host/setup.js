@@ -1,7 +1,8 @@
 // `endlessmind setup`: turns a Linux server into a host. It installs Caddy (HTTPS), writes the
 // Caddyfile and a systemd unit for `endlessmind host`, starts both, and prints the address to open.
 // What it writes is made by the pure functions below; `setup` is the part that asks and changes things.
-// See host/README.md.
+// Besides the host's permissions it needs --allow-sys=uid and --allow-env=ENDLESSMIND_COMMAND, which the
+// `host` task in deno.json grants and every package's launcher copies. See host/README.md.
 
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,7 +16,8 @@ const STORE = `${HOME}/.endlessmind`; // the host's store: its releases, the hos
 
 /** The package managers setup can install Caddy with, and how. */
 const INSTALLERS = /** @type {Record<string, string[]>} */ ({
-  "apt-get": ["apt-get", "install", "-y", "caddy"],
+  // A new server often updates itself in its first minutes, holding apt's lock: wait for it.
+  "apt-get": ["apt-get", "-o", "DPkg::Lock::Timeout=600", "install", "-y", "caddy"],
   pacman: ["pacman", "-S", "--noconfirm", "caddy"],
   dnf: ["dnf", "install", "-y", "caddy"],
 });
@@ -126,6 +128,19 @@ export function relaying(base) {
 }
 
 /**
+ * What the owner should know once the host runs, in plain words.
+ * @param {string} game the resident game's folder on this server
+ */
+export function afterwards(game) {
+  return [
+    `Keep a copy of ${game}/.data/realm-secret.txt somewhere safe: it is your game's identity, and without it nobody can publish a new version of it.`,
+    `To host other people's games too, add --load <realm ID>,... to the command in ${UNIT_FILE}.`,
+    `After changing that file: sudo systemctl daemon-reload && sudo systemctl restart endless-host`,
+    `What the host says, such as its realm ID and each game it relays: journalctl -u endless-host`,
+  ];
+}
+
+/**
  * @param {string[]} command
  * @param {{ allowFail?: boolean }} [options]
  */
@@ -202,6 +217,7 @@ export async function setup(flags) {
 
   console.log(`\nDone. Open ${base}\nThe first visit to each name waits a few seconds while Caddy gets its certificate. Ports 80 and 443 must be open to the internet.`);
   console.log(`\nThis host relays:\n${relaying(base).map((line) => `  - ${line}`).join("\n")}`);
+  console.log(`\nGood to know:\n${afterwards(game).map((line) => `  - ${line}`).join("\n")}`);
 }
 
 /** @param {string} path */
