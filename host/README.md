@@ -31,7 +31,7 @@ It prints the address to open, and starts the game server again whenever a file 
 
 | Option       | Default                           | What it sets                                             |
 | ------------ | --------------------------------- | -------------------------------------------------------- |
-| `--port`     | `8000`                            | The port to listen on                                    |
+| `--port`     | `8000`, or the next free one      | The port to listen on                                    |
 | `--hostname` | `127.0.0.1`                       | Who can reach it; the default is this computer only      |
 | `--base`     | `http://localhost:<port>/`        | The address players use                                  |
 | `--relay`    |                                   | Be reached through a relay: one found, or the one named  |

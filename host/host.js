@@ -130,9 +130,19 @@ async function checkImports(entry, folder) {
 
 /** Run a game with a web server of its own. @param {RunOptions} options */
 export async function runGame(options) {
-  const port = options.port ?? 8000;
+  const hostname = options.hostname ?? "127.0.0.1";
+  // With no port asked for, take 8000 or the next free one, so a second game or another program on 8000 is no obstacle.
+  const port = options.port ?? freePort(8000, hostname);
   const game = await openGame({ ...options, base: options.relay ? options.base : (options.base ?? `http://localhost:${port}/`) });
-  const server = Deno.serve({ port, hostname: options.hostname ?? "127.0.0.1", onListen() {} }, game.handle);
+  /** @type {Deno.HttpServer} */
+  let server;
+  try {
+    server = Deno.serve({ port, hostname, onListen() {} }, game.handle);
+  } catch (e) {
+    await game.stop();
+    if (e instanceof Deno.errors.AddrInUse) throw new Error(`Port ${port} is already in use by another program. Choose another with --port, or leave --port out.`);
+    throw e;
+  }
   return {
     realm: game.realm,
     base: game.base,
@@ -146,6 +156,19 @@ export async function runGame(options) {
       await server.shutdown();
     },
   };
+}
+
+/** The first port from `from` on that nothing listens on yet. @param {number} from @param {string} hostname */
+function freePort(from, hostname) {
+  for (let port = from; port < from + 100; port++) {
+    try {
+      Deno.listen({ port, hostname }).close();
+      return port;
+    } catch (e) {
+      if (!(e instanceof Deno.errors.AddrInUse)) throw e;
+    }
+  }
+  return from;
 }
 
 /** @param {GameOptions} options */
