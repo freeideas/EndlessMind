@@ -326,7 +326,7 @@ class Realm:
         if not isinstance(address, str) or address.lower() != self.join_address(code).lower():
             return "This sign-in note was made for a different address."
         if not join or join.get("player") or now - join["created"] > JOIN_MS:
-            return "This sign-in code has expired or was already used. Ask your screen for a new one."
+            return "This sign-in code has expired or was already used: each code works once, for two minutes. Scan the new code your screen shows now (press Sign in there again if it shows none)."
         t = note.get("time")
         if not _safe_int(t) or abs(t - now) > CLOCK_MS:
             return "The time on your device and on this realm differ by more than two minutes."

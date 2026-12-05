@@ -311,7 +311,7 @@ export class Realm {
     if (typeof note.address !== "string" || note.address.toLowerCase() !== this.joinAddress(code).toLowerCase()) {
       return "This sign-in note was made for a different address.";
     }
-    if (!join || join.player || now - join.created > JOIN_MS) return "This sign-in code has expired or was already used. Ask your screen for a new one.";
+    if (!join || join.player || now - join.created > JOIN_MS) return "This sign-in code has expired or was already used: each code works once, for two minutes. Scan the new code your screen shows now (press Sign in there again if it shows none).";
     if (!Number.isSafeInteger(note.time) || Math.abs(note.time - now) > CLOCK_MS) {
       return "The time on your device and on this realm differ by more than two minutes.";
     }
