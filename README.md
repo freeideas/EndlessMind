@@ -50,15 +50,15 @@ Every host has a board of its own at `endlessmind/board` under its address. It l
 
 One download, the `endlessmind` command, runs and hosts games. Nobody needs Deno installed first.
 
-| On              | Install with                                                                            |
-| --------------- | --------------------------------------------------------------------------------------- |
-| macOS           | `brew install freeideas/tap/endlessmind`                                                |
-| Debian, Ubuntu  | the `.deb` from the releases page: `sudo apt install ./endlessmind_<version>_<arch>.deb` |
-| Arch            | the `PKGBUILD` from the releases page: `makepkg -si`                                    |
-| Windows         | `winget install FreeIdeas.EndlessMind`                                                  |
-| Anything else   | the archive for your system from the releases page, unpacked anywhere                   |
+| On             | Install with                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| macOS          | `brew install freeideas/tap/endlessmind`                                                  |
+| Debian, Ubuntu | the `.deb` from the releases page: `sudo apt install ./endlessmind_<version>_<arch>.deb`  |
+| Arch           | download `PKGBUILD` from the releases page, then run `makepkg -si` in its folder          |
+| Windows        | the `windows-x64` zip from the releases page; `winget install FreeIdeas.EndlessMind` soon |
+| Anything else  | the archive for your system from the releases page, unpacked anywhere                     |
 
-The releases page is [github.com/freeideas/EndlessMind/releases](https://github.com/freeideas/EndlessMind/releases). Working from a checkout of this repository needs [Deno](https://deno.com/) instead, and `deno task` in place of `endlessmind`. The packages are not published yet (see [PLAN.md](PLAN.md)), so for now a checkout is the way.
+The releases page is [github.com/freeideas/EndlessMind/releases](https://github.com/freeideas/EndlessMind/releases). Working from a checkout of this repository needs [Deno](https://deno.com/) instead, and `deno task` in place of `endlessmind`.
 
 ## Making realms
 

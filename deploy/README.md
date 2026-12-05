@@ -36,9 +36,9 @@ The targets are `macos-arm64`, `macos-x64`, `linux-x64`, `linux-arm64` and `wind
 
 To publish a version:
 
-1. Raise `version` in `deno.json`, commit and push, and run `uv run deploy/package.py`.
-2. Make a release named `v<version>` on the repository's GitHub page and attach the archives, the `.deb` files, `PKGBUILD` and `endlessmind.rb`.
-3. Homebrew: put `endlessmind.rb` as `Formula/endlessmind.rb` in the repository `freeideas/homebrew-tap`.
-4. Arch: push `PKGBUILD` to the AUR package `endlessmind` (`makepkg --printsrcinfo > .SRCINFO` beside it).
-5. winget: copy `winget/` to `manifests/f/FreeIdeas/EndlessMind/<version>/` in a fork of `microsoft/winget-pkgs` and open a pull request.
+1. Raise `version` in `deno.json`, commit and push, and run `uv run deploy/package.py`. Publish exactly this build, so the checksums in the formula and manifests match the files.
+2. Make a release named `v<version>` at that commit on the repository's GitHub page (`gh release create`) and attach the archives, the `.deb` files, `PKGBUILD` and `endlessmind.rb`.
+3. Homebrew: replace `Formula/endlessmind.rb` in [freeideas/homebrew-tap](https://github.com/freeideas/homebrew-tap) with `endlessmind.rb` and push. Check with `brew upgrade endlessmind` (or `brew install freeideas/tap/endlessmind`) and `brew test endlessmind`.
+4. Arch: the `PKGBUILD` attached to the release is the Arch package; people download it and run `makepkg -si` in its folder. It is not in the AUR, which needs an account.
+5. winget: copy `winget/` to `manifests/f/FreeIdeas/EndlessMind/<version>/` in the fork [freeideas/winget-pkgs](https://github.com/freeideas/winget-pkgs), check it on Windows with `winget validate --manifest <folder>` and `winget install --manifest <folder>`, and open a pull request to `microsoft/winget-pkgs` following its template. Microsoft reviews it before `winget install FreeIdeas.EndlessMind` works.
 6. apt: the `.deb` is installed from the release page; a package repository for `apt update` is not set up.

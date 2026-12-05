@@ -319,9 +319,9 @@ package() {{
 
 def winget(version, archive):
     base = "FreeIdeas.EndlessMind"
-    schema = "https://aka.ms/winget-manifest.%s.1.6.0.schema.json"
+    schema = "https://aka.ms/winget-manifest.%s.1.28.0.schema.json"
     head = f"PackageIdentifier: {base}\nPackageVersion: {version}\n"
-    foot = "ManifestVersion: 1.6.0\n"
+    foot = "ManifestVersion: 1.28.0\n"
     return {
         f"{base}.yaml": f"# yaml-language-server: $schema={schema % 'version'}\n{head}DefaultLocale: en-US\nManifestType: version\n{foot}",
         f"{base}.installer.yaml": (
