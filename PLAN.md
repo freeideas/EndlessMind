@@ -17,7 +17,7 @@ On a freshly rented Linux server, install the package and run `sudo endlessmind 
 ### 2. Finish publishing
 
 - **AUR.** The Arch package is only a `PKGBUILD` on the releases page. Putting it in the AUR as `endlessmind` needs an AUR account, which the owner makes. Then push `PKGBUILD` with its `.SRCINFO` (`makepkg --printsrcinfo > .SRCINFO`) to the AUR, and change the Arch rows in `README.md` and step 4 of "To publish a version" in [deploy/README.md](deploy/README.md).
-- **winget.** [The pull request](https://github.com/microsoft/winget-pkgs/pull/497954) waits on Microsoft's review. Once it is merged, change the Windows row in `README.md` to `winget install FreeIdeas.EndlessMind`.
+- **winget.** [The pull request](https://github.com/microsoft/winget-pkgs/pull/497954) waits on the owner accepting Microsoft's contributor agreement (a reply on the pull request, as its bot explains there), then on Microsoft's review. Once it is merged, change the Windows row in `README.md` to `winget install FreeIdeas.EndlessMind`.
 - **Install the untried downloads.** Only the macOS arm64 archive (through Homebrew) and the Windows archive (through winget) have been installed and run. Install the `.deb` files, the `PKGBUILD` and the macOS x64 and Linux archives once each.
 
 ### 3. Decide
