@@ -13,7 +13,7 @@ compiled program because the host starts each game server as a separate `deno ru
 permissions, and a compiled program cannot do that. Per target it writes
 `endlessmind-<version>-<target>.tar.gz` (`.zip` for Windows); for Linux also a `.deb`; and, once all
 five archives exist, a Homebrew formula, an Arch PKGBUILD and a winget manifest naming the archives'
-download addresses and SHA-256. The Windows launcher is a small compiled program (winget wants an
+download addresses and SHA-256. The Windows launcher is a compiled program (winget wants an
 .exe), so building for Windows needs `deno` on this computer. How to publish: deploy/README.md.
 """
 
@@ -74,8 +74,9 @@ export DENO_NO_UPDATE_CHECK=1
 exec "$here/deno" run %(flags)s "$here/lib/host/main.js" "$@"
 """
 
-WINDOWS_LAUNCHER = """// Starts the host program with the Deno beside this program.
-const here = Deno.execPath().replace(/[\\\\/][^\\\\/]*$/, "");
+WINDOWS_LAUNCHER = """// Starts the host program with the Deno beside this program. Follows links, as winget puts one on
+// the PATH (in WinGet\\Links) rather than this program itself.
+const here = Deno.realPathSync(Deno.execPath()).replace(/[\\\\/][^\\\\/]*$/, "");
 const child = new Deno.Command(here + "\\\\deno.exe", {
   args: ["run", %(flags)s, here + "\\\\lib\\\\host\\\\main.js", ...Deno.args],
   env: { DENO_NO_UPDATE_CHECK: "1" },
@@ -115,13 +116,13 @@ def deno_zip(triple):
 
 
 def windows_launcher(flags):
-    """A small compiled program that starts deno.exe beside it with the host program."""
+    """A compiled program that starts deno.exe beside it with the host program."""
     source = CACHE / "launcher.js"
     source.write_text(WINDOWS_LAUNCHER % {"flags": ", ".join(json.dumps(f) for f in flags)})
     out = CACHE / "endlessmind.exe"
     if shutil.which("deno") is None:
         raise SystemExit("Building for Windows needs `deno` on this computer (it compiles the launcher)")
-    subprocess.run(["deno", "compile", "--quiet", "--allow-run", "--target", "x86_64-pc-windows-msvc", "-o", str(out), str(source)], check=True)
+    subprocess.run(["deno", "compile", "--quiet", "--allow-read", "--allow-run", "--target", "x86_64-pc-windows-msvc", "-o", str(out), str(source)], check=True)
     return out.read_bytes()
 
 
@@ -279,7 +280,7 @@ def formula(version, archives):
   end
 
   test do
-    assert_match "Usage", shell_output("#{{bin}}/endlessmind 2>&1", 2)
+    assert_match "Usage", shell_output("#{{bin}}/endlessmind")
   end
 end
 '''

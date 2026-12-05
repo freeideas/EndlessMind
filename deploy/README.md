@@ -22,7 +22,7 @@ One host runs at `https://relay.endlessmind.com/` as the systemd unit in [endles
 
 ## The package
 
-`uv run deploy/package.py` builds everything into `dist/` (ignored by Git) and publishes nothing. Each package's copy of `host/starting-hosts.json` also names up to 20 hosts that the ones listed there know at the time, so a package does not depend on any one host. The version is `version` in `deno.json`; the pinned Deno is `DENO_VERSION` in the script, and every Deno it downloads is checked against the SHA-256 Deno publishes. Building for Windows compiles its small launcher, so it needs `deno` on the computer that builds.
+`uv run deploy/package.py` builds everything into `dist/` (ignored by Git) and publishes nothing. Each package's copy of `host/starting-hosts.json` also names up to 20 hosts that the ones listed there know at the time, so a package does not depend on any one host. The version is `version` in `deno.json`; the pinned Deno is `DENO_VERSION` in the script, and every Deno it downloads is checked against the SHA-256 Deno publishes. Building for Windows compiles its launcher, so it needs `deno` on the computer that builds.
 
 | File in `dist/`                                  | What it is                                             |
 | ------------------------------------------------ | ------------------------------------------------------ |
