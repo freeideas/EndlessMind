@@ -49,7 +49,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 **Shot 6 (5 s).** Close on the top edge of the laptop's screen: only the browser's address bar, reading `localhost`. The game below it is out of the frame.
 
 - Sound: quiet room. The game's idle tune.
-- Narrator: "But the game lives on Bob's computer, and his friends can't get in."
+- Narrator: "The problem is, the game lives on Bob's computer, where nobody else can play it."
 
 **Shot 7 (6 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed.
 
@@ -90,7 +90,7 @@ Total: about 62 seconds as written; the voice's real lengths set the final cut. 
 
 ## The narration, in full
 
-> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. Bob takes it well. But the game lives on Bob's computer, and his friends can't get in. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
+> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. Bob takes it well. The problem is, the game lives on Bob's computer, where nobody else can play it. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
 
 ## Decided, and still open
 

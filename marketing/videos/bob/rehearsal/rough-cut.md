@@ -40,7 +40,7 @@ On screen: Bob shrugs, smiles, chalks his cue. [pic: s05-1.png]
 
 On screen: close on the browser's address bar, reading localhost. [pic: s06-1.png]
 
-1. But the game lives on Bob's computer, and his friends can't get in.
+1. The problem is, the game lives on Bob's computer, where nobody else can play it.
 
 ## 7. Narrator: home, Bob types one sentence
 
