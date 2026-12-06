@@ -93,7 +93,6 @@ Total: about 62 seconds as written; the voice's real lengths set the final cut. 
 ## Decided, and still open
 
 - **Bob's game is never shown.** The video sells a way for everyone to reach everyone with their own games, not a game of ours. So the game stays off screen: we see faces lit by it and hear it. Its sounds are made sound effects, not taken from any real game.
-- **"One more sentence."** Putting a finished game online with one sentence has not been tested; only making a new game from one sentence has.
 
 ## Keeping it true
 
