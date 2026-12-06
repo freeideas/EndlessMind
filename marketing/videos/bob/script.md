@@ -15,10 +15,10 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 ### Act 1: home
 
-**Shot 1 (6 s).** Bob's small sunny room, still wide shot. Bob at his laptop, playing. He wins, throws both arms up, then ducks his head, shy about it.
+**Shot 1 (6 s).** Bob's small sunny room, still wide shot. Bob at his laptop, playing; the screen faces away from us and lights his face. He wins, throws both arms up, then ducks his head, shy about it.
 
 - Sound: quiet room. Keys tapping. Bright little game sounds from the laptop, ending in a win chime.
-- Narrator: "This is Bob. Bob just made the best multiplayer game in the world."
+- Narrator: "This is Bob. Bob just made the best multiplayer game in the world!"
 
 **Shot 2 (5 s).** Same shot. Bob pats the laptop like a good dog.
 
@@ -44,7 +44,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 ### Act 3: home again
 
-**Shot 6 (5 s).** Close on the laptop: the real game in a browser, the address bar reading `localhost`.
+**Shot 6 (5 s).** Close on the top edge of the laptop's screen: only the browser's address bar, reading `localhost`. The game below it is out of the frame.
 
 - Sound: quiet room. The game's idle tune.
 - Narrator: "But the game lives on Bob's computer, and his friends can't get in."
@@ -60,7 +60,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 - Sound: a soft chime as the link appears. The whoosh of a message sent.
 - Narrator: "Five minutes later, Bob has a link. He sends it to his friends."
 
-**Shot 9 (7 s).** Quick cuts: each friend somewhere else (a couch, a bus, a kitchen). A phone buzzes, a thumb taps, and then they are glued to it. Cut in for a second: the real game on a phone, several players at once.
+**Shot 9 (7 s).** Quick cuts: each friend somewhere else (a couch, a bus, a kitchen). A phone buzzes, a thumb taps, and then they are glued to it. We see their faces lit by the phones, never the screens.
 
 - Sound: three phone buzzes, one per cut. Then game sounds, growing busier with each friend who joins.
 - Narrator: "They tap it, and they're in. Nothing to install. No accounts."
@@ -75,7 +75,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 **Shot 11 (4 s).** Bob looks into the camera, puzzled. Then a small proud smile.
 
 - Sound: the empty hall. Very faint, as if from far away, the game's win chime.
-- Narrator: "Because it is the best multiplayer game in the world."
+- Narrator: "Because Bob made the best multiplayer game in the world."
 
 ### End card
 
@@ -88,11 +88,11 @@ Total: about 62 seconds as written; the voice's real lengths set the final cut. 
 
 ## The narration, in full
 
-> This is Bob. Bob just made the best multiplayer game in the world. He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. Bob takes it well. But the game lives on Bob's computer, and his friends can't get in. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because it is the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
+> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. Bob takes it well. But the game lives on Bob's computer, and his friends can't get in. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
 
-## Open questions for the owner
+## Decided, and still open
 
-- **Bob's game.** The game seen and heard must be a real one made with Endless Mind, with sounds of its own (the maze example is silent). It would be made for this video.
+- **Bob's game is never shown.** The video sells a way for everyone to reach everyone with their own games, not a game of ours. So the game stays off screen: we see faces lit by it and hear it. Its sounds are made sound effects, not taken from any real game.
 - **"One more sentence."** Putting a finished game online with one sentence has not been tested; only making a new game from one sentence has.
 
 ## Keeping it true
