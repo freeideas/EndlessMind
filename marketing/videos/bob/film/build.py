@@ -210,8 +210,8 @@ def main():
     card = tmp / "sentence.png"
     sentence_card(card)
     coder = FOOT / "coder.mp4"
-    TYPED = (4.0, 16.4)          # in coder.mp4: the sentence being typed
-    LINK = 118.0                 # the answer with the link on screen
+    TYPED = (4.0, 15.9)          # in coder.mp4: the sentence being typed
+    LINK = 70.0                  # the answer with the link on screen
     if coder.exists() and (FLOW / "c7.mp4").exists():                     # shot 8: Bob types, then the real screen
         bob = 0.8
         flow_part("c7", c["c7"]["use"][0], c["c7"]["use"][0] + bob, tmp / "c7.mp4")
@@ -221,9 +221,10 @@ def main():
         made.append("8.1")
     if coder.exists() and (FLOW / "c8.mp4").exists():                     # shot 9: the real link, then Bob sends it
         show = 2.6
-        C = 12                   # the terminal's character width; the link is cut between characters, "m/" put back after "co"
-        restack(coder, LINK, [(24, 238, 600, 30, 1.6), (26, 287, 40 * C, 26, 2.0), (26 + 40 * C, 287, 20 * C, 26, 2.0),
-                              (26 + 60 * C, 287, 21 * C, 26, 2.0), (26, 313, 2 * C, 26, 2.0, "right")], tmp / "s8.mp4", show)
+        C = 12                   # the terminal's character width
+        restack(coder, LINK, [(26, 262, 34 * C, 30, 2.0),                   # "Your game, Lantern Tag, is online."
+                              (26, 308, 55 * C, 32, 1.45)],                  # the link, whole, on one line
+                tmp / "s8.mp4", show)
         a = c["c8"]["use"][0]
         flow_part("c8", a, a + LENGTH["9.1"] - show, tmp / "c8.mp4")
         join([tmp / "s8.mp4", tmp / "c8.mp4"], OUT / "9.1/clip.mp4", LENGTH["9.1"])

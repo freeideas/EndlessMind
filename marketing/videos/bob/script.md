@@ -55,7 +55,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 - Narrator: "He gives his AI coder one more sentence."
 - On screen, typed: "My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them."
 
-**Shot 8 (5 s).** The AI coder's window prints a real `https://` link. Cut to Bob: his face lights up, and he taps send on his phone.
+**Shot 8 (5 s).** The AI coder's window prints a real link, four words on one line (https://vague-modify-trim-across.relay.endlessmind.com/, from a recording made with Endless Mind 0.1.4), shown large with the line above it. Cut to Bob: his face lights up, and he taps send on his phone.
 
 - Sound: a soft chime as the link appears. The whoosh of a message sent.
 - Narrator: "Five minutes later, Bob has a link. He sends it to his friends."
