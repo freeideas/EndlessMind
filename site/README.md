@@ -1,14 +1,18 @@
 # endlessmind.com
 
-The project's website, served as plain files by Caddy on `ordinarydata.com` from `~/domains/endlessmind.com/`. This folder is the home page; any other page is its own subfolder with its own files and `README.md`. Pages are plain HTML and CSS with no build step.
+The project's website, served as plain files by Caddy on `ordinarydata.com` from `~/domains/endlessmind.com/`. `uv run deploy/site.py` (run in the checkout on ordinarydata after `git pull --ff-only`) copies this folder to the web folder and writes the rest. No `README.md` is published.
 
-| Path           | Page                                                           |
-| -------------- | -------------------------------------------------------------- |
-| `/`            | Home: what Endless Mind is, in short                           |
-| `docs/`        | Not in this folder: made at deploy time from `specs/`          |
+| Path                | Page                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| `/`                 | Home: `index.html`, hand-written                                                          |
+| `/agents/`          | Written at deploy time: `agents/template.md` with the README's section for AI agents      |
+| `/docs/`            | Written at deploy time from `specs/`                                                      |
+| `/llms.txt`         | What Endless Mind is, for AI readers, with the pages worth reading                        |
+| `/robots.txt`       | Lets every reader in, AI readers by name; keeps out only `/go/`                           |
+| `/sitemap.xml`      | Written at deploy time: every page, with the day it last changed in Git                   |
 
-The docs are never copied by hand. `uv run deploy/site.py` (run in the checkout on ordinarydata after `git pull --ff-only`) copies this folder to the web folder and writes `docs/` from `specs/`, pointing links outside `specs/` at GitHub.
+`deploy/site.py` also turns every `index.md` in a subfolder into an `index.html` beside it, using the home page's `<nav>` and `<footer>`; the first `#` heading is the title and the first paragraph the description. Those pages use the Markdown that `markdown()` in `deploy/site.py` reads: headings, paragraphs, lists, fenced code, tables and quotes. Each page is also served as Markdown: at its `index.md` address, and at its own address when asked for with `Accept: text/markdown` (a rule in the Caddyfile on ordinarydata).
 
-Every page carries the same `<nav>` and `<footer>`; change them on every page together.
+Change the home page's `<nav>` and `<footer>` with care: every written page carries them.
 
 The EntryPortal has a site of its own, built from [portal/](../portal/README.md).

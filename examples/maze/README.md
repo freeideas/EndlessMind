@@ -1,6 +1,6 @@
 # Endless Maze
 
-AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#making-realms).
+AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#ai-agents-making-a-game-for-someone).
 
 A small example game: run mazes that grow with each level, using the arrow keys, W A S D, the arrow buttons on screen, or swipes. Finishing levels 3, 10, 20 and every tenth after earns a record. It shows a sealed game server, guest play, sign-in by QR code, "sign in on this computer", changing your name, claiming records and the public list.
 

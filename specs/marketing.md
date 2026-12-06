@@ -1,0 +1,58 @@
+# Counting visits to EndlessMind.com
+
+How visits to https://EndlessMind.com/ and the steps that follow are counted, and how to read the numbers. The plan and the campaigns are in [../marketing/README.md](../marketing/README.md). The tool and its rules are MarkMan's: `MarkMan/tools/visitlog.py` and `MarkMan/specs/measurement.md` (section "A static site").
+
+## How it works
+
+The site is plain files served by Caddy on ordinarydata.com (`ssh ordinarydata.com`). Since 2026-12-06 Caddy writes an access log for endlessmind.com and www.endlessmind.com only, and every five minutes a copy of `visitlog.py` reads its new lines into a small database. No cookies, no script that counts, no IP address kept: the log itself holds IP addresses, so it stays at most 10 MiB plus one older file, and nothing in it is kept past 48 hours.
+
+A page view is a GET answered 200 with an HTML page, a Markdown page or `/llms.txt`. Pages fetched by AI readers (ClaudeBot, ChatGPT-User, PerplexityBot and others) are counted by name, apart from people.
+
+## Steps
+
+| Step      | What it means                             | What is counted                             |
+| --------- | ----------------------------------------- | ------------------------------------------- |
+| `copy`    | someone pressed Copy beside the sentence  | `/go/copied.txt`, fetched by the button     |
+| `video`   | someone pressed play on the explainer     | `/go/video/`, which forwards to YouTube     |
+| `github`  | someone went to the source on GitHub      | `/go/github/`, which forwards there         |
+| `release` | someone went to the latest release        | `/go/release/`, which forwards there        |
+
+Each step counts once per visitor per day. The `/go/` pages are small HTML files that forward onward, so Caddy answers 200 and the step is recorded; Caddy sends them with `Cache-Control: no-store`, so a second visit is counted too, and `robots.txt` keeps crawlers out of them.
+
+Two numbers are read from the report rather than from steps:
+
+- **Agents sent by the sentence.** The sentence to paste names https://EndlessMind.com/agents, so the closest thing to "someone pasted it" is `/agents/` and `/agents.md` in the report's AI reader table. Some coding agents fetch with `curl` or another plain client rather than a named AI reader; those show among other bots. Which names actually appear is to be checked in the first week.
+- **AI readers of `llms.txt`**, in the same table.
+
+## Source codes
+
+Every link we post carries `?s=<code>`, one code per place. Add a row before posting.
+
+| Code           | Where the link is                                      |
+| -------------- | ------------------------------------------------------ |
+| `own`          | the owner's own visits; reports leave that visitor out |
+| `yt-explainer` | the explainer video's description on YouTube           |
+| `yt-bob`       | the Bob Short's description                            |
+| `gh-readme`    | the project README on GitHub                           |
+| `hn`           | Hacker News (Show HN)                                  |
+| `r-vibecoding` | Reddit r/vibecoding                                    |
+| `r-claudeai`   | Reddit r/ClaudeAI                                      |
+
+Open any page with `?s=own` once a day when testing. Links without a code are filed under the referring site or `(direct)`.
+
+## Reading the numbers
+
+From another machine:
+
+```
+ssh ordinarydata.com '~/.local/bin/uv run --script ~/EndlessMindCount/visitlog.py report ~/EndlessMindCount/visits.sqlite3 --days 30'
+```
+
+Add `--json` for a program to read.
+
+## Where everything lives (on ordinarydata.com)
+
+- Caddy rules: `/etc/caddy/Caddyfile`, at the top of the catch-all `https://` block: the `log endlessmind` block, the `@not_logged` matcher used by `log_skip`, the `@em_markdown` rule that answers `Accept: text/markdown` with a page's Markdown, and `@em_go` for the `/go/` headers. The log is `/var/log/caddy/endlessmind.log` (owner `caddy`, mode 0640). The file before this change: `/etc/caddy/Caddyfile.before-endlessmind-log-2026-12-06`.
+- Only the spellings `endlessmind.com`, `www.endlessmind.com`, `EndlessMind.com` and `www.EndlessMind.com` are logged. Caddy's `hostnames` tells capitals apart, so any other spelling is skipped on purpose rather than left to fall into the system journal.
+- Tool and database: `~/EndlessMindCount/visitlog.py` (an unchanged copy of `MarkMan/tools/visitlog.py`, version 6; to update, copy it again) and `~/EndlessMindCount/visits.sqlite3`.
+- Timer: `/etc/systemd/system/visitlog-endlessmind.timer` runs `visitlog-endlessmind.service` every five minutes as `ace` with group `caddy`; the service holds the exact command and step patterns. Its output: `sudo journalctl -u visitlog-endlessmind`.

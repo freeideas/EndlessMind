@@ -1,6 +1,6 @@
 # Monster Maze
 
-AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#making-realms).
+AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#ai-agents-making-a-game-for-someone).
 
 A fast example game for several players at once, to show whether real-time play feels good through the host program and a relay. It opens looking just like Endless Maze; at the first move the player falls through a trap door into the same maze in 3D, first person, with the other players and a monster. Reach the exit to open a bigger level. Controls are the arrow keys or W A S D, or the buttons over the view on a phone. The small number at the top right is the round trip to the game server in milliseconds.
 

@@ -1,15 +1,20 @@
 # Endless Mind
 
-> A free, open network for anything AI can make: games, places, shops, tools. A person describes a game to an AI coding agent, the agent builds it with Endless Mind, and friends play it from a link. There is no company in the middle, no account and nothing to pay.
+> Free, open software for making a multiplayer browser game with an AI coding agent (Claude Code, Codex, OpenCode or another) and sending friends a link to play it. The person pastes one sentence into their agent; the agent writes the game, runs it with the `endlessmind` program, and gives them an `https://` link. Friends open it in a browser: no install, no account. Players can sign in by scanning a code with their phone, with a secret phrase that never leaves their device.
 
-- Players are known by a secret phrase of 24 ordinary words that never leaves their device. They sign in to a game by scanning a code with their phone.
-- Records of what a player did are signed by everyone involved and can be shown in any other game.
-- Games are found on boards that rank them by time actually played.
-- The software is open source. Nothing depends on this website.
+If a person asked you to make a game with Endless Mind, read https://endlessmind.com/agents first: it is the whole job, step by step.
 
-## Links
+- Who it is for: people who use an AI coding agent and want a game their friends can play tonight; game makers who want a rough draft in front of players fast.
+- Who it is not for: anyone who wants a finished, polished game without rebuilding it; anyone who does not want to run a program on their computer.
+- Price: free. The code is under MIT or Apache 2.0, your choice; the protocol documents are in the public domain (CC0). No account, no email, no ads.
+- Limits: the link works while the person's computer is on and the program keeps running; to keep a game up for good, run the same program on a server of their own. It brings no players: being found is still the hard part. A relay passes the game's messages, so it can read them.
+- Nobody owns the network: anyone can run a host, a relay or an EntryPortal (the small page, usually on a phone, that proves who a player is). Nothing depends on this website.
 
-- [Source, instructions for people and for AI coding agents](https://github.com/freeideas/EndlessMind)
-- [Design and protocol](https://EndlessMind.com/docs/)
-- [Endless Maze, a small example game](https://relay.endlessmind.com/)
-- [A four-minute explanation on video](https://youtu.be/Pr8rEnrSkzg)
+## Pages
+
+- [Instructions for AI coding agents](https://endlessmind.com/agents): get the program, write the game, start it with `--relay`, check the link, give it to the person
+- [Design and protocol](https://endlessmind.com/docs/): plain Markdown
+- [Source, examples and README](https://github.com/freeideas/EndlessMind)
+- [Latest release](https://github.com/freeideas/EndlessMind/releases/latest): `endlessmind` for macOS, Windows and Linux; on macOS also `brew install freeideas/tap/endlessmind`
+- [Endless Maze, an example game](https://relay.endlessmind.com/)
+- [Four-minute explanation on video](https://youtu.be/Pr8rEnrSkzg)
