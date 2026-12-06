@@ -9,34 +9,92 @@ A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style
 - **Cheer against the sad beats.** A cheerful ukulele jingle runs at full speed under everything, ducked under the voice, even while Bob is let down. The joke is the bright tone over his small disappointments.
 - **It ends on Bob's face.** As in the intro, the last beat with Bob is him looking straight into the lens, puzzled; here it turns into a small proud smile before the card.
 
-## Shots
+## The script, word for word
 
-Four acts: home, pool hall, home, pool hall. Times are where the shot starts and how long it lasts. "N" is the narrator. Narration is captioned word by word in every shot (burned in, for muted phones); the "On screen" column is only words that belong to the picture itself. Bob never takes his laptop to the pool hall.
+Only the narrator speaks. The only other voices are the friends laughing. Game sounds are heard whenever the game is being played, and the pool hall is heard whenever we are in it. Bob never speaks and never brings his computer to the pool hall.
 
-| # | Time | Seen | Heard | On screen |
-|---|------|------|-------|-----------|
-| 1 | 0:00, 6 s | Home. Bob's small sunny room, locked wide shot. Bob at his laptop, delighted, throws both arms up, then ducks his head, shy about it. | N: "This is Bob. Bob just made the best multiplayer game in the world." | none |
-| 2 | 0:06, 4 s | Home, same shot. Bob pats the laptop like a good dog. | N: "He and his AI coder built it in one afternoon." | none |
-| 3 | 0:10, 4 s | Pool hall, warm light over the table. Bob, no laptop, mimes something big and wonderful to three friends holding cues. | N: "Bob tells his friends." | none |
-| 4 | 0:14, 5 s | Pool hall. The friends burst out laughing, one wipes an eye, then they turn back to the table and break. | Laughter, then the clack of the break. N: "His friends don't believe him." | none |
-| 5 | 0:19, 3 s | Pool hall. Bob gives a small shrug and a smile, and chalks his cue. | N: "Bob takes it well." | none |
-| 6 | 0:22, 5 s | Home. Close on the laptop: the real game in a browser, the address bar reading `localhost`. A real recording, not a drawn screen. | N: "But the game lives on Bob's computer, and his friends can't get in." | `localhost` (in the real address bar) |
-| 7 | 0:27, 5 s | Home. Bob types with two fingers; cut in: his real AI coder's window as the sentence is typed. | N: "Then Bob finds Endless Mind, and gives his AI coder one more sentence." | the typed sentence (below) |
-| 8 | 0:32, 5 s | Home. The real AI coder's window prints an `https://` link. Cut to Bob: his face lights up and he taps send on his phone. | N: "Five minutes later, Bob has a link. He sends it to his friends." | the real link |
-| 9 | 0:37, 6 s | Quick cuts: each friend somewhere else (a couch, a bus, a kitchen), phone buzzing, then glued to it. Cut in for a second: the real game on a phone screen, several players in one maze. | Buzzes. N: "They tap it, and they're in. Nothing to install. No accounts." | none |
-| 10 | 0:43, 6 s | Pool hall, empty. Balls racked, cues in the rack. Bob alone with his cue, looking around. | Quiet; the jingle alone for a beat. N: "Now the pool hall is empty. Bob's friends are all busy playing Bob's game." | none |
-| 11 | 0:49, 4 s | Bob looks into the camera, puzzled, then a small proud smile. | N: "Because it is the best multiplayer game in the world." | none |
-| 12 | 0:53, 5 s | End card: the jingle's last notes. | N: "Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open." | "Tell your AI coder." "Send your friends the link." "EndlessMind.com" "free and open" |
+### Act 1: home
 
-Total: 58 seconds. The voice's real lengths set the final cut (the video is cut to the voice, never the reverse); shots 2, 5 and 10 are where to trim or stretch.
+**Shot 1 (6 s).** Bob's small sunny room, still wide shot. Bob at his laptop, playing. He wins, throws both arms up, then ducks his head, shy about it.
 
-## The sentence Bob types (shot 7)
+- Sound: quiet room. Keys tapping. Bright little game sounds from the laptop, ending in a win chime.
+- Narrator: "This is Bob. Bob just made the best multiplayer game in the world."
 
-> My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them.
+**Shot 2 (5 s).** Same shot. Bob pats the laptop like a good dog.
+
+- Sound: room. The game's idle tune, soft.
+- Narrator: "He and his AI coder built it in one afternoon. Bob is very proud."
+
+### Act 2: the pool hall
+
+**Shot 3 (4 s).** A pool hall, warm lamp over the table. Bob, with only a cue in his hand, mimes something big and wonderful to three friends.
+
+- Sound: pool hall: balls clacking at other tables, low murmur, a jukebox far off.
+- Narrator: "So Bob tells his friends."
+
+**Shot 4 (5 s).** The friends burst out laughing. One wipes an eye. Then they turn back to the table and one breaks.
+
+- Sound: the three friends laughing, loud and long. The laughing fades into the hard clack of the break.
+- Narrator (over the tail of the laughing): "His friends do not believe him."
+
+**Shot 5 (3 s).** Bob gives a small shrug and a smile, and chalks his cue.
+
+- Sound: pool hall. The squeak of chalk.
+- Narrator: "Bob takes it well."
+
+### Act 3: home again
+
+**Shot 6 (5 s).** Close on the laptop: the real game in a browser, the address bar reading `localhost`.
+
+- Sound: quiet room. The game's idle tune.
+- Narrator: "But the game lives on Bob's computer, and his friends can't get in."
+
+**Shot 7 (6 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed.
+
+- Sound: slow, careful key taps.
+- Narrator: "Then Bob finds Endless Mind. He gives his AI coder one more sentence."
+- On screen, typed: "My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them."
+
+**Shot 8 (5 s).** The AI coder's window prints a real `https://` link. Cut to Bob: his face lights up, and he taps send on his phone.
+
+- Sound: a soft chime as the link appears. The whoosh of a message sent.
+- Narrator: "Five minutes later, Bob has a link. He sends it to his friends."
+
+**Shot 9 (7 s).** Quick cuts: each friend somewhere else (a couch, a bus, a kitchen). A phone buzzes, a thumb taps, and then they are glued to it. Cut in for a second: the real game on a phone, several players at once.
+
+- Sound: three phone buzzes, one per cut. Then game sounds, growing busier with each friend who joins.
+- Narrator: "They tap it, and they're in. Nothing to install. No accounts."
+
+### Act 4: the pool hall again
+
+**Shot 10 (7 s).** The pool hall, empty. Balls racked, cues in the rack, lamps on. Bob alone with his cue, looking around.
+
+- Sound: the same room with nobody in it: the jukebox far off, a lamp humming, no balls, no voices. Bob's own footsteps.
+- Narrator: "Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game."
+
+**Shot 11 (4 s).** Bob looks into the camera, puzzled. Then a small proud smile.
+
+- Sound: the empty hall. Very faint, as if from far away, the game's win chime.
+- Narrator: "Because it is the best multiplayer game in the world."
+
+### End card
+
+**Shot 12 (5 s).** Words on a plain card: "Tell your AI coder." "Send your friends the link." "EndlessMind.com" "free and open".
+
+- Sound: the game's tune, ending.
+- Narrator: "Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open."
+
+Total: about 62 seconds as written; the voice's real lengths set the final cut. Shots 2, 5 and 10 are where to trim.
 
 ## The narration, in full
 
-> This is Bob. Bob just made the best multiplayer game in the world. He and his AI coder built it in one afternoon. Bob tells his friends. His friends don't believe him. Bob takes it well. But the game lives on Bob's computer, and his friends can't get in. Then Bob finds Endless Mind, and gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now the pool hall is empty. Bob's friends are all busy playing Bob's game. Because it is the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
+> This is Bob. Bob just made the best multiplayer game in the world. He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. Bob takes it well. But the game lives on Bob's computer, and his friends can't get in. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because it is the best multiplayer game in the world. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.
+
+## Open questions for the owner
+
+- **Music.** The BaitBuster intro runs a cheerful ukulele tune under everything. This script has none: only the narrator, the laughing, the game and the pool hall. The game's own tune stands in for music at home and on the end card.
+- **Bob's game.** The game seen and heard must be a real one made with Endless Mind, with sounds of its own (the maze example is silent). It would be made for this video.
+- **"One more sentence."** Putting a finished game online with one sentence has not been tested; only making a new game from one sentence has.
 
 ## Keeping it true
 
