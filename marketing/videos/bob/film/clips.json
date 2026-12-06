@@ -30,6 +30,17 @@
   "prompt": "One continuous single take in a cosy pool hall, no cuts. Silent: nobody makes a sound. 0 to 3 seconds: the camera holds still; on the left the young man in the grey t-shirt, holding his pool cue upright, eagerly explains something with his free hand while his three friends on the right, each holding a pool cue upright, listen carefully with completely straight, serious faces, not smiling. 3 to 5 seconds: the camera pans slowly and smoothly to the right, off the young man, until he is entirely out of frame and only the three friends fill the picture; they still have straight faces. 5 to 8 seconds: the three friends suddenly burst out laughing together, heads back, shoulders shaking, one shaking his head, and they turn and walk away to the right toward another pool table in the back, still laughing, carrying their cues. The young man is never seen again after the pan. Camera: tripod pan to the right, smooth and slow, no zoom, no cut. Look: photorealistic, warm lamp light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No music, no text on screen.",
   "_note": "Second variant. One continuous take across shots 3 and 4: Bob explains, the camera pans right off him (he is out of frame from 3.1 s), the friends start laughing at 3.85 s and walk off toward their table. Shot 3 is 0.4 to 3.85 s; shot 4 (c4) carries on from 3.85 s, the frame where the laughing starts, so its caption and the laugh arrive with it."
  },
+ "c6": {
+  "first": "glum-1.png",
+  "shot": "6.1-7.1",
+  "use": [
+   0,
+   6.0
+  ],
+  "variants": 2,
+  "prompt": "Locked-off tripod shot, a silent shot with no dialogue: nobody speaks. 0 to 1.2 seconds: the young man sits completely still, slumped, chin on his hand, staring glumly at the back of the laptop screen. At 1.2 seconds his head snaps up, as if he has just seen something on the screen. At 2 seconds he sits bolt upright, eyes wide, utterly delighted, a big closed-mouth grin, and the laptop's glow brightens on his face. At 2.6 seconds he points at the laptop screen with one finger, beaming, and stays like that, thrilled. His lips stay together in a grin; he never talks. The laptop keeps facing him, we only ever see the back of its lid. Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural window light, real, not a cartoon. Keep his face, hair, clothes, the room and the desk exactly as in the start picture. No music, no text on screen.",
+  "_note": "One take across both lines (Flow returned one variant). Glum and still for 0.6 s, head up at 0.75 s on 'But wait!', bolt upright by 1.5 s, pointing from 2 s; a held open-mouthed grin, never words."
+ },
  "c7": {
   "first": "typing-1.png",
   "shot": "6",
@@ -87,26 +98,6 @@
   "fit": true,
   "_note": "Second variant of the retake (the first fidgets from 3 s); after 5.5 s he steps to the table."
  },
- "c11": {
-  "first": "close-1.png",
-  "shot": "10",
-  "use": [
-   [
-    "c11",
-    0,
-    0.35
-   ],
-   [
-    "c11b",
-    1.85,
-    6.9
-   ]
-  ],
-  "tail": "talking",
-  "prompt": "Locked-off tripod shot. The young man holds his cue upright in one hand and looks straight into the camera. After one second he draws a breath, his eyebrows lift, his mouth opens to say something and the index finger of his free hand lifts, as if about to make a point. He holds that for a moment, then closes his mouth without a word, a little put out, lowers his finger, and after a moment a small proud closed-mouth smile spreads across his face. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
-  "fit": true,
-  "_note": "Shot 10 is two pieces joined on the narrator's first syllable: this take's first 0.35 s (Bob's mouth starting to open, finger up), then c11b from 1.85 s, where his mouth has just closed and his eyes go up toward the voice, through the small proud smile. Both slowed a little to fill the shot. Run with Flow's 'Return silent videos' on."
- },
  "TAIL_TALKING": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech, no voices: nobody makes a sound with their mouth. No music, no text on screen.",
  "c4": {
   "shot": "4",
@@ -119,15 +110,46 @@
   ],
   "_note": "The rest of c34's take, unbroken."
  },
- "c11b": {
-  "first": "c11-first.jpg (c11 at 0.4 s)",
-  "last": "c11-last.jpg (c11 at 6.3 s)",
-  "shot": "10",
-  "use": [
-   1.85,
-   6.9
+ "c12s": {
+  "first": "c11-zero.jpg (the old c11 take at 0 s)",
+  "last": "about-1.png",
+  "shot": "12",
+  "variants": 2,
+  "prompt": "Locked-off tripod shot, a silent shot with no dialogue: he does not speak. The young man looks into the camera, pleased with himself. He draws a slow, visible breath, his chest lifting, raises the index finger of his free hand, and his mouth opens on the breath, as if about to explain something important. By 1.5 seconds he has reached that pose and then holds it perfectly still, frozen, finger up, mouth half open, not a word coming out, until the end. He keeps holding his cue upright in his other hand. Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, warm pool hall light, real, not a cartoon. Keep his face, hair, clothes and the room exactly as in the start picture. No dialogue, no speech, no music, no text on screen.",
+  "_note": "Second variant (c12s-b) used, 0 to 1.05 s: Bob looks into the camera, his mouth opens into a pleased grin and his finger shoots up. Veo does not hold the pose: after that he moves his lips, so the hold is a real freeze in the edit."
+ },
+ "c12r": {
+  "first": "about-1.png",
+  "last": "c11-last.jpg (old c11 at 6.3 s)",
+  "shot": "12",
+  "variants": 2,
+  "prompt": "Locked-off tripod shot, a silent reaction shot with no dialogue: he has been interrupted and he never speaks. For the first second the young man stays completely frozen exactly as in the start picture: finger up, mouth half open, not moving at all. Then only his eyes slide slowly up and to the side, toward a voice above him. His raised finger slowly comes down to his side. He closes his mouth, slowly, once, and keeps it closed; he looks a little put out. Then he gives in and a small proud closed-mouth smile spreads across his face as he looks back into the camera. His lips never move as if talking. He keeps holding his cue upright in his other hand. Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, warm pool hall light, real, not a cartoon. Keep his face, hair, clothes and the room exactly as in the start picture. No dialogue, no speech, no music, no text on screen.",
+  "_note": "First variant (c12r-a): eyes up from 0.33 s; between 0.5 and 1.25 s the half-open mouth widens to an 'oh' before closing, so that stretch is cut out under a short dissolve."
+ },
+ "c12": {
+  "shot": "12",
+  "setup": [
+   "c12s-b",
+   0,
+   1.05
   ],
-  "prompt": "Locked-off tripod shot, a silent reaction shot with no dialogue. The young man had just opened his mouth to say something, but he is interrupted before any word comes out: he does not speak. At once he closes his mouth and keeps it closed, his eyes flick up and to the side as if toward a voice that cut in above him, he looks a little put out, and his raised hand drops to his side. Then, slowly, a small proud closed-mouth smile spreads across his face as he looks back into the camera. His lips stay pressed together the whole time and never move as if talking. He keeps holding his cue upright in his other hand.",
-  "_note": "First variant (Flow gave one). Veo still moves his lips as if talking for its first 1.8 s; only 1.85 to 6.9 s is used, ending before a hand flourish at 7 s."
+  "freeze": [
+   0.5,
+   0.25,
+   0.15
+  ],
+  "reaction": [
+   [
+    "c12r-a",
+    0,
+    0.5
+   ],
+   [
+    "c12r-a",
+    1.25,
+    7.4
+   ]
+  ],
+  "_note": "Built by build.py's ending(): setup, then a freeze of 0.5 s (the narrator starts on it, leads 12.1), a 0.25 s dissolve into the reaction from the same pose, then the reaction with 0.5 to 1.25 s cut out under a 0.15 s dissolve."
  }
 }

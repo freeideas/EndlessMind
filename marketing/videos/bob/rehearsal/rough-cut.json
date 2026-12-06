@@ -20,9 +20,10 @@
  },
  "lead": 0.5,
  "leads": {
-  "8.1": 0.8,
-  "9.1": 0.4,
-  "10.1": 0.39
+  "6.1": 0.7,
+  "10.1": 0.8,
+  "11.1": 0.4,
+  "12.1": 1.05
  },
  "shot_seconds": {
   "1": 5.6,
@@ -30,12 +31,14 @@
   "3": 3.45,
   "4": 4.15,
   "5": 4.3,
-  "6": 6.0,
-  "7": 4.8,
-  "8": 5.5,
-  "9": 7.0,
-  "10": 6.0,
-  "11": 7.4
+  "6": 1.0,
+  "7": 2.0,
+  "8": 5.0,
+  "9": 4.8,
+  "10": 5.5,
+  "11": 7.0,
+  "12": 8.0,
+  "13": 7.4
  },
  "sounds": [
   {
@@ -82,7 +85,7 @@
   {
    "file": "../work/sounds/room-home.mp3",
    "shot": "5",
-   "through": "7",
+   "through": "9",
    "loop": true,
    "gain": -26,
    "highpass": 250
@@ -91,47 +94,54 @@
    "file": "../work/sounds/game-play.mp3",
    "shot": "5",
    "loop": true,
-   "gain": -24
+   "gain": -30,
+   "fade": 1.5
+  },
+  {
+   "file": "../work/sounds/sparkle.mp3",
+   "shot": "7",
+   "at": 0.1,
+   "gain": -9
   },
   {
    "file": "../work/sounds/keys-slow.mp3",
-   "shot": "6",
+   "shot": "8",
    "at": 0.3,
    "gain": -9
   },
   {
    "file": "../work/sounds/chime.mp3",
-   "shot": "7",
+   "shot": "9",
    "at": 0.2,
    "gain": -6
   },
   {
    "file": "../work/sounds/whoosh.mp3",
-   "shot": "7",
+   "shot": "9",
    "at": 3.6,
    "gain": -10
   },
   {
    "file": "../work/sounds/buzz.wav",
-   "shot": "8",
+   "shot": "10",
    "at": 0.0,
    "gain": -12
   },
   {
    "file": "../work/sounds/buzz.wav",
-   "shot": "8",
-   "at": 2.3,
+   "shot": "10",
+   "at": 1.85,
    "gain": -12
   },
   {
    "file": "../work/sounds/buzz.wav",
-   "shot": "8",
-   "at": 4.6,
+   "shot": "10",
+   "at": 3.7,
    "gain": -12
   },
   {
    "file": "../work/sounds/game-busy.mp3",
-   "shot": "8",
+   "shot": "10",
    "at": 0.6,
    "loop": true,
    "fade": 2.5,
@@ -139,36 +149,47 @@
   },
   {
    "file": "../work/sounds/empty-hall.mp3",
-   "shot": "9",
-   "through": "10",
+   "shot": "11",
+   "through": "12",
    "loop": true,
    "gain": -20
   },
   {
    "file": "../work/sounds/footsteps.mp3",
-   "shot": "9",
+   "shot": "11",
    "at": 0.0,
    "gain": -2
   },
   {
    "file": "../work/sounds/game-win.mp3",
-   "shot": "10",
-   "at": 2.6,
+   "shot": "12",
+   "at": 5.2,
    "gain": -16
   }
  ],
  "music": {
   "pieces": {
-   "uke": "../../../../../BaitBuster/channel/video/intro/jingle42.wav"
+   "uke": "../../../../../BaitBuster/channel/video/intro/jingle42.wav",
+   "lively": "../work/sounds/uke-lively.wav"
   },
   "under_voices": -15,
   "on_cards": -8,
   "levels": {
-   "11": -9
+   "5": -24,
+   "6": -45,
+   "7": -13,
+   "13": -9
+  },
+  "sections": {
+   "7": "lively"
   }
  },
  "linger": 0.8,
  "captions": {
-  "6.1": "Then Bob finds EndlessMind.com. He gives his AI coder one more sentence."
- }
+  "6.1": "But wait! Bob just found EndlessMind.com!",
+  "7.1": "But wait! Bob just found EndlessMind.com!"
+ },
+ "captions_while_spoken": [
+  "12.1"
+ ]
 }

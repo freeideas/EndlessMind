@@ -13,6 +13,14 @@
   ],
   "prompt": "A small, sunny, lived-in apartment room in the daytime, soft window light from the left. The young man of the reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) sits at a small wooden desk in the middle of the frame, seen from the front at a slight angle, whole upper body and the desk visible, a plant and a bookshelf behind him. An open laptop on the desk faces him, so we see only the back of its lid; its screen lights his face a little. His hands are on the keyboard, he is focused and happy, a small smile."
  },
+ "glum": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "home"
+  ],
+  "prompt": "Exactly the room of the third reference picture: the same small sunny apartment, the same wooden desk, plant and bookshelf, the same soft window light from the left, the same camera position. The young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) sits at the desk, slumped, his chin resting on one hand, elbow on the desk, staring glumly at the open laptop in front of him, mouth closed, a little sad. The laptop faces him, so we see only the back of its lid; its screen lights his face faintly. Still and quiet."
+ },
  "pool": {
   "refs": [
    "FACES",
@@ -93,5 +101,13 @@
    "FRIENDS"
   ],
   "prompt": "The short East Asian man with round glasses, black cap and denim jacket from the reference picture (exactly him), standing in a small kitchen in the evening, a pot on the stove behind him forgotten, holding a phone in both hands, completely absorbed and excited, his face lit by the phone. We see the back of the phone, never its screen."
+ },
+ "about": {
+  "refs": [
+   "c11zero",
+   "FACES",
+   "BODY"
+  ],
+  "prompt": "Exactly the first reference picture, the same framing, light, pool hall and the same young man (his face exactly as in the second and third reference sheets), holding his pool cue upright in his left hand exactly as there. Only his pose and face change: he looks straight into the camera, pleased with himself, chest lifted from a breath just drawn, the index finger of his free right hand raised beside his chest as if about to make an important point, his mouth half open, about to speak, eyebrows lifted. Natural, real, not exaggerated."
  }
 }

@@ -79,5 +79,10 @@
   "a cheerful retro arcade video game being played on a laptop: bright quick blips, a character jumping with boing jump sounds, coin pickup dings, happy little 8-bit melody, constant activity, original",
   8,
   true
+ ],
+ "sparkle": [
+  "a bright magical sparkle shimmer, a quick rising twinkle of tiny bells, the sound of a happy discovery",
+  1.5,
+  false
  ]
 }

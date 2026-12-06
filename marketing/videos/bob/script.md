@@ -8,7 +8,7 @@ This is the readable script. The rehearsal video (sketches, the real narrator, a
 
 - **Only the narrator speaks.** The announcer voice (`bait-buster-narrator`, see `../../../../BaitBuster/channel/characters/Narrator/character.md`) talks about Bob in the third person, in short, warm, amused sentences. Bob and his friends never speak; we hear the friends laugh, nothing more. Bob reacts in the pause after each line, and once, at the end, tries to speak and is beaten to it by the narrator (in the intro he waves after "This is Bob"), so every line gets a silent beat of Bob being Bob.
 - **Photoreal, locked camera, one place per shot.** Each shot is one camera in one of two places (Bob's room at home, the pool hall). The camera stays still, except one slow pan off Bob in the first pool hall shot. Shots are chained clips, so Bob is never a frozen frame.
-- **Cheer against the sad beats.** A cheerful ukulele jingle runs at full speed under everything, ducked under the voice, even while Bob is let down. The joke is the bright tone over his small disappointments.
+- **Cheer against the sad beats, then one turn.** A cheerful ukulele jingle runs under everything, ducked under the voice, even while Bob is let down by his friends. The one exception is the low point (shot 5), where the tune thins out and the room goes quiet, so that "But wait!" lands in the quiet; from there the tune comes back at its liveliest and stays up to the end.
 - **It ends on Bob's face.** As in the intro, the last beat with Bob is him looking straight into the lens, puzzled; here it turns into a small proud smile before the card.
 
 ## The script, word for word
@@ -39,52 +39,57 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 ### Act 3: home again
 
-**Shot 5 (5 s).** Close on the top edge of the laptop's screen: only the browser's address bar, reading `localhost`. The game below it is out of the frame.
+**Shot 5 (4.5 s): the low point.** Close on the top edge of the laptop's screen: only the browser's address bar, reading `localhost`. The game below it is out of the frame.
 
-- Sound: quiet room. The same arcade game sounds from the laptop, softer.
+- Sound: the tune thins out, far down under the voice; the room goes quiet; the game sounds from the laptop fade away.
 - Narrator: "The problem is, the game lives on Bob's computer, where nobody else can play it."
 
-**Shot 6 (6 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed.
+**Shot 6 (5 s): the turning point.** Bob at his laptop, the screen facing away. For the first second he is glum and still, chin on his hand, in near silence (about half a second with nothing but the quiet room before the narrator). On "But wait!" his head comes up. On "Bob just found Endless Mind dot com!" he sits bolt upright, eyes wide, delighted, the laptop's glow brighter on his face, and points at the screen. He never speaks.
+
+- Sound: near silence, then the narrator, bright and sudden. On the moment of discovery a small bright sparkle, and the ukulele tune comes back in full at its liveliest part (from 15 s into the tune); from here to the end the film stays at that higher energy.
+- Narrator, with real announcer excitement: "But wait! Bob just found Endless Mind dot com!" Caption: "But wait! Bob just found EndlessMind.com!"
+
+**Shot 7 (5 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed, with the sentence in large type over it for about four seconds.
 
 - Sound: slow, careful key taps.
-- Narrator: "Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence." Caption: "Then Bob finds EndlessMind.com. He gives his AI coder one more sentence."
+- Narrator: "He gives his AI coder one more sentence."
 - On screen, typed: "My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them."
 
-**Shot 7 (5 s).** The AI coder's window prints a real `https://` link. Cut to Bob: his face lights up, and he taps send on his phone.
+**Shot 8 (5 s).** The AI coder's window prints a real `https://` link. Cut to Bob: his face lights up, and he taps send on his phone.
 
 - Sound: a soft chime as the link appears. The whoosh of a message sent.
 - Narrator: "Five minutes later, Bob has a link. He sends it to his friends."
 
-**Shot 8 (7 s).** Quick cuts: each friend somewhere else (a couch, a bus, a kitchen). A phone buzzes, a thumb taps, and then they are glued to it. We see their faces lit by the phones, never the screens.
+**Shot 9 (5.5 s).** Quick cuts, one per phone buzz, each friend somewhere else: first the woman in the mustard hoodie on a bus, then the man in the cap and denim jacket in a kitchen, last the red-haired man on a couch. A phone buzzes, a thumb taps, and then they are glued to it. We see their faces lit by the phones, never the screens.
 
-- Sound: three phone buzzes, one per cut. Then game sounds, growing busier with each friend who joins.
+- Sound: three phone buzzes, one landing on each cut. Then game sounds, growing busier with each friend who joins.
 - Narrator: "They tap it, and they're in. Nothing to install. No accounts."
 
 ### Act 4: the pool hall again
 
-**Shot 9 (7 s).** The pool hall, empty. Balls racked, cues in the rack, lamps on. Bob alone with his cue in his hand, standing still and calm, looking around slowly.
+**Shot 10 (7 s).** The pool hall, empty. Balls racked, cues in the rack, lamps on. Bob alone with his cue in his hand, standing still and calm, looking around slowly.
 
 - Sound: the same room with nobody in it: the jukebox far off, a lamp humming, no balls, no voices. Bob's own footsteps.
 - Narrator: "Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game."
 
-**Shot 10 (6 s).** Bob looks into the camera, draws a breath and is plainly about to say something: his mouth starts to open, a finger lifts. The narrator gets in first. On the narrator's first syllable Bob's mouth is already shut: his eyes go up and to the side, toward the voice, a little put out, his hand drops, and then a small proud closed-mouth smile spreads across his face. From the narrator's first word on, his lips never move as if talking. He never makes a sound.
+**Shot 11 (8 s).** The setup, about 1.3 s with only the room and the tune: Bob looks into the camera, pleased with himself, draws a visible breath and raises a finger, his mouth opening: plainly a man about to explain why. The narrator steps on him, starting while the finger is up and the mouth half open. Bob freezes, finger up, mouth half open, for a beat; his eyes slide up toward the voice; the finger slowly comes down; he closes his mouth, a little put out; then he gives in and smiles, small and proud. No speech-like lip movement at any time after the narrator starts; before it, only the mouth opening on the breath. He never makes a sound.
 
-- Sound: the empty hall. Very faint, as if from far away, the game's win chime.
-- Narrator, starting on the cut, just as Bob's mouth opens: "Because Bob made the best multiplayer game in the world."
-- Built from two takes joined on the narrator's first syllable: 0.4 s of Bob's mouth starting to open, then a take made from a first and a last picture, from the moment his mouth has closed and his eyes go up.
+- Sound: the empty hall. Very faint, as if from far away, the game's win chime as he smiles.
+- Narrator, cutting in: "Because Bob made the best multiplayer game in the world." The caption comes up with the line and clears when it ends, so his reaction plays clean.
+- Built from two takes made from first and last pictures, joined inside the freeze: the setup (breath, finger up, mouth opening, then hold) and the reaction (from the frozen pose to the smile).
 
 ### End card
 
-**Shot 11 (5 s).** Words on a plain card: "Tell your AI coder." "Then you can send your friends a link." "EndlessMind.com" "free and open". No captions over the card.
+**Shot 12 (7 s).** Words on a plain card: "Tell your AI coder." "Then you can send your friends a link." "EndlessMind.com" "free and open". No captions over the card.
 
 - Sound: the ukulele tune's last notes.
 - Narrator: "Tell your AI coder. Then you can send your friends a link. Endless Mind dot com. Free and open."
 
-Total: about 60 seconds as written; the voice's real lengths set the final cut. Shots 2 and 9 are where to trim.
+Total: about 66 seconds; the voice's real lengths set the final cut.
 
 ## The narration, in full
 
-> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. The problem is, the game lives on Bob's computer, where nobody else can play it. Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Then you can send your friends a link. Endless Mind dot com. Free and open.
+> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. The problem is, the game lives on Bob's computer, where nobody else can play it. But wait! Bob just found Endless Mind dot com! He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Then you can send your friends a link. Endless Mind dot com. Free and open.
 
 ## Decided, and still open
 
@@ -93,9 +98,9 @@ Total: about 60 seconds as written; the voice's real lengths set the final cut. 
 ## Keeping it true
 
 - "Best game in the world" is the narrator's fond joke about Bob's opinion.
-- One sentence to an AI coder gets a link in about five minutes; friends join from the link with nothing to install and can play as guests. Whether one sentence puts an existing game online is still being checked; the sentence in shot 6 may change.
-- The link works while Bob's computer is on. His laptop stays at home and on while the friends play (shots 8 to 10); it is never shown closed or off, and never taken to the pool hall.
-- Screens the viewer can read (the `localhost` address bar in shot 5, the AI coder's window in shots 6 and 7) are real recordings, cut in as screens, not generated. The game itself is never shown.
+- One sentence to an AI coder gets a link in about five minutes; friends join from the link with nothing to install and can play as guests. Whether one sentence puts an existing game online is still being checked; the sentence in shot 7 may change.
+- The link works while Bob's computer is on. His laptop stays at home and on while the friends play (shots 9 to 11); it is never shown closed or off, and never taken to the pool hall.
+- Screens the viewer can read (the `localhost` address bar in shot 5, the AI coder's window in shots 7 and 8) are real recordings, cut in as screens, not generated. The game itself is never shown.
 
 ## How it would be made (after approval)
 

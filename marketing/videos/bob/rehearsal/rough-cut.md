@@ -36,39 +36,51 @@ On screen: close on the browser's address bar, reading localhost. [pic: s06-1.pn
 
 1. The problem is, the game lives on Bob's computer, where nobody else can play it.
 
-## 6. Narrator: home, Bob types one sentence
+## 6. Narrator: home, Bob glum, then the turn
+
+On screen: Bob at his laptop, the screen facing away, chin on his hand, glum and still; on the narrator's "But wait!" his head comes up. [pic: s07-1.png]
+
+1. [excited] But wait!
+
+## 7. Narrator: home, Bob finds Endless Mind
+
+On screen: the same take: Bob sits bolt upright, eyes wide, delighted, the laptop's glow brighter on his face, and points at the screen. [pic: s07-1.png]
+
+1. [excited] Bob just found Endless Mind dot com!
+
+## 8. Narrator: home, Bob types one sentence
 
 On screen: Bob types with two fingers; the AI coder's window as the sentence is typed. [pic: s07-1.png]
 
 Words on screen: My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them.
 
-1. Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence.
+1. He gives his AI coder one more sentence.
 
-## 7. Narrator: home, the link
+## 9. Narrator: home, the link
 
 On screen: a real https link appears; Bob lights up and taps send on his phone. [pic: s08-1.png]
 
 1. Five minutes later, Bob has a link. He sends it to his friends.
 
-## 8. Narrator: the friends, each somewhere else
+## 10. Narrator: the friends, each somewhere else
 
-On screen: a couch, a bus, a kitchen; a phone buzzes, a thumb taps, and they are glued to it. [pic: s09-1.png]
+On screen: a bus, a kitchen, a couch; a phone buzzes, a thumb taps, and they are glued to it. [pic: s09-1.png]
 
 1. They tap it, and they're in. Nothing to install. No accounts.
 
-## 9. Narrator: the pool hall, empty
+## 11. Narrator: the pool hall, empty
 
 On screen: the empty pool hall, balls racked, Bob alone with his cue, standing still, looking around slowly. [pic: s10-1.png]
 
 1. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game.
 
-## 10. Narrator: Bob looks at us
+## 12. Narrator: Bob looks at us
 
-On screen: Bob looks into the camera and his mouth starts to open; the narrator gets in first; his mouth is shut, his eyes go up toward the voice, put out, then a small proud smile. [pic: s11-1.png]
+On screen: Bob looks into the camera, pleased with himself, draws a breath, raises a finger, his mouth opening; the narrator steps on him; Bob freezes, finger up, mouth half open; his eyes slide up toward the voice, the finger comes down, he closes his mouth, put out, then a small proud smile. [pic: s11-1.png]
 
 1. Because Bob made the best multiplayer game in the world.
 
-## 11. Narrator: the last words
+## 13. Narrator: the last words
 
 On screen: the end card. [pic: end.png]
 

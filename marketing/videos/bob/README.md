@@ -1,6 +1,6 @@
 # Bob finds Endless Mind (short video)
 
-A one-minute vertical video (1080x1920) in which the BaitBuster narrator tells how Bob makes a game nobody can play and puts it online with Endless Mind. The words, shots and sounds are in [script.md](script.md); it is the only place to change the story.
+A vertical video of about a minute (1080x1920) in which the BaitBuster narrator tells how Bob makes a game nobody can play and puts it online with Endless Mind. The words, shots and sounds are in [script.md](script.md); it is the only place to change the story.
 
 ## Files
 
@@ -24,11 +24,13 @@ The screen recordings are in `../footage/bob/` (not in Git).
 1. **Sound first (the rehearsal).** `rough-cut.py` turns `rehearsal/rough-cut.md` into a timed cut with sketches, the real narrator (ElevenLabs, voice `bait-buster-narrator`, eleven_v3, stability 0.5, `[cheerful]`), the sound effects and BaitBuster's ukulele tune. The owner approved that sound; the film keeps the same voice takes, sounds and levels.
 2. **Start pictures.** `film/keys.py` makes one still per filmed shot with Nano Banana Pro (`google/gemini-3-pro-image` through OpenRouter, 2K, 9:16). Bob is drawn from his approved sheets, `BaitBuster/channel/characters/Bob/bob-young-faces.png` and `bob-young-sheet.png`; the three friends (made up, none like Bob) come from `friends-N.png`, the newest one, and are attached to every picture they are in, so they stay the same people.
 3. **Clips.** Each start picture goes to Google Flow (Veo 3.1 Fast, 8 s, 9:16, upscaled, 20 credits) through VidFact's `tools/video/flow.py` on the VidFact VM, with the prompt in `film/clips.json` plus its `TAIL` (locked camera, photoreal, no speech, Bob never moves his lips, no music, no text). Shot 2 continues from the end of shot 1's clip. Upload pictures as JPEGs about 1080 wide: Flow does not finish processing a 6 MB PNG in time.
-4. **Screens.** The only readable screens are real recordings made on the EndlessMind AgentVM desktop: Bob's game on `localhost:8000` (shot 6, only the address bar is shown), and Claude Code typing the sentence and answering with the real `relay.endlessmind.com` link (shots 7 and 8). `build.py` crops them, re-stacks the link's lines larger so a phone can read it, and lays the sentence in large type over the typing. The end card uses the site's colours (`site/style.css`). The game itself is never shown.
+4. **Screens.** The only readable screens are real recordings made on the EndlessMind AgentVM desktop: Bob's game on `localhost:8000` (shot 5, only the address bar is shown), and Claude Code typing the sentence and answering with the real `relay.endlessmind.com` link (shots 7 and 8 of the script). `build.py` crops them, re-stacks the link's lines larger so a phone can read it, and lays the sentence in large type over the typing. The end card uses the site's colours (`site/style.css`). The game itself is never shown.
 5. **Shots.** `uv run film/build.py` (from this folder) writes `work/film/clips/<line>/clip.mp4` for every shot, each exactly its rehearsal length, and the end card.
 6. **Cut.** Copy `work/rough/voice` to `work/film/cut/` so no line is voiced again, then:
    `uv run ../../../../VidFact/tools/video/rough-cut.py rehearsal/rough-cut.md --config film/rough-cut.json --voice elevenlabs --out work/film/cut --no-notes --gap 0.4 --stems`
    It lays the approved sound under the filmed shots, burns in the captions and makes the tune repeat seamlessly.
+7. **The excited line.** "But wait! Bob just found Endless Mind dot com!" is one ElevenLabs take (`[excited]`, the first of three in `work/film/voice-takes/`, t1 to t3; t1 says "Mind" most clearly), split at its pause into the two lines' files in `work/film/cut/voice/eleven/` (the line ids 6.1 and 7.1 share one filmed take). The other two lines keep their own takes.
+8. **Finished files.** The cut's sound is raised to -14 LUFS with a peak limit, then a phone copy is made: `bob-candidate.mp4` and `bob-candidate-phone.mp4`. `bob-candidate-alt-voice.mp4` (and its phone copy) is the same cut with a brisker take of the last line ("Because Bob made...", `voice-takes/e2.wav`, `[interrupting] [excited]`), rendered into `work/film/cut-alt/` with that take in place of the approved one.
 
 ## Checks
 
@@ -39,18 +41,20 @@ Frame sheets of the whole length; Bob compared with his sheets in every shot; ha
 | Item                                                         | Cost                         |
 | ------------------------------------------------------------ | ---------------------------- |
 | Rehearsal sketches (Nano Banana, OpenRouter)                 | about $0.82                  |
-| 15 start pictures (Nano Banana Pro, OpenRouter)              | about $2.11                  |
+| 17 start pictures (Nano Banana Pro, OpenRouter)              | about $2.40                  |
 | Voice and sound effects (ElevenLabs)                         | plan credits                 |
-| Flow clips, every take and variant tried                     | 560 Flow credits (AI Pro)    |
+| Flow clips, every take and variant tried                     | 680 Flow credits (AI Pro)    |
 
-In all, about $2.93 in money; the rest comes with the owner's plans.
+In all, about $3.22 in money; the rest comes with the owner's plans.
 
 ## What to know before changing a shot
 
 - Veo has Bob laugh along with his friends in every take where both are seen (five tries), however the prompt is put. So shots 3 and 4 are one take (`pool4` start picture) that pans off Bob before the friends laugh: Bob is out of frame from 3.1 s, the laughing starts at 3.85 s, and the cut between the two lines falls on that frame, so line 4's caption and the laugh arrive with it and the voice follows half a second later.
 - Every pool cue must be held, in the rack or on the table; check each stretch used for a cue standing by itself.
-- In shot 10 Veo makes Bob talk whatever the prompt says, even in a take made from a first and a last picture. So the shot is two takes joined on the narrator's first syllable (`leads` 10.1): 0.35 s of Bob's mouth starting to open (`c11`), then `c11b` from 1.85 s, the frame where his mouth has closed and his eyes go up. Check any new take frame by frame: no speech-like lips after the narrator starts.
+- In the ending (script shot 11) Veo makes Bob talk whatever the prompt says, even in takes made from a first and a last picture, and never holds a pose. So the shot is built in `build.py`'s `ending()`: the first 1.05 s of a setup take (his mouth opens into a pleased grin, his finger shoots up), a real freeze of 0.5 s on its last frame where the narrator steps in (`leads` 12.1), a dissolve into the reaction take from the same pose, and the reaction with its 'oh' (0.5 to 1.25 s) cut out under a short dissolve. The caption leaves when the line ends (`captions_while_spoken`, a `rough-cut.py` setting). Check any new take frame by frame: no speech-like lips after the narrator starts.
+- The turning point (script shot 6): the tune drops under the `localhost` line (`levels` 5: -24) and almost away (6: -45) for the glum beat and "But wait!"; on "Bob just found" it comes back from its liveliest part (`work/sounds/uke-lively.wav`, the BaitBuster jingle from 15.02 s, a beat) with a sparkle (`sparkle.mp3`), at -13 so the voice stays 5 LU above it, and stays on that part to the end.
+- The friends' cuts (script shot 9) are in the order bus, kitchen, couch, one buzz on each cut (`build.py` and the `buzz` sounds' `at`).
 - Turn on Flow's "Return silent videos" (its settings): with sound on, Flow failed every take of shots 3, 10 and the over-the-shoulder shot on its audio step ("Audio generation failed"), and we replace the sound anyway.
 - Flow may finish a clip after `flow.py` gives up waiting ("Timed out after 720s"); the credits are spent and the clip is in the Flow project. When a failed tile has the same title as a good one, `flow.py download` takes the failed one; the good one can be fetched from its tile in the page instead (720p).
-- Shot 9 uses the first 5.5 s of its take, slowed to 7 s; after that Bob steps to the table.
-- The typing and link in shots 6 and 7 are a second real recording (`../footage/bob/coder.mp4`, the first is `coder-take1.mp4`). On that run Claude Code put the host's log inside the game folder, as the README then said, which restarted the game server; it fixed that and pushed a warning to the README itself.
+- The empty hall (script shot 10) uses the first 5.5 s of its take, slowed to 7 s; after that Bob steps to the table.
+- The typing and link in script shots 7 and 8 are a second real recording (`../footage/bob/coder.mp4`, the first is `coder-take1.mp4`). On that run Claude Code put the host's log inside the game folder, as the README then said, which restarted the game server; it fixed that and pushed a warning to the README itself.
