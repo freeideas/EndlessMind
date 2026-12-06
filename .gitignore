@@ -15,3 +15,6 @@ video/footage/
 # The explainer video: its voice and frames, and the rendered video.
 video/explainer/build/
 video/explainer/out/
+# The Bob Short: generated clips, voice and renders.
+video/bob/work/
+video/bob/out/
