@@ -21,6 +21,15 @@
   ],
   "prompt": "Inside a cosy neighbourhood pool hall in the evening: a green pool table under a warm hanging lamp, wood panelling, a cue rack on the wall, a jukebox glowing far in the back, two other tables in the background. Around the near end of the table stand four people, each holding a pool cue: the young man of the first two reference sheets (exactly his face, buzz cut, ears, tall skinny build, heather-grey t-shirt, blue jeans) on the left, facing his three friends; and on the right the three friends from the third reference picture, exactly as they look there (the stocky man with copper-red curly hair and beard in a green flannel shirt, the young Black woman with braids in a mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket). A medium shot from close by: the four of them fill the frame from the top of their heads to their waists, the young man nearest the camera on the left in three-quarter view, the three friends facing him across the corner of the table, every face large and clear. The young man is smiling shyly and about to tell them something. He has no laptop and no bag."
  },
+ "pool2": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "FRIENDS",
+   "pool"
+  ],
+  "prompt": "The same cosy neighbourhood pool hall as the fourth reference picture, exactly that room: the green table under the warm hanging lamp, the wood panelling, the cue rack on the wall, the jukebox glowing far in the back. A medium shot from close by. On the left, nearest the camera, the young man of the first two reference sheets (exactly his face, buzz cut, ears, tall skinny build, heather-grey t-shirt, blue jeans) seen in profile, facing right toward his friends, both empty hands raised in front of him mid-gesture as he eagerly explains something big and wonderful, his face earnest and excited, lips just parted as if in mid-sentence. His own pool cue leans upright in the wall rack behind him; he holds nothing. Facing him and the camera on the right, the three friends from the third reference picture, exactly as they look there (the stocky man with copper-red curly hair and beard in a green flannel shirt, the young Black woman with braids in a mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket), each gripping their own pool cue upright in one hand, its tip up and its butt on the floor, the hand clearly closed around it. Their three faces are large and clear, listening, eyebrows raised, trying hard not to grin. No laptop, no bag, no phone in anyone's hand."
+ },
  "chalk": {
   "refs": [
    "pool",

@@ -11,36 +11,28 @@
   "prompt": "The young man at the desk types happily on his laptop for two seconds, presses one last key with a flourish, then throws both arms up in delight with a big closed-mouth grin, then lowers them and ducks his head, shy about it, smiling to himself. The laptop's screen stays facing away from the camera."
  },
  "c2": {
-  "chain": "c1",
+  "first": "c1 last frame (c1-end.jpg)",
   "shot": "2",
   "use": [
    0,
    5.4
   ],
-  "prompt": "The young man at the desk smiles proudly and gently pats the top of his laptop's lid two or three times, like patting a good dog, then rests his hand on it, beaming. Mouth closed. The laptop's screen stays facing away from the camera."
+  "prompt": "The young man at the desk leans in toward his laptop and plays his game on it, absorbed and delighted: both hands on the keyboard, quick happy key presses, small bobs of his head, eyes fixed on the screen, a delighted closed-mouth grin. The laptop's screen stays facing away from the camera."
  },
  "c34": {
-  "first": "pool-1.png",
+  "first": "pool2-1.png",
   "shot": "3-4",
   "use": [
    0,
    7.4
   ],
-  "prompt": "Locked-off tripod shot: the camera does not move at all, no pan, no zoom, the framing stays exactly as in the start picture. In the pool hall, the young man in the grey t-shirt, his lips pressed together in a shy, excited closed-mouth smile the whole time, spreads both arms wide to show his three friends something big and wonderful, without a word. After three seconds the three friends burst out laughing at him: the red-haired man doubles over on his cue, the woman wipes a tear from her eye, the man in the cap shakes his head. The young man in grey does not laugh and never opens his mouth; he lowers his arms and keeps a small, patient closed-mouth smile. Then the friends turn away toward the far end of the table, out of frame on the right.",
-  "_note": "Third of three takes on this shot; Veo still has Bob laugh along with his friends (open mouth, no talking). A take asking him to look down at his shoes was worse."
- },
- "c5": {
-  "first": "chalk-1.png",
-  "shot": "5",
-  "use": [
-   0,
-   3.0
-  ],
-  "prompt": "The young man gives a small shrug and a shy, good-natured smile, ducks his head a little, and twists the blue chalk on the tip of his cue. Mouth closed. Behind him his friends keep playing pool."
+  "variants": 2,
+  "tail": "talking",
+  "prompt": "Locked-off tripod shot: the camera does not move at all, no pan, no zoom, the framing stays exactly as in the start picture. The young man on the left, in profile, eagerly explains something big and wonderful to his three friends, miming it with both hands, his lips moving as he talks without a sound. After two and a half seconds the three friends burst out laughing at him: the red-haired man doubles over, still holding his cue, the woman wipes a tear from her eye with her free hand, the man in the cap shakes his head. The young man does not laugh at all: he stops, lowers his hands, earnest and a little puzzled, looking from one friend to another. Then the friends turn away to their game at the far end of the table, cues in hand. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
  },
  "c7": {
   "first": "typing-1.png",
-  "shot": "7",
+  "shot": "6",
   "use": [
    0,
    2.4
@@ -49,7 +41,7 @@
  },
  "c8": {
   "first": "typing-1.png",
-  "shot": "8",
+  "shot": "7",
   "use": [
    3.2,
    6.0
@@ -58,7 +50,7 @@
  },
  "c9a": {
   "first": "f-couch-1.png",
-  "shot": "9",
+  "shot": "8",
   "use": [
    0,
    1.9
@@ -67,7 +59,7 @@
  },
  "c9b": {
   "first": "f-bus-1.png",
-  "shot": "9",
+  "shot": "8",
   "use": [
    0,
    1.8
@@ -76,7 +68,7 @@
  },
  "c9c": {
   "first": "f-kitchen-1.png",
-  "shot": "9",
+  "shot": "8",
   "use": [
    0,
    1.8
@@ -85,20 +77,23 @@
  },
  "c10": {
   "first": "empty-1.png",
-  "shot": "10",
+  "shot": "9",
   "use": [
    0,
    6.9
   ],
-  "prompt": "The young man stands alone in the empty pool hall holding his cue, and slowly looks around the empty room, left, then right, then at the racked balls, a little puzzled. Nobody else is there. Mouth closed."
+  "prompt": "The young man stands completely still in the empty pool hall, calm, holding his cue upright in one hand, its butt on the floor. Only his head turns, slowly: he looks to the left, then slowly to the right, then back at the racked balls. He does not shift his feet, does not lean on the table, does not fidget. Mouth closed. Nobody else is there. The balls stay racked and nothing on the table moves. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
  },
  "c11": {
   "first": "close-1.png",
-  "shot": "11",
+  "shot": "10",
   "use": [
-   1.5,
-   5.7
+   0,
+   6.0
   ],
-  "prompt": "The young man looks straight into the camera, puzzled, then slowly a small proud closed-mouth smile spreads across his face and he ducks his head slightly. Mouth closed the whole time."
- }
+  "variants": 2,
+  "tail": "talking",
+  "prompt": "Locked-off tripod shot. The young man holds his cue upright in one hand and looks straight into the camera. After one second he draws a breath, his eyebrows lift, his mouth opens to say something and the index finger of his free hand lifts, as if about to make a point. He holds that for a moment, then closes his mouth without a word, a little put out, lowers his finger, and after a moment a small proud closed-mouth smile spreads across his face. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
+ },
+ "TAIL_TALKING": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech, no voices: nobody makes a sound with their mouth. No music, no text on screen."
 }

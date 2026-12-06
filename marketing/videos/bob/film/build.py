@@ -9,8 +9,8 @@ real screen recordings and the cards, then nothing else: rough-cut.py lays the a
   uv run film/build.py            (from marketing/videos/bob/)
 
 Inputs: work/film/flow/<clip>.mp4 (clips.json names them), ../footage/bob/localhost.mp4 and coder.mp4 (real
-recordings made on the EndlessMind AgentVM desktop), work/rough/lines.json (each shot's length, from the
-rehearsal run). A shot whose inputs are missing is skipped."""
+recordings made on the EndlessMind AgentVM desktop), work/film/cut/lines.json (each shot's length, from a
+first run of the cut). A shot whose inputs are missing is skipped."""
 import json
 import pathlib
 import subprocess
@@ -25,11 +25,11 @@ FLOW = WORK / "flow"
 OUT = WORK / "clips"
 FOOT = BOB.parent / "footage/bob"
 W, H, FPS = 1080, 1920, 30
-BG, FG, ACCENT = (21, 20, 26), (235, 232, 240), (183, 155, 255)   # endlessmind.com's dark colours
+BG, FG, ACCENT, MUTED = (18, 17, 16), (239, 235, 228), (242, 169, 59), (168, 161, 150)   # endlessmind.com's colours (site/style.css)
 SANS = "/System/Library/Fonts/SFNS.ttf"
 SENTENCE = "My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them."
 CLIPS = json.loads((HERE / "clips.json").read_text())
-LENGTH = {r["id"]: r["seconds"] for r in json.loads((BOB / "work/rough/lines.json").read_text())}
+LENGTH = {r["id"]: r["seconds"] for r in json.loads((BOB / "work/film/cut/lines.json").read_text())}
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
 
 
@@ -134,11 +134,11 @@ def restack(src, at, pieces, out, seconds):
 def end_card(path):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    rows = [("Tell your AI coder.", font(84, True), FG, 0), ("Send your friends", font(84, True), FG, 0),
-            ("the link.", font(84, True), FG, 70), ("EndlessMind.com", font(104, True), ACCENT, 26),
-            ("free and open", font(60), (162, 158, 171), 0)]
+    rows = [("Tell your AI coder.", font(80, True), FG, 34), ("Then you can send", font(80, True), FG, 0),
+            ("your friends a link.", font(80, True), FG, 70), ("EndlessMind.com", font(104, True), ACCENT, 26),
+            ("free and open", font(60), MUTED, 0)]
     total = sum(f.size + 24 + gap for _, f, _, gap in rows)
-    y = (H - total) // 2 - 200
+    y = (H - total) // 2 - 80
     for text, f, col, gap in rows:
         d.text(((W - d.textlength(text, font=f)) // 2, y), text, font=f, fill=col)
         y += f.size + 24 + gap
@@ -168,51 +168,50 @@ def main():
         join([tmp / "c3.mp4"], OUT / "3.1/clip.mp4", LENGTH["3.1"])
         join([tmp / "c4.mp4"], OUT / "4.1/clip.mp4", LENGTH["4.1"])
         made += ["3.1", "4.1"]
-    simple("5.1", "c5")
-    simple("10.1", "c10")
-    simple("11.1", "c11")
+    simple("9.1", "c10")
+    simple("10.1", "c11")
 
-    if (FOOT / "localhost.mp4").exists():                                  # shot 6: the address bar, nothing of the game
-        (OUT / "6.1").mkdir(parents=True, exist_ok=True)
-        screen(FOOT / "localhost.mp4", 1.0, (230, 92, 420, 70), OUT / "6.1/clip.mp4", LENGTH["6.1"], zoom=0.06, bg_top=170)
-        made.append("6.1")
+    if (FOOT / "localhost.mp4").exists():                                  # shot 5: the address bar, nothing of the game
+        (OUT / "5.1").mkdir(parents=True, exist_ok=True)
+        screen(FOOT / "localhost.mp4", 1.0, (230, 92, 420, 70), OUT / "5.1/clip.mp4", LENGTH["5.1"], zoom=0.06, bg_top=170)
+        made.append("5.1")
 
     card = tmp / "sentence.png"
     sentence_card(card)
     coder = FOOT / "coder.mp4"
     TYPED = (4.0, 16.4)          # in coder.mp4: the sentence being typed
     LINK = 66.0                  # the answer with the link on screen
-    if coder.exists() and (FLOW / "c7.mp4").exists():                     # shot 7: Bob types, then the real screen
+    if coder.exists() and (FLOW / "c7.mp4").exists():                     # shot 6: Bob types, then the real screen
         bob = 1.2
         flow_part("c7", c["c7"]["use"][0], c["c7"]["use"][0] + bob, tmp / "c7.mp4")
-        rest = LENGTH["7.1"] - bob
+        rest = LENGTH["6.1"] - bob
         screen(coder, TYPED[0], (0, 900, 1000, 90), tmp / "s7.mp4", rest, speed=(TYPED[1] - TYPED[0]) / (rest - 0.6), card=card)
-        join([tmp / "c7.mp4", tmp / "s7.mp4"], OUT / "7.1/clip.mp4", LENGTH["7.1"])
-        made.append("7.1")
-    if coder.exists() and (FLOW / "c8.mp4").exists():                     # shot 8: the real link, then Bob sends it
+        join([tmp / "c7.mp4", tmp / "s7.mp4"], OUT / "6.1/clip.mp4", LENGTH["6.1"])
+        made.append("6.1")
+    if coder.exists() and (FLOW / "c8.mp4").exists():                     # shot 7: the real link, then Bob sends it
         show = 2.6
         restack(coder, LINK, [(35, 52, 800, 40, 1.2), (35, 115, 480, 40, 2.0), (515, 115, 480, 40, 2.0),
                               (35, 150, 380, 40, 2.0)], tmp / "s8.mp4", show)
         a = c["c8"]["use"][0]
-        flow_part("c8", a, a + LENGTH["8.1"] - show, tmp / "c8.mp4")
-        join([tmp / "s8.mp4", tmp / "c8.mp4"], OUT / "8.1/clip.mp4", LENGTH["8.1"])
-        made.append("8.1")
-    if all((FLOW / f"c9{k}.mp4").exists() for k in "abc"):                 # shot 9: a cut on each buzz
-        cuts = [0.0, 2.2, 4.5, LENGTH["9.1"]]
+        flow_part("c8", a, a + LENGTH["7.1"] - show, tmp / "c8.mp4")
+        join([tmp / "s8.mp4", tmp / "c8.mp4"], OUT / "7.1/clip.mp4", LENGTH["7.1"])
+        made.append("7.1")
+    if all((FLOW / f"c9{k}.mp4").exists() for k in "abc"):                 # shot 8: a cut on each buzz
+        cuts = [0.0, 2.2, 4.5, LENGTH["8.1"]]
         parts = []
         for i, k in enumerate("abc"):
             a = c[f"c9{k}"]["use"][0]
             flow_part(f"c9{k}", a, a + cuts[i + 1] - cuts[i], tmp / f"c9{k}.mp4")
             parts.append(tmp / f"c9{k}.mp4")
-        join(parts, OUT / "9.1/clip.mp4", LENGTH["9.1"])
-        made.append("9.1")
+        join(parts, OUT / "8.1/clip.mp4", LENGTH["8.1"])
+        made.append("8.1")
 
-    png = tmp / "end.png"                                                  # shot 12: the end card, held
+    png = tmp / "end.png"                                                  # shot 11: the end card, held
     end_card(png)
-    (OUT / "12.1").mkdir(parents=True, exist_ok=True)
-    run("ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png, "-vf", "fade=t=in:st=0:d=0.4", "-t", f"{LENGTH['12.1']:.3f}", *ENC,
-        OUT / "12.1/clip.mp4")
-    made.append("12.1")
+    (OUT / "11.1").mkdir(parents=True, exist_ok=True)
+    run("ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", png, "-vf", "fade=t=in:st=0:d=0.4", "-t", f"{LENGTH['11.1']:.3f}", *ENC,
+        OUT / "11.1/clip.mp4")
+    made.append("11.1")
     print("made:", " ".join(made))
 
 
