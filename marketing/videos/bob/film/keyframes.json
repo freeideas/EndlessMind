@@ -1,0 +1,70 @@
+{
+ "_how": "Start pictures for the film's clips, made with VidFact's tools/picture/gen-image-openrouter.py (model google/gemini-3-pro-image, --aspect 9:16 --size 2K). 'refs' are attached pictures: FACES and BODY are Bob's approved sheets (BaitBuster/channel/characters/Bob/), FRIENDS is the friends' picture made here, and a key name is an earlier result in work/film/keys/. LOOK is added to the end of every prompt.",
+ "LOOK": " Photorealistic, like a frame from a real film shot on a cinema camera: natural light, real textures, deep depth of field, slightly warm, no text, no logos, no watermark. Vertical 9:16 frame, the camera still at eye height.",
+ "friends": {
+  "refs": [],
+  "aspect": "16:9",
+  "prompt": "A plain reference photo of three different young adults standing side by side against a plain light grey studio wall, full length, facing the camera, relaxed and friendly. Left: a broad, stocky man of about 27 with curly copper-red hair and a short red beard, a dark green flannel shirt over a white t-shirt, brown work boots. Middle: a young Black woman of about 24 with long box braids tied up, a mustard-yellow hoodie and black jeans, white sneakers. Right: a short young East Asian man of about 25 with round glasses and a black baseball cap, a denim jacket over a black t-shirt, black jeans. Three clearly different people. Photorealistic studio photo, even soft light, no text."
+ },
+ "home": {
+  "refs": [
+   "FACES",
+   "BODY"
+  ],
+  "prompt": "A small, sunny, lived-in apartment room in the daytime, soft window light from the left. The young man of the reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) sits at a small wooden desk in the middle of the frame, seen from the front at a slight angle, whole upper body and the desk visible, a plant and a bookshelf behind him. An open laptop on the desk faces him, so we see only the back of its lid; its screen lights his face a little. His hands are on the keyboard, he is focused and happy, a small smile."
+ },
+ "pool": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "FRIENDS"
+  ],
+  "prompt": "Inside a cosy neighbourhood pool hall in the evening: a green pool table under a warm hanging lamp, wood panelling, a cue rack on the wall, a jukebox glowing far in the back, two other tables in the background. Around the near end of the table stand four people, each holding a pool cue: the young man of the first two reference sheets (exactly his face, buzz cut, ears, tall skinny build, heather-grey t-shirt, blue jeans) on the left, facing his three friends; and on the right the three friends from the third reference picture, exactly as they look there (the stocky man with copper-red curly hair and beard in a green flannel shirt, the young Black woman with braids in a mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket). A medium shot from close by: the four of them fill the frame from the top of their heads to their waists, the young man nearest the camera on the left in three-quarter view, the three friends facing him across the corner of the table, every face large and clear. The young man is smiling shyly and about to tell them something. He has no laptop and no bag."
+ },
+ "chalk": {
+  "refs": [
+   "pool",
+   "FACES"
+  ],
+  "prompt": "The same pool hall as the first picture, same lamp and table. Medium shot of the young man from the first picture (exactly his face from the second reference sheet, buzz cut, heather-grey t-shirt) standing at the table, holding his cue upright in one hand and a small blue cube of chalk in the other, giving a small shy smile with his head ducked a little. His three friends are behind him, slightly out of focus, bent over the table playing."
+ },
+ "empty": {
+  "refs": [
+   "pool",
+   "FACES"
+  ],
+  "prompt": "Exactly the same pool hall and camera position as the first picture, but empty: nobody else is there. The balls are racked in a triangle on the table, all the cues stand in the wall rack, the lamps are on. The young man from the first picture (exactly his face from the second reference sheet, buzz cut, heather-grey t-shirt, blue jeans) stands alone beside the table holding his cue, looking around the empty room. Quiet, a little lonely, still warm light."
+ },
+ "close": {
+  "refs": [
+   "empty",
+   "FACES"
+  ],
+  "prompt": "The same empty pool hall as the first picture, behind him slightly out of focus. Medium close-up of the young man (exactly the face of the second reference sheet: long narrow face, buzz cut, ears that stand out, deep-set brown eyes) holding his cue, looking straight into the camera, puzzled, eyebrows slightly raised, mouth closed."
+ },
+ "typing": {
+  "refs": [
+   "home",
+   "FACES"
+  ],
+  "prompt": "The same room and the same young man as the first picture, a closer view: medium shot from the front, the back of the open laptop lid toward us. He leans in and types carefully with two index fingers, concentrating, mouth closed. His light blue phone lies face down on the desk beside the laptop, within easy reach. Soft daylight."
+ },
+ "f-couch": {
+  "refs": [
+   "FRIENDS"
+  ],
+  "prompt": "The stocky man with copper-red curly hair and red beard in the green flannel shirt from the reference picture (exactly him), sprawled on a living-room couch in the evening, holding a phone in both hands close to his face, completely absorbed and grinning, his face lit by the phone's glow. We see the back of the phone, never its screen. Warm lamp light in the room."
+ },
+ "f-bus": {
+  "refs": [
+   "FRIENDS"
+  ],
+  "prompt": "The young Black woman with braids tied up in the mustard-yellow hoodie from the reference picture (exactly her), sitting by the window on a city bus in the evening, holding a phone up close, completely absorbed and laughing, her face lit by the phone. We see the back of the phone, never its screen. Blurred city lights outside the window."
+ },
+ "f-kitchen": {
+  "refs": [
+   "FRIENDS"
+  ],
+  "prompt": "The short East Asian man with round glasses, black cap and denim jacket from the reference picture (exactly him), standing in a small kitchen in the evening, a pot on the stove behind him forgotten, holding a phone in both hands, completely absorbed and excited, his face lit by the phone. We see the back of the phone, never its screen."
+ }
+}

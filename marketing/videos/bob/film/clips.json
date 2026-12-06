@@ -1,0 +1,104 @@
+{
+ "_how": "One Veo 3.1 Fast clip (8 s, 9:16, 20 credits) per entry, made with VidFact's tools/video/flow.py on AgentVM's VidFact desktop, each starting on its start picture (work/film/keys/, copied to the VM's ~/bob/). The clip's own sound is thrown away. TAIL is added to every prompt. 'use' is the stretch of the clip the film shows (seconds in the clip), 'shot' the script's shot.",
+ "TAIL": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech: nobody speaks, and the young man in the grey t-shirt never speaks and never moves his lips as if talking. No music, no text on screen.",
+ "c1": {
+  "first": "home-1.png",
+  "shot": "1",
+  "use": [
+   2.4,
+   8.0
+  ],
+  "prompt": "The young man at the desk types happily on his laptop for two seconds, presses one last key with a flourish, then throws both arms up in delight with a big closed-mouth grin, then lowers them and ducks his head, shy about it, smiling to himself. The laptop's screen stays facing away from the camera."
+ },
+ "c2": {
+  "chain": "c1",
+  "shot": "2",
+  "use": [
+   0,
+   5.4
+  ],
+  "prompt": "The young man at the desk smiles proudly and gently pats the top of his laptop's lid two or three times, like patting a good dog, then rests his hand on it, beaming. Mouth closed. The laptop's screen stays facing away from the camera."
+ },
+ "c34": {
+  "first": "pool-1.png",
+  "shot": "3-4",
+  "use": [
+   0,
+   7.4
+  ],
+  "prompt": "Locked-off tripod shot: the camera does not move at all, no pan, no zoom, the framing stays exactly as in the start picture. In the pool hall, the young man in the grey t-shirt, his lips pressed together in a shy, excited closed-mouth smile the whole time, spreads both arms wide to show his three friends something big and wonderful, without a word. After three seconds the three friends burst out laughing at him: the red-haired man doubles over on his cue, the woman wipes a tear from her eye, the man in the cap shakes his head. The young man in grey does not laugh and never opens his mouth; he lowers his arms and keeps a small, patient closed-mouth smile. Then the friends turn away toward the far end of the table, out of frame on the right.",
+  "_note": "Third of three takes on this shot; Veo still has Bob laugh along with his friends (open mouth, no talking). A take asking him to look down at his shoes was worse."
+ },
+ "c5": {
+  "first": "chalk-1.png",
+  "shot": "5",
+  "use": [
+   0,
+   3.0
+  ],
+  "prompt": "The young man gives a small shrug and a shy, good-natured smile, ducks his head a little, and twists the blue chalk on the tip of his cue. Mouth closed. Behind him his friends keep playing pool."
+ },
+ "c7": {
+  "first": "typing-1.png",
+  "shot": "7",
+  "use": [
+   0,
+   2.4
+  ],
+  "prompt": "The young man types slowly and carefully with two index fingers, one key at a time, concentrating, mouth closed. The laptop's screen stays facing away from the camera."
+ },
+ "c8": {
+  "first": "typing-1.png",
+  "shot": "8",
+  "use": [
+   3.2,
+   6.0
+  ],
+  "prompt": "The young man looks at his laptop screen and his face lights up with joy, mouth closed in a wide smile. He picks up the light blue phone lying on the desk beside the laptop and taps send on it with his thumb, delighted. The laptop's screen stays facing away from the camera."
+ },
+ "c9a": {
+  "first": "f-couch-1.png",
+  "shot": "9",
+  "use": [
+   0,
+   1.9
+  ],
+  "prompt": "The phone in his hands buzzes; he taps it with his thumb and is instantly absorbed, grinning, leaning in. We only see the back of the phone. Mouth closed except for a grin."
+ },
+ "c9b": {
+  "first": "f-bus-1.png",
+  "shot": "9",
+  "use": [
+   0,
+   1.8
+  ],
+  "prompt": "The phone in her hands buzzes; she taps it with her thumb and is instantly absorbed, laughing silently, leaning in. We only see the back of the phone. The bus moves gently."
+ },
+ "c9c": {
+  "first": "f-kitchen-1.png",
+  "shot": "9",
+  "use": [
+   0,
+   1.8
+  ],
+  "prompt": "The phone in his hands buzzes; he taps it with his thumb and is instantly absorbed and excited, ignoring the pot boiling behind him. We only see the back of the phone."
+ },
+ "c10": {
+  "first": "empty-1.png",
+  "shot": "10",
+  "use": [
+   0,
+   6.9
+  ],
+  "prompt": "The young man stands alone in the empty pool hall holding his cue, and slowly looks around the empty room, left, then right, then at the racked balls, a little puzzled. Nobody else is there. Mouth closed."
+ },
+ "c11": {
+  "first": "close-1.png",
+  "shot": "11",
+  "use": [
+   1.5,
+   5.7
+  ],
+  "prompt": "The young man looks straight into the camera, puzzled, then slowly a small proud closed-mouth smile spreads across his face and he ducks his head slightly. Mouth closed the whole time."
+ }
+}
