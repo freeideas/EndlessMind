@@ -44,7 +44,8 @@
    "shot": "1",
    "through": "2",
    "loop": true,
-   "gain": -26
+   "gain": -26,
+   "highpass": 250
   },
   {
    "file": "../work/sounds/keys-fast.mp3",
@@ -53,10 +54,10 @@
    "gain": -9
   },
   {
-   "file": "../work/sounds/game-idle.mp3",
+   "file": "../work/sounds/game-play.mp3",
    "shot": "2",
    "loop": true,
-   "gain": -26
+   "gain": -15
   },
   {
    "file": "../work/sounds/poolhall.mp3",
@@ -90,13 +91,14 @@
    "shot": "6",
    "through": "8",
    "loop": true,
-   "gain": -26
+   "gain": -26,
+   "highpass": 250
   },
   {
-   "file": "../work/sounds/game-idle.mp3",
+   "file": "../work/sounds/game-play.mp3",
    "shot": "6",
    "loop": true,
-   "gain": -26
+   "gain": -24
   },
   {
    "file": "../work/sounds/keys-slow.mp3",

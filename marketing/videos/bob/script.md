@@ -24,7 +24,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 **Shot 2 (5 s).** Same shot. Bob pats the laptop like a good dog.
 
-- Sound: room. The game's idle tune, soft.
+- Sound: room. The game being played on the laptop: bright, cheerful arcade blips, jumps and coin pickups, behind the voice.
 - Narrator: "He and his AI coder built it in one afternoon. Bob is very proud."
 
 ### Act 2: the pool hall
@@ -48,7 +48,7 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 **Shot 6 (5 s).** Close on the top edge of the laptop's screen: only the browser's address bar, reading `localhost`. The game below it is out of the frame.
 
-- Sound: quiet room. The game's idle tune.
+- Sound: quiet room. The same arcade game sounds from the laptop, softer.
 - Narrator: "The problem is, the game lives on Bob's computer, where nobody else can play it."
 
 **Shot 7 (6 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed.

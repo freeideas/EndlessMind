@@ -1,18 +1,83 @@
 {
- "_how": "Sound effects for the rehearsal, made new by ElevenLabs text to sound effects with VidFact's tools/sound/sfx-elevenlabs.py (name: [description, seconds, loop]). The phone buzz is VidFact's sfx.py 'buzz', made in code. None is taken from a real game or film.",
- "room-home": ["quiet small apartment room tone in the daytime, very faint birds outside a window", 10, true],
- "keys-fast": ["quick happy typing and clicking on a laptop keyboard", 3, false],
- "keys-slow": ["slow careful typing with two fingers on a laptop keyboard, one key at a time, pauses between keys", 5, false],
- "game-bright": ["bright cheerful little video game bleeps and blips from small laptop speakers, playful, original", 4, false],
- "game-win": ["short happy video game victory chime, a quick rising jingle of three bright notes", 1.5, false],
- "game-idle": ["soft gentle little video game menu tune from small laptop speakers, tinny, calm, simple", 8, true],
- "game-busy": ["lively busy video game sounds from phone speakers: many bleeps, pickups and happy blips, several players at once", 8, true],
- "poolhall": ["pool hall ambience: pool balls clacking at other tables, low murmur of people talking, a jukebox playing faintly far away", 10, true],
- "laugh": ["three young men burst out laughing hard together at a friend's joke, long belly laughs, then the laughs trail off", 5, false],
- "break": ["a pool break shot: the cue ball smashes into the racked balls and they scatter and roll on the felt", 2, false],
- "chalk": ["the squeak and scrape of a cube of chalk twisted on a pool cue tip", 1.5, false],
- "empty-hall": ["an empty pool hall: a lamp humming softly, a jukebox playing faintly far away, no people, no voices", 10, true],
- "footsteps": ["slow lonely footsteps of sneakers on a wooden floor in an empty hall", 3, false],
- "chime": ["a soft pleasant short notification chime from a laptop", 1, false],
- "whoosh": ["the short whoosh of a text message being sent from a phone", 1, false]
+ "_how": "Sound effects for the rehearsal, made new by ElevenLabs text to sound effects with VidFact's tools/sound/sfx-elevenlabs.py (name: [description, seconds, loop]). The phone buzz is VidFact's sfx.py 'buzz', made in code. None is taken from a real game or film. game-play was made with --influence 0.6. game-idle (a soft sustained tune) is no longer used: under the voice it was heard as wind. room-home is played through a 250 Hz high-pass for the same reason.",
+ "room-home": [
+  "quiet small apartment room tone in the daytime, very faint birds outside a window",
+  10,
+  true
+ ],
+ "keys-fast": [
+  "quick happy typing and clicking on a laptop keyboard",
+  3,
+  false
+ ],
+ "keys-slow": [
+  "slow careful typing with two fingers on a laptop keyboard, one key at a time, pauses between keys",
+  5,
+  false
+ ],
+ "game-bright": [
+  "bright cheerful little video game bleeps and blips from small laptop speakers, playful, original",
+  4,
+  false
+ ],
+ "game-win": [
+  "short happy video game victory chime, a quick rising jingle of three bright notes",
+  1.5,
+  false
+ ],
+ "game-idle": [
+  "soft gentle little video game menu tune from small laptop speakers, tinny, calm, simple",
+  8,
+  true
+ ],
+ "game-busy": [
+  "lively busy video game sounds from phone speakers: many bleeps, pickups and happy blips, several players at once",
+  8,
+  true
+ ],
+ "poolhall": [
+  "pool hall ambience: pool balls clacking at other tables, low murmur of people talking, a jukebox playing faintly far away",
+  10,
+  true
+ ],
+ "laugh": [
+  "three young men burst out laughing hard together at a friend's joke, long belly laughs, then the laughs trail off",
+  5,
+  false
+ ],
+ "break": [
+  "a pool break shot: the cue ball smashes into the racked balls and they scatter and roll on the felt",
+  2,
+  false
+ ],
+ "chalk": [
+  "the squeak and scrape of a cube of chalk twisted on a pool cue tip",
+  1.5,
+  false
+ ],
+ "empty-hall": [
+  "an empty pool hall: a lamp humming softly, a jukebox playing faintly far away, no people, no voices",
+  10,
+  true
+ ],
+ "footsteps": [
+  "slow lonely footsteps of sneakers on a wooden floor in an empty hall",
+  3,
+  false
+ ],
+ "chime": [
+  "a soft pleasant short notification chime from a laptop",
+  1,
+  false
+ ],
+ "whoosh": [
+  "the short whoosh of a text message being sent from a phone",
+  1,
+  false
+ ],
+ "game-play": [
+  "a cheerful retro arcade video game being played on a laptop: bright quick blips, a character jumping with boing jump sounds, coin pickup dings, happy little 8-bit melody, constant activity, original",
+  8,
+  true
+ ]
 }
