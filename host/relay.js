@@ -404,14 +404,17 @@ export function openRelay(options) {
         return asks ? welcome(request) : null;
       }
       if (!host.endsWith("." + own.host)) return null;
-      // A game is at its site name, and at its long address, which sends browsers on to the site name.
+      // A game is at the address it was given, its site name or its long address. At its long address,
+      // a game given its site name sends browsers on there; a site name leads only to a game given it.
       const label = host.slice(0, -own.host.length - 1);
-      const name = isId(label) ? names.of(label) : null;
-      if (name) {
-        const elsewhere = toSiteName(request, relayedBase(own.href, name));
+      const id = isSiteWords(label) ? names.holder(label) ?? "" : label;
+      const there = games.get(id);
+      const named = isId(label) ? names.of(label) : null;
+      if (named && (!there || there.base === relayedBase(own.href, named))) {
+        const elsewhere = toSiteName(request, relayedBase(own.href, named));
         if (elsewhere) return elsewhere;
       }
-      const game = games.get(isSiteWords(label) ? names.holder(label) ?? "" : label);
+      const game = there && (label === id || there.base === relayedBase(own.href, label)) ? there : null;
       if (!game) return page("This game is not running now", "It runs on its maker's computer, so it is here only while that computer is on.", 503);
       return pass(game, request, url);
     },

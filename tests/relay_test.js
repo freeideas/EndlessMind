@@ -333,6 +333,10 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
     const before = await dialing(async (nonce) => addSignature(honest(nonce), realm), {});
     await until(() => before.heard.length === 2);
     assert.deepEqual(before.heard[1], { t: "ready", base: relayedBase(base, realm.id) });
+    // It holds its site name from before, but it is not there now, so pages stay at its long address.
+    // (This game never answers, so a request passed to it is still waiting when it is given up.)
+    await assert.rejects(fetch(relayedBase(base, realm.id), { redirect: "manual", signal: AbortSignal.timeout(1000) }));
+    assert.equal(await status(await siteBase(base, realm.id)), 503);
     before.socket.close();
     await before.closed;
     await until(() => relay.games().length === 0);
