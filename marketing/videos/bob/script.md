@@ -11,7 +11,7 @@ A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style
 
 ## The script, word for word
 
-Only the narrator speaks. The only other voices are the friends laughing. Game sounds are heard whenever the game is being played, and the pool hall is heard whenever we are in it. Bob never speaks and never brings his computer to the pool hall.
+Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-buster-narrator`). The same cheerful ukulele tune as BaitBuster's runs under everything, quieter under the voice. The only other voices are the friends laughing. Game sounds are heard whenever the game is being played, and the pool hall is heard whenever we are in it. Bob never speaks and never brings his computer to the pool hall.
 
 ### Act 1: home
 
@@ -81,7 +81,7 @@ Only the narrator speaks. The only other voices are the friends laughing. Game s
 
 **Shot 12 (5 s).** Words on a plain card: "Tell your AI coder." "Send your friends the link." "EndlessMind.com" "free and open".
 
-- Sound: the game's tune, ending.
+- Sound: the ukulele tune's last notes.
 - Narrator: "Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open."
 
 Total: about 62 seconds as written; the voice's real lengths set the final cut. Shots 2, 5 and 10 are where to trim.
@@ -92,7 +92,6 @@ Total: about 62 seconds as written; the voice's real lengths set the final cut. 
 
 ## Open questions for the owner
 
-- **Music.** The BaitBuster intro runs a cheerful ukulele tune under everything. This script has none: only the narrator, the laughing, the game and the pool hall. The game's own tune stands in for music at home and on the end card.
 - **Bob's game.** The game seen and heard must be a real one made with Endless Mind, with sounds of its own (the maze example is silent). It would be made for this video.
 - **"One more sentence."** Putting a finished game online with one sentence has not been tested; only making a new game from one sentence has.
 
