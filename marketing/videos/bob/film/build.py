@@ -27,7 +27,7 @@ FOOT = BOB.parent / "footage/bob"
 W, H, FPS = 1080, 1920, 30
 BG, FG, ACCENT, MUTED = (18, 17, 16), (239, 235, 228), (242, 169, 59), (168, 161, 150)   # endlessmind.com's colours (site/style.css)
 SANS = "/System/Library/Fonts/SFNS.ttf"
-SENTENCE = "My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them."
+SENTENCE = "My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them."
 CLIPS = json.loads((HERE / "clips.json").read_text())
 LENGTH = {r["id"]: r["seconds"] for r in json.loads((BOB / "work/film/cut/lines.json").read_text())}
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
@@ -120,12 +120,19 @@ def restack(src, at, pieces, out, seconds):
     n = len(pieces)
     flt = f"[0]fps={FPS},split={n + 1}[bg0]" + "".join(f"[p{i}]" for i in range(n)) + ";"
     flt += f"[bg0]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,eq=brightness=-0.25[b0];"
-    sizes = [(round(w * k), round(h * k)) for x, y, w, h, k in pieces]
-    total = sum(h for _, h in sizes) + 40 * (n - 1)
-    top = (H - total) // 2 - 80
-    for i, ((x, y, w, h, k), (sw, sh)) in enumerate(zip(pieces, sizes)):
+    sizes = [(round(p[2] * p[4]), round(p[3] * p[4])) for p in pieces]
+    beside = [len(p) > 5 and p[5] == "right" for p in pieces]         # "right": on the same row, after the piece before
+    total = sum(h for (_, h), b in zip(sizes, beside) if not b) + 40 * (n - 1 - sum(beside))
+    top, left = (H - total) // 2 - 80, 60
+    for i, (p, (sw, sh)) in enumerate(zip(pieces, sizes)):
+        x, y, w, h = p[:4]
+        if beside[i]:
+            top -= sizes[i - 1][1] + 40
+            left += sizes[i - 1][0]
+        else:
+            left = 60
         flt += f"[p{i}]crop={w}:{h}:{x}:{y},scale={sw}:{sh}:flags=lanczos[c{i}];"
-        flt += f"[b{i}][c{i}]overlay=60:{top}[b{i + 1}];"
+        flt += f"[b{i}][c{i}]overlay={left}:{top}[b{i + 1}];"
         top += sh + 40
     flt = flt.rstrip(";").rsplit(f"[b{n}]", 1)[0]
     run("ffmpeg", "-y", "-v", "error", "-ss", f"{at:.3f}", "-i", src, "-filter_complex", flt, "-t", f"{seconds:.3f}", *ENC, out)
@@ -180,18 +187,19 @@ def main():
     sentence_card(card)
     coder = FOOT / "coder.mp4"
     TYPED = (4.0, 16.4)          # in coder.mp4: the sentence being typed
-    LINK = 66.0                  # the answer with the link on screen
+    LINK = 118.0                 # the answer with the link on screen
     if coder.exists() and (FLOW / "c7.mp4").exists():                     # shot 6: Bob types, then the real screen
         bob = 1.2
         flow_part("c7", c["c7"]["use"][0], c["c7"]["use"][0] + bob, tmp / "c7.mp4")
         rest = LENGTH["6.1"] - bob
-        screen(coder, TYPED[0], (0, 900, 1000, 90), tmp / "s7.mp4", rest, speed=(TYPED[1] - TYPED[0]) / (rest - 0.6), card=card)
+        screen(coder, TYPED[0], (0, 952, 1000, 62), tmp / "s7.mp4", rest, speed=(TYPED[1] - TYPED[0]) / (rest - 0.6), card=card)
         join([tmp / "c7.mp4", tmp / "s7.mp4"], OUT / "6.1/clip.mp4", LENGTH["6.1"])
         made.append("6.1")
     if coder.exists() and (FLOW / "c8.mp4").exists():                     # shot 7: the real link, then Bob sends it
         show = 2.6
-        restack(coder, LINK, [(35, 52, 800, 40, 1.2), (35, 115, 480, 40, 2.0), (515, 115, 480, 40, 2.0),
-                              (35, 150, 380, 40, 2.0)], tmp / "s8.mp4", show)
+        C = 12                   # the terminal's character width; the link is cut between characters, "m/" put back after "co"
+        restack(coder, LINK, [(24, 238, 600, 30, 1.6), (26, 287, 40 * C, 26, 2.0), (26 + 40 * C, 287, 20 * C, 26, 2.0),
+                              (26 + 60 * C, 287, 21 * C, 26, 2.0), (26, 313, 2 * C, 26, 2.0, "right")], tmp / "s8.mp4", show)
         a = c["c8"]["use"][0]
         flow_part("c8", a, a + LENGTH["7.1"] - show, tmp / "c8.mp4")
         join([tmp / "s8.mp4", tmp / "c8.mp4"], OUT / "7.1/clip.mp4", LENGTH["7.1"])

@@ -30,7 +30,7 @@
   "3": 3.0,
   "4": 4.4,
   "5": 4.3,
-  "6": 5.2,
+  "6": 6.0,
   "7": 4.8,
   "8": 5.5,
   "9": 7.0,
@@ -177,5 +177,8 @@
  "words_on_clips": false,
  "no_captions": [
   "11"
- ]
+ ],
+ "captions": {
+  "6.1": "Then Bob finds EndlessMind.com. He gives his AI coder one more sentence."
+ }
 }

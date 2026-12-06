@@ -49,8 +49,8 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 **Shot 6 (6 s).** Bob types with two fingers. Cut in: the real AI coder's window as the sentence is typed.
 
 - Sound: slow, careful key taps.
-- Narrator: "Then Bob finds Endless Mind. He gives his AI coder one more sentence."
-- On screen, typed: "My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them."
+- Narrator: "Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence." Caption: "Then Bob finds EndlessMind.com. He gives his AI coder one more sentence."
+- On screen, typed: "My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them."
 
 **Shot 7 (5 s).** The AI coder's window prints a real `https://` link. Cut to Bob: his face lights up, and he taps send on his phone.
 
@@ -85,7 +85,7 @@ Total: about 60 seconds as written; the voice's real lengths set the final cut. 
 
 ## The narration, in full
 
-> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. The problem is, the game lives on Bob's computer, where nobody else can play it. Then Bob finds Endless Mind. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Then you can send your friends a link. Endless Mind dot com. Free and open.
+> This is Bob. Bob just made the best multiplayer game in the world! He and his AI coder built it in one afternoon. Bob is very proud. So Bob tells his friends. His friends do not believe him. The problem is, the game lives on Bob's computer, where nobody else can play it. Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence. Five minutes later, Bob has a link. He sends it to his friends. They tap it, and they're in. Nothing to install. No accounts. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game. Because Bob made the best multiplayer game in the world. Tell your AI coder. Then you can send your friends a link. Endless Mind dot com. Free and open.
 
 ## Decided, and still open
 

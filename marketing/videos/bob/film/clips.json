@@ -82,7 +82,8 @@
    0,
    6.9
   ],
-  "prompt": "The young man stands completely still in the empty pool hall, calm, holding his cue upright in one hand, its butt on the floor. Only his head turns, slowly: he looks to the left, then slowly to the right, then back at the racked balls. He does not shift his feet, does not lean on the table, does not fidget. Mouth closed. Nobody else is there. The balls stay racked and nothing on the table moves. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
+  "prompt": "Locked-off tripod shot. The young man stands still on the spot for the whole shot, feet planted, calm, his cue held upright in his right hand with its butt on the floor, the cue not moving. Only his head turns, slowly: he looks to his left, then slowly to his right, then down at the racked balls. He does not walk, does not step, does not lean, does not move the cue. Mouth closed. Nobody else is in the hall. Nothing on the table moves: the racked balls stay racked and no ball rolls anywhere. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
+  "variants": 2
  },
  "c11": {
   "first": "close-1.png",

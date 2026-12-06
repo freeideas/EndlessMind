@@ -40,9 +40,9 @@ On screen: close on the browser's address bar, reading localhost. [pic: s06-1.pn
 
 On screen: Bob types with two fingers; the AI coder's window as the sentence is typed. [pic: s07-1.png]
 
-Words on screen: My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them.
+Words on screen: My friends don't believe my game is real. Put it online using EndlessMind.com. I want a link I can send them.
 
-1. Then Bob finds Endless Mind. He gives his AI coder one more sentence.
+1. Then Bob finds Endless Mind dot com. He gives his AI coder one more sentence.
 
 ## 7. Narrator: home, the link
 
