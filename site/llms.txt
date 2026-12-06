@@ -1,0 +1,15 @@
+# Endless Mind
+
+> A free, open network for anything AI can make: games, places, shops, tools. A person describes a game to an AI coding agent, the agent builds it with Endless Mind, and friends play it from a link. There is no company in the middle, no account and nothing to pay.
+
+- Players are known by a secret phrase of 24 ordinary words that never leaves their device. They sign in to a game by scanning a code with their phone.
+- Records of what a player did are signed by everyone involved and can be shown in any other game.
+- Games are found on boards that rank them by time actually played.
+- The software is open source. Nothing depends on this website.
+
+## Links
+
+- [Source, instructions for people and for AI coding agents](https://github.com/freeideas/EndlessMind)
+- [Design and protocol](https://EndlessMind.com/docs/)
+- [Endless Maze, a small example game](https://relay.endlessmind.com/)
+- [A four-minute explanation on video](https://youtu.be/Pr8rEnrSkzg)
