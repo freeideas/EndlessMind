@@ -60,13 +60,15 @@ def wrap(d, text, fnt, width):
     return lines + [cur]
 
 
-def flow_part(name, a, b, out):
-    """A stretch of a Flow clip, at the film's size and frame rate."""
+def flow_part(name, a, b, out, seconds=None):
+    """A stretch of a Flow clip, at the film's size and frame rate; given seconds, slowed (or sped) to last
+    exactly that long."""
     src = FLOW / f"{name}.mp4"
     if not src.exists():
         return False
+    slow = f"setpts={seconds / (b - a):.4f}*PTS," if seconds else ""
     run("ffmpeg", "-y", "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", src,
-        "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1", *ENC, out)
+        "-vf", f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},setsar=1", *ENC, out)
     return True
 
 
@@ -159,22 +161,22 @@ def main():
     c = {k: v for k, v in CLIPS.items() if not k.startswith("_") and k != "TAIL"}
 
     def simple(line, clip):
-        p = tmp / f"{clip}.mp4"
-        a, b = c[clip]["use"]
-        if flow_part(clip, a, b, p):
-            join([p], OUT / line / "clip.mp4", LENGTH[line])
-            made.append(line)
+        use = c[clip]["use"]
+        spans = use if isinstance(use[0], list) else [use]                # several stretches: cut together, then fitted
+        whole = sum(b - a for a, b in spans)
+        parts = []
+        for n, (a, b) in enumerate(spans):
+            p = tmp / f"{clip}-{n}.mp4"
+            if not flow_part(clip, a, b, p, (b - a) * LENGTH[line] / whole if c[clip].get("fit") else None):
+                return
+            parts.append(p)
+        join(parts, OUT / line / "clip.mp4", LENGTH[line])
+        made.append(line)
 
     simple("1.1", "c1")
     simple("2.1", "c2")
-    if (FLOW / "c34.mp4").exists():                                        # shots 3 and 4: one take, cut where the laugh starts
-        a, b = c["c34"]["use"]
-        cut = a + LENGTH["3.1"]
-        flow_part("c34", a, cut, tmp / "c3.mp4")
-        flow_part("c34", cut, b, tmp / "c4.mp4")
-        join([tmp / "c3.mp4"], OUT / "3.1/clip.mp4", LENGTH["3.1"])
-        join([tmp / "c4.mp4"], OUT / "4.1/clip.mp4", LENGTH["4.1"])
-        made += ["3.1", "4.1"]
+    simple("3.1", "c34")                                                   # Bob explains
+    simple("4.1", "c4")                                                    # the friends laugh, over his shoulder
     simple("9.1", "c10")
     simple("10.1", "c11")
 

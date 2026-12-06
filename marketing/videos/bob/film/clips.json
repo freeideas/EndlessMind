@@ -21,14 +21,16 @@
  },
  "c34": {
   "first": "pool2-1.png",
-  "shot": "3-4",
+  "shot": "3",
   "use": [
    0,
-   7.4
+   2.7
   ],
   "variants": 2,
   "tail": "talking",
-  "prompt": "Locked-off tripod shot: the camera does not move at all, no pan, no zoom, the framing stays exactly as in the start picture. The young man on the left, in profile, eagerly explains something big and wonderful to his three friends, miming it with both hands, his lips moving as he talks without a sound. After two and a half seconds the three friends burst out laughing at him: the red-haired man doubles over, still holding his cue, the woman wipes a tear from her eye with her free hand, the man in the cap shakes his head. The young man does not laugh at all: he stops, lowers his hands, earnest and a little puzzled, looking from one friend to another. Then the friends turn away to their game at the far end of the table, cues in hand. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
+  "prompt": "Locked-off tripod shot: the camera does not move at all, no pan, no zoom, the framing stays exactly as in the start picture. The young man on the left, in profile, eagerly explains something big and wonderful to his three friends, miming it with both hands, his lips moving as he talks without a sound. After two and a half seconds the three friends burst out laughing at him: the red-haired man doubles over, still holding his cue, the woman wipes a tear from her eye with her free hand, the man in the cap shakes his head. The young man does not laugh at all: he stops, lowers his hands, earnest and a little puzzled, looking from one friend to another. Then the friends turn away to their game at the far end of the table, cues in hand. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
+  "_note": "Shot 3 only (its first 2.7 s, slowed to fill 3 s): in this take, as in the three before it, Veo has Bob laugh along from 2.75 s, so shot 4 is a separate clip seen over his shoulder (c4).",
+  "fit": true
  },
  "c7": {
   "first": "typing-1.png",
@@ -80,21 +82,40 @@
   "shot": "9",
   "use": [
    0,
-   6.9
+   5.5
   ],
   "prompt": "Locked-off tripod shot. The young man stands still on the spot for the whole shot, feet planted, calm, his cue held upright in his right hand with its butt on the floor, the cue not moving. Only his head turns, slowly: he looks to his left, then slowly to his right, then down at the racked balls. He does not walk, does not step, does not lean, does not move the cue. Mouth closed. Nobody else is in the hall. Nothing on the table moves: the racked balls stay racked and no ball rolls anywhere. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
-  "variants": 2
+  "variants": 2,
+  "fit": true,
+  "_note": "Second variant of the retake (the first fidgets from 3 s); after 5.5 s he steps to the table."
  },
  "c11": {
   "first": "close-1.png",
   "shot": "10",
   "use": [
-   0,
-   6.0
+   [
+    0,
+    1.0
+   ],
+   [
+    3.75,
+    8.0
+   ]
   ],
-  "variants": 2,
   "tail": "talking",
-  "prompt": "Locked-off tripod shot. The young man holds his cue upright in one hand and looks straight into the camera. After one second he draws a breath, his eyebrows lift, his mouth opens to say something and the index finger of his free hand lifts, as if about to make a point. He holds that for a moment, then closes his mouth without a word, a little put out, lowers his finger, and after a moment a small proud closed-mouth smile spreads across his face. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself."
+  "prompt": "Locked-off tripod shot. The young man holds his cue upright in one hand and looks straight into the camera. After one second he draws a breath, his eyebrows lift, his mouth opens to say something and the index finger of his free hand lifts, as if about to make a point. He holds that for a moment, then closes his mouth without a word, a little put out, lowers his finger, and after a moment a small proud closed-mouth smile spreads across his face. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
+  "fit": true,
+  "_note": "Second variant, run with Flow's 'Return silent videos' on (with sound on, Flow failed every take on its audio step). Veo has Bob talk from 1 to 3.75 s; that stretch is cut out, his finger is up on both sides of the cut. The narrator's line starts as his mouth opens (leads 10.1)."
  },
- "TAIL_TALKING": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech, no voices: nobody makes a sound with their mouth. No music, no text on screen."
+ "TAIL_TALKING": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech, no voices: nobody makes a sound with their mouth. No music, no text on screen.",
+ "c4": {
+  "first": "pool3-1.png",
+  "shot": "4",
+  "use": [
+   0.5,
+   4.9
+  ],
+  "prompt": "Locked-off tripod shot: the camera does not move at all. Over the young man's shoulder: he stays still in the left foreground, seen from behind, his face never turning to the camera. Beyond him the three friends burst out laughing at him: the red-haired man doubles over, keeping hold of his cue, the woman wipes a tear from her eye with her free hand, the man in the cap shakes his head, laughing. After three seconds they turn away to the far end of the table, still laughing, cues in hand. Every pool cue stays in someone's hand, in the wall rack or lying on the table; no cue ever stands up by itself.",
+  "_note": "Second variant."
+ }
 }

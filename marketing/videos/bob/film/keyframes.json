@@ -30,6 +30,15 @@
   ],
   "prompt": "The same cosy neighbourhood pool hall as the fourth reference picture, exactly that room: the green table under the warm hanging lamp, the wood panelling, the cue rack on the wall, the jukebox glowing far in the back. A medium shot from close by. On the left, nearest the camera, the young man of the first two reference sheets (exactly his face, buzz cut, ears, tall skinny build, heather-grey t-shirt, blue jeans) seen in profile, facing right toward his friends, both empty hands raised in front of him mid-gesture as he eagerly explains something big and wonderful, his face earnest and excited, lips just parted as if in mid-sentence. His own pool cue leans upright in the wall rack behind him; he holds nothing. Facing him and the camera on the right, the three friends from the third reference picture, exactly as they look there (the stocky man with copper-red curly hair and beard in a green flannel shirt, the young Black woman with braids in a mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket), each gripping their own pool cue upright in one hand, its tip up and its butt on the floor, the hand clearly closed around it. Their three faces are large and clear, listening, eyebrows raised, trying hard not to grin. No laptop, no bag, no phone in anyone's hand."
  },
+ "pool3": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "FRIENDS",
+   "pool2"
+  ],
+  "prompt": "The same cosy neighbourhood pool hall as the fourth reference picture, exactly that room: the green table under the warm hanging lamp, the wood panelling, the cue rack, the jukebox glowing far in the back. A medium close shot over the young man's shoulder: in the left foreground, the back of the head and the right shoulder of the young man of the first two reference sheets (exactly his buzz cut, ears and heather-grey t-shirt), seen from behind, his face not visible, slightly out of focus. Beyond him, facing him and the camera, the three friends from the third reference picture, exactly as they look there (the stocky man with copper-red curly hair and beard in a green flannel shirt, the young Black woman with braids in a mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket), their three faces large, sharp and clear, each gripping their own pool cue upright in one hand, tip up, butt on the floor. They are just starting to crack up: grins breaking out, eyes crinkling, about to burst out laughing. No laptop, no phone in anyone's hand."
+ },
  "chalk": {
   "refs": [
    "pool",
