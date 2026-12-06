@@ -13,6 +13,14 @@ A key pair is an Ed25519 key pair (Ed25519 is a widely used signature method, bu
 
 [tests/keys_test.js](../tests/keys_test.js) checks the recipe against the published BIP39 and SLIP-0010 test vectors.
 
+**Site name:** four words made from an ID, joined by hyphens, such as `coffee-path-plate-goose`. A relay or a host names a game's site with it (see "Relays" and "Hosts"). The recipe is fixed for good, since links depend on it:
+
+1. The word list is the BIP39 English list without the 263 words in `NOT_IN_SITES` in [shared/names.js](../shared/names.js) (words that could embarrass a maker in a link or make it look like spam), in BIP39 order: 1785 words.
+2. Take the SHA-256 of the ID's 52 characters (ASCII) and read it as one 256-bit big-endian number `n`.
+3. For each of the four words in turn: the word at index `n mod 1785`, then `n = floor(n / 1785)`.
+
+The ID `pl5hdegz6xnovjc5szio2phhycltxmhdl5zwdp4fqoe2rty4h46a` gives `vessel-crater-now-art`. [tests/site-words.json](../tests/site-words.json) holds fixed examples and the list's SHA-256, checked by the JavaScript and the Python copies. Four words hold about 43.2 bits, so two IDs can make the same words: a name never proves an ID by itself (see "Relays" for how one is kept).
+
 ## Signed JSON
 
 Sign-in notes, records, realm cards, release notes and host cards are JSON objects with a `sigs` field: an object mapping each signer's ID to its signature.
@@ -41,12 +49,12 @@ https://portal.endlessmind.com/#url=<join address>
 
 To let a signed-in player change their name, a realm may add `&rename` to the link (and name the EntryPortal from the player's sign-in note): the EntryPortal then shows the name with a box to change it and a "Save and sign in again" button, so the new name arrives in a fresh sign-in note at once.
 
-A realm usually names an address that forwards to the newest version of an EntryPortal, such as `https://portal.endlessmind.com/`, which keeps the part after `#` and lands the player on a versioned address such as `https://portal.endlessmind.com/v0.69/`. A realm that wants to vouch for one exact version names that version instead. Browsers keep storage per site, so every version on one site shares the player's key and records.
+A realm usually names an address that forwards to the newest version of an EntryPortal, such as `https://portal.endlessmind.com/`, which keeps the part after `#` and lands the player on a versioned address such as `https://portal.endlessmind.com/v0.70/`. A realm that wants to vouch for one exact version names that version instead. Browsers keep storage per site, so every version on one site shares the player's key and records.
 
 **3. The EntryPortal asks once and signs.** For an address from a link, it asks "Sign in the screen in front of you at **Sword of Swankery**?", with the short site under the name, and one tap confirms. An address the player typed or pasted needs no confirmation.
 
-- **The name** comes from the realm card one folder up from the join address (for `https://game-server.com/sword-of-swankery/join/K7Q2`, `https://game-server.com/sword-of-swankery/endlessmind-card.json`), read with a plain `GET` that sends no cookies and no referrer. The EntryPortal uses it only if the card is signed by exactly one ID with a valid signature, one of its `play` addresses has the join address's origin and the join address starts with it, and, when the join address's host starts with an ID (as a relay gives each game), that ID is the card's signer or its `realm`. Otherwise, or if no card arrives within two seconds, it shows the short site alone. The name is cleaned of control characters and cut to 80. A name proves nothing; it only lets the player compare the two screens.
-- **The short site** is the join address's host (with its port, if any). If the host's first label is an ID, it is cut to its first four and last four characters with `...` between: `abcd...wxyz.relay.endlessmind.com`. Any other host is shown as it is.
+- **The name** comes from the realm card one folder up from the join address (for `https://game-server.com/sword-of-swankery/join/K7Q2`, `https://game-server.com/sword-of-swankery/endlessmind-card.json`), read with a plain `GET` that sends no cookies and no referrer. The EntryPortal uses it only if the card is signed by exactly one ID with a valid signature, one of its `play` addresses has the join address's origin and the join address starts with it, and, when the join address's host starts with an ID, that ID is the card's signer or its `realm`, or, when it starts with a site name (four words of the site-name list joined by hyphens, as a relay or a host gives each game), that name is the site name of the card's signer or of its `realm`. Otherwise, or if no card arrives within two seconds, it shows the short site alone. The name is cleaned of control characters and cut to 80. A name proves nothing; it only lets the player compare the two screens.
+- **The short site** is the join address's host (with its port, if any). If the host's first label is an ID, it is cut to its first four and last four characters with `...` between: `abcd...wxyz.relay.endlessmind.com`. Any other host, a site name such as `coffee-path-plate-goose.relay.endlessmind.com` among them, is shown as it is.
 
 Then it makes the sign-in note:
 
@@ -138,7 +146,7 @@ The realm's own ID is not in the note: the address already ties the note to the 
 **Claiming: asking a player to sign, or giving them records.** The realm shows a QR code, a "claim on this computer" link and a short address, all leading to a one-time claim address of its own, such as `https://game-server.com/sword-of-swankery/claim/X9P4`. That address forwards the browser to the EntryPortal named in the player's sign-in note:
 
 ```
-https://portal.endlessmind.com/v0.69/#sign=<URL-encoded JSON>
+https://portal.endlessmind.com/v0.70/#sign=<URL-encoded JSON>
 ```
 
 The JSON is `{ "return": "<address>", "records": [ ... ] }`. The EntryPortal:
@@ -303,7 +311,11 @@ There is no call to load a value and none to list players: what was saved arrive
 
 ## Relays
 
-A relay lets players reach a game that runs on a computer they cannot connect to, such as its maker's computer at home. A relay has an HTTPS address that is a site's root, such as `https://relay.example/`, and gives each game a site of its own under that name: `https://<ID>.relay.example/`, where the ID is the one the game's host signs under. That is the realm's ID for a game run by its maker, and the host's own ID for a release (see "Releases"). The game uses that address as it would any other, in its sign-in codes and its card.
+A relay lets players reach a game that runs on a computer they cannot connect to, such as its maker's computer at home. A relay has an HTTPS address that is a site's root, such as `https://relay.example/`, and gives each game a site of its own under that name, made from the ID the game's host signs under: the realm's ID for a game run by its maker, and the host's own ID for a release (see "Releases"). The game's address is its site name (see "Keys and IDs") under the relay's: `https://coffee-path-plate-goose.relay.example/`. The game uses that address as it would any other, in its sign-in codes and its card.
+
+**Site names are kept by the first ID given them.** Two IDs can make the same four words, so a relay remembers, for good and across restarts, which ID it first gave each site name, and never gives that name to another. A later ID whose words are taken there is given its long address instead, `https://<ID>.relay.example/`, which no other ID can ever have. The reference relay keeps this in `site-names.txt` in its store, one `<site name> <ID>` per line, written before it answers `ready`.
+
+**The long address.** A game also answers at its long address. A `GET` or `HEAD` there that is not a WebSocket upgrade is answered with a `302` to the same path at the site name, so that a browser keeps one site for the game (one set of cookies and stored data); everything else, such as a display's line or a sign-in note, is passed to the game there too.
 
 **Asking to be relayed.** The game's host opens a WebSocket to `endlessmind/relay` under the relay's address. Every message on it is JSON text with a `t` field.
 
@@ -314,9 +326,9 @@ A relay lets players reach a game that runs on a computer they cannot connect to
    { "v": 1, "type": "relay", "signers": ["<ID>"], "time": 1790000000000, "relay": "https://relay.example/", "nonce": "<the nonce>" }
    ```
 
-3. The relay checks the signature, that `relay` is its own address and that `nonce` is the one it just sent. It answers `{ "t": "ready", "base": "<the game's address>" }`; or `{ "t": "refused" }` if its admin does not relay that ID, or `{ "t": "full" }` if it has no room, and then closes. A host that is offered any address but the one above, or is refused, stops using that relay. A relay may also send `refused` later and close, when its admin refuses an ID it carries.
+3. The relay checks the signature, that `relay` is its own address and that `nonce` is the one it just sent. It answers `{ "t": "ready", "base": "<the game's address>" }`, the site name's address or, if another ID holds that name there, the long address; or `{ "t": "refused" }` if its admin does not relay that ID, or `{ "t": "full" }` if it has no room, and then closes. A host that is offered any address but those two, or is refused, stops using that relay. A relay may also send `refused` later and close, when its admin refuses an ID it carries.
 
-An ID that asks again takes the place of its earlier connection. A relay that is also a host refuses an ID whose name it already uses for a release. The game is at its address for as long as the connection stays open. The host sends `{ "t": "ping" }` after 20 quiet seconds and the relay answers `{ "t": "pong" }`; a host that has heard nothing for 45 seconds takes the connection for dead and dials again.
+An ID that asks again takes the place of its earlier connection. A relay that is also a host refuses an ID it already runs a release of, and keeps one list of site names for both. The game is at its address for as long as the connection stays open. The host sends `{ "t": "ping" }` after 20 quiet seconds and the relay answers `{ "t": "pong" }`; a host that has heard nothing for 45 seconds takes the connection for dead and dials again.
 
 **Finding a relay.** A host that relays says so in its host card (see "Hosts"), so a game that is told of no relay reads the cards of the hosts it knows and asks each one that relays, in turn, until one says `ready`. The reference host program asks its starting hosts first, in the order given, then the others by when it first kept a card from their address, longest known first. A game whose found relay has not carried it for ten minutes (no `ready` and nothing heard on an accepted connection) leaves that relay and finds another the same way, asking the one it left last; its address then holds the new relay's name. A relay that was named is never left.
 
@@ -349,10 +361,10 @@ A host has a main address that is a site's root, such as `https://host.example/`
 | -------------------------- | -------------------------------------------------------------------- |
 | `host.example`             | The host's resident game, and `endlessmind/relay` for games to dial  |
 | `eportal.host.example`     | An EntryPortal: published versions only, and nothing else            |
-| `<realm ID>.host.example`  | Each realm the host runs, at its newest release                      |
-| `<ID>.host.example`        | Each relayed game, named by the ID its own host signs under          |
+| `<site name>.host.example` | Each realm the host runs (its newest release), and each relayed game |
+| `<ID>.host.example`        | The same game, at its long address                                   |
 
-No two games share a name, and no game is ever at a path under another's name or at the EntryPortal's. A host with no resident game has a realm of its own at its main address, signed by the host's ID, where players sign in to wish for games. A realm whose address is an HTTPS site's root names its session cookie `__Host-endlessmind`, which browsers accept only from that exact name; any other realm names it `endlessmind`.
+A realm the host runs is named by the site name made from the realm's ID; a relayed game, by the one made from the ID its own host signs under. Site names are kept as at a relay (see "Relays"): the first ID given a name holds it, a later ID with the same words is at its long address alone, and a browser that opens a game's long address is sent on to its site name. A host whose web server gets a certificate for each name the first time it is asked for one (as `endlessmind setup` sets up) asks `endlessmind/known?domain=<name>` first; the host answers `200` for its own names, the site names and long addresses of the games there now among them, and `404` for anything else. No two games share a name, and no game is ever at a path under another's name or at the EntryPortal's. A host with no resident game has a realm of its own at its main address, signed by the host's ID, where players sign in to wish for games. A realm whose address is an HTTPS site's root names its session cookie `__Host-endlessmind`, which browsers accept only from that exact name; any other realm names it `endlessmind`.
 
 **Host card.** A host has an ID of its own, and describes itself with a card: signed JSON, signed by the host alone. It signs a new one whenever what it runs changes, and at least every hour.
 
@@ -366,7 +378,7 @@ No two games share a name, and no game is ever at a path under another's name or
   "relay": true,
   "portal": "https://eportal.host.example/",
   "runs": [{ "realm": "<realm ID>", "release": "<release ID>", "time": 1790000000000, "name": "Sword of Swankery", "play": "https://host.example/" }],
-  "relays": [{ "id": "<ID>", "play": "https://<ID>.host.example/" }],
+  "relays": [{ "id": "<ID>", "play": "https://<site name>.host.example/" }],
   "sigs": { "<host ID>": "..." }
 }
 ```
@@ -377,7 +389,7 @@ No two games share a name, and no game is ever at a path under another's name or
 | `relay`   | `true` if the host relays any game that asks; left out if it does not                    |
 | `portal`  | The address of the EntryPortal it serves; left out if it serves none                     |
 | `runs`    | Each release it runs and hands on, resident game first, with its note's `time` and where it is played |
-| `relays`  | Each game it relays now, by the ID in the game's name; left out if there is none         |
+| `relays`  | Each game it relays now: its ID and its address; left out if there is none               |
 
 A card is at most 16 KB of canonical JSON. A host serves its newest card at `endlessmind/host.json` under its main address.
 
@@ -418,7 +430,7 @@ A newer card from an ID replaces its older one, and a card at an address replace
       "release": "<release ID>",
       "time": 1790000000000,
       "hosts": [{ "id": "<host ID>", "address": "https://host.example/", "play": "https://host.example/" }],
-      "relayed": ["https://<ID>.host.example/"]
+      "relayed": ["https://<site name>.host.example/"]
     }],
     "players": 12,
     "records": 40,
@@ -533,7 +545,7 @@ Anyone may write and host an EntryPortal. Players and their AI helpers should ex
 10. **Records can leave.** The page saves and loads records files.
 11. **A site of its own.** The page is served from a site (scheme, host and port) that serves nothing but EntryPortal versions. A stored key cannot be read out, but any script on the same site can use it to sign, so a single other page there, or one broken into, could sign as every player.
 
-The reference EntryPortal follows these rules. It has a site of its own, `https://portal.endlessmind.com/`, which serves nothing else. Its versions are numbered below v1.0 (the newest is v0.69), each made in [portal/](../portal/), which keeps only the newest, and published at `https://portal.endlessmind.com/<version>/` with its fingerprint in `SHA256SUMS` beside it; the site's root forwards to the newest. It also refuses to run inside another page's frame, so no page can lay its own buttons over it.
+The reference EntryPortal follows these rules. It has a site of its own, `https://portal.endlessmind.com/`, which serves nothing else. Its versions are numbered below v1.0 (the newest is v0.70), each made in [portal/](../portal/), which keeps only the newest, and published at `https://portal.endlessmind.com/<version>/` with its fingerprint in `SHA256SUMS` beside it; the site's root forwards to the newest. It also refuses to run inside another page's frame, so no page can lay its own buttons over it.
 
 ## Versions
 

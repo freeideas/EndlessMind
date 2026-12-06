@@ -4,9 +4,10 @@
 //
 //   const host = await runHost({ base: "https://myvps.example/", game: "examples/maze" });
 //
-//   https://myvps.example/              the resident game
-//   https://eportal.myvps.example/      the EntryPortal
-//   https://<realm ID>.myvps.example/   each release it runs, and each relayed game
+//   https://myvps.example/                          the resident game
+//   https://eportal.myvps.example/                  the EntryPortal
+//   https://coffee-path-plate-goose.myvps.example/  each release it runs, and each relayed game, at the
+//                                                   site name made from its ID; at <ID>.myvps.example too
 //
 // It also hands the releases it runs, its resident game's among them, to any host that asks, and takes
 // part in finding: it publishes a card of its own and the hosts it knows (see hosts.js). Under its main
@@ -15,12 +16,13 @@
 
 import { join } from "node:path";
 import { isId } from "../shared/keys.js";
+import { isSiteWords } from "../shared/names.js";
 import { DEFAULT_PORTAL, openRealm } from "../realm/realm.js";
 import { openBoard } from "./board.js";
 import { openDemand } from "./demand.js";
 import { openGame } from "./host.js";
 import { openHosts } from "./hosts.js";
-import { openRelay, page, readRefused, refuse, refusedFile, relayedBase } from "./relay.js";
+import { openRelay, openSiteNames, page, readRefused, refuse, refusedFile, relayedBase, toSiteName } from "./relay.js";
 import { findRelease, newerRelease, removeRelease, serveRelease } from "./release.js";
 
 const PORTAL_NAME = "eportal"; // the EntryPortal's name under the host's own
@@ -102,23 +104,31 @@ export async function runHost(options) {
   for (const id of only ?? []) if (!isId(id)) throw new Error(`${id} is not the ID of a game to relay.`);
   let refused = await readRefused(store);
   for (const id of options.load ?? []) if (!isId(id)) throw new Error(`${id} is not the ID of a realm.`);
+  // Each game here, run or relayed, is at the site name made from its ID; the first ID given a name holds it.
+  const names = await openSiteNames(store);
+  /** The ID of the game at a name under the host's own: a site name's holder, or the ID that is the name. @param {string} label */
+  const idAt = (label) => (isSiteWords(label) ? names.holder(label) ?? "" : label);
 
   const hosts = await openHosts({
     store,
     start: options.hosts,
     address: own.href,
     log,
-    offers: () => ({ relay: !!relay && !only, portal: entryPortal, runs: runs(), relays: games().map((id) => ({ id, play: relayedBase(own.href, id) })) }),
+    offers: () => ({ relay: !!relay && !only, portal: entryPortal, runs: runs(), relays: games().map((id) => ({ id, play: relay?.address(id) ?? relayedBase(own.href, id) })) }),
   });
 
   /** The releases run here, by the ID of each one's realm. @type {Map<string, { release: import("./release.js").Release, game: Awaited<ReturnType<typeof openGame>> }>} */
   const hosted = new Map();
-  /** Run a release at the name made from its realm's ID, in place of any other release of that realm. @param {import("./release.js").Release} release */
+  /**
+   * Run a release at the site name made from its realm's ID (or, if another ID holds those words here,
+   * at the realm's ID), in place of any other release of that realm.
+   * @param {import("./release.js").Release} release
+   */
   async function open(release) {
     await close(release.realm);
     const game = await openGame({
       release,
-      base: `${own.protocol}//${release.realm}.${own.host}/`,
+      base: relayedBase(own.href, (await names.claim(release.realm)) ?? release.realm),
       data: join(store, "games", release.realm),
       secretFile: join(store, "host-secret.txt"),
       portal: options.portal,
@@ -152,7 +162,7 @@ export async function runHost(options) {
         await open(await findRelease({ store, realm, hosts }));
         missing.delete(realm);
         started = true;
-        log(`Realm ${realm} runs at ${own.protocol}//${realm}.${own.host}/`);
+        log(`Realm ${realm} runs at ${hosted.get(realm)?.game.base}`);
       } catch (error) {
         log(`Realm ${realm} does not run yet: ${error instanceof Error ? error.message : error} Looking again in a minute.`);
       }
@@ -187,6 +197,7 @@ export async function runHost(options) {
 
   const relay = options.relay === false ? null : openRelay({
     base: own.href,
+    names,
     games: options.games,
     allowed: (id) => !refused.has(id) && (!only || only.has(id)),
     taken: (id) => hosted.has(id),
@@ -260,13 +271,18 @@ export async function runHost(options) {
       if (url.pathname !== "/endlessmind/known") return new Response("Not found", { status: 404 });
       const name = (url.searchParams.get("domain") ?? "").toLowerCase();
       const under = name.endsWith("." + own.hostname) ? name.slice(0, -own.hostname.length - 1) : "";
-      const known = name === own.hostname || (entryPortal && under === PORTAL_NAME) || hosted.has(under) || games().includes(under);
+      const known = name === own.hostname || (entryPortal && under === PORTAL_NAME) || hosted.has(idAt(under)) || games().includes(idAt(under));
       return new Response(known ? "yes" : "no", { status: known ? 200 : 404 });
     }
     // The EntryPortal's name comes first, so that nothing else can ever answer there.
     if (host === portalHost) return entryPortal ? portalFile(request) : new Response("Not found", { status: 404 });
-    const game = host === own.host ? null : hosted.get(host.slice(0, -own.host.length - 1));
-    if (game) return game.game.handle(request);
+    const label = host === own.host ? "" : host.slice(0, -own.host.length - 1);
+    const game = label ? hosted.get(idAt(label)) : null;
+    if (game) {
+      // At the realm's long address, a browser is sent on to its site name.
+      const elsewhere = label !== game.game.base.slice(own.protocol.length + 2).split(".")[0] ? toSiteName(request, game.game.base) : null;
+      return elsewhere ?? game.game.handle(request);
+    }
     const relayed = relay?.handle(request);
     if (relayed) return relayed;
     if (host !== own.host) return page("Nothing is at this name", "This host has no game here.", 404);

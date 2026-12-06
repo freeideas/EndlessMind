@@ -1,0 +1,27 @@
+{
+  "about": "Fixed vectors for the site-name recipe (siteWords in shared/names.js, site_words in realm-py). They never change, since every game link depends on them. listSha256 is the SHA-256 of the word list joined by single spaces.",
+  "listSize": 1785,
+  "listSha256": "869262a060d33e27c028303a7b8a7dd9ea0f06e7eae27872561fd70327904ad3",
+  "vectors": [
+    {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "words": "labor-burst-aisle-panel"
+    },
+    {
+      "id": "7777777777777777777777777777777777777777777777777777",
+      "words": "stove-deer-grit-enhance"
+    },
+    {
+      "id": "pl5hdegz6xnovjc5szio2phhycltxmhdl5zwdp4fqoe2rty4h46a",
+      "words": "vessel-crater-now-art"
+    },
+    {
+      "id": "mrpg5sx7iuv5ib3wriziplbb7i3dyczw6sbnx5bkptoez3ggkoha",
+      "words": "coffee-path-plate-goose"
+    },
+    {
+      "id": "7srzzfpuu737hle4o2k3ddstcpubxfatxy23f5zhribyjkrrdqzq",
+      "words": "swift-vibrant-capital-loop"
+    }
+  ]
+}

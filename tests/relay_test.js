@@ -4,25 +4,27 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { runGame } from "../host/host.js";
 import { runHost } from "../host/hosting.js";
-import { refuse, relayedBase } from "../host/relay.js";
+import { openSiteNames, refuse, relayedBase, siteBase, siteNamesFile } from "../host/relay.js";
 import { newWords, signerFromWords } from "../shared/keys.js";
+import { isSiteWords, siteWords } from "../shared/names.js";
 import { addSignature } from "../shared/signed.js";
 import { makeMaze, solution } from "../examples/maze/maze.js";
 
 let nextPort = 18900 + Math.floor(Math.random() * 500);
 
 /** A host that only relays, on this computer. Names under `localhost` all lead here, so each game gets a site of its own. */
-async function relaying(games = 20) {
+async function relaying(games = 20, kept = "") {
   const port = nextPort++;
   /** @type {string[]} */
   const said = [];
-  const store = await Deno.makeTempDir();
+  const store = kept || (await Deno.makeTempDir());
   const host = await runHost({ base: `http://localhost:${port}/`, port, games, entryPortal: false, store, log: (text) => said.push(text) });
   const relay = {
     games: host.games,
     async stop() {
       await host.stop();
-      await Deno.remove(store, { recursive: true });
+      // A store given is the caller's to remove.
+      if (!kept) await Deno.remove(store, { recursive: true });
     },
   };
   return { relay, said, port, store, base: host.base };
@@ -119,7 +121,7 @@ Deno.test("Endless Maze on one computer is played at an address of its own on a 
   const { relay, base } = await relaying();
   const game = await relayed(base, { folder: "examples/maze" });
   try {
-    assert.equal(game.base, relayedBase(base, game.host.realm.id));
+    assert.equal(game.base, await siteBase(base, game.host.realm.id));
     assert.deepEqual(relay.games(), [game.host.realm.id]);
     assert.match(await (await fetch(game.base)).text(), /Endless Maze/);
     assert.equal(await (await fetch(game.base + "maze.js")).text(), await Deno.readTextFile("examples/maze/maze.js"));
@@ -204,6 +206,85 @@ Deno.test("a relay passes big files, posted bodies and refusals unchanged", asyn
   }
 });
 
+Deno.test("a relayed game is at its site name; its long address sends browsers there and still answers the rest", async () => {
+  const { relay, base, store } = await relaying();
+  const game = await relayed(base);
+  try {
+    const id = game.host.realm.id;
+    const long = relayedBase(base, id);
+    const words = await siteWords(id);
+    assert(isSiteWords(words));
+    assert.equal(game.base, relayedBase(base, words));
+    assert.match(await Deno.readTextFile(siteNamesFile(store)), new RegExp(`^${words} ${id}$`, "m"));
+
+    // A page at the long address leads to the same page at the site name.
+    const page = await fetch(long + "index.html?level=2", { redirect: "manual" });
+    await page.body?.cancel();
+    assert.equal(page.status, 302);
+    assert.equal(page.headers.get("location"), game.base + "index.html?level=2");
+    // Anything else is answered there too: a sign-in code asked for, and a display's line.
+    const start = await fetch(long + "endlessmind/start", { method: "POST" });
+    assert.equal(start.status, 200);
+    assert(JSON.stringify(await start.json()).includes(game.base + "join/"), "sign-in codes name the site name");
+    const line = await display(long);
+    line.send("who");
+    assert.match(String(await line.next()), /^guest:/);
+    await line.close();
+
+    // A site name nobody holds leads nowhere.
+    assert.equal(await status(relayedBase(base, "labor-burst-aisle-panel")), 503);
+    assert.deepEqual(relay.games(), [id]);
+  } finally {
+    await game.stop();
+    await relay.stop();
+  }
+});
+
+Deno.test("a site name stays with the first ID given it, across restarts; another ID with the same words gets its long address", async () => {
+  const temp = await Deno.makeTempDir();
+  const store = join(temp, "store");
+  const words = await newWords();
+  const id = (await signerFromWords(words)).id;
+  const name = await siteWords(id);
+  const earlier = (await signerFromWords(await newWords())).id;
+  await Deno.mkdir(join(temp, "late"));
+  await Deno.writeTextFile(join(temp, "late", "realm-secret.txt"), words + "\n");
+  // Two IDs that make the same four words take about 2^43 tries to find, so the relay is told that
+  // another ID was given this game's words first, as if it had been.
+  await Deno.mkdir(store);
+  await Deno.writeTextFile(siteNamesFile(store), `${name} ${earlier}\n`);
+  try {
+    for (let round = 0; round < 2; round++) {
+      // The same before and after the relay restarts.
+      const { relay, base } = await relaying(20, store);
+      const game = await relayed(base, { data: join(temp, "late") });
+      try {
+        assert.equal(game.base, relayedBase(base, id));
+        assert(game.said.some((text) => text.includes("Another game holds this game's site name")), game.said.join("\n"));
+        // The long address is the game's own here, so nothing is sent on.
+        assert.equal(await status(game.base), 200);
+        assert.equal(await status(relayedBase(base, name)), 503);
+        const card = await (await fetch(game.base + "endlessmind-card.json")).json();
+        assert.deepEqual(card.play, [game.base]);
+        // A game with words of its own still gets them, and keeps them after the restart.
+        const other = await relayed(base);
+        assert.equal(other.base, await siteBase(base, other.host.realm.id));
+        await other.stop();
+      } finally {
+        await game.stop();
+        await relay.stop();
+      }
+    }
+    const names = await openSiteNames(store);
+    assert.equal(names.holder(name), earlier);
+    assert.equal(await names.claim(id), null);
+    assert.equal(await names.claim(earlier), name);
+    assert.equal((await Deno.readTextFile(siteNamesFile(store))).trim().split("\n").length, 3, "each name is written once");
+  } finally {
+    await Deno.remove(temp, { recursive: true });
+  }
+});
+
 Deno.test("a relay gives a realm's address only to whoever proves they are that realm", async () => {
   const { relay, base, port } = await relaying();
   const realm = await signerFromWords(await newWords());
@@ -235,11 +316,11 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
       assert.deepEqual(tried.heard.map((m) => m.t), ["hello"]);
       assert.deepEqual(relay.games(), []);
     }
-    assert.equal(await status(relayedBase(base, realm.id)), 503);
+    assert.equal(await status(await siteBase(base, realm.id)), 503);
 
     const real = await dialing(async (nonce) => addSignature(honest(nonce), realm));
     await until(() => real.heard.length === 2);
-    assert.deepEqual(real.heard[1], { t: "ready", base: relayedBase(base, realm.id) });
+    assert.deepEqual(real.heard[1], { t: "ready", base: await siteBase(base, realm.id) });
     assert.deepEqual(relay.games(), [realm.id]);
     real.socket.close();
     await real.closed;
@@ -338,7 +419,7 @@ Deno.test("a game whose relay was found moves to another once it is gone a while
   const named = await relayed(first.base, { leaveRelay: 1500 });
   try {
     const old = found.base;
-    assert.equal(old, relayedBase(first.base, found.host.realm.id));
+    assert.equal(old, await siteBase(first.base, found.host.realm.id));
     assert.equal(await status(old), 200);
     await first.relay.stop();
     firstUp = false;
@@ -349,7 +430,7 @@ Deno.test("a game whose relay was found moves to another once it is gone a while
 
     // Gone for longer, the game moves, and its link changes, since it holds the relay's name.
     await until(() => found.said.some((text) => text.startsWith("Play at ")));
-    const now = relayedBase(second.base, found.host.realm.id);
+    const now = await siteBase(second.base, found.host.realm.id);
     assert.equal(found.host.base, now);
     assert.deepEqual(second.relay.games(), [found.host.realm.id]);
     assert(found.said.includes(`Play at ${now} from now on. The old link, ${old}, no longer works: send the new one to everyone you gave the old one to.`), found.said.join("\n"));
@@ -363,7 +444,7 @@ Deno.test("a game whose relay was found moves to another once it is gone a while
 
     // A relay the maker named is never left.
     assert(!named.said.some((text) => /moving/.test(text)));
-    assert.equal(named.host.base, relayedBase(first.base, named.host.realm.id));
+    assert.equal(named.host.base, await siteBase(first.base, named.host.realm.id));
   } finally {
     await found.stop();
     await named.stop();

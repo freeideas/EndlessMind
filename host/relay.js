@@ -1,8 +1,9 @@
 // The relay: how players reach a game that runs on a computer they cannot connect to, such as its
 // maker's computer at home. The maker's host program dials out to a relay and proves which realm it is;
-// the relay then gives the game a site of its own, `<realm ID>.<the relay's name>`, and passes every
-// request and every display's line for that site down the connection the maker opened.
-// See "Relays" in specs/PROTOCOL.md.
+// the relay then gives the game a site of its own, named with the words made from that ID
+// (`coffee-path-plate-goose.<the relay's name>`), and passes every request and every display's line for
+// that site down the connection the maker opened. The game answers at `<ID>.<the relay's name>` too.
+// See "Relays" and "Site names" in specs/PROTOCOL.md.
 //
 //   openRelay({ base })  the relay's side, used by a host (see hosting.js)
 //   dial({ relay, ... }) the game's side, used by openGame
@@ -12,6 +13,7 @@
 
 import { join } from "node:path";
 import { hex, isId } from "../shared/keys.js";
+import { isSiteWords, siteWords } from "../shared/names.js";
 import { addSignature, isComplete } from "../shared/signed.js";
 
 const CHUNK = 32 * 1024; // an answer's body travels in pieces of this many bytes
@@ -72,35 +74,122 @@ export function page(title, text, status) {
 }
 
 /**
- * The address a relay gives a realm: a site of its own under the relay's name.
+ * An address under a relay's or a host's name: a site of its own for one game.
  * @param {string} relay the relay's address, such as "https://relay.example/"
- * @param {string} id the realm's ID
+ * @param {string} name the game's ID, or its site name (see siteWords)
  */
-export function relayedBase(relay, id) {
+export function relayedBase(relay, name) {
   const url = new URL(relay);
   if (url.pathname !== "/" || url.search || url.hash) throw new Error("A relay's address is a site's root, such as https://relay.example/");
-  return `${url.protocol}//${id}.${url.host}/`;
+  return `${url.protocol}//${name}.${url.host}/`;
+}
+
+/**
+ * A game's address at its site name under a relay's or a host's name, such as
+ * "https://coffee-path-plate-goose.relay.example/".
+ * @param {string} relay @param {string} id the game's ID
+ */
+export const siteBase = async (relay, id) => relayedBase(relay, await siteWords(id));
+
+/** The file in a host's store that says which ID holds each site name there. @param {string} store */
+export const siteNamesFile = (store) => join(store, "site-names.txt");
+
+/**
+ * @typedef {{ claim(id: string): Promise<string | null>, holder(name: string): string | undefined, of(id: string): string | undefined }} SiteNames
+ * Which ID holds each site name at one host: the first ID that was given it, for good.
+ */
+
+/**
+ * The site names a host has given. A game's site name is the words made from its ID, but two IDs can
+ * make the same words, so the first ID given a name here holds it for good, and a later one with the
+ * same words is given only its long address, `<ID>.<the host's name>`. With a store, the names are kept
+ * in its site-names.txt, one "words ID" per line, so they outlive a restart.
+ * @param {string} [store]
+ * @returns {Promise<SiteNames>}
+ */
+export async function openSiteNames(store) {
+  const file = store ? siteNamesFile(store) : null;
+  /** The ID holding each name. @type {Map<string, string>} */
+  const holders = new Map();
+  /** The name each ID holds. @type {Map<string, string>} */
+  const names = new Map();
+  /** @param {string} name @param {string} id */
+  const hold = (name, id) => {
+    if (holders.has(name) || names.has(id)) return;
+    holders.set(name, id);
+    names.set(id, name);
+  };
+  if (file) {
+    try {
+      for (const line of (await Deno.readTextFile(file)).split("\n")) {
+        const [name, id] = line.trim().split(" ");
+        if (name && isSiteWords(name) && isId(id)) hold(name, id);
+      }
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
+  let writing = Promise.resolve();
+  return {
+    /** The site name `id` holds here, given to it now if no ID holds those words yet; or null if another ID does. */
+    async claim(id) {
+      const held = names.get(id);
+      if (held) return held;
+      const name = await siteWords(id);
+      const holder = holders.get(name);
+      if (holder) return holder === id ? name : null;
+      hold(name, id);
+      if (file) {
+        const line = `${name} ${id}\n`;
+        await (writing = writing.catch(() => {}).then(async () => {
+          await Deno.mkdir(/** @type {string} */ (store), { recursive: true });
+          await Deno.writeTextFile(file, line, { append: true });
+        }));
+      }
+      return name;
+    },
+    /** The ID that holds a site name here, if any. */
+    holder: (name) => holders.get(name),
+    /** The site name an ID holds here, if any. */
+    of: (id) => names.get(id),
+  };
+}
+
+/**
+ * A browser that opened a game's long address is sent to the same page at its site name, so that the
+ * game has one site in the browser (one set of cookies and stored data). Only pages are sent on:
+ * anything else, a display's line or a sign-in note among them, is answered at the long address too.
+ * Returns null for a request that is answered where it is.
+ * @param {Request} request @param {string} base the game's address with its site name
+ */
+export function toSiteName(request, base) {
+  const get = request.method === "GET" || request.method === "HEAD";
+  if (!get || request.headers.get("upgrade")) return null;
+  const url = new URL(request.url);
+  return new Response(null, { status: 302, headers: { location: base + url.pathname.slice(1) + url.search, "cache-control": "no-store" } });
 }
 
 /**
  * @typedef {{ answer?: (response: Response) => void, timer?: ReturnType<typeof setTimeout>, body?: ReadableStreamDefaultController<Uint8Array>, socket?: WebSocket }} Open
  * One request or one display's line that a relay is passing to a game.
- * @typedef {{ socket: WebSocket, next: number, open: Map<number, Open> }} Passage
- * A game's connection to the relay.
+ * @typedef {{ socket: WebSocket, next: number, open: Map<number, Open>, base: string }} Passage
+ * A game's connection to the relay, and the address players use for it.
  */
 
 /**
  * A relay without a web server of its own: give `handle` each request that arrives. The relay must be
  * reachable at `base` and at every name under it, with HTTPS in front of both.
- * @param {{ base: string, games?: number, allowed?: (id: string) => boolean, taken?: (id: string) => boolean, changed?: () => void, log?: (text: string) => void }} options
- * `games` is how many games it passes at once. `allowed` says whether the admin lets an ID be relayed
- * here. `taken` says whether a name is already in use for something else, so that no game is relayed
- * there. `changed` is called when a game comes or goes.
+ * @param {{ base: string, names: SiteNames, games?: number, allowed?: (id: string) => boolean, taken?: (id: string) => boolean, changed?: () => void, log?: (text: string) => void }} options
+ * `names` says which ID holds each site name here (see openSiteNames). `games` is how many games it
+ * passes at once. `allowed` says whether the admin lets an ID be relayed here. `taken` says whether an
+ * ID's names are already in use for something else, so that it is not relayed. `changed` is called
+ * when a game comes or goes.
  */
 export function openRelay(options) {
   const own = new URL(options.base);
   relayedBase(own.href, "x");
   const most = options.games ?? 20;
+  const names = options.names;
   const log = options.log ?? ((text) => console.log(text));
   /** The games here now, by realm ID. @type {Map<string, Passage>} */
   const games = new Map();
@@ -127,7 +216,7 @@ export function openRelay(options) {
   function welcome(request) {
     const { socket, response } = Deno.upgradeWebSocket(request);
     /** @type {Passage} */
-    const game = { socket, next: 0, open: new Map() };
+    const game = { socket, next: 0, open: new Map(), base: "" };
     const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
     /** @type {string | null} */
     let id = null;
@@ -154,6 +243,17 @@ export function openRelay(options) {
         return socket.close(1008, "not relayed here");
       }
       if (options.taken?.(signer)) return socket.close(1008, "that name is in use here");
+      // The game's site name, unless another ID holds those words here: then its long address alone.
+      /** @type {string | null} */
+      let name;
+      try {
+        name = await names.claim(signer);
+      } catch (error) {
+        log(`A site name could not be kept. ${error instanceof Error ? error.message : error}`);
+        return socket.close(1011, "try again later");
+      }
+      if (socket.readyState !== WebSocket.OPEN) return;
+      game.base = relayedBase(own.href, name ?? signer);
       const before = games.get(signer);
       if (!before && games.size >= most) {
         tell(game, { t: "full" });
@@ -163,8 +263,8 @@ export function openRelay(options) {
       before?.socket.close(1000, "the game connected again");
       games.set((id = signer), game);
       options.changed?.();
-      tell(game, { t: "ready", base: relayedBase(own.href, signer) });
-      log(`Relaying ${relayedBase(own.href, signer)}`);
+      tell(game, { t: "ready", base: game.base });
+      log(`Relaying ${game.base}${name ? "" : " at its long address: another ID here holds the words made from its ID"}`);
     };
     socket.onclose = () => {
       if (id && games.get(id) === game && games.delete(id)) options.changed?.();
@@ -275,13 +375,15 @@ export function openRelay(options) {
     base: own.href,
     /** The IDs of the realms relayed now. */
     games: () => [...games.keys()],
+    /** The address players use for a game relayed now, by its ID. @param {string} id */
+    address: (id) => games.get(id)?.base,
     /** Drop at once every game the admin no longer lets be relayed, telling each it is refused. */
     recheck() {
       for (const [id, game] of [...games]) {
         if (options.allowed?.(id) !== false) continue;
         games.delete(id);
         options.changed?.();
-        log(`No longer relaying ${relayedBase(own.href, id)}: it is refused here.`);
+        log(`No longer relaying ${game.base}: it is refused here.`);
         drop(game);
         tell(game, { t: "refused" });
         game.socket.close(1008, "not relayed here");
@@ -301,7 +403,14 @@ export function openRelay(options) {
         return asks ? welcome(request) : null;
       }
       if (!host.endsWith("." + own.host)) return null;
-      const game = games.get(host.slice(0, -own.host.length - 1));
+      // A game is at its site name, and at its long address, which sends browsers on to the site name.
+      const label = host.slice(0, -own.host.length - 1);
+      const name = isId(label) ? names.of(label) : null;
+      if (name) {
+        const elsewhere = toSiteName(request, relayedBase(own.href, name));
+        if (elsewhere) return elsewhere;
+      }
+      const game = games.get(isSiteWords(label) ? names.holder(label) ?? "" : label);
       if (!game) return page("This game is not running now", "It runs on its maker's computer, so it is here only while that computer is on.", 503);
       return pass(game, request, url);
     },
@@ -328,19 +437,27 @@ export function openRelay(options) {
  *   patient?: boolean,
  *   leaveAfter?: number,
  *   left?: () => void,
+ *   based?: (base: string) => void,
  *   log?: (text: string) => void,
  * }} options
  * `answer` answers a player's request; `seat` accepts or refuses a display's line. Unless `patient` is
  * false, a relay that is full or not answering is tried again for as long as it takes; with it false,
  * the dialing ends there if the relay has never yet accepted this game. With `leaveAfter`, a relay that
  * accepted this game and has not answered for that many milliseconds since is left for good, and
- * `left` is called, so that the game can find another.
+ * `left` is called, so that the game can find another. The game's address is its site name under the
+ * relay's, or its long address if the relay says another ID holds that name there; `based` is called
+ * if the relay gives an address other than the one `base` said before.
  */
 export function dial(options) {
   const relay = new URL(options.relay).href;
-  const base = relayedBase(relay, options.signer.id);
+  /** The game's long address at this relay, which it answers at whatever its site name. */
+  const long = relayedBase(relay, options.signer.id);
+  /** Its address at its site name, once the words are made. @type {string | null} */
+  let named = null;
+  /** The address players use: the site name, unless the relay said another ID holds it there. */
+  let base = long;
   const log = options.log ?? ((text) => console.log(text));
-  /** @type {WebSocket} */
+  /** @type {WebSocket | undefined} */
   let socket;
   let stopped = false;
   let wait = 500;
@@ -399,11 +516,16 @@ export function dial(options) {
       const note = { v: 1, type: "relay", signers: [options.signer.id], time: Date.now(), relay, nonce: m.nonce };
       addSignature(note, options.signer).then((signed) => send(mine, { t: "note", note: signed }));
     } else if (m.t === "ready") {
-      if (m.base !== base) {
-        log(`The relay offered ${m.base}, not ${base}, so it is not used.`);
+      if (m.base !== named && m.base !== long) {
+        log(`The relay offered ${m.base}, not ${named}, so it is not used.`);
         stopped = true;
         isReady(false);
         return mine.close();
+      }
+      if (m.base !== base) {
+        base = m.base;
+        if (base === long) log(`Another game holds this game's site name at ${relay}, so it is played at ${long} there.`);
+        options.based?.(base);
       }
       if (quiet) log("Connected to the relay again.");
       carrying = true;
@@ -465,6 +587,7 @@ export function dial(options) {
   }
 
   function open() {
+    if (stopped) return;
     const mine = (socket = new WebSocket(relay.replace(/^http/, "ws") + "endlessmind/relay"));
     heardAt = Date.now();
     mine.onmessage = (event) => {
@@ -497,7 +620,11 @@ export function dial(options) {
     again = setTimeout(open, wait);
     wait = Math.min(wait * 2, 10000);
   }
-  open();
+  // The site name is made first, so the relay's answer can be checked against it.
+  siteWords(options.signer.id).then((words) => {
+    base = named = relayedBase(relay, words);
+    open();
+  });
 
   /** Leave a relay that has not carried this game for `leaveAfter`. Returns whether it was left. */
   function leaving() {
@@ -511,7 +638,7 @@ export function dial(options) {
     stopped = true;
     clearTimeout(again);
     clearInterval(checking);
-    socket.close();
+    socket?.close();
   }
 
   // A connection can die without closing, when a network between here and the relay forgets it: the
@@ -519,7 +646,7 @@ export function dial(options) {
   // whether the relay still hears it, and one that stays quiet is replaced.
   const checking = setInterval(() => {
     const mine = socket;
-    if (stopped || leaving() || mine.readyState !== WebSocket.OPEN) return;
+    if (!mine || stopped || leaving() || mine.readyState !== WebSocket.OPEN) return;
     const quietFor = Date.now() - heardAt;
     if (quietFor >= QUIET_MS) {
       mine.onclose = null;
@@ -529,8 +656,10 @@ export function dial(options) {
   }, CHECK_MS / 4);
 
   return {
-    /** The address players use. */
-    base,
+    /** The address players use: the game's site name under the relay's, or its long address there. */
+    get base() {
+      return base;
+    },
     /** Settles once the relay has first accepted this game, with true, or once dialing has ended without that, with false. */
     ready,
     /** Whether the relay refused this game: its admin does not relay it. */

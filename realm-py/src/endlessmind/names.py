@@ -6,11 +6,13 @@ prove nothing: records and trust rest on the ID.
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
 from urllib.parse import urlsplit
 
 from .keys import from_base32, is_id
+from .words_en import WORDS
 
 # The same words, in the same order, as shared/names.js (tests/test_cross.py checks the names match).
 ADJECTIVES = (
@@ -54,11 +56,59 @@ def tidy_name(name: object) -> str:
 
 def short_site(address: str) -> str:
     """A game's site, short enough for a person to compare on two screens: the address's host (and port),
-    with an ID at its start, as a relay gives each game, cut to its first and last four characters, such
-    as "abcd...wxyz.relay.endlessmind.com". Any other site is shown as it is."""
+    with an ID at its start (a game's long address at a relay or a host) cut to its first and last four
+    characters, such as "abcd...wxyz.relay.endlessmind.com". Any other site, a site name such as
+    "coffee-path-plate-goose.relay.endlessmind.com" among them, is shown as it is."""
     parts = urlsplit(address)
     host = parts.hostname or ""
     if parts.port is not None and parts.port != {"http": 80, "https": 443}.get(parts.scheme):
         host += f":{parts.port}"
     first = host.split(".")[0]
     return f"{first[:4]}...{first[-4:]}{host[len(first):]}" if is_id(first) else host
+
+
+# A game's site name, the same recipe as siteWords in shared/names.js (tests/test_cross.py checks it):
+# the SHA-256 of the ID's 52 characters, read as one big-endian number, written in base len(SITE_LIST),
+# its four lowest digits giving the four words, lowest first. SITE_LIST is the BIP39 list without these.
+NOT_IN_SITES = frozenset((
+    "abandon abuse access accident account accuse addict adult affair afraid alarm alcohol alien anger "
+    "angry anxiety armed army arrest assault asthma attack auction audit aunt awful awkward baby "
+    "bachelor bargain battle betray bitter blade blame blast bleak bless blind blood body bomb bone "
+    "bonus boring boss boy brother budget bullet bunker burden buyer cancel cannon cash casino cheap "
+    "chronic cigar click clinic congress cousin crash crazy credit crime cruel crush cry dad damage "
+    "danger daughter demise denial dentist deny deposit despair destroy diet disagree disease dismiss "
+    "disorder divorce dizzy doctor domain donkey donor dose drastic drill dumb dutch enemy error evil "
+    "execute exile expire false fat fatal father fatigue fault federal fee female fever flush fury "
+    "garbage gloom goddess gospel govern grief guilt gun hard harsh hazard hip hole horror hospital hurt "
+    "husband ill illegal illness immune income infant inflict inhale inject injury inmate insane install "
+    "invest jealous junk kick kid kidney kiss knife lady lawsuit lazy liar license loan lonely lottery "
+    "mad maid mail man marriage misery mistake mom mother naive nasty negative neglect nephew nuclear "
+    "nurse obey odor offer olympic orphan panic payment penalty pig pill pistol police poverty price "
+    "prison prize problem profit punch purchase refuse regret reject reward rifle riot rude sad sadness "
+    "satoshi scare secret security senior shock shoot sibling sick siege sister skull slam smoke sniff "
+    "soldier spoil stomach strike struggle suffer suspect swear symptom tobacco toddler toilet token "
+    "tragic trap trash trouble ugly unable uncle unfair unhappy update upgrade upset useless verify "
+    "vicious virus wage warfare weapon weird wet wife wine winner woman worry wreck wrong"
+).split(" "))
+SITE_LIST = [word for word in WORDS if word not in NOT_IN_SITES]
+_SITE_SET = frozenset(SITE_LIST)
+SITE_WORDS = 4
+
+
+def site_words(id: str) -> str:
+    """The site name made from an ID, such as "coffee-path-plate-goose": the same ID gives the same words
+    everywhere, forever."""
+    if not is_id(id):
+        raise ValueError(f"{id} is not an ID.")
+    number = int.from_bytes(hashlib.sha256(id.encode("ascii")).digest(), "big")
+    words = []
+    for _ in range(SITE_WORDS):
+        number, digit = divmod(number, len(SITE_LIST))
+        words.append(SITE_LIST[digit])
+    return "-".join(words)
+
+
+def is_site_words(name: str) -> bool:
+    """Whether a name could be a site name made by site_words: four words of its list, joined by hyphens."""
+    words = name.split("-")
+    return len(words) == SITE_WORDS and all(word in _SITE_SET for word in words)

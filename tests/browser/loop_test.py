@@ -9,8 +9,8 @@ Guest play, sign-in by QR code (read from the screen), claiming a record with wo
 own, the public list, "sign in on this computer", a typed address, and burning an identity. The
 EntryPortal and the realm run on different local addresses, like two sites. Then a tied realm, the realm
 library on Deno with no host program, that asks for the number a phone shows to finish signing in. Then
-the heart of the loop again through a host: a game on "another computer" relayed by `deno task host`, played at a name of its
-own under the host's, with the host's EntryPortal and the number a phone shows to finish signing in, then
+the heart of the loop again through a host: a game on "another computer" relayed by `deno task host`, played at its site
+name (four words made from its ID) under the host's, reached from its long address too, with the host's EntryPortal and the number a phone shows to finish signing in, then
 found on the host's board and wished for. Run: uv run tests/browser/loop_test.py [--headed]
 (it fetches the browser it needs first, which takes a while only the first time and after an update)
 
@@ -81,10 +81,17 @@ def start_maze(data: str) -> subprocess.Popen:
     return game
 
 
-def start_relayed_maze(folder: str) -> tuple[list[subprocess.Popen], str, str, str]:
+def site_words(id: str) -> str:
+    """The site name made from an ID (siteWords in shared/names.js), such as "coffee-path-plate-goose"."""
+    script = f'import {{ siteWords }} from "./shared/names.js"; console.log(await siteWords("{id}"));'
+    return subprocess.run(["deno", "eval", script], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def start_relayed_maze(folder: str) -> tuple[list[subprocess.Popen], str, str, str, str]:
     """A host with no game of its own, and Endless Maze on "another computer" relayed through it, set to
     let a screen in only once the player types the number their phone shows. Returns the two programs,
-    the maze's address under the host's name, the host's EntryPortal and the host's own address."""
+    the maze's address at its site name under the host's, its long address there, the host's
+    EntryPortal and the host's own address."""
     port = free_port()
     maze = os.path.join(folder, "maze")
     shutil.copytree(REPO / "examples" / "maze", maze, ignore=shutil.ignore_patterns(".*"))
@@ -106,9 +113,11 @@ def start_relayed_maze(folder: str) -> tuple[list[subprocess.Popen], str, str, s
         line = game.stdout.readline()
         assert line, "the relayed maze did not start:\n" + said
         said += line
-    maze = re.search(r"Play at (http://[a-z2-7]{52}\.localhost:\d+/)", said).group(1)
+    # The link to send is the site name made from the realm's ID.
+    maze = re.search(r"Play at (http://[a-z]+(?:-[a-z]+){3}\.localhost:\d+/)", said).group(1)
+    assert maze == f"http://{site_words(realm)}.localhost:{port}/", maze
     wait_for(port, maze.split("/")[2].rsplit(":", 1)[0])
-    return [host, game], maze, portal, f"http://localhost:{port}/"
+    return [host, game], maze, f"http://{realm}.localhost:{port}/", portal, f"http://localhost:{port}/"
 
 
 def start_tied_realm(folder: str) -> tuple[subprocess.Popen, str]:
@@ -330,14 +339,16 @@ def tied_loop(browser, watch, realm: str) -> None:
     pc.context.close()
 
 
-def relayed_loop(browser, watch, maze: str, portal: str, host: str) -> None:
-    """The heart of the loop where every address is plain http at a name under localhost."""
+def relayed_loop(browser, watch, maze: str, long: str, portal: str, host: str) -> None:
+    """The heart of the loop where every address is plain http at a name under localhost. The game is
+    opened from its long address, which leads to its site name; both screens show that name."""
     site = maze.split("/")[2]
     phone = watch(browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2).new_page())
     pc = watch(browser.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=2).new_page())
     _, player, name, _, _ = set_up_new_phrase(phone, portal)
     assert phone.url.startswith(portal + "v")
-    pc.goto(maze)
+    pc.goto(long)
+    assert pc.url == maze, pc.url
     expect(pc.get_by_text("Playing as a guest.")).to_be_visible()
     run_level(pc, 1)
 
@@ -465,7 +476,7 @@ def main() -> None:
             expect(pc.locator(".em-name")).to_have_text("Star Fish")
 
             print("phone: a code whose realm card is missing or is not this site's shows the site alone")
-            for site in (f"127.0.0.1:{PORTAL_PORT}", f"{player}.localhost:{MAZE_PORT}"):
+            for site in (f"127.0.0.1:{PORTAL_PORT}", f"{player}.localhost:{MAZE_PORT}", f"{site_words(player)}.localhost:{MAZE_PORT}"):
                 phone.goto(PORTAL + "#url=" + urllib.parse.quote(f"http://{site}/join/ABCD", safe=""))
                 expect(phone.locator("#enter-site")).to_have_text(short_site(site))
                 expect(phone.locator("#enter-where")).to_be_hidden()
@@ -608,9 +619,9 @@ def main() -> None:
             tied_loop(browser, watch, tied_realm)
 
             print("again through a host: a relayed game at a name under localhost, with the host's EntryPortal")
-            relayed, relayed_maze, host_portal, host = start_relayed_maze(data)
+            relayed, relayed_maze, long, host_portal, host = start_relayed_maze(data)
             programs += relayed
-            relayed_loop(browser, watch, relayed_maze, host_portal, host)
+            relayed_loop(browser, watch, relayed_maze, long, host_portal, host)
             board_on_phone(browser, watch, host_portal, host, shot)
 
             browser.close()

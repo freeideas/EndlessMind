@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { runHost } from "../host/hosting.js";
 import { runGame } from "../host/host.js";
 import { openHosts } from "../host/hosts.js";
-import { relayedBase } from "../host/relay.js";
+import { siteBase } from "../host/relay.js";
 import { checkRelease, fetchRelease, findRelease, NOTE, pack } from "../host/release.js";
 import { hex, newWords, signerFromWords } from "../shared/keys.js";
 import { addSignature, isComplete, signedBytes } from "../shared/signed.js";
@@ -137,7 +137,12 @@ Deno.test("a host runs a game from its realm's ID alone, its newest release fetc
   try {
     assert.equal(jane.release?.realm, realm);
     const [hosted] = other.hosted();
-    assert.deepEqual(hosted, { id, realm, name: "Packed", base: `http://${realm}.localhost:${ports[1]}/` });
+    assert.deepEqual(hosted, { id, realm, name: "Packed", base: await siteBase(`http://localhost:${ports[1]}/`, realm) });
+    // At the realm's long address there, a browser is sent on to the site name.
+    const long = await fetch(`http://${realm}.localhost:${ports[1]}/index.html`, { redirect: "manual" });
+    await long.body?.cancel();
+    assert.equal(long.status, 302);
+    assert.equal(long.headers.get("location"), hosted.base + "index.html");
 
     // The same game answers in all three places.
     assert.deepEqual(await ask(jane.base, "jane"), { said: "hello jane", who: "guest:" + "ab".repeat(16) });
@@ -154,7 +159,7 @@ Deno.test("a host runs a game from its realm's ID alone, its newest release fetc
     assert.notEqual(cards[2].signers[0], cards[1].signers[0]);
     for (const card of cards) assert(await isComplete(card));
     // At home the address is made from the host's own ID, since that is the ID it can prove.
-    assert.equal(home.base, relayedBase(other.base, cards[2].signers[0]));
+    assert.equal(home.base, await siteBase(other.base, cards[2].signers[0]));
 
     // A record offered on the second server names what was played, and who vouches for it.
     const player = (await signerFromWords(await newWords())).id;

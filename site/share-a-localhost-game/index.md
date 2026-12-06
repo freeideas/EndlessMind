@@ -1,6 +1,6 @@
 # How do I share a localhost game with friends?
 
-Start it with `endlessmind run <folder> --relay` instead of a local web server: Endless Mind prints a public `https://` link that your friends can open from anywhere, and the game keeps running on your computer.
+Start it with `endlessmind run <folder> --relay` instead of a local web server: Endless Mind prints a public `https://` link made of four words, such as `https://coffee-path-plate-goose.relay.endlessmind.com/`, that your friends can open from anywhere, and the game keeps running on your computer.
 
 ## Why localhost does not work for friends
 

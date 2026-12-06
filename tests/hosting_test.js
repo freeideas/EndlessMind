@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { runHost } from "../host/hosting.js";
 import { runGame } from "../host/host.js";
-import { relayedBase } from "../host/relay.js";
+import { siteBase } from "../host/relay.js";
 
 let nextPort = 19500 + Math.floor(Math.random() * 400);
 
@@ -53,7 +53,7 @@ Deno.test("a host keeps its game at the main address, the EntryPortal at a name 
     assert.equal(await (await fetch(here.at("eportal", newest + "SHA256SUMS"))).text(), await Deno.readTextFile(`portal/${newest}SHA256SUMS`));
 
     // A game on another computer, at a name of its own.
-    assert.equal(home.base, relayedBase(here.host.base, home.realm.id));
+    assert.equal(home.base, await siteBase(here.host.base, home.realm.id));
     assert.deepEqual(here.host.games(), [home.realm.id]);
     assert.match(await (await fetch(home.base)).text(), /Endless Maze|Monster Maze/);
     assert.deepEqual((await (await fetch(home.base + "endlessmind-card.json")).json()).name, "Monster Maze");
@@ -62,6 +62,8 @@ Deno.test("a host keeps its game at the main address, the EntryPortal at a name 
     const known = (/** @type {string} */ name) => status(`http://127.0.0.1:${here.port}/endlessmind/known?domain=${name}`);
     assert.equal(await known("localhost"), 200);
     assert.equal(await known("eportal.localhost"), 200);
+    assert.equal(await known(new URL(home.base).hostname), 200);
+    assert.equal(await known("labor-burst-aisle-panel.localhost"), 404);
     assert.equal(await known(`${home.realm.id}.localhost`), 200);
     assert.equal(await known(`${"a".repeat(52)}.localhost`), 404);
     assert.equal(await known("other.example"), 404);
@@ -76,7 +78,7 @@ Deno.test("nothing but the EntryPortal is ever served at its name, and it is ser
   const here = await hosting();
   try {
     // The game's pages, its sign-in and its line do not answer at the EntryPortal's name.
-    for (const path of ["maze.js", "endlessmind-card.json", "endlessmind/play.js", "endlessmind/signin.js", "README.md", "v0.69/index.htm", "%2e%2e/host/main.js", "v0.69", "endlessmind/known?domain=localhost"]) {
+    for (const path of ["maze.js", "endlessmind-card.json", "endlessmind/play.js", "endlessmind/signin.js", "README.md", "v0.70/index.htm", "%2e%2e/host/main.js", "v0.70", "endlessmind/known?domain=localhost"]) {
       assert.equal(await status(here.at("eportal", path)), 404, path);
     }
     assert.equal(await status(here.at("eportal", "endlessmind/start"), { method: "POST" }), 404);
@@ -91,7 +93,7 @@ Deno.test("nothing but the EntryPortal is ever served at its name, and it is ser
 
     // The EntryPortal's page is not at the game's address, or at any other name.
     assert.doesNotMatch(await (await fetch(here.at(""))).text(), /EntryPortal \| Endless Mind/);
-    assert.equal(await status(here.at("", "v0.69/")), 404);
+    assert.equal(await status(here.at("", "v0.70/")), 404);
     assert.equal(await status(here.at("other")), 503);
     assert.equal(await status(here.at("eportal.eportal")), 503);
   } finally {

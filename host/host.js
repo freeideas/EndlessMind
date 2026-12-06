@@ -235,6 +235,16 @@ export async function openGame(options) {
         patient: !found,
         // Only a relay that was found is ever left: a named one is the maker's choice.
         ...(found ? { leaveAfter, left: () => move(relay) } : {}),
+        // The relay gave another address than its first answer, or than the site name expected before
+        // it answered: another ID holds this game's site name there.
+        based: (address) =>
+          open.then(async () => {
+            if (relayed !== line || address === base) return;
+            base = address;
+            realm.base = base;
+            await realm.signCard();
+            log(`Play at ${base} from now on.`);
+          }),
         answer: async (request) => (await open, answer(request)),
         seat: async (request) => (await open, seat(request)),
         log,

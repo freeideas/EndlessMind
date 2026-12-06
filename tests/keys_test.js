@@ -17,7 +17,8 @@ import {
   wordsFromEntropy,
 } from "../shared/keys.js";
 import { addSignature, canonical, isComplete, validNotes, validSigners } from "../shared/signed.js";
-import { defaultName, shortSite, tidyName } from "../shared/names.js";
+import { defaultName, isSiteWords, shortSite, SITE_NAMES, siteWords, tidyName } from "../shared/names.js";
+import { WORDS } from "../shared/words-en.js";
 
 const fromHex = (/** @type {string} */ s) => Uint8Array.from(s.match(/../g) ?? [], (b) => parseInt(b, 16));
 const ZERO_WORDS = Array(23).fill("abandon").concat("art").join(" ");
@@ -110,6 +111,27 @@ Deno.test("short sites: an ID at the start of a site is cut to its first and las
   assert.equal(shortSite("https://game-server.com/sword-of-swankery/join/K7Q2"), "game-server.com");
   assert.equal(shortSite("http://localhost:8000/"), "localhost:8000");
   assert.equal(shortSite("https://abc.relay.example/"), "abc.relay.example");
+  assert.equal(shortSite("https://labor-burst-aisle-panel.relay.endlessmind.com/join/K7Q2"), "labor-burst-aisle-panel.relay.endlessmind.com");
+});
+
+Deno.test("site names: four plain words from an ID, the same as the fixed vectors, forever", async () => {
+  const fixed = JSON.parse(await Deno.readTextFile(new URL("site-words.json", import.meta.url)));
+  const list = SITE_NAMES.SITE_LIST;
+  assert.equal(list.length, fixed.listSize);
+  assert.equal(hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(list.join(" "))))), fixed.listSha256);
+  for (const { id, words } of fixed.vectors) {
+    assert.equal(await siteWords(id), words);
+    assert(isSiteWords(words));
+  }
+  // Every word left out is a BIP39 word, and none of them is ever in a site name.
+  for (const word of SITE_NAMES.NOT_IN_SITES) assert(WORDS.includes(word), word);
+  assert(!isSiteWords("labor-burst-aisle-gun"));
+  assert(!isSiteWords("labor-burst-aisle"));
+  assert(!isSiteWords("labor-burst-aisle-panel-panel"));
+  await assert.rejects(siteWords("not-an-id"));
+  // A name fits in one part of a web address with room to spare.
+  const longest = Math.max(...list.map((word) => word.length));
+  assert(longest * 4 + 3 <= 63);
 });
 
 Deno.test("the compact phrase for QR codes gives back the same words", async () => {

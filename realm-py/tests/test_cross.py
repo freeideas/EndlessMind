@@ -21,6 +21,7 @@ from endlessmind import (
     qr_svg,
     short_site,
     signer_from_words,
+    site_words,
     tidy_name,
     valid_notes,
     valid_signers,
@@ -91,8 +92,10 @@ def test_same_names():
     assert js("tidy", names) == [tidy_name(n) for n in names]
     # A site that starts with an ID, as a relay gives each game, is cut short the same way on both sides.
     sites = [f"https://{ids[0]}.relay.endlessmind.com/", f"http://{ids[1]}.localhost:8790/x/", "https://Garden.Example:443/a/",
-             "http://localhost:8000/", "https://game-server.com/sword-of-swankery/join/K7Q2", "https://abc.relay.example/"]
+             "http://localhost:8000/", "https://game-server.com/sword-of-swankery/join/K7Q2", "https://abc.relay.example/", "https://labor-burst-aisle-panel.relay.endlessmind.com/join/K7Q2"]
     assert js("sites", sites) == [short_site(s) for s in sites]
+    # The same ID gives the same site name on both sides.
+    assert js("siteWords", ids) == [site_words(i) for i in ids]
 
 
 def test_same_qr_codes():

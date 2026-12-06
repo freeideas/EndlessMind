@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { base64url, hex, masterKey, seedFromWords, signerFromWords, wordsFromEntropy } from "../shared/keys.js";
 import { addNote, addSignature, isComplete, validNotes, validSigners } from "../shared/signed.js";
 import { memoryStore, openRealm } from "../realm/realm.js";
+import { siteWords } from "../shared/names.js";
 
 const BASE = "https://garden.example/";
 const PORTAL = "https://portal.example/EntryPortal/v0.1/";
@@ -320,4 +321,22 @@ Deno.test("a join code comes with the game's name and short site, as the player'
   assert.equal(code.site, "garden.example");
   // The EntryPortal reads the card one folder up from the join address.
   assert.equal(new URL("../endlessmind-card.json", code.address).href, BASE + "endlessmind-card.json");
+});
+
+Deno.test("a realm at its site name signs players in there, and shows that name as its site", async () => {
+  const id = (await signerFromWords(await wordsFor(1))).id;
+  const base = `https://${await siteWords(id)}.relay.example/`;
+  const clock = { now: 1790000000000 };
+  const realm = await openRealm({ base, portal: PORTAL, card: { name: "Test Realm", description: "For tests." }, words: await wordsFor(1), store: memoryStore(), now: () => clock.now });
+  const ask = async (/** @type {string} */ path, /** @type {RequestInit | undefined} */ init = undefined) => /** @type {Response} */ (await realm.handle(new Request(base + path, init)));
+  const code = await (await ask("endlessmind/start", { method: "POST" })).json();
+  assert.equal(code.address, `${base}join/${code.code}`);
+  assert.equal(code.site, new URL(base).host, "the site name is shown whole");
+  assert.deepEqual(realm.card.play, [base]);
+  // A note naming the game's long address is for another address, so it does not let anyone in.
+  const long = `https://${id}.relay.example/join/${code.code}`;
+  assert.equal((await ask(`join/${code.code}`, form({ enter: JSON.stringify(await note(long, clock.now)) }))).status, 400);
+  const answer = await ask(`join/${code.code}`, form({ enter: JSON.stringify(await note(code.address, clock.now)) }));
+  assert.equal(answer.status, 200);
+  assert.deepEqual(await (await ask(`endlessmind/wait/${code.code}?token=${code.token}`)).json(), { state: "in", player: player.id });
 });

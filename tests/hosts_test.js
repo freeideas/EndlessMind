@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { runGame } from "../host/host.js";
 import { runHost } from "../host/hosting.js";
 import { hostAddress, openHosts, relayOrder } from "../host/hosts.js";
-import { relayedBase } from "../host/relay.js";
+import { siteBase } from "../host/relay.js";
 import { newWords, signerFromWords } from "../shared/keys.js";
 import { addSignature, isComplete } from "../shared/signed.js";
 
@@ -166,7 +166,7 @@ Deno.test("a game on its maker's computer is found by its realm's ID and fetched
     /** @type {Awaited<ReturnType<typeof runHost>> | null} */
     let other = null;
     try {
-      assert.equal(home.base, relayedBase(relay.base, home.realm.id));
+      assert.equal(home.base, await siteBase(relay.base, home.realm.id));
       // The game's card names its release, and the relay's card names the game.
       assert.equal((await (await fetch(home.base + "endlessmind-card.json")).json()).release, id);
       const card = await (await fetch(relay.base + "endlessmind/host.json")).json();
@@ -179,7 +179,7 @@ Deno.test("a game on its maker's computer is found by its realm's ID and fetched
       // Another host is given the realm's ID and nothing else but the relay's address to start from.
       other = await hosting(temp, { load: [home.realm.id], hosts: [relay.base] });
       const [hosted] = other.hosted();
-      assert.deepEqual(hosted, { id, realm: home.realm.id, name: "Found", base: `http://${home.realm.id}.${new URL(other.base).host}/` });
+      assert.deepEqual(hosted, { id, realm: home.realm.id, name: "Found", base: await siteBase(other.base, home.realm.id) });
       assert.match(await (await fetch(hosted.base)).text(), /Found/);
       // From now on its own card says it runs that release, so the maker's computer is not needed.
       const time = /** @type {number} */ (home.release?.note.time);
@@ -218,7 +218,7 @@ Deno.test("a game at home finds a relay among the known hosts, passing over one 
       // Asked in this order, the game must pass over the full host and the gone one to reach the free one.
       const inOrder = { relays: async () => (await known.relays()).sort((a, b) => order.indexOf(a) - order.indexOf(b)) };
       home = await runGame({ folder, relay: true, hosts: inOrder, store: join(temp, "home"), port: nextPort++, log() {} });
-      assert.equal(home.base, relayedBase(free.base, home.realm.id));
+      assert.equal(home.base, await siteBase(free.base, home.realm.id));
       assert.deepEqual(free.games(), [home.realm.id]);
       assert.match(await (await fetch(home.base)).text(), /Found/);
       // None of the hosts was told of the game at home: it only reads.

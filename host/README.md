@@ -75,7 +75,7 @@ To run someone else's game at home, give its realm's ID in place of a folder; wi
 deno task run <realm ID> --relay
 ```
 
-Its newest release is fetched from whichever known host runs it, or the one already in the store is used if it still checks out, and runs until the program is started again. Everything fetched is checked against its ID and signed by the realm, so the host it comes from need not be trusted. The realm's secret is not on this computer, so the game runs under an ID of this computer's own, and its link holds that ID.
+Its newest release is fetched from whichever known host runs it, or the one already in the store is used if it still checks out, and runs until the program is started again. Everything fetched is checked against its ID and signed by the realm, so the host it comes from need not be trusted. The realm's secret is not on this computer, so the game runs under an ID of this computer's own, and its link is the site name made from that ID: four words, the same each time this computer runs it.
 
 The host program keeps releases, the data of the games it runs from them, the hosts it knows, which games it loaded by itself and its own secret phrase in `.endlessmind/` in the folder it is started from; `--store` names another place.
 
@@ -87,13 +87,13 @@ A game on a computer at home cannot be reached from outside. A relay is a comput
 deno task run <folder> --relay
 ```
 
-It uses the first known host that relays and has room, asking the starting hosts first and then the others by how long this computer has known them, so a host that appeared moments ago is asked last; `--relay https://relay.example/` names one instead. The link it prints, `https://<realm ID>.relay.example/`, works for anyone, for as long as this computer stays on and connected. With the same relay it is the same link every time, since it holds the realm's ID, and the relay gives it only to whoever holds the realm's secret phrase. A relay can read and change what passes through it, so name one you trust if that matters.
+It uses the first known host that relays and has room, asking the starting hosts first and then the others by how long this computer has known them, so a host that appeared moments ago is asked last; `--relay https://relay.example/` names one instead. The link it prints is made of four words, such as `https://coffee-path-plate-goose.relay.example/`, and works for anyone, for as long as this computer stays on and connected. The words are the game's site name, made from its realm ID by a fixed recipe, so with the same relay it is the same link every time. The relay gives a site name to the first ID that asks for it and to no other ID ever after, even after it restarts; a game whose words another ID already holds there (rare: about one chance in ten million million for any two IDs) is given its long address, `https://<realm ID>.relay.example/`, instead, and the program prints that. The long address works for every game, and sends browsers on to the site name. A relay can read and change what passes through it, so name one you trust if that matters.
 
 If a relay that was found stops answering, the game keeps trying it for ten minutes, so a relay that restarts keeps the same link. After that the game moves to another relay, and since the link holds the relay's name, the link changes. The program prints:
 
 ```
 The relay at https://relay.example/ has not answered for 10 minutes, so this game is moving to another relay.
-Play at https://<realm ID>.other.example/ from now on. The old link, https://<realm ID>.relay.example/, no longer works: send the new one to everyone you gave the old one to.
+Play at https://coffee-path-plate-goose.other.example/ from now on. The old link, https://coffee-path-plate-goose.relay.example/, no longer works: send the new one to everyone you gave the old one to.
 ```
 
 Send the new link to your players: the old one stays dead even if the old relay comes back. (The old relay is asked too, last, so if it is back before another has room, the link stays as it was.) A relay named with `--relay` is never left; the game waits for it however long it takes. Players signed in through the old link sign in again at the new one, with the same player IDs and records.
@@ -122,8 +122,10 @@ deno task host --base https://myvps.example/ --game <folder>
 | ---------------------------- | ----------------------------------------------------------------- |
 | `myvps.example`              | The game in `<folder>`, the resident game, and the board          |
 | `eportal.myvps.example`      | An EntryPortal: the published versions in `portal/`, nothing else |
-| `<realm ID>.myvps.example`   | Each realm given with `--load` or loaded by demand                |
-| `<ID>.myvps.example`         | Each game on another computer that was run with `--relay`         |
+| `<site name>.myvps.example`  | Each realm from `--load` or demand, and each relayed game         |
+| `<ID>.myvps.example`         | The same game at its long address, which sends browsers on        |
+
+Each game's site name is four words made from its realm's ID (for a game relayed from a release at home, from that host's ID), such as `coffee-path-plate-goose.myvps.example`. The host keeps which ID holds each site name in `site-names.txt` in its store, and never gives a name to a second ID: a later ID with the same words is at its long address only.
 
 | Option         | Default                           | What it sets                                            |
 | -------------- | --------------------------------- | ------------------------------------------------------- |
@@ -145,7 +147,7 @@ deno task host --base https://myvps.example/ --game <folder>
 
 **Names.** The main name and every name under it must lead to the server. With a domain, that is two DNS records: `myvps.example` and `*.myvps.example`. Without one, a free name made from the server's number works with no setup at all: for the server at `203.0.113.7`, use `--base https://203-0-113-7.sslip.io/`.
 
-**HTTPS.** The host program speaks plain HTTP on this computer only, and [Caddy](Caddyfile) in front of it provides HTTPS (setup installs it): it gets a certificate for each name the first time someone asks for it, after checking with the host program that the name is one of its own. Certificate authorities ration certificates by parent name. For a free name that ration is shared with everyone who uses the naming service; with a domain of one's own, a single certificate for `*.myvps.example` avoids it (see [deploy/README.md](../deploy/README.md) for how the relay at relay.endlessmind.com does that).
+**HTTPS.** The host program speaks plain HTTP on this computer only, and [Caddy](Caddyfile) in front of it provides HTTPS (setup installs it): it gets a certificate for each name the first time someone asks for it, after checking with the host program that the name is one of its own. Games are shared by their site names, so a game's long address gets a certificate only if someone opens it. Certificate authorities ration certificates by parent name. For a free name that ration is shared with everyone who uses the naming service; with a domain of one's own, a single certificate for `*.myvps.example` avoids it (see [deploy/README.md](../deploy/README.md) for how the relay at relay.endlessmind.com does that).
 
 **Relaying means lending your name.** A relayed game's pages come from a computer you do not control and are served at a name under yours. Nothing seals or checks them, as the game server is sealed. If one of them is made to trick people, such as a fake sign-in page for a bank, the lists of dangerous sites that browsers use may block that name, or every name of your host, your own game included, and your provider may hear complaints. Relaying is on for anyone by default, because it is what lets a maker share a game with no server at all. To limit it:
 

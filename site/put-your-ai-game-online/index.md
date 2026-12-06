@@ -1,6 +1,6 @@
 # How do I put a game my AI made online so my friends can play?
 
-Run it with Endless Mind: one command, `endlessmind run <folder> --relay`, gives the game a public `https://` link that anyone can open, while the game keeps running on your own computer.
+Run it with Endless Mind: one command, `endlessmind run <folder> --relay`, gives the game a public `https://` link made of four words, such as `https://coffee-path-plate-goose.relay.endlessmind.com/`, that anyone can open, while the game keeps running on your own computer.
 
 ## Why the game is not online yet
 

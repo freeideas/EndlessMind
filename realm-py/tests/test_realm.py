@@ -18,6 +18,7 @@ from endlessmind import (
     open_realm,
     seed_from_words,
     signer_from_words,
+    site_words,
     valid_notes,
     valid_signers,
     words_from_entropy,
@@ -334,3 +335,20 @@ def test_secret_and_data_files_made_on_first_run(tmp_path, monkeypatch):
     again = open_realm(BASE, {"name": "File Realm", "description": "Kept in files."})
     assert again.id == realm.id
     assert again.data["offers"][PLAYER.id][0]["text"] == "Kept."
+
+
+def test_a_realm_at_its_site_name_signs_players_in_there():
+    realm_id = signer_from_words(words_for(1)).id
+    base = f"https://{site_words(realm_id)}.relay.example/"
+    clock = Clock()
+    realm = open_realm(base, {"name": "Test Realm", "description": "For tests."}, portal=PORTAL, words=words_for(1),
+                       store=memory_store(), now=lambda: clock.now)
+    code = call(realm, "endlessmind/start", "POST").json()
+    assert code["address"] == f"{base}join/{code['code']}"
+    assert code["site"] == base[len("https://"):-1], "the site name is shown whole"
+    assert realm.card["play"] == [base]
+    # A note naming the game's long address is for another address, so it does not let anyone in.
+    long = f"https://{realm_id}.relay.example/join/{code['code']}"
+    assert call(realm, f"join/{code['code']}", form={"enter": json.dumps(note(long, clock.now))}).status == 400
+    assert call(realm, f"join/{code['code']}", form={"enter": json.dumps(note(code["address"], clock.now))}).status == 200
+    assert call(realm, f"endlessmind/wait/{code['code']}?token={code['token']}").json() == {"state": "in", "player": PLAYER.id}
