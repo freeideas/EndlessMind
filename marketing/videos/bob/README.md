@@ -39,17 +39,17 @@ Frame sheets of the whole length; Bob compared with his sheets in every shot; ha
 | Item                                                         | Cost                         |
 | ------------------------------------------------------------ | ---------------------------- |
 | Rehearsal sketches (Nano Banana, OpenRouter)                 | about $0.82                  |
-| 14 start pictures (Nano Banana Pro, OpenRouter)              | about $1.97                  |
+| 15 start pictures (Nano Banana Pro, OpenRouter)              | about $2.11                  |
 | Voice and sound effects (ElevenLabs)                         | plan credits                 |
-| Flow clips, every take and variant tried                     | 480 Flow credits (AI Pro)    |
+| Flow clips, every take and variant tried                     | 560 Flow credits (AI Pro)    |
 
-In all, about $2.79 in money; the rest comes with the owner's plans.
+In all, about $2.93 in money; the rest comes with the owner's plans.
 
 ## What to know before changing a shot
 
-- Veo has Bob laugh along with his friends in every take where both are seen (five tries), however the prompt is put. So shot 3 is Bob explaining (the first 2.7 s of a take, slowed to 3 s) and shot 4 is a separate clip over his shoulder (`pool3`), where only the friends' faces show.
+- Veo has Bob laugh along with his friends in every take where both are seen (five tries), however the prompt is put. So shots 3 and 4 are one take (`pool4` start picture) that pans off Bob before the friends laugh: Bob is out of frame from 3.1 s, the laughing starts at 3.85 s, and the cut between the two lines falls on that frame, so line 4's caption and the laugh arrive with it and the voice follows half a second later.
 - Every pool cue must be held, in the rack or on the table; check each stretch used for a cue standing by itself.
-- In shot 10 Veo has Bob talk for about three seconds; that stretch is cut out (his finger is up on both sides of the cut) and the narrator's line starts as his mouth opens (`leads` 10.1).
+- In shot 10 Veo makes Bob talk whatever the prompt says, even in a take made from a first and a last picture. So the shot is two takes joined on the narrator's first syllable (`leads` 10.1): 0.35 s of Bob's mouth starting to open (`c11`), then `c11b` from 1.85 s, the frame where his mouth has closed and his eyes go up. Check any new take frame by frame: no speech-like lips after the narrator starts.
 - Turn on Flow's "Return silent videos" (its settings): with sound on, Flow failed every take of shots 3, 10 and the over-the-shoulder shot on its audio step ("Audio generation failed"), and we replace the sound anyway.
 - Flow may finish a clip after `flow.py` gives up waiting ("Timed out after 720s"); the credits are spent and the clip is in the Flow project. When a failed tile has the same title as a good one, `flow.py download` takes the failed one; the good one can be fetched from its tile in the page instead (720p).
 - Shot 9 uses the first 5.5 s of its take, slowed to 7 s; after that Bob steps to the table.

@@ -7,7 +7,7 @@ This is the readable script. The rehearsal video (sketches, the real narrator, a
 ## The style it copies
 
 - **Only the narrator speaks.** The announcer voice (`bait-buster-narrator`, see `../../../../BaitBuster/channel/characters/Narrator/character.md`) talks about Bob in the third person, in short, warm, amused sentences. Bob and his friends never speak; we hear the friends laugh, nothing more. Bob reacts in the pause after each line, and once, at the end, tries to speak and is beaten to it by the narrator (in the intro he waves after "This is Bob"), so every line gets a silent beat of Bob being Bob.
-- **Photoreal, locked camera, one place per shot.** Each shot is one still camera, in one of two places (Bob's room at home, the pool hall), no camera moves. Shots are chained clips, so Bob is never a frozen frame.
+- **Photoreal, locked camera, one place per shot.** Each shot is one camera in one of two places (Bob's room at home, the pool hall). The camera stays still, except one slow pan off Bob in the first pool hall shot. Shots are chained clips, so Bob is never a frozen frame.
 - **Cheer against the sad beats.** A cheerful ukulele jingle runs at full speed under everything, ducked under the voice, even while Bob is let down. The joke is the bright tone over his small disappointments.
 - **It ends on Bob's face.** As in the intro, the last beat with Bob is him looking straight into the lens, puzzled; here it turns into a small proud smile before the card.
 
@@ -29,15 +29,13 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 ### Act 2: the pool hall
 
-**Shot 3 (4 s).** A pool hall, warm lamp over the table. Bob, his cue left leaning in the rack, eagerly explains something big and wonderful to three friends, miming it with his hands. His mouth may move as anyone telling a story, but we never hear him.
+**Shots 3 and 4 (7.6 s, one continuous take).** A pool hall, warm lamp over the table. Bob, on the left with his cue in his hand, eagerly explains something big and wonderful to his three friends, who hold their cues and listen carefully with straight faces. His mouth may move as anyone telling a story, but we never hear him. The camera then pans slowly right, off Bob, until only the friends are in frame. Then the friends burst out laughing and walk away toward their table. Bob is off camera for all of the laughing.
 
-- Sound: pool hall: balls clacking at other tables, low murmur, a jukebox far off.
-- Narrator: "So Bob tells his friends."
-
-**Shot 4 (5 s).** The friends burst out laughing at him. One wipes an eye. Bob does not laugh: he is earnest, a little puzzled by their laughter. Then they turn back to their game and one breaks.
-
-- Sound: the three friends laughing, loud and long. The laughing fades into the hard clack of the break.
-- Narrator (over the tail of the laughing): "His friends do not believe him."
+- Sound: pool hall throughout: balls clacking at other tables, low murmur, a jukebox far off. The friends' laughing starts on the frame where they start laughing in the picture, then fades into the hard clack of a break.
+- Narrator, over Bob explaining: "So Bob tells his friends."
+- No narration during the pan; the tune and the pool hall carry it.
+- Narrator, half a second after the laughing starts, over it: "His friends do not believe him."
+- Timing: the first line starts at 0.5 s over Bob explaining; the camera pans and Bob is out of frame by 2.7 s; the laughing starts at 3.45 s and the second line at 3.95 s; the shot ends at 7.6 s as the friends walk off.
 
 ### Act 3: home again
 
@@ -69,10 +67,11 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 - Sound: the same room with nobody in it: the jukebox far off, a lamp humming, no balls, no voices. Bob's own footsteps.
 - Narrator: "Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game."
 
-**Shot 10 (5 s).** Bob looks into the camera, draws a breath and is plainly about to say something: his mouth opens, a finger lifts. The narrator gets in first. Bob closes his mouth, a little put out, then gives a small proud smile. He never makes a sound.
+**Shot 10 (6 s).** Bob looks into the camera, draws a breath and is plainly about to say something: his mouth starts to open, a finger lifts. The narrator gets in first. On the narrator's first syllable Bob's mouth is already shut: his eyes go up and to the side, toward the voice, a little put out, his hand drops, and then a small proud closed-mouth smile spreads across his face. From the narrator's first word on, his lips never move as if talking. He never makes a sound.
 
 - Sound: the empty hall. Very faint, as if from far away, the game's win chime.
-- Narrator, starting just as Bob's mouth opens: "Because Bob made the best multiplayer game in the world."
+- Narrator, starting on the cut, just as Bob's mouth opens: "Because Bob made the best multiplayer game in the world."
+- Built from two takes joined on the narrator's first syllable: 0.4 s of Bob's mouth starting to open, then a take made from a first and a last picture, from the moment his mouth has closed and his eyes go up.
 
 ### End card
 

@@ -162,12 +162,13 @@ def main():
 
     def simple(line, clip):
         use = c[clip]["use"]
-        spans = use if isinstance(use[0], list) else [use]                # several stretches: cut together, then fitted
-        whole = sum(b - a for a, b in spans)
+        spans = use if isinstance(use[0], list) else [use]                # several stretches: cut together, then fitted;
+        spans = [x if len(x) == 3 else [clip, *x] for x in spans]          # [other clip, a, b] takes a stretch of another take
+        whole = sum(b - a for _, a, b in spans)
         parts = []
-        for n, (a, b) in enumerate(spans):
+        for n, (src, a, b) in enumerate(spans):
             p = tmp / f"{clip}-{n}.mp4"
-            if not flow_part(clip, a, b, p, (b - a) * LENGTH[line] / whole if c[clip].get("fit") else None):
+            if not flow_part(src, a, b, p, (b - a) * LENGTH[line] / whole if c[clip].get("fit") else None):
                 return
             parts.append(p)
         join(parts, OUT / line / "clip.mp4", LENGTH[line])

@@ -20,13 +20,13 @@ On screen: Bob plays his game, leaning in, absorbed and delighted; the screen fa
 
 ## 3. Narrator: pool hall, Bob tells his friends
 
-On screen: Bob, his cue in the rack, eagerly explains something big and wonderful to three friends with his hands. [pic: s03-1.png]
+On screen: one continuous take with the next section. Bob, on the left with his cue in his hand, eagerly explains something big and wonderful to three friends, who listen with straight faces; the camera pans slowly right, off Bob. [pic: s03-1.png]
 
 1. So Bob tells his friends.
 
 ## 4. Narrator: pool hall, the friends laugh
 
-On screen: the friends burst out laughing at him; Bob, earnest, a little puzzled; they turn back to their game. [pic: s04-1.png]
+On screen: the same take; only the friends are in frame. They burst out laughing and walk away toward their table. Bob is off camera. [pic: s04-1.png]
 
 1. His friends do not believe him.
 
@@ -64,7 +64,7 @@ On screen: the empty pool hall, balls racked, Bob alone with his cue, standing s
 
 ## 10. Narrator: Bob looks at us
 
-On screen: Bob looks into the camera and opens his mouth to speak; the narrator gets in first; Bob closes it, put out, then a small proud smile. [pic: s11-1.png]
+On screen: Bob looks into the camera and his mouth starts to open; the narrator gets in first; his mouth is shut, his eyes go up toward the voice, put out, then a small proud smile. [pic: s11-1.png]
 
 1. Because Bob made the best multiplayer game in the world.
 
