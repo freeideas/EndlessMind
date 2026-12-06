@@ -1,0 +1,188 @@
+{
+ "pictures_root": "../work/pictures",
+ "size": [
+  720,
+  1280
+ ],
+ "mark": "REHEARSAL",
+ "pictures": {},
+ "speakers": {
+  "Narrator": {
+   "picture": "end.png",
+   "say_voice": "Daniel",
+   "elevenlabs": {
+    "voice_id": "bpYSFt8Fe4CIfUH6k3ba",
+    "model": "eleven_v3",
+    "stability": 0.5,
+    "tag": "[cheerful]"
+   }
+  }
+ },
+ "lead": 0.5,
+ "leads": {
+  "4.1": 1.8,
+  "9.1": 0.8,
+  "10.1": 0.4
+ },
+ "shot_seconds": {
+  "1": 5.6,
+  "2": 5.4,
+  "3": 3.0,
+  "4": 4.4,
+  "5": 3.0,
+  "6": 4.3,
+  "7": 5.2,
+  "8": 4.8,
+  "9": 5.5,
+  "10": 7.0,
+  "11": 4.0,
+  "12": 7.4
+ },
+ "sounds": [
+  {
+   "file": "../work/sounds/room-home.mp3",
+   "shot": "1",
+   "through": "2",
+   "loop": true,
+   "gain": -26
+  },
+  {
+   "file": "../work/sounds/keys-fast.mp3",
+   "shot": "1",
+   "at": 0.0,
+   "gain": -9
+  },
+  {
+   "file": "../work/sounds/game-bright.mp3",
+   "shot": "1",
+   "at": 0.2,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/game-win.mp3",
+   "shot": "1",
+   "at": 4.4,
+   "gain": -10
+  },
+  {
+   "file": "../work/sounds/game-idle.mp3",
+   "shot": "2",
+   "loop": true,
+   "gain": -20
+  },
+  {
+   "file": "../work/sounds/poolhall.mp3",
+   "shot": "3",
+   "through": "5",
+   "loop": true,
+   "gain": -17
+  },
+  {
+   "file": "../work/sounds/laugh.mp3",
+   "shot": "4",
+   "at": 0.0,
+   "gain": -6,
+   "to": 2.6,
+   "fade": 0.6
+  },
+  {
+   "file": "../work/sounds/break.mp3",
+   "shot": "4",
+   "at": 3.4,
+   "gain": -6
+  },
+  {
+   "file": "../work/sounds/chalk.mp3",
+   "shot": "5",
+   "at": 1.3,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/room-home.mp3",
+   "shot": "6",
+   "through": "8",
+   "loop": true,
+   "gain": -26
+  },
+  {
+   "file": "../work/sounds/game-idle.mp3",
+   "shot": "6",
+   "loop": true,
+   "gain": -20
+  },
+  {
+   "file": "../work/sounds/keys-slow.mp3",
+   "shot": "7",
+   "at": 0.3,
+   "gain": -9
+  },
+  {
+   "file": "../work/sounds/chime.mp3",
+   "shot": "8",
+   "at": 0.2,
+   "gain": -6
+  },
+  {
+   "file": "../work/sounds/whoosh.mp3",
+   "shot": "8",
+   "at": 3.6,
+   "gain": -10
+  },
+  {
+   "file": "../work/sounds/buzz.wav",
+   "shot": "9",
+   "at": 0.0,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/buzz.wav",
+   "shot": "9",
+   "at": 2.3,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/buzz.wav",
+   "shot": "9",
+   "at": 4.6,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/game-busy.mp3",
+   "shot": "9",
+   "at": 0.6,
+   "loop": true,
+   "fade": 2.5,
+   "gain": -20
+  },
+  {
+   "file": "../work/sounds/empty-hall.mp3",
+   "shot": "10",
+   "through": "11",
+   "loop": true,
+   "gain": -20
+  },
+  {
+   "file": "../work/sounds/footsteps.mp3",
+   "shot": "10",
+   "at": 0.0,
+   "gain": -2
+  },
+  {
+   "file": "../work/sounds/game-win.mp3",
+   "shot": "11",
+   "at": 2.6,
+   "gain": -10
+  }
+ ],
+ "music": {
+  "pieces": {
+   "uke": "../../../../../BaitBuster/channel/video/intro/jingle42.wav"
+  },
+  "under_voices": -15,
+  "on_cards": -8,
+  "levels": {
+   "12": -9
+  }
+ },
+ "linger": 0.8
+}

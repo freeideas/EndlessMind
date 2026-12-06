@@ -2,6 +2,8 @@
 
 A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style of "Meet BaitBuster Bob!" (https://youtu.be/FH_LekeoIkY, sources in `../../../../BaitBuster/channel/video/intro/` and `INTRO-PLAN.md` there). Vertical 1080x1920, about 58 seconds. Nothing has been produced yet: this page is for approval first.
 
+This is the readable script. The rehearsal video (sketches, the real narrator, all the sounds) is made from a copy of these words laid out for VidFact's `rough-cut.py`, in [rehearsal/rough-cut.md](rehearsal/rough-cut.md); change both together.
+
 ## The style it copies
 
 - **Only the narrator speaks.** The announcer voice (`bait-buster-narrator`, see `../../../../BaitBuster/channel/characters/Narrator/character.md`) talks about Bob in the third person, in short, warm, amused sentences. Bob and his friends never speak; we hear the friends laugh, nothing more. Bob reacts in the pause after each line (in the intro he waves after "This is Bob"), so every line gets a silent beat of Bob being Bob.

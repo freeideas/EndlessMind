@@ -1,0 +1,83 @@
+# Bob gets a link: the rehearsal's script, for rough-cut.py
+
+This page is for the tool, not for reading: the readable script is [../script.md](../script.md), and this page must say the same words. It is laid out the way VidFact's `tools/video/rough-cut.py` reads a script; its settings (voice, pictures, sounds, music, shot lengths) are in [rough-cut.json](rough-cut.json). Make the rehearsal from `marketing/videos/bob/` with:
+
+    uv run ../../../../VidFact/tools/video/rough-cut.py rehearsal/rough-cut.md --voice elevenlabs --out work/rough --no-notes --gap 0.4
+
+Pictures and sounds come from [pictures.json](pictures.json) and [sounds.json](sounds.json) into `work/` (not in Git).
+
+## 1. Narrator: home, Bob plays and wins
+
+On screen: Bob at his laptop, wins, throws both arms up, then ducks his head. [pic: s01-1.png]
+
+1. This is Bob. Bob just made the best multiplayer game in the world!
+
+## 2. Narrator: home, Bob pats the laptop
+
+On screen: Bob pats the laptop like a good dog. [pic: s02-1.png]
+
+1. He and his AI coder built it in one afternoon. Bob is very proud.
+
+## 3. Narrator: pool hall, Bob tells his friends
+
+On screen: Bob, with only a cue, mimes something big and wonderful to three friends. [pic: s03-1.png]
+
+1. So Bob tells his friends.
+
+## 4. Narrator: pool hall, the friends laugh
+
+On screen: the friends burst out laughing, then turn back to the table and break. [pic: s04-1.png]
+
+1. His friends do not believe him.
+
+## 5. Narrator: pool hall, Bob chalks his cue
+
+On screen: Bob shrugs, smiles, chalks his cue. [pic: s05-1.png]
+
+1. Bob takes it well.
+
+## 6. Narrator: home, the address bar
+
+On screen: close on the browser's address bar, reading localhost. [pic: s06-1.png]
+
+1. But the game lives on Bob's computer, and his friends can't get in.
+
+## 7. Narrator: home, Bob types one sentence
+
+On screen: Bob types with two fingers; the AI coder's window as the sentence is typed. [pic: s07-1.png]
+
+Words on screen: My friends don't believe my game is real. Put it online using Endless Mind. I want a link I can send them.
+
+1. Then Bob finds Endless Mind. He gives his AI coder one more sentence.
+
+## 8. Narrator: home, the link
+
+On screen: a real https link appears; Bob lights up and taps send on his phone. [pic: s08-1.png]
+
+1. Five minutes later, Bob has a link. He sends it to his friends.
+
+## 9. Narrator: the friends, each somewhere else
+
+On screen: a couch, a bus, a kitchen; a phone buzzes, a thumb taps, and they are glued to it. [pic: s09-1.png]
+
+1. They tap it, and they're in. Nothing to install. No accounts.
+
+## 10. Narrator: the pool hall, empty
+
+On screen: the empty pool hall, balls racked, Bob alone with his cue, looking around. [pic: s10-1.png]
+
+1. Now Bob is back at the pool hall. It is empty. His friends are all busy playing Bob's game.
+
+## 11. Narrator: Bob looks at us
+
+On screen: Bob looks into the camera, puzzled, then a small proud smile. [pic: s11-1.png]
+
+1. Because Bob made the best multiplayer game in the world.
+
+## 12. Narrator: the last words
+
+On screen: the end card. [pic: end.png]
+
+Words on screen: Tell your AI coder. Send your friends the link. EndlessMind.com, free and open
+
+1. Tell your AI coder. Send your friends the link. Endless Mind dot com. Free and open.

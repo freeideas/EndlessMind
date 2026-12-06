@@ -1,0 +1,15 @@
+{
+ "_how": "One rough storyboard sketch per shot for the rehearsal, made with VidFact's tools/picture/gen-image-openrouter.py (model google/gemini-3.1-flash-image, 9:16) with Bob's face sheet attached. Each prompt below is added after STYLE.",
+ "STYLE": "A rough storyboard sketch for a film, pencil and grey marker on white paper, loose lines, a little flat colour, vertical frame. No words, no letters, no captions anywhere. The young man in it is the man in the attached reference sheet: tall, skinny, very short dark buzz cut, heather-grey t-shirt, jeans. ",
+ "s01": "Wide shot of a small sunny room at home. The young man sits at a desk with an open laptop, its screen facing away from us and lighting his face. He has both arms thrown up in delight, grinning.",
+ "s02": "Same small sunny room, wide shot. The young man at the desk gently pats the top of his open laptop like a good dog, smiling proudly.",
+ "s03": "A pool hall, warm lamp over a green pool table. The young man holds a pool cue in one hand and spreads his other arm wide, miming something big and wonderful to three friends holding cues. He has no laptop.",
+ "s04": "A pool hall, warm lamp over a green pool table. Three young friends burst out laughing, one wiping his eye, one bent over his cue. The young man stands to the side holding a cue.",
+ "s05": "A pool hall. Close-ish shot of the young man giving a small shrug and a shy smile while he chalks the tip of his pool cue. Friends playing behind him, out of focus.",
+ "s06": "Extreme close-up of the top edge of a laptop screen: just a web browser's address bar, blank shapes, the rest of the screen cut off by the frame. Plain, no readable words.",
+ "s07": "The young man at his desk at home, evening, typing carefully with two fingers on his laptop, concentrating, tongue slightly out.",
+ "s08": "The young man at his desk at home, face lit up with joy, tapping send on his phone with his thumb; his laptop open beside him.",
+ "s09": "Three small panels stacked in one vertical frame: a young woman on a couch, a young man on a bus, a young man in a kitchen, each staring at a glowing phone, faces lit by it, delighted. We never see the phone screens.",
+ "s10": "An empty pool hall, lamps on, balls racked on the green table, cues standing in the wall rack. The young man stands alone holding his cue, looking around the empty room.",
+ "s11": "Medium close-up of the young man in the empty pool hall, looking straight at the viewer, puzzled, with a small proud smile starting."
+}
