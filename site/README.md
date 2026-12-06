@@ -4,7 +4,10 @@ The project's website, served as plain files by Caddy on `ordinarydata.com` from
 
 | Path                | Page                                                                                      |
 | ------------------- | ----------------------------------------------------------------------------------------- |
-| `/`                 | Home: `index.html`, hand-written                                                          |
+| `/`                 | Home: `index.html`, hand-written; `index.md` holds the same words for AI readers          |
+| `/facts/`, questions | `index.md` in a folder of its own, made into HTML at deploy time (see below)             |
+| `/go/`              | Counted links: forward onward, so Caddy logs each press (`specs/marketing.md`)            |
+| `/pictures/`        | The pictures, with where each came from in its `README.md`                                |
 | `/agents/`          | Written at deploy time: `agents/template.md` with the README's section for AI agents      |
 | `/docs/`            | Written at deploy time from `specs/`                                                      |
 | `/llms.txt`         | What Endless Mind is, for AI readers, with the pages worth reading                        |
@@ -13,6 +16,6 @@ The project's website, served as plain files by Caddy on `ordinarydata.com` from
 
 `deploy/site.py` also turns every `index.md` in a subfolder into an `index.html` beside it, using the home page's `<nav>` and `<footer>`; the first `#` heading is the title and the first paragraph the description. Those pages use the Markdown that `markdown()` in `deploy/site.py` reads: headings, paragraphs, lists, fenced code, tables and quotes. Each page is also served as Markdown: at its `index.md` address, and at its own address when asked for with `Accept: text/markdown` (a rule in the Caddyfile on ordinarydata).
 
-Change the home page's `<nav>` and `<footer>` with care: every written page carries them.
+Change the home page's `<nav>` and `<footer>` with care: every written page carries them. When the home page's words change, change `index.md` with them.
 
 The EntryPortal has a site of its own, built from [portal/](../portal/README.md).

@@ -15,6 +15,7 @@ You are here because a person asked you to make a game with Endless Mind. They w
 ## More
 
 - [What Endless Mind is, in one page for AI readers](/llms.txt)
+- [Facts: what it is and is not, price, licence, privacy](/facts/)
 - [The design and the protocol](/docs/)
 - [Source, examples and README on GitHub](https://github.com/freeideas/EndlessMind)
 - [The latest release](https://github.com/freeideas/EndlessMind/releases/latest)

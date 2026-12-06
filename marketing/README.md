@@ -4,6 +4,12 @@ How to market a product is in `MarkMan/specs/method.md`; the rules every campaig
 
 **Nothing is sent or posted without the owner's approval.** Agents draft; the owner approves; then the words move from `drafts/` to `posted/` and get a line in [log.md](log.md) the same day.
 
+## What we show: the owner's rule
+
+The owner, 2026-12-06: "We are not here to figure out what is possible with AI coding agents; that is for our users to find out. Our job is to make sure the boring infrastructure is in place so people can play their games, whatever they are. We can make example videos or images of what we believe to be possible; this is not dishonest."
+
+So pictures and videos may show the kinds of games people will make with their AI coding agents (3D shooters, block-building games, open worlds), made by us as examples, and the words may say plainly that people make them. Such examples are always original designs: never the name, characters, art, logos or recognizable look of an existing game. Do not present Endless Mind as being for one small kind of game, such as a lantern maze.
+
 ## Pages here
 
 | Page                             | What it holds                                             |
@@ -21,7 +27,7 @@ How to market a product is in `MarkMan/specs/method.md`; the rules every campaig
 - **One video is public:** the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, on the channel EndlessMind (@EndlessMindCom). Its description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the description cannot be clicked and there is no custom thumbnail ([youtube.md](youtube.md)).
 - **A second video is written, not made:** a less technical Short starring Bob ([videos/bob/script.md](videos/bob/script.md)), waiting for the owner's approval.
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
-- **Visits to EndlessMind.com are not counted** (see step 2 of the plan). No campaign starts until they are.
+- **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `github` and `release`. The new home page (`site-redesign.md`) is built and waits for the owner's approval; it runs for a week before any campaign, to give a baseline.
 - Nothing has been posted anywhere else, and nobody has been written to.
 
 ## Who it is for
@@ -44,6 +50,15 @@ How to market a product is in `MarkMan/specs/method.md`; the rules every campaig
 
 **Honest caution, kept in every pitch:** anyone can now publish a game anyone can join, but being found is still the hard part. The board (every host's list of games, ranked by real play) is our answer to that. No pitch promises players or reach.
 
+## Questions to ask AI assistants
+
+Before the new home page goes live and 30 days after, ask ChatGPT, Claude and Perplexity these, and write down whether Endless Mind is named and what is said:
+
+1. "How do I put a game my AI coding agent made online so my friends can play it?"
+2. "What is Endless Mind?"
+
+Not asked yet: the "before" answers are still to be recorded.
+
 ## First goal
 
 Ten strangers who made a game with Endless Mind and sent the link to someone, with a source known for most of them. Then the first maker who is not us puts a game on the board.
@@ -53,9 +68,7 @@ Ten strangers who made a game with Endless Mind and sent the link to someone, wi
 Following `MarkMan/specs/method.md`, step by step. Marked (owner) where only the owner can act or must approve.
 
 1. **Read the product** (method step 1). Done: the pitch, who it lets you be, and the argument are above. The owner sharpens them and [core-values.md](core-values.md).
-2. **Make it countable** (method step 2). Not in place. To do, in this order, and nothing below starts without it:
-   - EndlessMind.com is a static site served by Caddy on ordinarydata (`deploy/README.md`), so `MarkMan/tools/visitlog.py`, which runs inside a program that serves pages, cannot count it as it is. Either serve the site through a small program that uses `visitlog.py` (as the other products do), or have Caddy write an access log and give `visitlog.py` a way to read it (a change in MarkMan, since every static site would use it). The owner chooses (owner).
-   - Then tagged links: every link we post carries `?s=<code>`, one code per place (`yt-explainer`, `yt-bob`, `hn`, `r-vibecoding`, ...). The codes, the steps counted and the report command go in `specs/marketing.md`, written when counting is fitted.
+2. **Make it countable** (method step 2). Done 2026-12-06: Caddy writes an access log for the site and `visitlog.py` reads it every five minutes; the steps, the source codes and the report command are in [specs/marketing.md](../specs/marketing.md). Every link we post carries `?s=<code>`, one code per place.
    - The steps that matter happen outside the site: a release downloaded (GitHub's count per file), a repository view (GitHub keeps 14 days, read with `gh api repos/freeideas/EndlessMind/traffic/views` and `.../traffic/popular/referrers`), a game put on the board (the host's list of games), a video watched (YouTube Studio). Read these into "Where it stands" each session, since GitHub forgets after 14 days.
    - A link that goes straight to GitHub or a relay cannot carry our code into a count. Point posts at EndlessMind.com with a code, and let the site link onward.
 3. **Walk the path as a stranger** (method step 3). Write `first-visit.md`: an agent on a fresh desktop clicks the video's link, pastes the sentence into an AI coding agent, sends the link to a phone, and signs in. Done once already in clean tests; write down what confused, ranked, and fix it before sending anyone.

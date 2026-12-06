@@ -1,0 +1,51 @@
+# Endless Mind, itch.io, a free web host or a tunnel: which one for a game your AI made?
+
+For a multiplayer game that your friends play together from a link tonight, Endless Mind is the shortest road, because it runs the game's server on your own computer and gives it a public link; for selling a game or finding strangers to play it, itch.io is the better choice, and for a game that must stay up while your computer is off, a host is.
+
+Every fact about another service below was read on its own pages on 2026-12-06. Services change their plans, so check the linked page before you decide.
+
+## The short answer
+
+| If you want                                               | Use                                |
+| --------------------------------------------------------- | ---------------------------------- |
+| Friends in your multiplayer game tonight, nothing to set up | Endless Mind                     |
+| An audience, a store page, or to sell your game           | itch.io                            |
+| A single-player browser game online for good, for free    | a free web host                    |
+| Any local web page shown to someone for an hour           | a tunnel                           |
+
+## Endless Mind
+
+- Your AI coding agent writes the game for Endless Mind and starts it with `endlessmind run <folder> --relay`. The game server runs on your computer; a relay on the web passes players to it through an `https://` link.
+- Free, no account for you or your players, nothing to install for players.
+- **Where it is worse:** the link works only while your computer is on and the program keeps running (or you run the same program on a server of your own). It brings no players. The game must be written for it, which your agent does. A relay passes the game's messages, so it can read them.
+
+## itch.io
+
+- Free for makers: it "costs nothing to use" ([itch.io creators FAQ](https://itch.io/docs/creators/faq)). You choose the share itch.io takes, from 0% to 100%, 10% by default; payment companies take their own fee ([payments](https://itch.io/docs/creators/payments)).
+- Browser games are uploaded as a ZIP with an `index.html`: up to 1,000 files, 500 MB unpacked, 200 MB per file ([HTML5 games](https://itch.io/docs/creators/html5)). The files are served for you; the page describes no way to run a game server of your own there, so a real-time multiplayer game needs its server somewhere else (our reading of that page).
+- **Where it is better:** an existing audience of players, a page people can find, and selling or taking donations. For a single-player game, or one whose server already runs elsewhere, it is the natural home.
+
+## A free web host (GitHub Pages, Netlify, Cloudflare)
+
+- **GitHub Pages** serves files only: sites up to 1 GB, a soft limit of 100 GB of traffic a month, and not meant for running a business ([limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
+- **Netlify's free plan** gives a monthly allowance of credits that deploys and traffic draw from ([pricing](https://www.netlify.com/pricing/)). Its functions answer one request at a time ([functions](https://docs.netlify.com/build/functions/overview/)); a long-running server with WebSockets is in early access ([Netlify Server](https://docs.netlify.com/build/server/)).
+- **Cloudflare** can run a small multiplayer game on its free plan with Durable Objects: 100,000 requests a day, where WebSocket messages count too, and calls fail past the limit ([Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)). The game's server must be written for Workers.
+- **Where it is better:** the game stays up when your computer is off, at a lasting address. For a game that is only files in the browser, a free host is simpler than anything else here.
+
+## A tunnel (ngrok, Cloudflare quick tunnels)
+
+- **ngrok's free plan** needs an ngrok account, shows visitors a warning page before an HTML site, and allows 1 GB of traffic and 20,000 HTTP requests a month, with one free address that stays the same ([free plan limits](https://ngrok.com/docs/pricing-limits/free-plan-limits/), [getting started](https://ngrok.com/docs/getting-started/)).
+- **Cloudflare quick tunnels** need no account and give a random `trycloudflare.com` address that changes each time, with up to 200 requests in flight, no server-sent events, and are meant for testing and development ([quick tunnels](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/)).
+- **Where it is better:** any local web page, not only a game, shown to someone right now with one command and no change to the page itself.
+
+## Try Endless Mind tonight
+
+1. Copy this sentence:
+
+   > Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.
+
+2. Paste it into Claude Code, Codex, OpenCode or another AI coding agent.
+3. Change "a small game" to the game you want.
+4. Send your friends the link it gives you.
+
+Free. No account. Your friends install nothing. [Copy it on the home page](/), or read [what your agent will do](/agents/).

@@ -13,8 +13,20 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 ## Pages
 
 - [Instructions for AI coding agents](https://endlessmind.com/agents): get the program, write the game, start it with `--relay`, check the link, give it to the person
+- [Facts](https://endlessmind.com/facts/): what it is and is not, price, licence, privacy, contact, date checked
 - [Design and protocol](https://endlessmind.com/docs/): plain Markdown
 - [Source, examples and README](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest): `endlessmind` for macOS, Windows and Linux; on macOS also `brew install freeideas/tap/endlessmind`
 - [Endless Maze, an example game](https://relay.endlessmind.com/)
 - [Four-minute explanation on video](https://youtu.be/Pr8rEnrSkzg)
+
+## Questions
+
+- [How do I make a multiplayer game with AI?](https://endlessmind.com/make-a-multiplayer-game-with-ai/)
+- [How do I put a game my AI made online so my friends can play?](https://endlessmind.com/put-your-ai-game-online/)
+- [How do I share a localhost game with friends?](https://endlessmind.com/share-a-localhost-game/)
+- [Can Claude Code make a multiplayer game?](https://endlessmind.com/claude-code-multiplayer-game/)
+- [Is a game made with AI a real game?](https://endlessmind.com/is-an-ai-game-a-real-game/)
+- [Endless Mind, itch.io, a free web host or a tunnel?](https://endlessmind.com/compare/): checked 2026-12-06
+
+Every page is also served as Markdown: add `index.md` to a page's address, or ask with `Accept: text/markdown`. The home page is https://endlessmind.com/index.md.
