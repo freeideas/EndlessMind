@@ -4,20 +4,21 @@ Instructions for AI agents (and people) changing Endless Mind itself. The design
 
 ## Layout
 
-| Path        | What it is                                                                          |
-| ----------- | ----------------------------------------------------------------------------------- |
-| `README.md` | For end users: people who play and people who create                                |
-| `PLAN.md`   | What is left to do; each step is deleted once it is done                            |
-| `specs/`    | The design and the protocol                                                         |
-| `shared/`   | Code run unchanged in browsers and Deno: keys, signed JSON, names, QR codes         |
-| `portal/`   | portal.endlessmind.com: the EntryPortal's own site, one folder per version          |
-| `realm/`    | The realm library for tied realms on Deno: sign-in, claims, realm card, public list |
-| `host/`     | The host program: runs games sealed, relays, and hosts on a server                  |
-| `realm-py/` | The same library's server side for tied realms in Python (uv project, ASGI adapter) |
-| `examples/` | Example games: `maze/` Endless Maze, `monster/` Monster Maze, `counter/` in Rust     |
-| `tests/`    | Deno unit tests, and `browser/`: the whole loop in real browsers (Playwright, `uv`) |
-| `site/`     | The endlessmind.com website, one subfolder per page                                 |
-| `deploy/`   | How both sites and the downloadable package are published; `package.py` builds it   |
+| Path         | What it is                                                                                |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| `README.md`  | For end users: people who play and people who create                                      |
+| `PLAN.md`    | What is left to do; each step is deleted once it is done                                  |
+| `specs/`     | The design and the protocol                                                               |
+| `shared/`    | Code run unchanged in browsers and Deno: keys, signed JSON, names, QR codes               |
+| `portal/`    | portal.endlessmind.com: the EntryPortal's own site, one folder per version                |
+| `realm/`     | The realm library for tied realms on Deno: sign-in, claims, realm card, public list       |
+| `host/`      | The host program: runs games sealed, relays, and hosts on a server                        |
+| `realm-py/`  | The same library's server side for tied realms in Python (uv project, ASGI adapter)       |
+| `examples/`  | Example games: `maze/` Endless Maze, `monster/` Monster Maze, `counter/` in Rust          |
+| `tests/`     | Deno unit tests, and `browser/`: the whole loop in real browsers (Playwright, `uv`)       |
+| `site/`      | The endlessmind.com website, one subfolder per page                                       |
+| `deploy/`    | How both sites and the downloadable package are published; `package.py` builds it         |
+| `marketing/` | Marketing plan, campaigns and results, laid out as MarkMan's `specs/folder.md`; `videos/` |
 
 ## Conventions
 

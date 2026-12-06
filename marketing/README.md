@@ -1,0 +1,84 @@
+# marketing/: the plan, what has been tried, and what it taught
+
+How to market a product is in `MarkMan/specs/method.md`; the rules every campaign follows (measure first, honest and in the open, few real accounts, spend small) are in `MarkMan/README.md`. This folder is laid out as `MarkMan/specs/folder.md` says. Lessons about Endless Mind itself stay on this page; lessons that would help any product go to `MarkMan/specs/lessons.md`.
+
+**Nothing is sent or posted without the owner's approval.** Agents draft; the owner approves; then the words move from `drafts/` to `posted/` and get a line in [log.md](log.md) the same day.
+
+## Pages here
+
+| Page                             | What it holds                                             |
+| -------------------------------- | --------------------------------------------------------- |
+| [core-values.md](core-values.md) | What Endless Mind believes (draft for the owner)          |
+| [log.md](log.md)                 | Every post made and message sent, newest first            |
+| [youtube.md](youtube.md)         | The channel, its account, its videos, what is left        |
+| [ideas.md](ideas.md)             | Places found by research, not yet tried                   |
+| [contacts.md](contacts.md)       | Creators to reach, routes found, anything sent            |
+| [videos/](videos/)               | Scripts and projects: explainer, Bob Short, spare footage |
+
+## Where it stands (2026-12-06)
+
+- **The product works and is published.** Version 0.1.3 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
+- **One video is public:** the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, on the channel EndlessMind (@EndlessMindCom). Its description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the description cannot be clicked and there is no custom thumbnail ([youtube.md](youtube.md)).
+- **A second video is written, not made:** a less technical Short starring Bob ([videos/bob/script.md](videos/bob/script.md)), waiting for the owner's approval.
+- **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
+- **Visits to EndlessMind.com are not counted** (see step 2 of the plan). No campaign starts until they are.
+- Nothing has been posted anywhere else, and nobody has been written to.
+
+## Who it is for
+
+**The product in plain words:** free, open software. A person pastes one sentence into an AI coding agent (Claude Code, Codex, OpenCode), and in about five minutes has a multiplayer browser game and a link friends can open. Players install nothing and need no account; they can sign in by scanning a code with their phone.
+
+**Who it lets you be** (first draft, the owner to sharpen): because of Endless Mind, you are someone who makes the games your friends play tonight. Not a person with an idea for a game: a person whose friends are already in it, arguing about the rules.
+
+**What people will argue over:** is a game made with AI in an evening a real game? Many game makers say no: a game's worth is who made it and why, and a game made in minutes is an untested first draft. Our side: they are right that the first draft is bad, and that is exactly why it should be in front of people tonight. Every good game is a first draft that got played, argued over and rebuilt. Make their case well, then say ours. A second argument, for later: should a game network belong to anyone? Ours belongs to nobody.
+
+**What we believe:** [core-values.md](core-values.md). Every message starts from a belief there; what the product does comes second, as proof.
+
+**The people, in order:**
+
+1. People who already use AI coding agents and want to make something fun to share (makers of small projects, people in AI coding communities). They can act at once: paste a sentence, get a link.
+2. Game makers who playtest: they build, put the game in front of people, and rebuild. For them Endless Mind is a quick way to get a rough game onto friends' phones for a playtest, not a game made for them. "AI makes your game in five minutes" is the wrong pitch for this group (see Juniper Dev in [contacts.md](contacts.md)).
+3. Players: anyone who gets a link. They are reached through the makers, and through the board.
+
+**The pitch in one line:** "Describe a game to your AI coding agent tonight, and send your friends the link." For game makers: "Get your rough draft onto your friends' phones tonight, and playtest it."
+
+**Honest caution, kept in every pitch:** anyone can now publish a game anyone can join, but being found is still the hard part. The board (every host's list of games, ranked by real play) is our answer to that. No pitch promises players or reach.
+
+## First goal
+
+Ten strangers who made a game with Endless Mind and sent the link to someone, with a source known for most of them. Then the first maker who is not us puts a game on the board.
+
+## The plan
+
+Following `MarkMan/specs/method.md`, step by step. Marked (owner) where only the owner can act or must approve.
+
+1. **Read the product** (method step 1). Done: the pitch, who it lets you be, and the argument are above. The owner sharpens them and [core-values.md](core-values.md).
+2. **Make it countable** (method step 2). Not in place. To do, in this order, and nothing below starts without it:
+   - EndlessMind.com is a static site served by Caddy on ordinarydata (`deploy/README.md`), so `MarkMan/tools/visitlog.py`, which runs inside a program that serves pages, cannot count it as it is. Either serve the site through a small program that uses `visitlog.py` (as the other products do), or have Caddy write an access log and give `visitlog.py` a way to read it (a change in MarkMan, since every static site would use it). The owner chooses (owner).
+   - Then tagged links: every link we post carries `?s=<code>`, one code per place (`yt-explainer`, `yt-bob`, `hn`, `r-vibecoding`, ...). The codes, the steps counted and the report command go in `specs/marketing.md`, written when counting is fitted.
+   - The steps that matter happen outside the site: a release downloaded (GitHub's count per file), a repository view (GitHub keeps 14 days, read with `gh api repos/freeideas/EndlessMind/traffic/views` and `.../traffic/popular/referrers`), a game put on the board (the host's list of games), a video watched (YouTube Studio). Read these into "Where it stands" each session, since GitHub forgets after 14 days.
+   - A link that goes straight to GitHub or a relay cannot carry our code into a count. Point posts at EndlessMind.com with a code, and let the site link onward.
+3. **Walk the path as a stranger** (method step 3). Write `first-visit.md`: an agent on a fresh desktop clicks the video's link, pastes the sentence into an AI coding agent, sends the link to a phone, and signs in. Done once already in clean tests; write down what confused, ranked, and fix it before sending anyone.
+4. **Finish the Bob Short** (owner approves the script first). A less technical way in than the explainer. Its description and its last second carry the tagged link and the sentence to paste.
+5. **Put three or four good example games on the board**, so a stranger who clicks lands somewhere fun, with people to play with. Original work only. Today the board holds Endless Maze and what our own tests left there.
+6. **A place for makers to talk** (owner chooses where, for example a Discord server or GitHub Discussions). Makers share links there, and it is where a newcomer asks for help.
+7. **Be findable for free** (method step 5): check that EndlessMind.com has a title and description per page, sharing tags, `robots.txt`, a sitemap and `llms.txt`. Write `listings.md` (name, one line, short and long descriptions) once, and reuse it.
+8. **Show HN, then the two friendliest forums** (owner approves each post). Show HN first: it asks that a post be easy to try with no signup, and it turns away quickly generated one-off projects, so post the tool, not a game made with it. Then r/vibecoding and r/ClaudeAI (the most open to AI work, from [ideas.md](ideas.md)). Read each forum's rules from a signed-in browser before drafting. One post each, each with its own code, each a row in the campaign table.
+9. **Then creators, with numbers to show.** Offer something that makes a good video, not a request for a mention: "make a game on camera and have your viewers playing in it before the video ends." Start with the creators who already made multiplayer-game videos (All About AI, How I AI, in [contacts.md](contacts.md)). Game makers like Juniper Dev come after, with the playtesting angle only. One note at a time, written for that person (owner approves each).
+10. **Read the result and write it down** (method steps 9 and 10): real numbers in the campaign table, lessons below, and in `MarkMan/specs/lessons.md` when another product could use them. Do more of what worked.
+
+No ads: there is nothing to buy, so money is not spent at all until a place has shown, unpaid, that its visitors make games.
+
+## Campaigns
+
+One row per thing tried. Write the expected result before it starts and the real one after.
+
+| Date       | What                              | Code | Cost | Expected                      | Result       |
+| ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-05 | Explainer video, 4:44, on YouTube | none | $0   | Not written before it started | Not read yet |
+
+The explainer went up before counting was in place, so its result can be read only from YouTube Studio, not on our site. Its description's link will get the code `yt-explainer` once links can be clicked.
+
+## Lessons
+
+None yet.

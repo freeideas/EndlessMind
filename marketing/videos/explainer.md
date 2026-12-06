@@ -2,7 +2,7 @@
 
 The script of one video, 4 minutes 44 seconds long. It says every word that is spoken and, briefly, what each scene shows. The video is all drawings timed to the voice, with a few recurring characters: the maker, the player, friends, hosts and a thief. It uses no screen recordings; the recorded clips are kept as spare footage (see "Spare footage" at the end). It is made with [VidFact](../../VidFact/README.md)'s explainer tool, following VidFact's [advice](../../VidFact/specs/making-videos.md) and [checks](../../VidFact/specs/quality.md).
 
-The video project is in [explainer/](explainer/): `script.md` (the narration, with the marks the pictures are timed to), `scenes.js` (the drawings) and `video.json` (voice and look). The "Show" lines below are the brief; `scenes.js` is what is drawn. To render it, run `uv run ../../VidFact/tools/explainer/explainroo.py render explainer` in this folder; the video lands in `explainer/out/video.mp4`.
+The video project is in [explainer/](explainer/): `script.md` (the narration, with the marks the pictures are timed to), `scenes.js` (the drawings) and `video.json` (voice and look). The "Show" lines below are the brief; `scenes.js` is what is drawn. To render it, run `uv run ../../../VidFact/tools/explainer/explainroo.py render explainer` in this folder; the video lands in `explainer/out/video.mp4`.
 
 Posted (public, English subtitles, channel trailer) at <https://youtu.be/Pr8rEnrSkzg> on the YouTube channel EndlessMind, @EndlessMindCom, <https://www.youtube.com/@EndlessMindCom> (channel id `UC9Ci3vPWzPWRHHWIIOBc_Qg`), in the same Google account as BaitBuster's channel, driven from EmeraldVM-EndlessMind. YouTube refused "EndlessMind.com" as the channel name.
 
@@ -157,7 +157,7 @@ Posted (public, English subtitles, channel trailer) at <https://youtu.be/Pr8rEnr
 
 ## Spare footage
 
-The video uses none of these clips: every scene is drawn. They are real screens, kept for a later cut or for other videos, recorded on 2026-11-15 on a Linux desktop with the live network (relay.endlessmind.com). The clips are in `video/footage/` on the owner's Mac, which Git ignores: they are not in the repository. All are 1920x1080, 30 frames a second, H.264. Every clip shows the same Lantern Tag, the one the agent built in `s04-build.mp4`; its folder is `video/footage/LanternTag/`. An earlier take, with a different build, is in `video/footage/take1/`, and earlier phone clips (before the narrow-screen fixes) in `video/footage/take2-phone/`.
+The video uses none of these clips: every scene is drawn. They are real screens, kept for a later cut or for other videos, recorded on 2026-11-15 on a Linux desktop with the live network (relay.endlessmind.com). The clips are in `marketing/videos/footage/` on the owner's Mac, which Git ignores: they are not in the repository. All are 1920x1080, 30 frames a second, H.264. Every clip shows the same Lantern Tag, the one the agent built in `s04-build.mp4`; its folder is `marketing/videos/footage/LanternTag/`. An earlier take, with a different build, is in `marketing/videos/footage/take1/`, and earlier phone clips (before the narrow-screen fixes) in `marketing/videos/footage/take2-phone/`.
 
 | Clip                    | Scene  | Length | What it shows                                              |
 | ----------------------- | ------ | ------ | ---------------------------------------------------------- |

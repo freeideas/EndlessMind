@@ -1,6 +1,6 @@
 # Bob gets a link: script (draft for the owner's approval)
 
-A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style of "Meet BaitBuster Bob!" (https://youtu.be/FH_LekeoIkY, sources in `../../../BaitBuster/channel/video/intro/` and `INTRO-PLAN.md` there). Vertical 1080x1920, about 58 seconds. Nothing has been produced yet: this page is for approval first.
+A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style of "Meet BaitBuster Bob!" (https://youtu.be/FH_LekeoIkY, sources in `../../../../BaitBuster/channel/video/intro/` and `INTRO-PLAN.md` there). Vertical 1080x1920, about 58 seconds. Nothing has been produced yet: this page is for approval first.
 
 ## The style it copies
 
@@ -52,5 +52,5 @@ Friends' lines: "Sure, Bob. Send us the link." and "Not now, Bob."
 
 - Bob: Google Flow (Veo) clips on the Google AI Pro plan, with his approved face and body sheets as references, each shot compared with `ref/` and redone where he is not Bob. The friends are made-up people, the same three in every shot from one reference picture.
 - Narrator: ElevenLabs, voice `bait-buster-narrator`, `eleven_v3`, as the Narrator character file says. Friends' two lines: designed voices that copy nobody.
-- Screens: fresh recordings on the EndlessMind AgentVM desktop, or `video/footage/`.
+- Screens: fresh recordings on the EndlessMind AgentVM desktop, or `marketing/videos/footage/`.
 - Music: a cheerful ukulele jingle like the channel's, under the voice.
