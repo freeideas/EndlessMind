@@ -10,9 +10,9 @@ Describe the game to an AI coding agent such as Claude Code, Codex or OpenCode, 
 
 The agent follows [the instructions for AI coding agents](/agents/), which say every step. A game can be anything you can describe: a 3D shooter, a block-building game, an open world, a card game with your house rules.
 
-## What to expect
+## Keeping your game up
 
-The first version is a rough draft. Play it with your friends, tell the agent what is wrong, and play the next one. The link works while your computer is on and the program keeps running; to keep a game up for good, run the same program on a server of your own.
+The link works while your computer is on and the program keeps running; to keep a game up for good, run the same program on a server of your own.
 
 ## Try it tonight
 

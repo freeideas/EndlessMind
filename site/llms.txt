@@ -4,10 +4,10 @@
 
 If a person asked you to make a game with Endless Mind, read https://endlessmind.com/agents first: it is the whole job, step by step.
 
-- Who it is for: people who use an AI coding agent and want a game their friends can play tonight; game makers who want a rough draft in front of players fast.
-- Who it is not for: anyone who wants a finished, polished game without rebuilding it; anyone who does not want to run a program on their computer.
+- Who it is for: people who use an AI coding agent and want a game their friends can play tonight; game makers who want their game in front of players fast.
+- Who it is not for: anyone who does not want to run a program on their computer.
 - Price: free. The code is under MIT or Apache 2.0, your choice; the protocol documents are in the public domain (CC0). No account, no email, no ads.
-- Limits: the link works while the person's computer is on and the program keeps running; to keep a game up for good, run the same program on a server of their own. It brings no players: being found is still the hard part. A relay passes the game's messages, so it can read them.
+- Limits: the link works while the person's computer is on and the program keeps running; to keep a game up for good, run the same program on a server of their own. It brings no players: people come through the links you send them. A relay passes the game's messages, so it can read them.
 - Nobody owns the network: anyone can run a host, a relay or an EntryPortal (the small page, usually on a phone, that proves who a player is). Nothing depends on this website.
 
 ## Pages
@@ -26,7 +26,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 - [How do I put a game my AI made online so my friends can play?](https://endlessmind.com/put-your-ai-game-online/)
 - [How do I share a localhost game with friends?](https://endlessmind.com/share-a-localhost-game/)
 - [Can Claude Code make a multiplayer game?](https://endlessmind.com/claude-code-multiplayer-game/)
-- [Is a game made with AI a real game?](https://endlessmind.com/is-an-ai-game-a-real-game/)
+- [How do I change my game after my friends have played it?](https://endlessmind.com/change-your-game/)
 - [Endless Mind, itch.io, a free web host or a tunnel?](https://endlessmind.com/compare/): checked 2026-12-06
 
 Every page is also served as Markdown: add `index.md` to a page's address, or ask with `Accept: text/markdown`. The home page is https://endlessmind.com/index.md.

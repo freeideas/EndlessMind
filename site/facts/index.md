@@ -22,12 +22,11 @@ Endless Mind is free, open software for making a multiplayer browser game with a
 
 - It does not host your game for you forever. The link works while your computer is on and the program keeps running.
 - To keep a game up for good, you run the same program on a server of your own (`sudo endlessmind setup` on Linux), or someone else hosts it by its ID.
-- It brings no players. Anyone can open the link, but being found is still the hard part.
-- It does not write the game. Your AI coding agent does, and the first version is a rough draft.
+- It brings no players: people come through the links you send them.
+- It does not write the game. Your AI coding agent does.
 
 ## Who it is not for
 
-- Anyone who wants a finished, polished game with no rebuilding.
 - Anyone who does not want to run a program on their computer.
 
 ## Privacy

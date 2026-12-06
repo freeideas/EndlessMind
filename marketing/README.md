@@ -10,6 +10,10 @@ The owner, 2026-12-06: "We are not here to figure out what is possible with AI c
 
 So pictures and videos may show the kinds of games people will make with their AI coding agents (3D shooters, block-building games, open worlds), made by us as examples, and the words may say plainly that people make them. Such examples are always original designs: never the name, characters, art, logos or recognizable look of an existing game. Do not present Endless Mind as being for one small kind of game, such as a lantern maze.
 
+## No doubting the maker
+
+The owner, 2026-12-06: people make great games with their AI coding agents in one go. Of course there is trial and error, as with any software before and after it meets real users, but that is not the point of our product, we need not tell people it will happen, and they are welcome to find it out themselves. So nothing we publish warns that a game may be rough, need rebuilding or disappoint, and we do not argue about whether a game made with AI is a real game. Plain facts about the infrastructure stay: the link works while the computer is on and the program runs; to keep a game up for good, run it on a server.
+
 ## Pages here
 
 | Page                             | What it holds                                             |
@@ -36,19 +40,19 @@ So pictures and videos may show the kinds of games people will make with their A
 
 **Who it lets you be** (first draft, the owner to sharpen): because of Endless Mind, you are someone who makes the games your friends play tonight. Not a person with an idea for a game: a person whose friends are already in it, arguing about the rules.
 
-**What people will argue over:** is a game made with AI in an evening a real game? Many game makers say no: a game's worth is who made it and why, and a game made in minutes is an untested first draft. Our side: they are right that the first draft is bad, and that is exactly why it should be in front of people tonight. Every good game is a first draft that got played, argued over and rebuilt. Make their case well, then say ours. A second argument, for later: should a game network belong to anyone? Ours belongs to nobody.
+**What people will argue over:** should a game network belong to anyone? Ours belongs to nobody, like the web and email. The other side: with no company in charge, nobody is responsible; our answer: each person is responsible for what they run, as on the web. Whether a game made with AI is a real game is not an argument we make (see "No doubting the maker").
 
 **What we believe:** [core-values.md](core-values.md). Every message starts from a belief there; what the product does comes second, as proof.
 
 **The people, in order:**
 
 1. People who already use AI coding agents and want to make something fun to share (makers of small projects, people in AI coding communities). They can act at once: paste a sentence, get a link.
-2. Game makers who playtest: they build, put the game in front of people, and rebuild. For them Endless Mind is a quick way to get a rough game onto friends' phones for a playtest, not a game made for them. "AI makes your game in five minutes" is the wrong pitch for this group (see Juniper Dev in [contacts.md](contacts.md)).
+2. Game makers who playtest: they build, put the game in front of people, and rebuild. For them Endless Mind is a quick way to get their game onto friends' phones for a playtest, not a game made for them. "AI makes your game in five minutes" is the wrong pitch for this group (see Juniper Dev in [contacts.md](contacts.md)).
 3. Players: anyone who gets a link. They are reached through the makers, and through the board.
 
-**The pitch in one line:** "Describe a game to your AI coding agent tonight, and send your friends the link." For game makers: "Get your rough draft onto your friends' phones tonight, and playtest it."
+**The pitch in one line:** "Describe a game to your AI coding agent tonight, and send your friends the link." For game makers: "Get your game onto your friends' phones tonight, and playtest it."
 
-**Honest caution, kept in every pitch:** anyone can now publish a game anyone can join, but being found is still the hard part. The board (every host's list of games, ranked by real play) is our answer to that. No pitch promises players or reach.
+**Players:** anyone can now publish a game anyone can join, and the board (every host's list of games, ranked by real play) is how games are found. No pitch promises players or reach.
 
 ## Questions to ask AI assistants
 

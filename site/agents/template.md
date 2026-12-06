@@ -9,7 +9,6 @@ You are here because a person asked you to make a game with Endless Mind. They w
 ## Limits to tell the person
 
 - The link works while their computer is on and the program keeps running. To keep a game up for good, they run the same program on a server of their own (`sudo endlessmind setup` on Linux).
-- Endless Mind brings no players. Anyone can open the link, but being found is still the hard part.
 - A relay passes every message between the game and its players, so it can read them. Name a relay you trust with `--relay <address>` if that matters.
 
 ## More

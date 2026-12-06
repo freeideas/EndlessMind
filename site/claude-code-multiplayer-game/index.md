@@ -4,7 +4,7 @@ Yes: give Claude Code one sentence asking for a game made with Endless Mind, and
 
 ## What it looked like when we tried
 
-In our own recording, Claude Code was given one request: make a game called Lantern Tag for Endless Mind, a game of tag in a dark maze. It read the Endless Mind instructions and its examples, wrote the game and its tests, started it through a relay, and answered: "Lantern Tag is built and running. Anyone can play it now at this link", followed by the `https://` address. Four players then played it at once, each on their own screen. That game took 13 minutes; a smaller one takes less.
+In our own recording, Claude Code was given one request: make a game called Lantern Tag for Endless Mind, a game of tag in a dark maze. It read the Endless Mind instructions and its examples, wrote the game and its tests, started it through a relay, and answered: "Lantern Tag is built and running. Anyone can play it now at this link", followed by the `https://` address. Four players then played it at once, each on their own screen.
 
 The same works with Codex, OpenCode and other AI coding agents: they all read [the same instructions](/agents/).
 
@@ -13,7 +13,7 @@ The same works with Codex, OpenCode and other AI coding agents: they all read [t
 - Claude Code (or another AI coding agent) on a Mac, Windows or Linux computer: [how to get one](/#no-agent).
 - Nothing else. The agent downloads the `endlessmind` program by itself; it needs no administrator rights.
 
-The first version is a rough draft, so play it, say what is wrong, and let the agent rebuild it. The link works while your computer is on and the program keeps running.
+The link works while your computer is on and the program keeps running.
 
 ## Try it tonight
 

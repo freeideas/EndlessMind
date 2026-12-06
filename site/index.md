@@ -18,23 +18,19 @@ Free. No account. Your friends install nothing. AI coding agents: [the whole job
 
 ## What will yours be?
 
-People make 3D shooters, block-building games and open worlds with their AI coding agents. Endless Mind is the boring part underneath: it gets your friends into your game, whatever it is. (The pictures on the page are example pictures of such games.)
+People make 3D shooters, block-building games and open worlds with their AI coding agents. Endless Mind is the boring part underneath: it gets your friends into your game, whatever it is.
 
 ## One sentence, one link, four friends in one game
 
 [The four-minute explainer video](https://youtu.be/Pr8rEnrSkzg). In one recorded example, Claude Code made Lantern Tag, a small game of tag, from one request, printed "Anyone can play it now at this link", and four players joined, each on their own screen.
-
-## Is a game made by AI in one evening a REAL game?
-
-Game makers say no, and they have a case. A game's worth is who made it and why. A game made in one evening is an untested first draft: nobody has balanced it, nobody has cared about it for months, nobody has played it.
-
-We say they are right: the first draft is bad. That is exactly why it should be in front of your friends tonight. Every good game is a first draft that got played, argued over and rebuilt. You still decide what it should be.
 
 ## Then it lives on
 
 - Your game gets an ID. Anyone can host it, on a server or at home. Change it and every host moves to the new version.
 - Your friends sign in by scanning a code with their phone. No account, no password, no email.
 - Games are found by how much people actually play them. No likes, no ads, nobody paid to be on top.
+
+Want to change it? Tell your AI coding agent what to change. Same link, same players, new version. [How changing your game works](https://endlessmind.com/change-your-game/)
 
 [How it works, in full](https://endlessmind.com/docs/)
 
@@ -44,11 +40,9 @@ Ours belongs to nobody. Like the web, like email. If we vanish tomorrow, your ga
 
 The other side: with no company in charge, nobody is responsible. Our answer: each person is responsible for what they run, as on the web.
 
-## What is the catch?
+## Keeping your game up
 
 Your link works while your computer is on and the program keeps running. To keep a game up for good, run it on a server of your own.
-
-Anyone can now publish a game anyone can join. Being found is still the hard part. We do not promise you players.
 
 ## No AI coding agent yet?
 
