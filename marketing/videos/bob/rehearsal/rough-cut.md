@@ -6,9 +6,9 @@ This page is for the tool, not for reading: the readable script is [../script.md
 
 Pictures and sounds come from [pictures.json](pictures.json) and [sounds.json](sounds.json) into `work/` (not in Git).
 
-## 1. Narrator: home, Bob plays and wins
+## 1. Narrator: home, Bob finishes his game
 
-On screen: Bob at his laptop, wins, throws both arms up, then ducks his head. [pic: s01-1.png]
+On screen: Bob at his laptop, a last key press, throws both arms up, then ducks his head. [pic: s01-1.png]
 
 1. This is Bob. Bob just made the best multiplayer game in the world!
 

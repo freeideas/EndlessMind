@@ -17,9 +17,9 @@ Only the narrator speaks, in the same voice as the BaitBuster videos (`bait-bust
 
 ### Act 1: home
 
-**Shot 1 (6 s).** Bob's small sunny room, still wide shot. Bob at his laptop, playing; the screen faces away from us and lights his face. He wins, throws both arms up, then ducks his head, shy about it.
+**Shot 1 (6 s).** Bob's small sunny room, still wide shot. Bob at his laptop, finishing his game; the screen faces away from us and lights his face. A last key press, he throws both arms up, then ducks his head, shy about it.
 
-- Sound: quiet room. Keys tapping. Bright little game sounds from the laptop, ending in a win chime.
+- Sound: quiet room and key taps only, ending on the last key press. No game sounds yet; they begin in shot 2.
 - Narrator: "This is Bob. Bob just made the best multiplayer game in the world!"
 
 **Shot 2 (5 s).** Same shot. Bob pats the laptop like a good dog.

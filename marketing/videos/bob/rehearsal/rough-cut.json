@@ -53,22 +53,10 @@
    "gain": -9
   },
   {
-   "file": "../work/sounds/game-bright.mp3",
-   "shot": "1",
-   "at": 0.2,
-   "gain": -8
-  },
-  {
-   "file": "../work/sounds/game-win.mp3",
-   "shot": "1",
-   "at": 4.4,
-   "gain": -10
-  },
-  {
    "file": "../work/sounds/game-idle.mp3",
    "shot": "2",
    "loop": true,
-   "gain": -20
+   "gain": -26
   },
   {
    "file": "../work/sounds/poolhall.mp3",
@@ -108,7 +96,7 @@
    "file": "../work/sounds/game-idle.mp3",
    "shot": "6",
    "loop": true,
-   "gain": -20
+   "gain": -26
   },
   {
    "file": "../work/sounds/keys-slow.mp3",
@@ -152,7 +140,7 @@
    "at": 0.6,
    "loop": true,
    "fade": 2.5,
-   "gain": -20
+   "gain": -26
   },
   {
    "file": "../work/sounds/empty-hall.mp3",
@@ -171,7 +159,7 @@
    "file": "../work/sounds/game-win.mp3",
    "shot": "11",
    "at": 2.6,
-   "gain": -10
+   "gain": -16
   }
  ],
  "music": {
