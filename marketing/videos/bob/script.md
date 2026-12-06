@@ -100,7 +100,7 @@ Total: about 62 seconds as written; the voice's real lengths set the final cut. 
 - "Best game in the world" is the narrator's fond joke about Bob's opinion.
 - One sentence to an AI coder gets a link in about five minutes; friends join from the link with nothing to install and can play as guests. Whether one sentence puts an existing game online is still being checked; the sentence in shot 7 may change.
 - The link works while Bob's computer is on. His laptop stays at home and on while the friends play (shots 9 to 11); it is never shown closed or off, and never taken to the pool hall.
-- Screens the viewer can read (shots 6, 7, 8, 9) are real recordings of the product, cut in as screens, not generated.
+- Screens the viewer can read (the `localhost` address bar in shot 6, the AI coder's window in shots 7 and 8) are real recordings, cut in as screens, not generated. The game itself is never shown.
 
 ## How it would be made (after approval)
 
