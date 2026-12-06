@@ -320,7 +320,7 @@ A relay lets players reach a game that runs on a computer they cannot connect to
 **Asking to be relayed.** The game's host opens a WebSocket to `endlessmind/relay` under the relay's address. Every message on it is JSON text with a `t` field.
 
 1. The relay sends `{ "t": "hello", "nonce": "<32 hex characters>" }`.
-2. The host answers `{ "t": "note", "note": <signed JSON> }`. The note is signed by that ID and names the relay and the nonce:
+2. The host answers `{ "t": "note", "note": <signed JSON>, "siteNames": true }`. The note is signed by that ID and names the relay and the nonce; `siteNames` says the host takes a site name as its address (a host that leaves it out is given its long address):
 
    ```json
    { "v": 1, "type": "relay", "signers": ["<ID>"], "time": 1790000000000, "relay": "https://relay.example/", "nonce": "<the nonce>" }

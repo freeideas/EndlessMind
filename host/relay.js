@@ -243,11 +243,12 @@ export function openRelay(options) {
         return socket.close(1008, "not relayed here");
       }
       if (options.taken?.(signer)) return socket.close(1008, "that name is in use here");
-      // The game's site name, unless another ID holds those words here: then its long address alone.
+      // The game's site name, unless another ID holds those words here: then its long address alone. A
+      // host program from before site names does not say it knows them, and expects its long address.
       /** @type {string | null} */
-      let name;
+      let name = null;
       try {
-        name = await names.claim(signer);
+        if (m.siteNames === true) name = await names.claim(signer);
       } catch (error) {
         log(`A site name could not be kept. ${error instanceof Error ? error.message : error}`);
         return socket.close(1011, "try again later");
@@ -264,7 +265,7 @@ export function openRelay(options) {
       games.set((id = signer), game);
       options.changed?.();
       tell(game, { t: "ready", base: game.base });
-      log(`Relaying ${game.base}${name ? "" : " at its long address: another ID here holds the words made from its ID"}`);
+      log(`Relaying ${game.base}${name || m.siteNames !== true ? "" : " at its long address: another ID here holds the words made from its ID"}`);
     };
     socket.onclose = () => {
       if (id && games.get(id) === game && games.delete(id)) options.changed?.();
@@ -514,7 +515,7 @@ export function dial(options) {
   function hear(mine, m) {
     if (m.t === "hello") {
       const note = { v: 1, type: "relay", signers: [options.signer.id], time: Date.now(), relay, nonce: m.nonce };
-      addSignature(note, options.signer).then((signed) => send(mine, { t: "note", note: signed }));
+      addSignature(note, options.signer).then((signed) => send(mine, { t: "note", note: signed, siteNames: true }));
     } else if (m.t === "ready") {
       if (m.base !== named && m.base !== long) {
         log(`The relay offered ${m.base}, not ${named}, so it is not used.`);

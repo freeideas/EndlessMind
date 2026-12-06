@@ -289,15 +289,18 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
   const { relay, base, port } = await relaying();
   const realm = await signerFromWords(await newWords());
   const thief = await signerFromWords(await newWords());
-  /** Dial the relay and answer its hello with whatever `note` makes. @param {(nonce: string) => Promise<any>} note */
-  async function dialing(note) {
+  /**
+   * Dial the relay and answer its hello with whatever `note` makes.
+   * @param {(nonce: string) => Promise<any>} note @param {Record<string, unknown>} [extra]
+   */
+  async function dialing(note, extra = { siteNames: true }) {
     const socket = new WebSocket(`ws://localhost:${port}/endlessmind/relay`);
     /** @type {any[]} */
     const heard = [];
     socket.onmessage = async (event) => {
       const m = JSON.parse(event.data);
       heard.push(m);
-      if (m.t === "hello") socket.send(JSON.stringify({ t: "note", note: await note(m.nonce) }));
+      if (m.t === "hello") socket.send(JSON.stringify({ t: "note", note: await note(m.nonce), ...extra }));
     };
     return { socket, heard, closed: new Promise((done) => (socket.onclose = done)) };
   }
@@ -324,6 +327,14 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
     assert.deepEqual(relay.games(), [realm.id]);
     real.socket.close();
     await real.closed;
+    await until(() => relay.games().length === 0);
+
+    // A host program from before site names does not say it knows them, and is given its long address.
+    const before = await dialing(async (nonce) => addSignature(honest(nonce), realm), {});
+    await until(() => before.heard.length === 2);
+    assert.deepEqual(before.heard[1], { t: "ready", base: relayedBase(base, realm.id) });
+    before.socket.close();
+    await before.closed;
     await until(() => relay.games().length === 0);
   } finally {
     await relay.stop();
