@@ -24,7 +24,7 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | [ideas.md](ideas.md)             | Places found by research, not yet tried                   |
 | [contacts.md](contacts.md)       | Creators to reach, routes found, anything sent            |
 | [videos/](videos/)               | Scripts and projects: explainer, Bob Short, spare footage |
-| [videos/shorts.md](videos/shorts.md) | Short videos to make from the home page's ideas       |
+| [shorts](videos/shorts.md)       | Short videos to make from the home page's ideas           |
 
 ## Where it stands (2026-12-06)
 
