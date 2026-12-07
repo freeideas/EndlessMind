@@ -32,3 +32,8 @@ Details, and how to reach each, are in [contacts.md](contacts.md).
 - **GB Studio** (2019): free and open; reached the Hacker News front page: https://news.ycombinator.com/item?id=19717558
 - **Excalidraw** (2020): built in public: https://plus.excalidraw.com/blog/one-year-of-excalidraw
 - **fly.pieter.com** (2025): a multiplayer game built with AI live on X, in front of followers.
+
+## From MarkMan's review of 2026-12-07
+
+- **A tagged link in each video's description.** Seen: both videos send their visitors as `(direct)`, so nobody can say what a video brought. Use `?s=yt-explainer` and `?s=yt-bob1`. Cost: minutes.
+- **One channel for Bob.** Seen (2026-12-07): Bob's Shorts sit on three channels, each with almost no subscribers, and each new one gets 3 to 20 views. Believed: YouTube shows a Short more when its channel is watched, so one channel carrying every Bob Short, each naming its product and carrying its tagged link, would build one audience where today each product starts from nothing. Cost: nothing. Counted by: views per Short on the shared channel against the same Short on the product's own channel, and visits by code. The owner decides: it ties the products together in public (not RealAiDating, not the job search).

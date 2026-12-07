@@ -26,7 +26,28 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | [videos/](videos/)               | Scripts and projects: explainer, Bob Short, spare footage |
 | [shorts](videos/shorts.md)       | Short videos to make from the home page's ideas           |
 
-## Where it stands (2026-12-06)
+## Where it stands (2026-12-07)
+
+### Scorecard (30 days to 2026-12-07, MarkMan's review)
+
+| Measure | Number |
+|---|---|
+| First goal | Ten strangers who made a game and sent the link to someone |
+| Reached | 0 known |
+| Visitors, all | 8 (counted since 2026-12-06) |
+| Visitors who did more than land | 4 (came by a link 1, second page 2, took a step 2) |
+| Came by a link we placed | 0: neither video's link carries a code |
+| Steps | `copy` 1, `short` 2 |
+| GitHub | 0 stars, 2 views in 14 days; 15 downloads of v0.1.3, many our own tests |
+| Sent or posted | 2 videos; nothing written to anyone |
+| Answers | explainer 9 views, Bob Short 3 views |
+| Waiting on the owner | phone verification of the channel; the Bob Short's words; draft core values |
+
+**Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. The home page is in its baseline week.
+
+**Decision:** After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
+
+### Detail
 
 - **The product works and is published.** Version 0.1.3 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
 - **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the descriptions cannot be clicked and there are no custom thumbnails ([youtube.md](youtube.md)).
