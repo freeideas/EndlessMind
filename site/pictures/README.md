@@ -9,10 +9,11 @@ Pictures on EndlessMind.com; `footage/` and `explainer/` are under `marketing/vi
 | `example-open-world-city.jpg` | Example picture, made with AI: an open-world city, racing friends        |
 | `share.jpg`                   | The sharing picture (1200x630), cut from the arena shooter               |
 | `sentence-typed.jpg`          | Real frame: the request typed into Claude Code (`footage/s04-build.mp4`)  |
-| `link-printed.jpg`            | Real frame: the link the agent printed (same recording)                  |
+| `link-printed.jpg`            | Real frame: the four-word link the agent printed (Bob film, shot 8)      |
 | `four-friends.jpg`            | Real frame: four players in Lantern Tag (`footage/s06-four-players.mp4`) |
 | `friend-signed-in.jpg`        | Real frame: a player signed in by phone (`footage/s09-phone-signin.mp4`) |
 | `video-cover.jpg`             | The explainer video's cover (`explainer/out/video.cover.jpg`)          |
+| `bob-cover.jpg`               | The Bob Short's cover: a frame two seconds into the film                 |
 
 The example pictures show the kinds of games people make with their AI coding agents, as the owner decided on 2026-12-06 (see `marketing/README.md`). They are original designs: never the name, characters, art, logos or recognizable look of an existing game. They were made with VidFact's `tools/picture/gen-image-openrouter.py` (Nano Banana Pro, about $0.14 each), 16:9, then cropped to remove a browser bar that showed invented web addresses. The prompts:
 

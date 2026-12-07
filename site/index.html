@@ -17,6 +17,7 @@
 <meta property="og:image:alt" content="Example picture of a 3D arena shooter: three friends as robots, with names over their heads and a scoreboard">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121110">
+<link rel="preload" href="/fonts/fraunces-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
 {
@@ -54,8 +55,23 @@
       "embedUrl": "https://www.youtube-nocookie.com/embed/Pr8rEnrSkzg"
     },
     {
+      "@type": "VideoObject",
+      "name": "Bob made the best multiplayer game in the world",
+      "description": "Bob and his AI coder made a game in one afternoon. It lives on his computer, where nobody else can play it. Then he gets a link.",
+      "thumbnailUrl": "https://endlessmind.com/pictures/bob-cover.jpg",
+      "uploadDate": "2026-12-07",
+      "duration": "PT1M6S",
+      "contentUrl": "https://youtu.be/qtMEb9UAXTQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/qtMEb9UAXTQ"
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can my friends not open the game my AI coding agent made?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your agent builds the game on your computer and gives you an address like localhost:8000. That address means this computer. On your friend's phone it means their phone, so they get an error page. With Endless Mind your agent runs one program, and your game gets a link of four words that anyone can open." }
+        },
         {
           "@type": "Question",
           "name": "Should a game network belong to a company?",
@@ -81,35 +97,129 @@
 
 <main>
 <section class="hero" id="make">
-  <div>
-    <p class="belief">If you can describe a game, you can make it. <em>TONIGHT.</em></p>
-    <h1>Endless Mind: make a multiplayer browser game with your AI coding agent and send your friends a link. Free and open.</h1>
-    <p class="become">Stop telling your friends about your game idea. Send them the link and let them argue about the rules.</p>
-  </div>
-  <div class="offer">
-    <ol class="steps">
-      <li><strong>Copy this.</strong></li>
-      <li>Paste it into Claude Code, Codex, OpenCode or another AI coding agent.</li>
-      <li>Change "a small game" to the game you want: a 3D shooter, a block-building game, an open world, a card game with your house rules.</li>
-      <li>Send your friends the link it gives you.</li>
-    </ol>
-    <p class="sentence" id="sentence">Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.</p>
-    <div class="actions">
-      <button class="copy" type="button" data-copy="sentence" hidden>Copy</button>
-      <a class="send phone-only" href="mailto:?subject=Make%20a%20game%20with%20Endless%20Mind&amp;body=Paste%20this%20into%20your%20AI%20coding%20agent%3A%0A%0AMake%20me%20a%20small%20game%20that%20my%20friends%20and%20I%20can%20play%20together%2C%20using%20Endless%20Mind%20(https%3A%2F%2FEndlessMind.com%2Fagents).%20I%20want%20a%20link%20I%20can%20send%20them.%0A%0AMore%3A%20https%3A%2F%2FEndlessMind.com%2F">Send this to my computer</a>
+  <p class="kicker">Game night <span>/</span> your place <span>/</span> free</p>
+  <p class="belief">If you can describe a game, you can make it. <em>TONIGHT.</em></p>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-lines">
+        <h1>Endless Mind: make a multiplayer browser game with your AI coding agent and send your friends a link. Free and open.</h1>
+        <p class="become">Stop telling your friends about your game idea. Send them the link and let them argue about the rules.</p>
+      </div>
+      <div class="offer">
+    <div class="ticket">
+      <p class="ticket-head"><span>Admit your friends</span><span>Tonight. Free. No account.</span></p>
+      <div class="ticket-body">
+        <ol class="steps">
+          <li><strong>Copy this.</strong></li>
+          <li>Paste it into Claude Code, Codex, OpenCode or another AI coding agent.</li>
+          <li>Change "a small game" to the game you want.</li>
+          <li>Send your friends the link it gives you.</li>
+        </ol>
+        <p class="sentence" id="sentence">Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.</p>
+        <div class="actions">
+          <button class="copy" type="button" data-copy="sentence" hidden>Copy</button>
+          <a class="send phone-only" href="mailto:?subject=Make%20a%20game%20with%20Endless%20Mind&amp;body=Paste%20this%20into%20your%20AI%20coding%20agent%3A%0A%0AMake%20me%20a%20small%20game%20that%20my%20friends%20and%20I%20can%20play%20together%2C%20using%20Endless%20Mind%20(https%3A%2F%2FEndlessMind.com%2Fagents).%20I%20want%20a%20link%20I%20can%20send%20them.%0A%0AMore%3A%20https%3A%2F%2FEndlessMind.com%2F">Send this to my computer</a>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="fine">Free. No account. Your friends install nothing.</p>
+      </div>
     </div>
-    <p class="status" role="status" aria-live="polite"></p>
-    <p class="fine">Free. No account. Your friends install nothing.</p>
-    <p class="no-agent"><a href="#no-agent">No AI coding agent yet? Here is how to get one.</a></p>
+  </div>
+      <p class="no-agent"><a href="#no-agent">No AI coding agent yet? Here is how to get one.</a></p>
+    </div>
+
+    <div class="demo" id="catch">
+      <input class="visually-hidden" type="radio" name="demo" id="demo-without" checked>
+      <input class="visually-hidden" type="radio" name="demo" id="demo-with">
+      <h2 class="demo-title">A game on your computer is a party with a locked door.</h2>
+      <div class="switch">
+        <label for="demo-without">Without Endless Mind</label>
+        <label for="demo-with">With Endless Mind</label>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="screen">
+          <div class="chrome"><i></i><i></i><i></i><span class="addr"><span class="off">localhost:8000</span><span class="on">vague-modify-trim-across.relay.endlessmind.com</span></span></div>
+          <div class="arena"><i class="dot me"><b>you</b></i><i class="dot mia"><b>Mia</b></i><i class="dot dev"><b>Dev</b></i><i class="dot sam"><b>Sam</b></i><span class="count"><span class="off">1 player. It is you.</span><span class="on">4 players</span></span></div>
+          <span class="tag">Your computer</span>
+        </div>
+        <div class="door"><span class="off">nothing gets in</span><span class="on">vague-modify-trim-across</span></div>
+        <div class="friends">
+        <div class="phone p-mia">
+          <div class="glass">
+            <div class="err off"><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div>
+            <div class="arena on"><i class="dot me"><b>you</b></i><i class="dot mia"><b>Mia</b></i><i class="dot dev"><b>Dev</b></i><i class="dot sam"><b>Sam</b></i></div>
+          </div>
+          <p class="talk"><span class="off">it says can't be reached??</span><span class="on">I'm in!</span></p>
+          <span class="tag">Mia</span>
+        </div>
+        <div class="phone p-dev">
+          <div class="glass">
+            <div class="err off"><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div>
+            <div class="arena on"><i class="dot me"><b>you</b></i><i class="dot mia"><b>Mia</b></i><i class="dot dev"><b>Dev</b></i><i class="dot sam"><b>Sam</b></i></div>
+          </div>
+          <p class="talk"><span class="off">localhost is YOUR computer</span><span class="on">that did NOT count</span></p>
+          <span class="tag">Dev</span>
+        </div>
+        <div class="phone p-sam">
+          <div class="glass">
+            <div class="err off"><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div>
+            <div class="arena on"><i class="dot me"><b>you</b></i><i class="dot mia"><b>Mia</b></i><i class="dot dev"><b>Dev</b></i><i class="dot sam"><b>Sam</b></i></div>
+          </div>
+          <p class="talk"><span class="off">send a real link</span><span class="on">who made these rules</span></p>
+          <span class="tag">Sam</span>
+        </div>
+        </div>
+      </div>
+      <p class="say say-without"><strong>Without Endless Mind:</strong> your agent builds the game and it runs at localhost, an address that works on one computer. Yours. Your friends get an error page.</p>
+      <p class="say say-with"><strong>With Endless Mind:</strong> your game gets a link of four words that anyone can open. Your friends tap it and they are in. Nothing to install, no account.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <p class="label">Why this exists</p>
+  <h2>Making the game got easy. Getting your friends into it did not.</h2>
+  <div class="why-grid">
+    <div class="why-step">
+      <span class="num">1</span>
+      <h3>Your agent builds it on your computer.</h3>
+      <p>Then it hands you an address like <code>localhost:8000</code>. That means "this computer". On your friend's phone it means their phone, where your game is not.</p>
+    </div>
+    <div class="why-step">
+      <span class="num">2</span>
+      <h3>The usual way out is a second job.</h3>
+      <ul class="chores">
+        <li>Rent a server</li>
+        <li>Buy a web address</li>
+        <li>Set up certificates</li>
+        <li>Build sign-up, passwords and "forgot my password"</li>
+        <li>Keep track of who is who</li>
+        <li>Keep it all running</li>
+      </ul>
+      <p class="small"><a href="/compare/">Or itch.io, a free web host, a tunnel? Compared, fairly.</a></p>
+    </div>
+    <div class="why-step">
+      <span class="num">3</span>
+      <h3>Endless Mind is that job, already done.</h3>
+      <p>Your agent runs one program:</p>
+      <pre><code>endlessmind run my-game --relay</code></pre>
+      <p>Your game gets four words. Your friends sign in by scanning a code with their phone.</p>
+    </div>
+  </div>
+  <div class="words" role="img" aria-label="A real link: https://vague-modify-trim-across.relay.endlessmind.com/">
+    <p class="words-top">This is a whole game, ready to send</p>
+    <p class="words-row"><span>vague</span><span>modify</span><span>trim</span><span>across</span></p>
+    <p class="words-tail">https://vague-modify-trim-across<wbr>.relay.endlessmind.com/</p>
   </div>
 </section>
 
 <section class="examples" aria-labelledby="examples-heading">
+  <p class="label">Yours</p>
   <h2 id="examples-heading">What will yours be?</h2>
   <p class="muted narrow">People make 3D shooters, block-building games and open worlds with their AI coding agents. Endless Mind is the boring part underneath: it gets your friends into your game, whatever it is.</p>
   <div class="gallery">
     <figure>
-      <img src="/pictures/example-arena-shooter.jpg" width="1200" height="590" alt="Example picture of a 3D arena shooter in first person: three friends as chunky robots on floating platforms at sunset, names over their heads, a round timer and a scoreboard.">
+      <img src="/pictures/example-arena-shooter.jpg" width="1200" height="590" loading="lazy" alt="Example picture of a 3D arena shooter in first person: three friends as chunky robots on floating platforms at sunset, names over their heads, a round timer and a scoreboard.">
       <figcaption>A 3D arena shooter, you against three friends.</figcaption>
     </figure>
     <figure>
@@ -124,13 +234,27 @@
 </section>
 
 <section id="watch">
+  <p class="label">Watch</p>
   <h2>One sentence, one link, four friends in one game.</h2>
-  <p class="muted narrow">The four-minute explainer, then real frames from one recorded example: Lantern Tag, a small game of tag that Claude Code made from one request.</p>
-  <a class="video" href="/go/video/" rel="nofollow" data-video="Pr8rEnrSkzg">
-    <img src="/pictures/video-cover.jpg" width="1200" height="676" loading="lazy" alt="Still from the explainer: a game on your computer, a wall marked no way in, and two friends asking how do I play it?">
-    <span class="play" aria-hidden="true"></span><span class="length">4:44</span>
-    <span class="visually-hidden">Play the explainer video (4:44)</span>
-  </a>
+  <p class="muted narrow">Bob has the problem in 66 seconds. The explainer shows how it works in four minutes. Under them, real frames from one recorded example: Lantern Tag, a small game of tag that Claude Code made from one request.</p>
+  <div class="videos">
+    <figure>
+      <a class="video" href="/go/video/" rel="nofollow" data-video="Pr8rEnrSkzg" data-title="Endless Mind explainer video">
+        <img src="/pictures/video-cover.jpg" width="1200" height="676" loading="lazy" alt="Still from the explainer: a game on your computer, a wall marked no way in, and two friends asking how do I play it?">
+        <span class="play" aria-hidden="true"></span><span class="length">4:44</span>
+        <span class="visually-hidden">Play the explainer video (4:44)</span>
+      </a>
+      <figcaption><strong>How it works,</strong> in four minutes.</figcaption>
+    </figure>
+    <figure>
+      <a class="video tall" href="/go/short/" rel="nofollow" data-video="qtMEb9UAXTQ" data-title="Bob made the best multiplayer game in the world">
+        <img src="/pictures/bob-cover.jpg" width="540" height="960" loading="lazy" alt="Still from the Bob video: Bob at his laptop with both arms in the air. The caption says: This is Bob. Bob just made the best multiplayer game in the world!">
+        <span class="play" aria-hidden="true"></span><span class="length">1:06</span>
+        <span class="visually-hidden">Play the Bob video (1:06)</span>
+      </a>
+      <figcaption><strong>Bob made the best multiplayer game in the world.</strong> Nobody could play it.</figcaption>
+    </figure>
+  </div>
   <p class="video-note">The YouTube player loads only when you press play, so nothing is sent to Google before then.</p>
   <div class="frames">
     <figure>
@@ -138,7 +262,7 @@
       <figcaption><strong>The sentence, typed.</strong> Here into Claude Code; any AI coding agent will do.</figcaption>
     </figure>
     <figure>
-      <img src="/pictures/link-printed.jpg" width="1200" height="132" loading="lazy" alt="The agent's answer: Lantern Tag is built and running, anyone can play it now at this link, followed by an https address.">
+      <img src="/pictures/link-printed.jpg" width="1060" height="210" loading="lazy" alt="The agent's answer: Your game, Lantern Tag, is online, followed by the link https://vague-modify-trim-across.relay.endlessmind.com/">
       <figcaption><strong>The link it printed.</strong> Anyone can open it, in any browser.</figcaption>
     </figure>
     <figure>
@@ -148,8 +272,8 @@
   </div>
 </section>
 
-
 <section id="lives-on">
+  <p class="label">After tonight</p>
   <h2>Then it lives on</h2>
   <div class="split">
     <ul class="points">
@@ -167,44 +291,50 @@
   <p><a href="/docs/">How it works, in full</a></p>
 </section>
 
-<section id="nobody-owns-this" class="narrow">
+<section id="nobody-owns-this" class="statement">
   <h2>Should a game network belong to a company?</h2>
-  <p>Ours belongs to nobody. Like the web, like email. If we vanish tomorrow, your game keeps running.</p>
+  <p class="answer">Ours belongs to nobody. Like the web, like email. If we vanish tomorrow, your game keeps running.</p>
   <p class="muted">The other side: with no company in charge, nobody is responsible. Our answer: each person is responsible for what they run, as on the web.</p>
 </section>
 
-<section id="keeping-it-up" class="narrow">
-  <h2>Keeping your game up</h2>
-  <p>Your link works while your computer is on and the program keeps running. To keep a game up for good, run it on a server of your own.</p>
+<section class="pair">
+  <div id="keeping-it-up">
+    <h2>Keeping your game up</h2>
+    <p>Your link works while your computer is on and the program keeps running. To keep a game up for good, run it on a server of your own.</p>
+  </div>
+  <div id="no-agent">
+    <h2>No AI coding agent yet?</h2>
+    <p>An AI coding agent is a program that writes and runs code on your computer when you tell it in plain words what you want. Install one of these:</p>
+    <ul class="agents-list">
+      <li><a href="https://code.claude.com/docs/en/setup">Claude Code</a>, from Anthropic</li>
+      <li><a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a>, from OpenAI</li>
+      <li><a href="https://opencode.ai/docs/">OpenCode</a>, free and open source</li>
+    </ul>
+    <p>Then come back and copy the sentence.</p>
+  </div>
 </section>
 
-<section id="no-agent" class="narrow">
-  <h2>No AI coding agent yet?</h2>
-  <p>An AI coding agent is a program that writes and runs code on your computer when you tell it in plain words what you want. Install one of these:</p>
-  <ul class="agents-list">
-    <li><a href="https://code.claude.com/docs/en/setup">Claude Code</a>, from Anthropic</li>
-    <li><a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a>, from OpenAI</li>
-    <li><a href="https://opencode.ai/docs/">OpenCode</a>, free and open source</li>
-  </ul>
-  <p>Then come back and copy the sentence.</p>
-</section>
-
-<section id="start" class="narrow">
-  <h2>Get your friends into your game tonight</h2>
+<section id="start" class="close">
+  <h2>Get your friends into your game <em>tonight</em></h2>
   <div class="offer">
-    <ol class="steps">
-      <li><strong>Copy this.</strong></li>
-      <li>Paste it into Claude Code, Codex, OpenCode or another AI coding agent.</li>
-      <li>Change "a small game" to the game you want.</li>
-      <li>Send your friends the link it gives you.</li>
-    </ol>
-    <p class="sentence" id="sentence-close">Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.</p>
-    <div class="actions">
-      <button class="copy" type="button" data-copy="sentence-close" hidden>Copy</button>
-      <a class="send phone-only" href="mailto:?subject=Make%20a%20game%20with%20Endless%20Mind&amp;body=Paste%20this%20into%20your%20AI%20coding%20agent%3A%0A%0AMake%20me%20a%20small%20game%20that%20my%20friends%20and%20I%20can%20play%20together%2C%20using%20Endless%20Mind%20(https%3A%2F%2FEndlessMind.com%2Fagents).%20I%20want%20a%20link%20I%20can%20send%20them.%0A%0AMore%3A%20https%3A%2F%2FEndlessMind.com%2F">Send this to my computer</a>
+    <div class="ticket">
+      <p class="ticket-head"><span>Admit your friends</span><span>Tonight. Free. No account.</span></p>
+      <div class="ticket-body">
+        <ol class="steps">
+          <li><strong>Copy this.</strong></li>
+          <li>Paste it into Claude Code, Codex, OpenCode or another AI coding agent.</li>
+          <li>Change "a small game" to the game you want.</li>
+          <li>Send your friends the link it gives you.</li>
+        </ol>
+        <p class="sentence" id="sentence-close">Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.</p>
+        <div class="actions">
+          <button class="copy" type="button" data-copy="sentence-close" hidden>Copy</button>
+          <a class="send phone-only" href="mailto:?subject=Make%20a%20game%20with%20Endless%20Mind&amp;body=Paste%20this%20into%20your%20AI%20coding%20agent%3A%0A%0AMake%20me%20a%20small%20game%20that%20my%20friends%20and%20I%20can%20play%20together%2C%20using%20Endless%20Mind%20(https%3A%2F%2FEndlessMind.com%2Fagents).%20I%20want%20a%20link%20I%20can%20send%20them.%0A%0AMore%3A%20https%3A%2F%2FEndlessMind.com%2F">Send this to my computer</a>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="fine">Free. No account. Your friends install nothing.</p>
+      </div>
     </div>
-    <p class="status" role="status" aria-live="polite"></p>
-    <p class="fine">Free. No account. Your friends install nothing.</p>
   </div>
 </section>
 </main>
@@ -231,8 +361,10 @@
 </div></footer>
 
 <script>
-// The only script: the Copy buttons, "Send this to my computer" on a phone, and the video player on press.
-// Without it the sentence can still be selected by hand, the send link opens an email, and the video opens on YouTube.
+// The only script: the Copy buttons, "Send this to my computer" on a phone, the video players on press,
+// and one flip of the picture in the first screen from "without" to "with" once it has been seen.
+// Without it the sentence can still be selected by hand, the send link opens an email, the videos open on YouTube,
+// and the picture is flipped by its two buttons, which need no script.
 (() => {
   const status = (btn, text) => { btn.closest(".offer").querySelector(".status").textContent = text; };
   const counted = (path) => fetch(path + "?" + Date.now(), { cache: "no-store" }).catch(() => {});
@@ -265,15 +397,27 @@
   for (const v of document.querySelectorAll("a[data-video]")) {
     v.addEventListener("click", (e) => {
       e.preventDefault();
-      counted("/go/video/");
+      counted(v.getAttribute("href"));
       const frame = document.createElement("iframe");
       frame.src = "https://www.youtube-nocookie.com/embed/" + v.dataset.video + "?autoplay=1";
-      frame.title = "Endless Mind explainer video";
+      frame.title = v.dataset.title;
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       v.replaceChildren(frame);
       v.removeAttribute("href");
     }, { once: true });
+  }
+  // Show the locked door first, then let the friends in, once. A press on either button stops it.
+  const demo = document.querySelector(".demo");
+  if (demo && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let touched = false;
+    demo.addEventListener("change", (e) => { if (e.isTrusted) touched = true; });
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      setTimeout(() => { if (!touched) document.getElementById("demo-with").checked = true; }, 3200);
+    }, { threshold: 0.6 });
+    seen.observe(demo.querySelector(".stage"));
   }
 })();
 </script>

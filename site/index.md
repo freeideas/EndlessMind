@@ -16,13 +16,25 @@ Endless Mind is free and open. Stop telling your friends about your game idea. S
 
 Free. No account. Your friends install nothing. AI coding agents: [the whole job, step by step](https://endlessmind.com/agents).
 
+## A game on your computer is a party with a locked door
+
+Without Endless Mind: your agent builds the game and it runs at localhost, an address that works on one computer. Yours. Your friends get an error page.
+
+With Endless Mind: your game gets a link of four words that anyone can open. Your friends tap it and they are in. Nothing to install, no account.
+
+## Making the game got easy. Getting your friends into it did not.
+
+1. Your agent builds it on your computer. Then it hands you an address like `localhost:8000`. That means "this computer". On your friend's phone it means their phone, where your game is not.
+2. The usual way out is a second job: rent a server, buy a web address, set up certificates, build sign-up, passwords and "forgot my password", keep track of who is who, keep it all running. [Or itch.io, a free web host, a tunnel? Compared, fairly.](https://endlessmind.com/compare/)
+3. Endless Mind is that job, already done. Your agent runs one program, `endlessmind run my-game --relay`. Your game gets four words, such as https://vague-modify-trim-across.relay.endlessmind.com/. Your friends sign in by scanning a code with their phone.
+
 ## What will yours be?
 
 People make 3D shooters, block-building games and open worlds with their AI coding agents. Endless Mind is the boring part underneath: it gets your friends into your game, whatever it is.
 
 ## One sentence, one link, four friends in one game
 
-[The four-minute explainer video](https://youtu.be/Pr8rEnrSkzg). In one recorded example, Claude Code made Lantern Tag, a small game of tag, from one request, printed "Anyone can play it now at this link", and four players joined, each on their own screen.
+[Bob has the problem, in 66 seconds](https://youtu.be/qtMEb9UAXTQ). [The explainer shows how it works, in four minutes](https://youtu.be/Pr8rEnrSkzg). In one recorded example, Claude Code made Lantern Tag, a small game of tag, from one request, printed "Your game, Lantern Tag, is online" with its link, and four players joined, each on their own screen.
 
 ## Then it lives on
 
