@@ -4,6 +4,8 @@ A YouTube Short for Endless Mind, made from the home page's line "A game on your
 
 Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the narrator speaks (`bait-buster-narrator`), the same ukulele tune runs under everything, photoreal, a still camera, one place per shot. Bob never says a word, and neither do his friends: the announcer and the sound effects carry everything. His game is never shown.
 
+This is the readable script. The rehearsal video (sketches, the real narrator, all the sounds) is made from a copy of these words laid out for VidFact's `rough-cut.py`, in [rehearsal/rough-cut.md](rehearsal/rough-cut.md); change both together.
+
 ## The script, word for word
 
 **Shot 1 (4 s).** Bob's small sunny room, plain. Bob at his laptop finishes his game: a last key press, both arms up, thrilled.

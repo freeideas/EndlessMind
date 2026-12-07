@@ -1,0 +1,63 @@
+{
+ "_how": "Sound effects for the rehearsal, made new by ElevenLabs text to sound effects with VidFact's tools/sound/sfx-elevenlabs.py (name: [description, seconds, loop]). None is taken from a real game or film. room-home and game-busy are copied from the Bob Short's work/sounds/ (same descriptions there), and so is uke-lively.wav, the tune's liveliest part. room-home is played through a 250 Hz high-pass, as in the Bob Short.",
+ "keys-finish": [
+  "a few quick happy taps on a laptop keyboard, then one firm final key press, then silence",
+  2,
+  false
+ ],
+ "streamers": [
+  "crinkly paper party streamers being unrolled and rustling as they are hung up",
+  2,
+  false
+ ],
+ "balloon-fill": [
+  "a rubber party balloon being blown up by mouth, squeaking and stretching as it fills",
+  2,
+  false
+ ],
+ "bowl": [
+  "a ceramic snack bowl set down on a wooden table with a light clunk, chips rattling inside",
+  1,
+  false
+ ],
+ "hall-footsteps": [
+  "three people walking in sneakers along an apartment hallway, the footsteps stop for a moment, a pause, then they walk on and fade away",
+  6,
+  false
+ ],
+ "balloon-deflate": [
+  "a party balloon slowly letting out air, a long thin sad squeaky whine that fades",
+  4,
+  false
+ ],
+ "pop": [
+  "a bright cartoon pop, like a cork pulled out, short and cheerful",
+  1,
+  false
+ ],
+ "slap": [
+  "a sticker slapped firmly onto a wooden door with the flat of a hand",
+  1,
+  false
+ ],
+ "shimmer": [
+  "a rising magical shimmer of bright twinkling chimes, swelling upward",
+  2,
+  false
+ ],
+ "door-open": [
+  "a wooden door swinging wide open on its hinges with a soft creak",
+  1.5,
+  false
+ ],
+ "party-horns": [
+  "several paper party horns blown at once, festive and silly, with a little cheer of party noise, no words",
+  2,
+  false
+ ],
+ "friends-laugh": [
+  "three young friends laughing happily together while playing a game, warm cheerful giggles and laughs, no words",
+  5,
+  false
+ ]
+}

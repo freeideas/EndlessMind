@@ -1,0 +1,166 @@
+{
+ "pictures_root": "../work/pictures",
+ "size": [
+  720,
+  1280
+ ],
+ "mark": "REHEARSAL",
+ "pictures": {},
+ "keep_caps": [
+  "AI",
+  "GREAT"
+ ],
+ "speakers": {
+  "Narrator": {
+   "picture": "end.png",
+   "say_voice": "Daniel",
+   "elevenlabs": {
+    "voice_id": "bpYSFt8Fe4CIfUH6k3ba",
+    "model": "eleven_v3",
+    "stability": 0.5,
+    "tag": "[cheerful]"
+   }
+  }
+ },
+ "lead": 0.5,
+ "leads": {
+  "5.1": 0.7
+ },
+ "shot_seconds": {
+  "1": 4.0,
+  "2": 5.0,
+  "3": 7.0,
+  "4": 6.0,
+  "5": 1.0,
+  "6": 5.0,
+  "7": 6.0,
+  "8": 6.0,
+  "9": 5.0
+ },
+ "sounds": [
+  {
+   "file": "../work/sounds/room-home.mp3",
+   "shot": "1",
+   "through": "2",
+   "loop": true,
+   "gain": -26,
+   "highpass": 250
+  },
+  {
+   "file": "../work/sounds/keys-finish.mp3",
+   "shot": "1",
+   "at": 1.4,
+   "gain": -9
+  },
+  {
+   "file": "../work/sounds/streamers.mp3",
+   "shot": "2",
+   "at": 0.0,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/balloon-fill.mp3",
+   "shot": "2",
+   "at": 1.4,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/bowl.mp3",
+   "shot": "2",
+   "at": 3.4,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/hall-footsteps.mp3",
+   "shot": "3",
+   "at": 0.3,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/room-home.mp3",
+   "shot": "4",
+   "through": "6",
+   "loop": true,
+   "gain": -26,
+   "highpass": 250
+  },
+  {
+   "file": "../work/sounds/balloon-deflate.mp3",
+   "shot": "4",
+   "at": 1.0,
+   "gain": -14
+  },
+  {
+   "file": "../work/sounds/pop.mp3",
+   "shot": "6",
+   "at": 0.1,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/slap.mp3",
+   "shot": "7",
+   "at": 0.1,
+   "gain": -6
+  },
+  {
+   "file": "../work/sounds/shimmer.mp3",
+   "shot": "7",
+   "at": 0.4,
+   "gain": -10
+  },
+  {
+   "file": "../work/sounds/door-open.mp3",
+   "shot": "7",
+   "at": 2.4,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/party-horns.mp3",
+   "shot": "7",
+   "at": 3.1,
+   "gain": -8
+  },
+  {
+   "file": "../work/sounds/room-home.mp3",
+   "shot": "8",
+   "loop": true,
+   "gain": -26,
+   "highpass": 250
+  },
+  {
+   "file": "../work/sounds/friends-laugh.mp3",
+   "shot": "8",
+   "at": 0.0,
+   "gain": -12
+  },
+  {
+   "file": "../work/sounds/game-busy.mp3",
+   "shot": "8",
+   "loop": true,
+   "gain": -24
+  }
+ ],
+ "music": {
+  "pieces": {
+   "uke": "../../../../../BaitBuster/channel/video/intro/jingle42.wav",
+   "lively": "../work/sounds/uke-lively.wav"
+  },
+  "under_voices": -15,
+  "on_cards": -8,
+  "levels": {
+   "4": -24,
+   "5": -45,
+   "6": -13,
+   "9": -9
+  },
+  "sections": {
+   "6": "lively"
+  }
+ },
+ "linger": 0.8,
+ "captions": {
+  "5.1": "But wait! Bob just found EndlessMind.com!",
+  "6.1": "But wait! Bob just found EndlessMind.com!",
+  "9.1": "Got a game? Open the door. EndlessMind.com."
+ }
+}
