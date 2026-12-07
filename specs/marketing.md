@@ -14,6 +14,7 @@ A page view is a GET answered 200 with an HTML page, a Markdown page or `/llms.t
 | --------- | ----------------------------------------- | ------------------------------------------- |
 | `copy`    | someone pressed Copy beside the sentence  | `/go/copied.txt`, fetched by the button     |
 | `video`   | someone pressed play on the explainer     | `/go/video/`, which forwards to YouTube     |
+| `short`   | someone pressed play on the Bob Short     | `/go/short/`, which forwards to YouTube     |
 | `github`  | someone went to the source on GitHub      | `/go/github/`, which forwards there         |
 | `release` | someone went to the latest release        | `/go/release/`, which forwards there        |
 

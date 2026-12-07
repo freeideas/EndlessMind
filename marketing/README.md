@@ -24,13 +24,14 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | [ideas.md](ideas.md)             | Places found by research, not yet tried                   |
 | [contacts.md](contacts.md)       | Creators to reach, routes found, anything sent            |
 | [videos/](videos/)               | Scripts and projects: explainer, Bob Short, spare footage |
+| [videos/shorts.md](videos/shorts.md) | Short videos to make from the home page's ideas       |
 
 ## Where it stands (2026-12-06)
 
 - **The product works and is published.** Version 0.1.3 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
 - **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the descriptions cannot be clicked and there are no custom thumbnails ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
-- **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `github` and `release`. The new home page (`site-redesign.md`) is built and waits for the owner's approval; it runs for a week before any campaign, to give a baseline.
+- **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `short`, `github` and `release`. The new home page went live on 2026-12-07, approved by the owner: a game-night poster whose first screen shows the need (a game at localhost, friends shut out, then let in by a four-word link) beside the sentence to copy. It runs for a week before any campaign, to give a baseline, and is not changed for 30 days except to fix a fault.
 - Nothing has been posted anywhere else, and nobody has been written to.
 
 ## Who it is for
@@ -91,6 +92,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-07 | New home page on EndlessMind.com  | own  | $0   | 1 visitor in 10 presses Copy  | Read 01-06   |
 | 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
 | 2026-12-05 | Explainer video, 4:44, on YouTube | none | $0   | Not written before it started | Not read yet |
 
