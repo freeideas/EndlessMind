@@ -18,7 +18,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 - [Source, examples and README](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest): `endlessmind` for macOS, Windows and Linux; on macOS also `brew install freeideas/tap/endlessmind`
 - [Endless Maze, an example game](https://relay.endlessmind.com/)
-- [Four-minute explanation on video](https://youtu.be/Pr8rEnrSkzg)
+- [Four-minute explanation on video](https://youtu.be/fQEZpryDQ1Y)
 
 ## Questions
 

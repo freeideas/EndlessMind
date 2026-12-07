@@ -34,7 +34,7 @@ People make 3D shooters, block-building games and open worlds with their AI codi
 
 ## One sentence, one link, four friends in one game
 
-[Bob has the problem, in 66 seconds](https://youtu.be/qtMEb9UAXTQ). [The explainer shows how it works, in four minutes](https://youtu.be/Pr8rEnrSkzg). In one recorded example, Claude Code made Lantern Tag, a small game of tag, from one request, printed "Your game, Lantern Tag, is online" with its link, and four players joined, each on their own screen.
+[Bob has the problem, in 66 seconds](https://youtu.be/qtMEb9UAXTQ). [The explainer shows how it works, in four minutes](https://youtu.be/fQEZpryDQ1Y). In one recorded example, Claude Code made Lantern Tag, a small game of tag, from one request, printed "Your game, Lantern Tag, is online" with its link, and four players joined, each on their own screen.
 
 ## Then it lives on
 
