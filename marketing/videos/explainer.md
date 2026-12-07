@@ -47,8 +47,8 @@ Posted (public, English subtitles, channel trailer) at <https://youtu.be/Pr8rEnr
 
 **4. Ask your agent instead (0:27, 12 s)**
 
-- Show: a coding agent's window, with the request typed out: "Make a game called Lantern Tag for Endless Mind. Players carry lanterns in a dark maze, and whoever is 'it' has a red one. Follow github.com/freeideas/EndlessMind." Beside it, the names as plain text: Claude Code, Codex, OpenCode, "or another".
-- Say: "Instead, ask your AI coding agent, Claude Code, Codex, OpenCode, or another, to build the game for Endless Mind. Just point it at the repository."
+- Show: a coding agent's window, with the request typed out: "Make a game called Lantern Tag for Endless Mind. Players carry lanterns in a dark maze, and whoever is 'it' has a red one. Follow EndlessMind.com/agents." Beside it, the names as plain text: Claude Code, Codex, OpenCode, "or another".
+- Say: "Instead, ask your AI coding agent, Claude Code, Codex, OpenCode, or another, to build the game for Endless Mind. Just point it at EndlessMind.com."
 
 **5. You get a link (0:39, 5 s)**
 

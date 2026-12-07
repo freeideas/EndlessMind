@@ -12,7 +12,7 @@ You can make a multi-player game with AI in one evening. [#hard] Then comes the 
 The usual answer is to [#a] rent a server, [#b] buy a name, [#c] set up certificates, [#d] and learn to deploy. [#second] That is a second project, and it is not the fun one.
 
 ## s04
-Instead, [#ask] ask your AI coding agent, [#names] Claude Code, Codex, {OpenCode|Open Code}, or another, [#build] to build the game for Endless Mind. [#point] Just point it at the repository.
+Instead, [#ask] ask your AI coding agent, [#names] Claude Code, Codex, {OpenCode|Open Code}, or another, [#build] to build the game for Endless Mind. [#point] Just point it at {EndlessMind.com|Endless Mind dot com}.
 
 ## s05
 The agent [#writes] writes the game, [#starts] starts it on your own computer, [#link] and hands you a link.

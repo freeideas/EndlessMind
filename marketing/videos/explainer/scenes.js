@@ -283,7 +283,7 @@ export default {
     const line = (str, y, at, o = {}) => s.text(str, { x: 180, y, align: 'left', valign: 'top', size: 38, font: 'mono', maxWidth: 960, lineHeight: 1.35, at, enter: 'type', cps: 45, ...o });
     line('> Make a game called Lantern Tag for Endless Mind.', 375, '#ask');
     line("Players carry lanterns in a dark maze, and whoever is 'it' has a red one.", 505, '#build');
-    line('Follow github.com/freeideas/EndlessMind', 690, '#point', { color: 'blue', bold: true });
+    line('Follow EndlessMind.com/agents', 690, '#point', { color: 'blue', bold: true });
     ['Claude Code', 'Codex', 'OpenCode'].forEach((n, i) => s.box(n, { x: 1560, y: 300 + i * 100, w: 330, h: 78, size: 44, color: 'blue', at: s.time('#names') + i * 0.75, enter: 'pop' }));
     lab(s, 'or another', 1560, 600, { size: 44, at: 'another' });
   },
