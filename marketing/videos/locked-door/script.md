@@ -1,6 +1,6 @@
 # The locked door: script
 
-A YouTube Short for Endless Mind, made from the home page's line "A game on your computer is a party with a locked door." Vertical 1080x1920, about 40 seconds. The opening line is the owner's. Draft for the owner; nothing is filmed yet.
+A YouTube Short for Endless Mind, made from the home page's line "A game on your computer is a party with a locked door." Vertical 1080x1920, about 42 seconds. The opening line, the friends walking by and the sticker are the owner's. Draft for the owner; nothing is filmed yet.
 
 Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the narrator speaks (`bait-buster-narrator`), the same ukulele tune runs under everything, photoreal, a still camera, one place per shot. Bob never speaks. His game is never shown.
 
@@ -10,26 +10,26 @@ Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the nar
 
 - Narrator: "Using an AI coder to make a great game is like throwing a party that no one else can join."
 
-**Shot 2 (6 s).** The hallway outside his door. Three friends in party hats, one holding a cake, knocking. Muffled party music comes through the door.
+**Shot 2 (7 s).** The hallway outside. A plain grey door, shut. Three friends walk by, carrying a cake and party props. They stop, look at the door, shrug at each other, and keep walking.
 
-- Narrator: "Bob's friends would love to come. There is one small problem."
+- Narrator: "Bob's friends would love to come. They just cannot get in."
 
-**Shot 3 (5 s).** Close on the door. It has no handle and no keyhole. A small brass plate reads "localhost". A friend feels around for a handle and gives up.
-
-- Narrator: "The door only opens from the inside. And only for Bob."
-
-**Shot 4 (6 s).** Bob inside, hearing nothing, blows a party horn at nobody. The tune thins out.
+**Shot 3 (5 s).** Bob inside, hearing nothing, blows a party horn at nobody. The tune thins out.
 
 - Narrator: "It is a GREAT party. Nobody else will ever know."
 
-**Shot 5 (6 s).** The tune stops for a beat, then comes back at its liveliest. Bob types one sentence and presses the last key. Cut to the door: the brass plate flips over and now reads "vague-modify-trim-across". The door swings open.
+**Shot 4 (6 s).** The tune stops for a beat, then comes back at its liveliest. Bob reaches into his laptop screen and pulls out a sticker that reads "EndlessMind.com". He looks at it, pleased, and heads for the door.
 
-- Narrator: "But wait! Bob just found EndlessMind.com! Now his door has four words on it."
+- Narrator: "But wait! Bob just found EndlessMind.com!"
 
-**Shot 6 (6 s).** The friends pour in, phones out, all playing, laughing, one pointing at another's screen in protest. Bob takes a slice of cake.
+**Shot 5 (6 s).** The hallway. Bob's hand presses the sticker onto the grey door. Colour spreads out from the sticker until the whole door is bright, and it swings open. Down the hall, the friends turn around.
+
+- Narrator: "Now his door is open to everyone he invites."
+
+**Shot 6 (6 s).** The friends come in with the cake and the party props, phones out, all playing, laughing. Bob takes a slice of cake.
 
 - Sound: the friends laughing, game sounds.
-- Narrator: "Anyone he sends them to walks right in. Nothing to install. No accounts."
+- Narrator: "They walk right in. Nothing to install. No accounts."
 
 **Shot 7 (5 s).** The card, in the home page's look: dark, the heavy serif, amber. "If you can describe a game, you can make it. TONIGHT." Under it: EndlessMind.com
 
@@ -37,4 +37,4 @@ Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the nar
 
 ## How it is made
 
-As the Bob Short was: this script first, then a cheap rehearsal with sketches and the real narrator (VidFact's `rough-cut.py`), then a filmed candidate. The brass plates are added as pictures over the film, so the words are exact.
+As the Bob Short was: this script first, then a cheap rehearsal with sketches and the real narrator (VidFact's `rough-cut.py`), then a filmed candidate. The sticker's words are added as a picture over the film, so they are exact.
