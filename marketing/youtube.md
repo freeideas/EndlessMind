@@ -10,15 +10,19 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-07 | Bob Short, 1:07, tall | https://youtu.be/qtMEb9UAXTQ | [videos/bob/script.md](videos/bob/script.md) |
 | 2026-12-05 | Explainer, 4:44, wide | https://youtu.be/Pr8rEnrSkzg | [videos/explainer.md](videos/explainer.md)   |
-| not made   | Bob Short, 58 s, tall |                              | [videos/bob/script.md](videos/bob/script.md) |
 
 The explainer is public, with English subtitles, and is the channel trailer. Its description holds a sentence a viewer can paste into an AI coding agent. Its words were not filed here; copy them into `posted/` the next time the channel is open.
+
+The Bob Short ("Bob made the best multiplayer game in the world") is public and YouTube treats it as a Short. It is marked "not made for kids" and "Yes, AI was used". Its title and description are in [posted/2026-12-07-youtube-bob.md](posted/2026-12-07-youtube-bob.md).
+
+Uploading: in YouTube Studio's upload dialog, "Select files" opens the desktop's file chooser; pick the file from `~/Downloads` and press Open. The Google account picks its own personal channel ("Ace") after a sign-in, so switch to EndlessMind at https://www.youtube.com/channel_switcher first. The browser on the desktop can be signed out of Google between sessions; on 2026-12-07 signing back in needed the owner to approve a prompt on his phone.
 
 ## Plan for this place
 
 1. Phone verification (owner), then make the description's first line a tagged link (`?s=yt-explainer`) and pin a comment with the sentence to paste.
-2. The Bob Short, once the owner approves the script: less technical, for people who have never used an AI coding agent. Its own code, `yt-bob`.
+2. After phone verification, give the Bob Short's description a tagged link with its own code, `yt-bob`.
 3. Read views and where viewers came from in YouTube Studio each session, into the campaign table in [README.md](README.md).
 
 ## What was learned here

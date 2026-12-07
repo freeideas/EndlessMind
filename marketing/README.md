@@ -28,8 +28,7 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 ## Where it stands (2026-12-06)
 
 - **The product works and is published.** Version 0.1.3 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
-- **One video is public:** the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, on the channel EndlessMind (@EndlessMindCom). Its description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the description cannot be clicked and there is no custom thumbnail ([youtube.md](youtube.md)).
-- **A second video is written, not made:** a less technical Short starring Bob ([videos/bob/script.md](videos/bob/script.md)), waiting for the owner's approval.
+- **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/Pr8rEnrSkzg, and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the descriptions cannot be clicked and there are no custom thumbnails ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
 - **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `github` and `release`. The new home page (`site-redesign.md`) is built and waits for the owner's approval; it runs for a week before any campaign, to give a baseline.
 - Nothing has been posted anywhere else, and nobody has been written to.
@@ -76,7 +75,7 @@ Following `MarkMan/specs/method.md`, step by step. Marked (owner) where only the
    - The steps that matter happen outside the site: a release downloaded (GitHub's count per file), a repository view (GitHub keeps 14 days, read with `gh api repos/freeideas/EndlessMind/traffic/views` and `.../traffic/popular/referrers`), a game put on the board (the host's list of games), a video watched (YouTube Studio). Read these into "Where it stands" each session, since GitHub forgets after 14 days.
    - A link that goes straight to GitHub or a relay cannot carry our code into a count. Point posts at EndlessMind.com with a code, and let the site link onward.
 3. **Walk the path as a stranger** (method step 3). Write `first-visit.md`: an agent on a fresh desktop clicks the video's link, pastes the sentence into an AI coding agent, sends the link to a phone, and signs in. Done once already in clean tests; write down what confused, ranked, and fix it before sending anyone.
-4. **Finish the Bob Short** (owner approves the script first). A less technical way in than the explainer. Its description and its last second carry the tagged link and the sentence to paste.
+4. **The Bob Short is public** (2026-12-07). Once the channel is phone-verified, its description gets the tagged link (`yt-bob`).
 5. **Put three or four good example games on the board**, so a stranger who clicks lands somewhere fun, with people to play with. Original work only. Today the board holds Endless Maze and what our own tests left there.
 6. **A place for makers to talk** (owner chooses where, for example a Discord server or GitHub Discussions). Makers share links there, and it is where a newcomer asks for help.
 7. **Be findable for free** (method step 5): check that EndlessMind.com has a title and description per page, sharing tags, `robots.txt`, a sitemap and `llms.txt`. Write `listings.md` (name, one line, short and long descriptions) once, and reuse it.
@@ -92,6 +91,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
 | 2026-12-05 | Explainer video, 4:44, on YouTube | none | $0   | Not written before it started | Not read yet |
 
 The explainer went up before counting was in place, so its result can be read only from YouTube Studio, not on our site. Its description's link will get the code `yt-explainer` once links can be clicked.
