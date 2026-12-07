@@ -1,0 +1,97 @@
+{
+ "_how": "Start (and end) pictures for the film's clips, made with VidFact's tools/picture/gen-image-openrouter.py (model google/gemini-3-pro-image, --aspect 9:16 --size 2K) by keys.py. 'refs' are attached pictures: FACES and BODY are Bob's approved sheets (BaitBuster/channel/characters/Bob/), FRIENDS is the Bob Short's friends picture (../bob/work/film/keys/friends-2.png), HOME is the Bob Short's room (../bob/work/film/keys/home-1.png), and any other name is an earlier result in work/film/keys/. LOOK is added to the end of every prompt.",
+ "LOOK": " Photorealistic, like a frame from a real film shot on a cinema camera: natural light, real textures, deep depth of field, slightly warm, no text, no logos, no watermark. Vertical 9:16 frame, the camera still at eye height.",
+ "streamers": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "HOME"
+  ],
+  "prompt": "Exactly the room of the third reference picture: the same small sunny apartment, the same wooden desk, plant, bookshelf and window light from the left. The young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) stands on a wooden chair in the middle of the room, arms raised, pinning one end of a long twisted strip of bright party crepe-paper streamer to the top of the bookshelf, the rest of the streamer hanging in a loop, a roll of streamer in his other hand. He is thrilled, a wide open smile. Medium-wide shot, his whole body in frame."
+ },
+ "balloon": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "HOME"
+  ],
+  "prompt": "Exactly the room of the third reference picture, the same bookshelf and plant behind him, slightly out of focus. Medium close-up of the young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, heather-grey t-shirt) blowing up a bright red party balloon with both hands, cheeks puffed, eyes crinkled with delight. A couple of colourful balloons already float behind him. Sunny daylight."
+ },
+ "snacks": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "HOME"
+  ],
+  "prompt": "Exactly the room of the third reference picture, the same bookshelf, plant and window light. The young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) leans over a small table covered with a paper party tablecloth, setting down a big bowl of crisps beside bowls of popcorn and sweets, a tall stack of twelve paper plates, twelve paper cups and napkins. He is happy and busy. Colourful streamers already hang across the bookshelf. Medium shot."
+ },
+ "hat": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "HOME"
+  ],
+  "prompt": "Exactly the room of the third reference picture, now decorated for a party: twisted colourful streamers across the bookshelf, a cluster of bright balloons, a party table with bowls of snacks and a stack of paper plates. The young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) stands in the middle of the room holding a pointed striped paper party hat with both hands just above his head, about to put it on, beaming, thrilled. Medium shot, his upper body and the room behind him."
+ },
+ "alone": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "hat"
+  ],
+  "prompt": "Exactly the decorated room of the third reference picture: the same streamers, balloons, party table with full bowls of snacks and the untouched stack of twelve paper plates. Nobody else is there. The young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, blue jeans) stands alone in the middle of the room wearing the pointed striped party hat, arms at his sides, still smiling hopefully, glancing toward the door. Medium-wide shot from the front, his whole upper body and the party table beside him. Warm late-afternoon light."
+ },
+ "hall": {
+  "refs": [
+   "FRIENDS"
+  ],
+  "prompt": "A plain, narrow apartment building hallway in the daytime: off-white walls, a worn wooden floor, a ceiling light. In the middle of the right-hand wall, facing the camera at a slight angle, a plain flat grey apartment door, shut, with a simple metal handle and nothing on it. On the left edge of the frame, the three young people of the reference picture, exactly as they look there (the stocky man with copper-red curly hair and short beard in the dark green flannel shirt over a white t-shirt, the young Black woman with long braids tied up in the mustard-yellow hoodie and black jeans, the short East Asian man with round glasses, black cap and denim jacket), walk into the frame side by side, mid-stride, chatting, empty-handed: nothing in their hands, no bags, no party things. Wide shot, their whole bodies visible, the camera still at eye height."
+ },
+ "pull": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "HOME"
+  ],
+  "prompt": "Exactly the room of the third reference picture, the same desk, plant and bookshelf, warm evening lamp light now, the party streamers and balloons hanging behind. Side view of the young man of the first two reference sheets (exactly his face in profile, buzz cut, ears, long narrow face, heather-grey t-shirt), still wearing the pointed striped party hat, sitting at the desk facing his open laptop, which we see from the side. Its screen is only a soft, plain, glowing white light, nothing on it. He reaches one hand toward the glowing screen, fingertips just touching its light, curious, a little hopeful. Medium shot."
+ },
+ "pulled": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "pull"
+  ],
+  "prompt": "The same room, desk, laptop and light as the third reference picture, and the same young man (exactly the face of the first two reference sheets, buzz cut, party hat, heather-grey t-shirt), now turned toward the camera in his chair, holding up in front of his chest with both hands a small plain white rectangular sticker, flat and facing the camera, its face completely blank and clean with a thin grey edge, about the size of a postcard, not covered by his fingers (he holds it by its two short ends). He looks down at it, pleased, a small delighted smile. The laptop's screen glows plain white beside him. Medium close-up, the sticker sharp and large in the lower half of the frame."
+ },
+ "press": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "hall"
+  ],
+  "prompt": "The same hallway as the third reference picture, the same plain flat grey door and worn wooden floor, empty of people except the young man of the first two reference sheets (exactly his face, buzz cut, ears, heather-grey t-shirt, blue jeans, the pointed striped party hat on his head), who stands at the door's right side, seen from the side, pressing a plain white rectangular sticker, blank and facing the camera, onto the middle of the grey door at chest height with the fingertips of his right hand on its left edge. The sticker is large, about two fifths of the door's width, wider than it is tall, and his hand covers only its left edge. Medium shot, the door filling most of the frame, square to the camera."
+ },
+ "bright": {
+  "refs": [
+   "press"
+  ],
+  "prompt": "Exactly the first reference picture, the same framing, hallway, light and the same door, but the young man has stepped out of the frame and the whole grey door has turned bright and joyful: covered from edge to edge in vivid swirling bands of colour (warm amber, coral, teal, violet), glowing slightly, as if freshly painted with light. In its middle the same large white rectangular sticker, blank, flat and facing the camera, stays plain white. The door is still shut. No people. Nothing else is on or near the door: no party hat, no person, no hand; only the white sticker."
+ },
+ "open": {
+  "refs": [
+   "bright",
+   "FRIENDS",
+   "HOME"
+  ],
+  "prompt": "The same hallway and the same bright, colourful door as the first reference picture, the same framing, but the door has swung wide open, inward, away from the camera, into the room beyond: the sunny room of the third reference picture, decorated with streamers and balloons. In the doorway, with their backs to the camera, walking away from us into the room, are the three young people of the second reference picture, exactly their hair, build and clothes as there (the stocky man with copper-red curly hair in the dark green flannel shirt, the young Black woman with long braids tied up in the mustard-yellow hoodie, the short man in the black cap and denim jacket): we see the backs of their heads and their backs, not their faces. All three wear pointed striped paper party hats; the red-haired man carries a big frosted cake on a plate held in front of him, the woman holds up a bunch of bright balloons on strings, the man in the cap holds a paper party horn. Wide shot, the camera still, in the hallway behind them."
+ },
+ "party": {
+  "refs": [
+   "FACES",
+   "BODY",
+   "FRIENDS",
+   "hat"
+  ],
+  "prompt": "Exactly the decorated room of the fourth reference picture, the same streamers, balloons and party table, now full and lively. The three young people of the third reference picture, exactly as they look there (the stocky red-haired bearded man in the dark green flannel shirt, the young Black woman with braids in the mustard-yellow hoodie, the short East Asian man with round glasses, black cap and denim jacket), all in pointed striped paper party hats, stand and sit around the table, each holding a phone up in both hands, playing on it, laughing; we see only the backs of the phones, never their screens. On the table a big frosted cake with a few slices already cut. On the right, the young man of the first two reference sheets (exactly his face, buzz cut, ears, long narrow face, tall skinny build, heather-grey t-shirt, the party hat on), happily lifting a slice of cake onto a paper plate. Exactly four people, nobody else. Medium-wide shot."
+ }
+}
