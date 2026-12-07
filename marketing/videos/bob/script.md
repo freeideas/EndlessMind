@@ -1,6 +1,6 @@
-# Bob gets a link: script (draft for the owner's approval)
+# Bob gets a link: script
 
-A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style of "Meet BaitBuster Bob!" (https://youtu.be/FH_LekeoIkY, sources in `../../../../BaitBuster/channel/video/intro/` and `INTRO-PLAN.md` there). Vertical 1080x1920, about 58 seconds. Nothing has been produced yet: this page is for approval first.
+A YouTube Short for Endless Mind starring Bob from BaitBuster, told in the style of "Meet BaitBuster Bob!" (https://youtu.be/FH_LekeoIkY, sources in `../../../../BaitBuster/channel/video/intro/` and `INTRO-PLAN.md` there). Vertical 1080x1920, 66 seconds. The film is public at https://youtu.be/qtMEb9UAXTQ.
 
 This is the readable script. The rehearsal video (sketches, the real narrator, all the sounds) is made from a copy of these words laid out for VidFact's `rough-cut.py`, in [rehearsal/rough-cut.md](rehearsal/rough-cut.md); change both together.
 
@@ -102,7 +102,7 @@ Total: about 66 seconds; the voice's real lengths set the final cut.
 - The link works while Bob's computer is on. His laptop stays at home and on while the friends play (shots 9 to 11); it is never shown closed or off, and never taken to the pool hall.
 - Screens the viewer can read (the `localhost` address bar in shot 5, the AI coder's window in shots 7 and 8) are real recordings, cut in as screens, not generated. The game itself is never shown.
 
-## How it would be made (after approval)
+## How it is made
 
 - Bob: Google Flow (Veo) clips on the Google AI Pro plan, with his approved face and body sheets as references, each shot compared with `ref/` and redone where he is not Bob. The friends are made-up people, the same three in every shot from one reference picture. Every clip asked for with no dialogue, and its own sound replaced in the edit.
 - Narrator: ElevenLabs, voice `bait-buster-narrator`, `eleven_v3`, as the Narrator character file says. It is the only voice.
