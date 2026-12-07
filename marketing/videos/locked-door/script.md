@@ -1,6 +1,6 @@
 # The locked door: script
 
-A YouTube Short for Endless Mind, made from the home page's line "A game on your computer is a party with a locked door." Vertical 1080x1920, about 42 seconds. The opening line, the friends walking by and the sticker are the owner's. Draft for the owner; nothing is filmed yet.
+A YouTube Short for Endless Mind, made from the home page's line "A game on your computer is a party with a locked door." Vertical 1080x1920, about 42 seconds. The opening line, the friends walking by, the sticker and the props from nowhere are the owner's. Draft for the owner; nothing is filmed yet.
 
 Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the narrator speaks (`bait-buster-narrator`), the same ukulele tune runs under everything, photoreal, a still camera, one place per shot. Bob never speaks. His game is never shown.
 
@@ -10,7 +10,7 @@ Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the nar
 
 - Narrator: "Using an AI coder to make a great game is like throwing a party that no one else can join."
 
-**Shot 2 (7 s).** The hallway outside. A plain grey door, shut. Three friends walk by, carrying a cake and party props. They stop, look at the door, shrug at each other, and keep walking.
+**Shot 2 (7 s).** The hallway outside. A plain grey door, shut. Three friends walk by, empty-handed, on their way somewhere else. They stop, look at the door, shrug at each other, and keep walking.
 
 - Narrator: "Bob's friends would love to come. They just cannot get in."
 
@@ -22,11 +22,11 @@ Same style as the Bob Short ([../bob/script.md](../bob/script.md)): only the nar
 
 - Narrator: "But wait! Bob just found EndlessMind.com!"
 
-**Shot 5 (6 s).** The hallway. Bob's hand presses the sticker onto the grey door. Colour spreads out from the sticker until the whole door is bright, and it swings open. Down the hall, the friends turn around.
+**Shot 5 (6 s).** The hallway. Bob's hand presses the sticker onto the grey door. Colour spreads out from the sticker until the whole door is bright, and it swings open. The friends are right there and stream straight in, now in party hats, with a cake, balloons and party horns, as if they had been waiting outside all along. We never saw them wait, or where the props came from; that is the joke.
 
 - Narrator: "Now his door is open to everyone he invites."
 
-**Shot 6 (6 s).** The friends come in with the cake and the party props, phones out, all playing, laughing. Bob takes a slice of cake.
+**Shot 6 (6 s).** Bob's room, now full: the friends with their cake and props, phones out, all playing, laughing. Bob takes a slice of cake.
 
 - Sound: the friends laughing, game sounds.
 - Narrator: "They walk right in. Nothing to install. No accounts."
