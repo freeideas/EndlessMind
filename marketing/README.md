@@ -26,6 +26,17 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | [videos/](videos/)               | Scripts and projects: explainer, Bob Short, spare footage |
 | [shorts](videos/shorts.md)       | Short videos to make from the home page's ideas           |
 
+## The experiment now
+
+Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how](../../MarkMan/specs/agent.md)). Written before it began, so a miss cannot be reread as a hit.
+
+- **Guess:** People who make games with AI agents will try it.
+- **Action:** Posts where they already talk, each with a tagged link.
+- **Counted:** Strangers who made a game and sent its link to someone.
+- **It worked if:** 10 strangers make a game and share it.
+- **Needs the owner:** His yes on each post.
+- **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
+
 ## Where it stands (2026-12-07)
 
 ### Scorecard (30 days to 2026-12-07, MarkMan's review)
