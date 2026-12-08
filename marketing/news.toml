@@ -1,0 +1,29 @@
+# What NewsDesk (../NewsDesk) watches for this product, and what its news pieces may say.
+# NewsDesk reads this file and core-values.md, nothing else. What each line means: NewsDesk/specs/product-file.md.
+
+name = "Endless Mind"
+
+# News searches, read every hour.
+searches = [
+  'Roblox',
+  '"Roblox" lawsuit',
+  '"vibe coding"',
+  '"AI" game developers',
+  '"AI-generated" games Steam',
+  '"Epic Games" app store',
+  '"app store" fees developers',
+  '"AI game" creation',
+]
+
+# A headline or its summary must contain one of these before a model reads it.
+must = ["roblox", "game", "steam", "vibe", "app store", "developer", "epic", "fortnite", "ai "]
+
+# The only facts a piece may state about the product.
+about = """
+Endless Mind is a free, open network for anything AI can make: games, places, shops, tools, whole universes. The pieces are written by its maker.
+- Anyone can make something with an AI coding agent and anyone can play it from a link. Players install nothing.
+- There is no company in the middle and no central server, in the way the web and email have none.
+- You have no account, password or email address. You are your secret phrase: 24 ordinary words that never leave your device, and the same player in every game.
+- Anyone can host an EntryPortal, the small web page that proves who you are, and they all give the same player ID from the same phrase.
+- It is free and open for anyone to read, run, change and build on.
+"""
