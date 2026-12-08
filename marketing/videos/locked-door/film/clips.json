@@ -1,73 +1,142 @@
 {
- "_how": "One Veo 3.1 Fast clip (8 s, 9:16) per entry, made with VidFact's tools/video/flow.py on the VidFact VM as in the Bob Short, each starting on its start picture (work/film/keys/, sent as JPEGs about 1080 wide) and, where 'last' is given, ending on another. The clip's own sound is thrown away. TAIL is added to every prompt. 'use' is the stretch of the clip the film shows (seconds in the clip), 'shot' the script's shot. The sticker is blank in every clip; build.py sets EndlessMind.com into it, following it from frame to frame.",
+ "_how": "One Veo 3.1 Fast clip (8 s, 9:16) per entry, made with VidFact's tools/video/flow.py on the VidFact VM as in the Bob Short, each starting on its start picture (work/film/keys/, sent as JPEGs about 1080 wide) and, where 'last' is given, ending on another. The clip's own sound is thrown away. TAIL is added to every prompt. 'use' is the stretch of the clip the film shows (seconds in the clip), 'shot' the script's shot. The sticker is blank in every clip; build.py sets EndlessMind.com into it, following it from frame to frame. 'fit' plays the stretch in that many seconds; 'track' tells build.py where the sticker is (seed_xy, in the 1080x1920 frame) at its 'seed' second.",
  "TAIL": " Continuous single take. Camera: static shot, locked off, no camera movement, no zoom. Look: photorealistic, natural light, real, not a cartoon. Keep every face, hairstyle, outfit and body exactly as in the start picture. No dialogue, no speech: nobody speaks, and the young man in the grey t-shirt never speaks and never moves his lips as if talking. No music, no text on screen.",
  "c1": {
-  "from": "../bob/work/film/flow/c1.mp4",
+  "from": "../../bob/work/film/flow/c1.mp4",
   "shot": "1",
-  "use": [2.4, 6.4],
+  "use": [
+   2.4,
+   6.4
+  ],
   "_note": "The Bob Short's own take of the same moment in the same room (types, last key, arms up), reused."
  },
  "c2a": {
   "first": "streamers",
   "shot": "2",
-  "use": [0.5, 1.75],
+  "use": [
+   0.0,
+   1.25
+  ],
   "prompt": "Standing on the chair, the young man presses the end of the paper streamer onto the top of the bookshelf, lets the loop swing, and grins, thrilled, quick and busy."
  },
  "c2b": {
   "first": "balloon",
   "shot": "2",
-  "use": [0.5, 1.75],
+  "use": [
+   2.2,
+   3.45
+  ],
   "prompt": "The young man blows into the red balloon in two quick puffs and it swells up big and round in his hands; his eyes crinkle with delight."
  },
  "c2c": {
   "first": "snacks",
   "shot": "2",
-  "use": [0.5, 1.75],
+  "use": [
+   0.0,
+   1.25
+  ],
   "prompt": "The young man sets the bowl of crisps down on the party table, straightens the stack of paper plates with both hands and steps back, pleased, rubbing his hands together."
  },
  "c2d": {
   "first": "hat",
   "shot": "2",
-  "use": [0.5, 1.75],
-  "prompt": "The young man pulls the striped paper party hat down onto his head, snaps its elastic under his chin and spreads his arms wide, thrilled, a big closed-mouth grin."
+  "use": [
+   1.6,
+   2.85
+  ],
+  "prompt": "The young man pulls the striped paper party hat down onto his head, snaps its elastic under his chin and spreads his arms wide, thrilled, a big closed-mouth grin.",
+  "_note": "Before 1.6 s the hat hovers above his head; from 1.6 s it comes down onto it and he snaps the elastic."
  },
  "c3": {
   "first": "hall",
   "shot": "3",
-  "use": [0, 7.0],
+  "use": [
+   0,
+   7.0
+  ],
   "prompt": "The three friends walk along the hallway toward the grey door, empty-handed, nothing in their hands. At 2 seconds they slow and stop in front of the shut grey door and look at it. At 3.5 seconds they turn to each other and shrug, palms up, puzzled but cheerful. At 5 seconds they walk on past the door and out of the frame, still empty-handed. The door stays shut the whole time. Nobody carries anything; no party hats, no cake, no balloons."
  },
  "c4": {
   "first": "alone",
   "shot": "4",
-  "use": [0, 6.0],
-  "prompt": "The young man in the party hat stands alone in the middle of his decorated room, hopeful, glancing at the door. Slowly he looks around at the full bowls of snacks and the untouched stack of plates that nobody is eating from. The smile slowly drains out of his face until he looks lonely, his shoulders sinking a little. Nobody else ever comes in. Very little movement."
+  "use": [
+   0,
+   6.0
+  ],
+  "prompt": "The young man in the party hat stands still alone in the middle of his decorated room, hopeful, and stays on that spot the whole time: he never walks, never touches or opens the door, never bends down. Slowly he turns his head and looks at the full bowls of snacks and the untouched stack of plates on the party table that nobody is eating from. The smile slowly drains out of his face until he looks lonely; his shoulders sink a little and his arms hang by his sides. Nobody else ever comes in, and the door stays shut. Very little movement."
  },
  "c5": {
   "first": "pull",
   "last": "pulled",
   "shot": "5.1-6.1",
-  "use": [0, 6.97],
-  "prompt": "The young man in the party hat reaches his hand right into the glowing white laptop screen, as if it were water, and draws out a plain white rectangular sticker, blank, with nothing on it. He turns toward the camera with it, holds it up flat in front of his chest with both hands, looks down at it and smiles, pleased. The screen only ever shows plain white light, nothing on it. The sticker stays blank and white."
+  "use": [
+   0,
+   6.97
+  ],
+  "prompt": "The young man in the party hat reaches his hand right into the glowing white laptop screen, as if it were water, and draws out a plain white rectangular sticker, blank, with nothing on it. He turns toward the camera with it, holds it up flat in front of his chest with both hands, looks down at it and smiles, pleased. The screen only ever shows plain white light, nothing on it. The sticker stays blank and white.",
+  "track": {
+   "seed_xy": [
+    590,
+    960
+   ]
+  }
  },
  "c6a": {
   "first": "press",
   "last": "bright",
   "shot": "7",
-  "use": [0, 3.0],
-  "prompt": "The young man in the party hat presses the white sticker firmly onto the grey door, then steps out of the frame to the right. At once bright colour spreads outward from the sticker in waves, warm amber, coral, teal and violet, until the whole door glows with colour from edge to edge. The sticker itself stays plain white and does not move. The door stays shut."
+  "use": [
+   0,
+   4.0
+  ],
+  "prompt": "The young man in the party hat presses the white sticker firmly onto the grey door, then steps out of the frame to the right. At once bright colour spreads outward from the sticker in waves, warm amber, coral, teal and violet, until the whole door glows with colour from edge to edge. The sticker itself stays plain white and does not move. The door stays shut.",
+  "fit": 3.0,
+  "seed": 0.3,
+  "track": {
+   "corners": [
+    [
+     312,
+     565
+    ],
+    [
+     720,
+     594
+    ],
+    [
+     720,
+     895
+    ],
+    [
+     311,
+     895
+    ]
+   ]
+  }
  },
  "c6b": {
   "first": "bright",
   "last": "open",
   "shot": "7",
-  "use": [0, 3.0],
-  "prompt": "The bright, colourful door swings wide open, inward, away from the camera. At once the three friends, in party hats, hurry in from the hallway behind the camera and stream straight through the doorway into the room, laughing, their backs to us: the red-haired man carrying a cake, the woman holding up a bunch of balloons, the man in the cap blowing a party horn."
+  "use": [
+   0.5,
+   4.5
+  ],
+  "prompt": "The bright, colourful door swings wide open, inward, away from the camera, into the sunny decorated room. At once the three friends, already in pointed paper party hats, walk in from the hallway past both sides of the camera and stream straight through the doorway into the room, laughing, always with their backs to the camera, never turning round: the stocky red-haired man in the dark green checked flannel shirt carrying a cake, the young woman with braids in the mustard-yellow hoodie holding up a bunch of balloons, the short man in the black cap and blue denim jacket blowing a party horn. Their clothes stay exactly as described. Nobody else is in the room.",
+  "fit": 3.0,
+  "track": {
+   "seed_xy": [
+    540,
+    700
+   ]
+  }
  },
  "c7": {
   "first": "party",
   "shot": "8",
-  "use": [0, 6.0],
+  "use": [
+   0,
+   6.0
+  ],
   "prompt": "The friends in party hats play on their phones, laughing together, leaning toward each other; we only see the backs of the phones. The young man lifts a slice of cake onto his paper plate and takes a happy bite, looking around at his friends, delighted. Exactly four people, nobody else comes in."
  }
 }
