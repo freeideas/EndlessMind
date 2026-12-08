@@ -4,6 +4,18 @@
 
 DNS for endlessmind.com is on Cloudflare.
 
+## News pieces
+
+NewsDesk pushes each news piece as one file in `news/` ([news/README.md](../news/README.md), [site/README.md](../site/README.md#news)). The checkout on ordinarydata brings them in and publishes them by itself, with `deploy/pull_news.py` run by cron every 5 minutes: it fetches, and if every commit between the checkout's HEAD and `origin/main` changes only files under `news/`, it fast-forwards. If any of those commits touches anything else (a marketing note, a page not published yet), it brings in only the `news/` folder as `origin/main` has it and leaves the rest for the normal deploy above, whose pull passes over the news files already there. Then, if `news/` is not what the published site was made from (`deploy/site.py` leaves a fingerprint of the pieces in `news/.published` in the web folder, which Caddy never serves), it runs `deploy/site.py`, so a new piece shows and a deleted one goes. It prints a line for each step and exits 1 only when something failed. Checked by `tests/news_test.js`.
+
+The cron line, for `crontab -e` as `ace` on ordinarydata (each run's lines go to the system journal, read with `journalctl -t endlessmind-news`):
+
+```
+*/5 * * * * cd /home/ace/Desktop/prjx/EveryGame && /home/ace/.local/bin/uv run -q deploy/pull_news.py 2>&1 | logger -t endlessmind-news
+```
+
+Not installed yet: the owner installs it. Until then a piece shows at the next deploy.
+
 ## The host
 
 One host runs at `https://relay.endlessmind.com/` as the systemd unit in [endless-host.service](endless-host.service), which says how to install it. After `git pull --ff-only`, `sudo systemctl restart endless-host`; relayed games reconnect by themselves.

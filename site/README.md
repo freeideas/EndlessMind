@@ -11,11 +11,18 @@ The project's website, served as plain files by Caddy on `ordinarydata.com` from
 | `/fonts/`           | Fraunces, the heavy serif of the headlines (SIL Open Font License), served from here      |
 | `/agents/`          | Written at deploy time: `agents/template.md` with the README's section for AI agents      |
 | `/docs/`            | Written at deploy time from `specs/`                                                      |
+| `/news/`            | Written at deploy time from the repository's `news/` folder: the list and a page per piece |
 | `/llms.txt`         | What Endless Mind is, for AI readers, with the pages worth reading                        |
 | `/robots.txt`       | Lets every reader in, AI readers by name; keeps out only `/go/`                           |
 | `/sitemap.xml`      | Written at deploy time: every page, with the day it last changed in Git                   |
 
 `deploy/site.py` also turns every `index.md` in a subfolder into an `index.html` beside it, using the home page's `<nav>` and `<footer>`; the first `#` heading is the title and the first paragraph the description. Those pages use the Markdown that `markdown()` in `deploy/site.py` reads: headings, paragraphs, lists, fenced code, tables and quotes. Each page is also served as Markdown: at its `index.md` address, and at its own address when asked for with `Accept: text/markdown` (a rule in the Caddyfile on ordinarydata).
+
+## News
+
+NewsDesk (github.com/freeideas/NewsDesk) writes short news pieces into the repository's top-level `news/` folder, one Markdown file each ([news/README.md](../news/README.md)), and the owner's rule is that they go up without asking. `deploy/site.py` makes `/news/` from them: the list, newest first, with each piece's title, date and summary (or "Nothing here yet. The first piece is on its way."), and a page per piece at `/news/<file name without .md>/`. A piece's page has its headline as the only h1, the date, "By the maker of Endless Mind", the body, "The original story:" naming and linking the source, a link to all news, and a paper card that sends the reader to the home page in the home page's words. Each has a title, a description (the summary), a canonical address, Open Graph tags and schema.org data (`NewsArticle`, or `CollectionPage` for the list), an `index.md` beside it for AI readers, and a line in `sitemap.xml`. The footer and `llms.txt` link `/news/`.
+
+The pieces' words are not ours, so they get a stricter renderer than our own pages (`news_markdown()`): everything is escaped, links go only to http and https addresses, a `#` heading becomes an h2, and only paragraphs, headings, `- ` lists, `> ` quotes, bold, italic and links are read. `deploy/pull_news.py` brings a pushed piece in and publishes it within 5 minutes ([deploy/README.md](../deploy/README.md#news-pieces)). Checked by `tests/news_test.js`.
 
 The look is a poster for a game night: a dark page, one amber accent, loud serif headlines and a paper ticket that holds the sentence to copy. The picture in the first screen (a game at localhost, three friends shut out, then let in by a four-word link) is HTML and CSS, switched by two radio buttons, so it works with scripts off.
 

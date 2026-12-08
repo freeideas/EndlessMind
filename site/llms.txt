@@ -15,6 +15,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 - [Instructions for AI coding agents](https://endlessmind.com/agents): get the program, write the game, start it with `--relay`, check the link, give it to the person
 - [Facts](https://endlessmind.com/facts/): what it is and is not, price, licence, privacy, contact, date checked
 - [Design and protocol](https://endlessmind.com/docs/): plain Markdown
+- [News](https://endlessmind.com/news/): short pieces on games and AI coding agents, by the maker of Endless Mind, each linking the story it comes from
 - [Source, examples and README](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest): `endlessmind` for macOS, Windows and Linux; on macOS also `brew install freeideas/tap/endlessmind`
 - [Endless Maze, an example game](https://relay.endlessmind.com/)

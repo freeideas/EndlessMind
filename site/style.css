@@ -291,6 +291,18 @@ table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95re
 th, td { text-align: left; vertical-align: top; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
 th { color: var(--fg); }
 
+/* News: /news/ and a page per piece, written at deploy time from news/ */
+.news-item { border-top: 1px solid var(--line); padding: 1.2rem 0 .3rem; }
+main.page .news-item h2 { font-size: 1.45rem; margin: 0 0 .3rem; }
+.news-item h2 a { color: var(--fg); text-decoration: none; }
+.news-item h2 a:hover { color: var(--accent); }
+.news-item .muted, .news-piece > .muted { font-size: .92rem; margin-bottom: .6rem; }
+main.page .news-piece blockquote { background: none; color: var(--fg); font: inherit; border-left: 3px solid var(--accent); border-radius: 0; padding: .2rem 0 .2rem 1rem; }
+.news-source { color: var(--muted); font-size: .95rem; margin-top: 2rem; }
+.news-close { margin-top: 3rem; padding: 1.4rem 1.5rem .6rem; background: var(--paper); color: var(--ink); border-radius: 10px; transform: rotate(-.6deg); }
+.news-close-h { font: 900 1.7rem/1.1 var(--display); letter-spacing: -.01em; }
+.news-close a { color: var(--accent-ink); font-weight: 700; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .copy, .video .play, .stage .on, .stage .off, .dot, .sticker, .sticker .spin, .sticker .face { transition: none !important; animation: none !important; }

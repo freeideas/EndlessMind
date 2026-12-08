@@ -17,6 +17,7 @@ Instructions for AI agents (and people) changing Endless Mind itself. The design
 | `examples/`  | Example games: `maze/` Endless Maze, `monster/` Monster Maze, `counter/` in Rust          |
 | `tests/`     | Deno unit tests, and `browser/`: the whole loop in real browsers (Playwright, `uv`)       |
 | `site/`      | The endlessmind.com website, one subfolder per page                                       |
+| `news/`      | News pieces NewsDesk writes, one Markdown file each, published at `/news/` by `deploy/`   |
 | `deploy/`    | How both sites and the downloadable package are published; `package.py` builds it         |
 | `marketing/` | Marketing plan, campaigns and results, laid out as MarkMan's `specs/folder.md`; `videos/` |
 

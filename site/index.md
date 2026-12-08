@@ -65,6 +65,7 @@ An AI coding agent is a program that writes and runs code on your computer when 
 Endless Mind is free and open: the code under MIT or Apache 2.0, the protocol in the public domain. Nothing depends on this website.
 
 - [Facts](https://endlessmind.com/facts/)
+- [News](https://endlessmind.com/news/)
 - [Source on GitHub](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest)
 - [YouTube (@EndlessMindCom)](https://www.youtube.com/@EndlessMindCom)
