@@ -29,6 +29,14 @@ Endless Mind is a free, open network for anything AI can make: games, places, sh
 """
 
 # Where an approved piece goes: a file in news/ of this repo, shown at /news/.
+# The product's own rules for public wording, from its README and specs. They bind NewsDesk's judge, writer and reviewer.
+rules = """
+- Plain words: secret phrase, player ID, proof, EntryPortal, record. Never key, signature or address of a key.
+- Never suggest copying anyone's game, names, characters, art or music.
+- Do not present Endless Mind as being for one small kind of game.
+- Never warn that a game may be rough or disappoint, and never argue about whether a game made with AI is a real game. Plain facts stay: the link works while the computer is on and the program runs.
+"""
+
 [publish]
 dir = "news"
 url = "https://endlessmind.com/news/{slug}/"
