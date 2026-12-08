@@ -27,3 +27,8 @@ Endless Mind is a free, open network for anything AI can make: games, places, sh
 - Anyone can host an EntryPortal, the small web page that proves who you are, and they all give the same player ID from the same phrase.
 - It is free and open for anyone to read, run, change and build on.
 """
+
+# Where an approved piece goes: a file in news/ of this repo, shown at /news/.
+[publish]
+dir = "news"
+url = "https://endlessmind.com/news/{slug}/"
