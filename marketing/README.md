@@ -20,6 +20,7 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | -------------------------------- | --------------------------------------------------------- |
 | [core-values.md](core-values.md) | What Endless Mind believes (draft for the owner)          |
 | [log.md](log.md)                 | Every post made and message sent, newest first            |
+| [drafts/](drafts/)               | Words waiting for the owner's yes                          |
 | [youtube.md](youtube.md)         | The channel, its account, its videos, what is left        |
 | [ideas.md](ideas.md)             | Places found by research, not yet tried                   |
 | [contacts.md](contacts.md)       | Creators to reach, routes found, anything sent            |
@@ -37,30 +38,30 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Where it stands (2026-12-07)
+## Where it stands (2026-12-09)
 
-### Scorecard (30 days to 2026-12-07, MarkMan's review)
+### Scorecard (30 days to 2026-12-09)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
-| Reached | 0 known |
-| Visitors, all | 8 (counted since 2026-12-06) |
-| Visitors who did more than land | 4 (came by a link 1, second page 2, took a step 2) |
+| Reached | 0: every game link on the relay is one of our tests |
+| Visitors, all | 16 (counted since 2026-12-06) |
+| Visitors who did more than land | 6 (came by a link 1, second page 4, took a step 4) |
 | Came by a link we placed | 0: neither video's link carries a code |
-| Steps | `copy` 1, `short` 2 |
-| GitHub | 0 stars, 2 views in 14 days; 15 downloads of v0.1.3, many our own tests |
+| Steps | `copy` 1, `short` 4, `video` 4, `github` 2, `release` 1 |
+| GitHub | 0 stars, 2 views in 14 days; downloads: 14 of v0.1.4, 16 of v0.1.3, many our own tests |
 | Sent or posted | 2 videos; nothing written to anyone |
 | Answers | explainer 9 views, Bob Short 3 views |
-| Waiting on the owner | phone verification of the channel; the Bob Short's words; draft core values |
+| Waiting on the owner | yes on the r/vibecoding post; phone verification of the channel; draft core values |
 
 **Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. The home page is in its baseline week.
 
-**Decision:** After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
+**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The first post, for r/vibecoding, is [drafted](drafts/2026-12-09-reddit-vibecoding.md) and waits for the owner's yes. After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
 
 ### Detail
 
-- **The product works and is published.** Version 0.1.3 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
+- **The product works and is published.** Version 0.1.4 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
 - **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/fQEZpryDQ1Y (a new cut posted 2026-12-07 that points agents at https://EndlessMind.com/agents; the first cut, https://youtu.be/Pr8rEnrSkzg, is now unlisted), and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the descriptions cannot be clicked and there are no custom thumbnails ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
 - **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `short`, `github` and `release`. The new home page went live on 2026-12-07, approved by the owner: a game-night poster whose first screen shows the need (a game at localhost, friends shut out, then let in by a four-word link) beside the sentence to copy. It runs for a week before any campaign, to give a baseline, and is not changed for 30 days except to fix a fault.
@@ -124,6 +125,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-14 | Post on Reddit r/vibecoding       | r-vibecoding | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
 | 2026-12-07 | New home page on EndlessMind.com  | own  | $0   | 1 visitor in 10 presses Copy  | Read 01-06   |
 | 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
 | 2026-12-05 | Explainer video, 4:44, on YouTube | none | $0   | Not written before it started | Not read yet |
@@ -132,4 +134,5 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
-None yet.
+- **2026-12-09: one bad message stopped the relay and every game on it.** Seen in the relay's log: on 2026-12-08 at 07:50 a game sent the message `null`, the host program stopped, and systemd started it again 6 seconds later; every relayed game dropped for that time. Anyone could have done it on purpose, without proving anything. Fixed the same day in `host/relay.js`, with a test. Do: before sending strangers to a part of the product that anyone can connect to, read its log for the days it has run.
+- **2026-12-09: half of what the experiment counts cannot be read.** "Made a game" shows in the relay's log as a new link. "Sent its link to someone" shows nowhere: the relay keeps no count of who opens a game. Until it does, a stranger's game counts as made, and shared only if a second player signs in (the board shows players on record). The fix is in the product: the relay counts, per game and day, how many different visitors opened it, keeping no address.

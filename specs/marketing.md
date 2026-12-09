@@ -25,6 +25,18 @@ Two numbers are read from the report rather than from steps:
 - **Agents sent by the sentence.** The sentence to paste names https://EndlessMind.com/agents, so the closest thing to "someone pasted it" is `/agents/` and `/agents.md` in the report's AI reader table. Some coding agents fetch with `curl` or another plain client rather than a named AI reader; those show among other bots. Which names actually appear is to be checked in the first week.
 - **AI readers of `llms.txt`**, in the same table.
 
+## Games people make
+
+What the first goal counts happens on the relay, not on the site. The host at `relay.endlessmind.com` writes a line, `Relaying https://<name>.relay.endlessmind.com/`, each time a game on someone's computer joins it, and again each time that game comes back. So the number of games made is the number of different links in its log:
+
+```
+ssh ordinarydata.com 'journalctl -q -u endless-host --since 2026-12-09 --no-pager | grep -o "Relaying https://[^ ]*" | sort | uniq -c'
+```
+
+- The 23 different links up to 2026-12-09 are all taken to be our own tests: nothing had been posted anywhere. A link first seen after a post went out, and not from one of our tests, is a stranger's game.
+- Not counted yet: whether a game's link was opened by anyone but its maker. The relay keeps no count of who opens a game, and Caddy does not log the relay's names. Until it does, "sent the link to someone" cannot be read.
+- `https://relay.endlessmind.com/endlessmind/host.json` lists the games relayed at this moment, and `endlessmind/board.json` every game with its players on record.
+
 ## Source codes
 
 Every link we post carries `?s=<code>`, one code per place. Add a row before posting.
