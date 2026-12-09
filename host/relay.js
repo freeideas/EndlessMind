@@ -230,13 +230,20 @@ export function openRelay(options) {
       } catch {
         return socket.close(1008, "not JSON");
       }
+      // Anyone can connect here, so a message that is not an object, such as `null`, ends that line and no more.
+      if (m === null || typeof m !== "object") return socket.close(1008, "not a message");
       if (id) return heard(game, m);
       if (checking) return;
       checking = true;
-      const note = m?.note;
+      const note = m.note;
       const signer = note?.signers?.[0];
-      const good = m.t === "note" && note.v === 1 && note.type === "relay" && note.signers.length === 1 && isId(signer) &&
-        note.relay === own.href && note.nonce === nonce && (await isComplete(note));
+      let good = false;
+      try {
+        good = m.t === "note" && note?.v === 1 && note.type === "relay" && Array.isArray(note.signers) && note.signers.length === 1 &&
+          isId(signer) && note.relay === own.href && note.nonce === nonce && (await isComplete(note));
+      } catch {
+        // A note of the wrong shape proves nothing.
+      }
       if (!good) return socket.close(1008, "that note does not prove an ID");
       if (options.allowed && !options.allowed(signer)) {
         tell(game, { t: "refused" });

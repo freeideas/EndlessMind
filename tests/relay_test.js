@@ -312,6 +312,10 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
       async (/** @type {string} */ nonce) => addSignature({ ...honest(nonce), nonce: "0".repeat(32) }, realm),
       async (/** @type {string} */ nonce) => addSignature({ ...honest(nonce), relay: "http://another.example/" }, realm),
       async (/** @type {string} */ nonce) => ({ ...(await addSignature(honest(nonce), realm)), time: 1 }),
+      // Notes of the wrong shape, from anyone at all, are turned away like any other and the relay carries on.
+      async () => null,
+      async () => ({ v: 1, type: "relay" }),
+      async (/** @type {string} */ nonce) => ({ ...honest(nonce), signers: "x", sigs: 1 }),
     ];
     for (const attempt of attempts) {
       const tried = await dialing(attempt);
@@ -325,7 +329,8 @@ Deno.test("a relay gives a realm's address only to whoever proves they are that 
     await until(() => real.heard.length === 2);
     assert.deepEqual(real.heard[1], { t: "ready", base: await siteBase(base, realm.id) });
     assert.deepEqual(relay.games(), [realm.id]);
-    real.socket.close();
+    // A message that is not an object, such as `null`, ends that game's line and nothing else.
+    real.socket.send("null");
     await real.closed;
     await until(() => relay.games().length === 0);
 
