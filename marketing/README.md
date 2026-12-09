@@ -53,11 +53,11 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 | GitHub | 0 stars, 2 views in 14 days; downloads: 14 of v0.1.4, 16 of v0.1.3, many our own tests |
 | Sent or posted | 2 videos; nothing written to anyone |
 | Answers | explainer 9 views, Bob Short 3 views |
-| Waiting on the owner | yes on the r/vibecoding post; phone verification of the channel; draft core values |
+| Waiting on the owner | to post the approved r/vibecoding words on or after 2026-12-14; channel phone check; core values |
 
 **Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. The home page is in its baseline week.
 
-**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The first post, for r/vibecoding, is [drafted](drafts/2026-12-09-reddit-vibecoding.md) and waits for the owner's yes. After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
+**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The first post, for r/vibecoding, is [drafted](drafts/2026-12-09-reddit-vibecoding.md) and has the owner's yes (2026-12-09). He posts it from his own Reddit account on or after 2026-12-14; the run on that day reminds him, and once it is up moves the words to `posted/`, logs the link and sets ask 1 done. After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
 
 ### Detail
 

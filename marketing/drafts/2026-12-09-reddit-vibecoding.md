@@ -2,6 +2,7 @@
 
 Delete this page when the post is made (its words move to `posted/`) or the owner says no.
 
+- Status: the owner said yes to these words on 2026-12-09. Not yet posted.
 - Place: Reddit, r/vibecoding
 - Source code: `r-vibecoding`
 - When: on or after 2026-12-14, when the home page's baseline week ends
