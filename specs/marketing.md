@@ -50,6 +50,8 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `hn`           | Hacker News (Show HN)                                  |
 | `r-vibecoding` | Reddit r/vibecoding                                    |
 | `r-claudeai`   | Reddit r/ClaudeAI                                      |
+| `r-aigamedev`  | Reddit r/aigamedev                                     |
+| `gh-awesome`   | lists of tools on GitHub (awesome lists)               |
 
 Open any page with `?s=own` once a day when testing. Links without a code are filed under the referring site or `(direct)`.
 

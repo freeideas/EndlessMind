@@ -4,6 +4,27 @@ How to market a product is in `MarkMan/specs/method.md`; the rules every campaig
 
 **Nothing is sent or posted without the owner's approval.** Agents draft; the owner approves; then the words move from `drafts/` to `posted/` and get a line in [log.md](log.md) the same day.
 
+**Because of this, you are someone who** makes the games your friends play tonight.
+
+**The outcome, in the maker's words:** "I described a game after dinner, and by nine my friends were in it from their phones, arguing about the rules."
+
+**Features, each with what it does for the person:**
+
+- One sentence to paste into Claude Code, Codex or OpenCode: you go from an idea to a game without learning servers.
+- A four-word link: you send it in a chat and friends are in, with nothing to explain.
+- Players install nothing and make no account: nobody drops out at a sign-up page.
+- Sign in by scanning a code with a phone: friends keep their name and score without a password.
+- One identity across every game, with proof: what a player earns in your game they can show in the next one.
+- Free and open, no company in the middle: your game keeps running whatever happens to us.
+- The same program runs on a server: when your friends want it up all the time, it stays up.
+
+**The path, one step at a time:**
+
+1. Sees a post, a video or a list entry with a tagged link: gets the promise, friends in a game tonight.
+2. Opens EndlessMind.com: sees the need (a game at localhost, friends shut out) and the one sentence.
+3. Presses Copy and pastes it into their AI coding agent: gets a game and a four-word link in about five minutes.
+4. Sends the link to a friend: the friend plays, and is the next maker.
+
 ## What we show: the owner's rule
 
 The owner, 2026-12-06: "We are not here to figure out what is possible with AI coding agents; that is for our users to find out. Our job is to make sure the boring infrastructure is in place so people can play their games, whatever they are. We can make example videos or images of what we believe to be possible; this is not dishonest."
@@ -38,26 +59,32 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Where it stands (2026-12-09)
+## Daily run: status (2026-12-10)
 
-### Scorecard (30 days to 2026-12-09)
+- **Done today:** Counted (30 days): 24 visitors, 10 did more than land, 0 by a link we placed, 0 strangers' games on the relay. Wrote the outcome, features with benefits, and the path at the top of this page. Added a tagged link (`gh-readme`) to the GitHub README. Drafted posts for r/ClaudeAI and r/aigamedev and entries for two GitHub tool lists, and asked for both.
+- **Waiting on the owner:** 1. Post the approved r/vibecoding words from your Reddit account (11 Dec if you say yes to request 2, otherwise on or after 14 Dec). 2. Say yes or no to the Reddit plan: r/vibecoding on 11 Dec, r/ClaudeAI on 12 Dec, r/aigamedev on 13 Dec. 3. Say yes or no to listing Endless Mind on two GitHub tool lists (the agent opens one, you fill in the other's web form). 4. Phone-verify the YouTube channel so links in video descriptions can be clicked. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Act on the answers; if the Reddit post is up, log it and count its code daily; check the relay log for the first game that is not ours.
+
+## Where it stands (2026-12-10)
+
+### Scorecard (30 days to 2026-12-10)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 16 (counted since 2026-12-06) |
-| Visitors who did more than land | 6 (came by a link 1, second page 4, took a step 4) |
+| Visitors, all | 24 (counted since 2026-12-06) |
+| Visitors who did more than land | 10 (came by a link 1, second page 8, took a step 7) |
 | Came by a link we placed | 0: neither video's link carries a code |
-| Steps | `copy` 1, `short` 4, `video` 4, `github` 2, `release` 1 |
-| GitHub | 0 stars, 2 views in 14 days; downloads: 14 of v0.1.4, 16 of v0.1.3, many our own tests |
+| Steps | `copy` 1, `short` 6, `video` 7, `github` 5, `release` 3 |
+| GitHub | 0 stars, 2 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
 | Sent or posted | 2 videos; nothing written to anyone |
 | Answers | explainer 9 views, Bob Short 3 views |
-| Waiting on the owner | to post the approved r/vibecoding words on or after 2026-12-14; channel phone check; core values |
+| Waiting on the owner | see "Daily run: status" above |
 
-**Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. The home page is in its baseline week.
+**Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. Nothing written has gone out yet; the first posts wait only on the owner.
 
-**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The first post, for r/vibecoding, is [drafted](drafts/2026-12-09-reddit-vibecoding.md) and has the owner's yes (2026-12-09). He posts it from his own Reddit account on or after 2026-12-14; the run on that day reminds him, and once it is up moves the words to `posted/`, logs the link and sets ask 1 done. After the baseline week (2026-12-14), post where people who make games with AI agents already talk, with a tagged link each time. Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
+**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The first post, for r/vibecoding, is [drafted](drafts/2026-12-09-reddit-vibecoding.md) and has the owner's yes (2026-12-09). He posts it from his own Reddit account on or after 2026-12-14; the run on that day reminds him, and once it is up moves the words to `posted/`, logs the link and sets ask 1 done. The baseline week is dropped (attention first, MarkMan 2026-12-09): asked 2026-12-10 to move r/vibecoding to 11 Dec and to follow it with r/ClaudeAI and r/aigamedev, one Reddit post a day ([draft](drafts/2026-12-10-reddit-more.md)), and to list Endless Mind on two GitHub tool lists ([draft](drafts/2026-12-10-awesome-lists.md)). Give both videos a tagged link in their descriptions now, so their visitors stop arriving as `(direct)`.
 
 ### Detail
 
@@ -125,7 +152,10 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-14 | Post on Reddit r/vibecoding       | r-vibecoding | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
+| 2026-12-13 | Post on Reddit r/aigamedev | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | waiting |
+| 2026-12-12 | Post on Reddit r/ClaudeAI | r-claudeai | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
+| 2026-12-11 | GitHub lists (2) | gh-awesome | $0 | 10 visits, 1 Copy in 14 days | waiting |
+| 2026-12-11 | Post on Reddit r/vibecoding       | r-vibecoding | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
 | 2026-12-07 | New home page on EndlessMind.com  | own  | $0   | 1 visitor in 10 presses Copy  | Read 01-06   |
 | 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
 | 2026-12-05 | Explainer video, 4:44, on YouTube | none | $0   | Not written before it started | Not read yet |
