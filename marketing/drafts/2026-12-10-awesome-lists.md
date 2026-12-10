@@ -2,7 +2,7 @@
 
 Delete this page when both are submitted (words move to `posted/`) or the owner says no.
 
-- Status: waiting for the owner's yes.
+- Status: the owner said yes on 2026-12-10 (request 3). List 1: GitHub refused the star and the fork from `freeideas` with server errors (HTTP 500, REST and GraphQL) on 2026-12-10 at 17:10 UTC; retried next run. List 2: his steps are in [2026-12-10-awesome-claude-code-steps.md](2026-12-10-awesome-claude-code-steps.md).
 - Why: lists that people who make things with AI agents read to find tools. Both are active (merges or pushes this week).
 - Code: `gh-awesome`. Links in these lists point at the GitHub repo or the site; the site link carries the code.
 

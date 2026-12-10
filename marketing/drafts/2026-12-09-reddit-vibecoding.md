@@ -5,7 +5,7 @@ Delete this page when the post is made (its words move to `posted/`) or the owne
 - Status: the owner said yes to these words on 2026-12-09. Not yet posted.
 - Place: Reddit, r/vibecoding
 - Source code: `r-vibecoding`
-- When: on or after 2026-12-14, when the home page's baseline week ends
+- When: 2026-12-11 (moved forward by request 2, yes on 2026-12-10). His steps: [2026-12-11-reddit-vibecoding-steps.md](2026-12-11-reddit-vibecoding-steps.md)
 - Who posts: the owner, from a Reddit account of his own. This product has no Reddit account, and making one needs his yes.
 - Expected: 20 visitors by this link in 7 days, 3 of them press Copy, 1 new game link on the relay.
 - Not checked: the forum's rules. Reddit shows them only to a signed-in account. Read them before posting; if they ask for a tag or a set day for showing your own work, follow that.

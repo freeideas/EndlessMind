@@ -2,7 +2,7 @@
 
 Delete this page when both posts are made (their words move to `posted/`) or the owner says no.
 
-- Status: waiting for the owner's yes.
+- Status: the owner said yes on 2026-12-10 (request 2), and asked for exact steps on each day: [11 Dec](2026-12-11-reddit-vibecoding-steps.md), [12 Dec](2026-12-12-reddit-claudeai-steps.md), [13 Dec](2026-12-13-reddit-aigamedev-steps.md). Each day's main run sends that day's steps as a request.
 - Who posts: the owner, from his own Reddit account (this product has none). One Reddit post a day.
 - The ask: post r/vibecoding (already approved, ask 1) on 11 Dec instead of waiting for 14 Dec, then r/ClaudeAI on 12 Dec and r/aigamedev on 13 Dec. The 14 Dec date was ours, to give the home page a quiet baseline week; MarkMan's rule now is attention first, so that wait is dropped.
 - Not checked: each forum's rules (Reddit shows them only when signed in). r/aigamedev asks that self-promotion be tagged: pick its tag for your own project when posting.
