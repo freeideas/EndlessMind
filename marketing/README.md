@@ -61,7 +61,7 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 
 ## Daily run: status (2026-12-10)
 
-- **Done today:** Counted (30 days): 24 visitors, 10 did more than land, 0 by a link we placed, 0 strangers' games on the relay. Wrote the outcome, features with benefits, and the path at the top of this page. Added a tagged link (`gh-readme`) to the GitHub README. Drafted posts for r/ClaudeAI and r/aigamedev and entries for two GitHub tool lists, and asked for both.
+- **Done today:** Counted (30 days): 24 visitors, 10 did more than land, 0 by a link we placed, 0 strangers' games on the relay. Wrote the outcome, features with benefits, and the path at the top of this page. Added a tagged link (`gh-readme`) to the GitHub README. Drafted posts for r/ClaudeAI and r/aigamedev and entries for two GitHub tool lists, and asked for both (requests 2 and 3).
 - **Waiting on the owner:** 1. Post the approved r/vibecoding words from your Reddit account (11 Dec if you say yes to request 2, otherwise on or after 14 Dec). 2. Say yes or no to the Reddit plan: r/vibecoding on 11 Dec, r/ClaudeAI on 12 Dec, r/aigamedev on 13 Dec. 3. Say yes or no to listing Endless Mind on two GitHub tool lists (the agent opens one, you fill in the other's web form). 4. Phone-verify the YouTube channel so links in video descriptions can be clicked. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
 - **Next run:** Act on the answers; if the Reddit post is up, log it and count its code daily; check the relay log for the first game that is not ours.
 
