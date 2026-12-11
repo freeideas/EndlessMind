@@ -4,7 +4,7 @@ Places found by research on 2026-12-06, none tried yet. Every line is **found in
 
 ## Forums and communities
 
-- **Show HN** (Hacker News): a post must be easy to try with no signup; quickly generated one-off projects are turned away, so post the tool, not a game made with it. A similar no-accounts browser party game, Gaming Couch, got 437 points in December 2025: https://news.ycombinator.com/item?id=46344573
+- **Show HN** (Hacker News, on hold for every product: MarkMan `specs/places.md`): a post must be easy to try with no signup; quickly generated one-off projects are turned away, so post the tool, not a game made with it. A similar no-accounts browser party game, Gaming Couch, got 437 points in December 2025: https://news.ycombinator.com/item?id=46344573
 - **r/vibecoding**: about 90K to 250K members (sources differ), friendly to AI-made work.
 - **r/ClaudeAI**: large; members often show their projects.
 - **r/ChatGPTCoding**: about 390K members; self-promotion goes in its periodic threads for it.

@@ -4,7 +4,7 @@ Delete this page when the post is made (its words move to `posted/`, with the po
 
 - Approved: yes, request 2 (2026-12-10). Words as drafted in [2026-12-09-reddit-vibecoding.md](2026-12-09-reddit-vibecoding.md). Source code `r-vibecoding`.
 - Who posts: you, from your own Reddit account, on a computer (the boxes below are long to copy on a phone).
-- Then: reply to the request with the post's link, or just "done". The agent files it and counts its visitors.
+- Then: reply to the request with the post's link, or just "done". The agent files it and counts its visitors. Also today: the awesome-claude-code form, at the bottom of this page.
 
 ## The quick way (about one minute)
 
@@ -52,3 +52,7 @@ https://EndlessMind.com/?s=r-vibecoding
 
 If you make something with it, post the link here. I want to play it.
 ```
+
+## Also today, two more minutes: the awesome-claude-code form
+
+Approved in request 3. Follow [2026-12-10-awesome-claude-code-steps.md](2026-12-10-awesome-claude-code-steps.md): one link opens the form already filled in, you pick a category, tick five boxes and press Create. Reply with both links (the Reddit post and the form), or "done".
