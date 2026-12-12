@@ -4,7 +4,7 @@
 
 - Channel: EndlessMind, handle @EndlessMindCom, https://www.youtube.com/@EndlessMindCom (channel id `UC9Ci3vPWzPWRHHWIIOBc_Qg`). YouTube refused "EndlessMind.com" as the channel name.
 - It sits in the same Google account as BaitBuster's channel, so there is no password of its own in `~/creds`. It is driven from the EmeraldVM-EndlessMind desktop.
-- **Not phone-verified yet** (owner: a phone number, and one number verifies only two accounts a year, see `MarkMan/specs/places.md`). Until then, links in descriptions are plain text that cannot be clicked, and there is no custom thumbnail and no pinned comment.
+- **Phone-verified on 2026-12-12** at https://www.youtube.com/verify with the owner's Irish mobile (ending 0131; done by MarkMan from this desktop). Links in descriptions can now be clicked, and custom thumbnails, pinned comments and videos over 15 minutes are open: add the tagged links (`yt-bob` and the explainer's) to the two descriptions.
 
 ## Videos
 
