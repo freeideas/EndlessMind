@@ -60,26 +60,26 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-11)
+## Daily run: status (2026-12-12)
 
-- **Done today:** Opened the pull request that lists Endless Mind on awesome-vibe-coding-resources (GitHub let the star and fork through today): https://github.com/acvnace/awesome-vibe-coding-resources/pull/437. Sent the owner today's r/vibecoding steps with the awesome-claude-code form (request 4). Wrote `listings.md`, the words every directory gets, and asked to list Endless Mind on four free tool directories (request 5). Counted (30 days): 29 visitors, 14 did more than land, 0 by a link we placed, 0 strangers' games on the relay.
-- **Waiting on the owner:** 1. Today, 11 Dec: post on r/vibecoding and fill in the awesome-claude-code form, by following the steps in today's request (`marketing/drafts/2026-12-11-reddit-vibecoding-steps.md`), then reply with the links. 2. 12 Dec: post on r/ClaudeAI by following the steps sent that morning. 3. 13 Dec: post on r/aigamedev the same way. 4. Answer today's request: may the agent list Endless Mind on four free tool directories, giving freeideas@gmail.com as the contact email? 5. Phone-verify the YouTube channel so links in video descriptions can be clicked. 6. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Send the r/ClaudeAI steps; file the r/vibecoding post and the form if the owner replied with links, and count their codes; if the directories are approved, fill in the four forms from the agent desktop; check pull request 437 for a reply.
+- **Done today:** Edited pull request 437 on awesome-vibe-coding-resources as its maintainer asked (link the repository with no source code, and say the link works while the program runs), and replied; it should merge next. Sent today's r/ClaudeAI steps (request 6). Put two emails to YouTube creators in your Gmail Drafts folder: Kristian of All About AI, who made a multiplayer FPS video, and Creauctopus, who makes games with AI tools; each offers a video where viewers play the game before it ends. Counted (30 days): 38 visitors, 16 did more than land, 0 by a link we placed, 0 strangers' games on the relay.
+- **Waiting on the owner:** 1. Post on r/vibecoding and fill in the awesome-claude-code form by following the steps in request 4 (sent 11 Dec), then reply with the links. 2. Post on r/ClaudeAI today by following the steps in request 6, then reply with the link. 3. 13 Dec: post on r/aigamedev by following the steps sent that morning. 4. Answer request 5: may the agent list Endless Mind on four free tool directories, giving freeideas@gmail.com as the contact email? 5. Read, edit and send (or delete) the two creator emails in your Gmail Drafts folder, to Kristian Fagerlie and to Creauctopus. 6. Phone-verify the YouTube channel so links in video descriptions can be clicked. 7. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Send the r/aigamedev steps; file any Reddit post or form the owner has done and count its codes; check the two creator emails; if the directories are approved, fill in the four forms; check pull request 437; find one or two more creators with a public email and draft to them.
 
-## Where it stands (2026-12-11)
+## Where it stands (2026-12-12)
 
-### Scorecard (30 days to 2026-12-11)
+### Scorecard (30 days to 2026-12-12)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 29 (counted since 2026-12-06) |
-| Visitors who did more than land | 14 (came by a link 2, second page 9, took a step 9) |
-| Came by a link we placed | 0: the 2 by a link came from spam sites (8pw.ru, linksdirectory.net) |
-| Steps | `copy` 1, `short` 7, `video` 8, `github` 7, `release` 4 |
+| Visitors, all | 38 (counted since 2026-12-06) |
+| Visitors who did more than land | 16 (came by a link 3, second page 10, took a step 10) |
+| Came by a link we placed | 0: by a link came 2 from spam sites (8pw.ru, linksdirectory.net), 1 from google.com |
+| Steps | `copy` 1, `short` 8, `video` 9, `github` 8, `release` 5 |
 | GitHub | 0 stars, 3 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
-| Sent or posted | 2 videos; 1 pull request to a GitHub list (#437, open) |
+| Sent or posted | 2 videos; 1 pull request to a GitHub list (#437, edits asked and made); 2 emails in Drafts |
 | Answers | explainer 9 views, Bob Short 3 views |
 | Waiting on the owner | see "Daily run: status" above |
 
@@ -142,7 +142,7 @@ Following `MarkMan/specs/method.md`, step by step. Marked (owner) where only the
 6. **A place for makers to talk** (owner chooses where, for example a Discord server or GitHub Discussions). Makers share links there, and it is where a newcomer asks for help.
 7. **Be findable for free** (method step 5): check that EndlessMind.com has a title and description per page, sharing tags, `robots.txt`, a sitemap and `llms.txt`. [listings.md](listings.md) holds the words for every directory and list (written 2026-12-11).
 8. **The friendliest forums and lists** (owner approves each post): r/vibecoding, r/ClaudeAI and r/aigamedev, one a day from 11 Dec, two GitHub lists, then free tool directories. One post each, each with its own code, each a row in the campaign table. Hacker News is on hold for every product (MarkMan `specs/places.md`: the owner's account has no history and he will not build one).
-9. **Then creators, with numbers to show.** Offer something that makes a good video, not a request for a mention: "make a game on camera and have your viewers playing in it before the video ends." Start with the creators who already made multiplayer-game videos (All About AI, How I AI, in [contacts.md](contacts.md)). Game makers like Juniper Dev come after, with the playtesting angle only. One note at a time, written for that person (owner approves each).
+9. **Creators, now, alongside the posts.** Offer something that makes a good video, not a request for a mention: "make a game on camera and have your viewers playing in it before the video ends." Start with the creators who already made multiplayer-game videos (All About AI, How I AI, in [contacts.md](contacts.md)). Game makers like Juniper Dev come after, with the playtesting angle only. One note at a time, written for that person (owner approves each).
 10. **Read the result and write it down** (method steps 9 and 10): real numbers in the campaign table, lessons below, and in `MarkMan/specs/lessons.md` when another product could use them. Do more of what worked.
 
 No ads: there is nothing to buy, so money is not spent at all until a place has shown, unpaid, that its visitors make games.
@@ -153,10 +153,11 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-12 | Emails to 2 YouTube creators (drafts) | c-<name> | $0 | 1 reply in 14 days | waiting |
 | 2026-12-11 | Four free tool directories (asked) | dir-<name> | $0 | 10 visits in 30 days, all four | waiting |
 | 2026-12-13 | Post on Reddit r/aigamedev | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | waiting |
 | 2026-12-12 | Post on Reddit r/ClaudeAI | r-claudeai | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
-| 2026-12-11 | GitHub lists (2): PR #437 open | gh-awesome | $0 | 10 visits, 1 Copy in 14 days | waiting |
+| 2026-12-11 | GitHub lists (2): PR #437 open | gh-awesome (#437: none, maintainer's rule) | $0 | 10 visits, 1 Copy in 14 days | waiting |
 | 2026-12-11 | Post on Reddit r/vibecoding       | r-vibecoding | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
 | 2026-12-07 | New home page on EndlessMind.com  | own  | $0   | 1 visitor in 10 presses Copy  | Read 01-06   |
 | 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
