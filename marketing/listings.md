@@ -1,6 +1,6 @@
 # Listings: the words every directory and list gets
 
-Written once and reused, so every listing says the same thing (plan step 7 in [README.md](README.md)). Each listing links to the site with its own source code, `?s=<code>`, where the form allows a full link.
+Written once and reused, so every listing says the same thing (plan step 7 in [README.md](README.md)). Each listing links to the site with its own source code, `?s=<code>`, where the form allows a full link. Curated GitHub lists may refuse it (acvnace/awesome-vibe-coding-resources, 2026-12-12: "Listings can't carry tracking parameters"); there, link the repository and expect the visits as `github.com`.
 
 - **Name:** Endless Mind
 - **Site:** https://EndlessMind.com/ (code per place, for example `https://EndlessMind.com/?s=dir-futuretools`)
