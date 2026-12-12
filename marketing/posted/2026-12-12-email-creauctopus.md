@@ -1,6 +1,12 @@
-Drafted: 2026-12-12T08:46Z
-To: Creauctopus <ivan@creauctopus.com>
-Subject: A quick way to put an AI-made game in front of playtesters
+# Email to Creauctopus (Ivan), YouTube creator
+
+- Date: Sat, 12 Dec 2026 11:54:21 +0000, sent by the owner from Carl Free <carl@freeideas.com> (drafted by the agent, 2026-12-12)
+- To: Creauctopus <ivan@creauctopus.com>
+- Subject: A quick way to put an AI-made game in front of playtesters
+- Code: `c-creauctopus`
+- Link: none (an email); answer: none yet
+
+## Words as sent
 
 Hello,
 
@@ -14,5 +20,4 @@ Everything is at https://EndlessMind.com/?s=c-creauctopus and the code is at htt
 
 Not interested? Just say so; no hard feelings.
 
-Best,
-Carl
+Best, Carl
