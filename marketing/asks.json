@@ -40,10 +40,10 @@
   "n": 5,
   "kind": "post",
   "title": "EndlessMind: shall I list it on four free AI tool directories (Future Tools, SaaSHub, Insidr.ai, Console.dev), giving freeideas@gmail.com as the contact email? Nothing paid.",
-  "file": "marketing/drafts/2026-12-11-directories.md",
+  "file": "marketing/posted/2026-12-13-directories.md",
   "sent": "2026-12-11T09:00:30+00:00",
   "answer": "yes",
-  "done": false,
+  "done": true,
   "answered": "2026-12-12T13:30:00+00:00"
  },
  {
@@ -52,6 +52,15 @@
   "title": "EndlessMind: will you post on r/ClaudeAI today (approved 10 Dec) by following these steps, about one minute on a computer? Yesterday's r/vibecoding steps still wait too.",
   "file": "marketing/drafts/2026-12-12-reddit-claudeai-steps.md",
   "sent": "2026-12-12T08:44:01+00:00",
+  "answer": null,
+  "done": false
+ },
+ {
+  "n": 7,
+  "kind": "decision",
+  "title": "EndlessMind: Reddit hid today's r/aigamedev post from our new Reddit account, and r/vibecoding now bans tool posts not first approved on X. Shall I ask r/aigamedev's moderators to approve ours, and drop r/vibecoding from request 4 (the awesome-claude-code form stays)?",
+  "file": "",
+  "sent": "2026-12-13T10:31:27+00:00",
   "answer": null,
   "done": false
  }

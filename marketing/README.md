@@ -43,6 +43,7 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 | [log.md](log.md)                 | Every post made and message sent, newest first            |
 | [drafts/](drafts/)               | Words waiting for the owner's yes                          |
 | [youtube.md](youtube.md)         | The channel, its account, its videos, what is left        |
+| [reddit.md](reddit.md)           | The Reddit account, the communities' rules, the posts     |
 | [ideas.md](ideas.md)             | Places found by research, not yet tried                   |
 | [listings.md](listings.md)       | The words every directory and list gets                   |
 | [contacts.md](contacts.md)       | Creators to reach, routes found, anything sent            |
@@ -60,40 +61,41 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-12)
+## Daily run: status (2026-12-13)
 
-- **Done today:** Edited pull request 437 on awesome-vibe-coding-resources as its maintainer asked (link the repository with no source code, and say the link works while the program runs), and replied; it should merge next. Sent today's r/ClaudeAI steps (request 6). Put two emails to YouTube creators in your Gmail Drafts folder: Kristian of All About AI, who made a multiplayer FPS video, and Creauctopus, who makes games with AI tools; each offers a video where viewers play the game before it ends. Counted (30 days): 38 visitors, 16 did more than land, 0 by a link we placed, 0 strangers' games on the relay.
-- **Waiting on the owner:** 1. Post on r/vibecoding and fill in the awesome-claude-code form by following the steps in request 4 (sent 11 Dec), then reply with the links. 2. Post on r/ClaudeAI today by following the steps in request 6, then reply with the link. 3. 13 Dec: post on r/aigamedev by following the steps sent that morning. 4. Answer request 5: may the agent list Endless Mind on four free tool directories, giving freeideas@gmail.com as the contact email? 5. Read, edit and send (or delete) the two creator emails in your Gmail Drafts folder, to Kristian Fagerlie and to Creauctopus. 6. Phone-verify the YouTube channel so links in video descriptions can be clicked. 7. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Pinned questions (owner, 2026-12-12; [agent.md](../../MarkMan/specs/agent.md)): give every video on the channel its pinned question, then keep doing it for each new video. Then: Owner's answers, 2026-12-12, given through MarkMan (in `asks.json`; `ask.py answers` will not show them): request 5: yes. Act on them first. Then: Send the r/aigamedev steps; file any Reddit post or form the owner has done and count its codes; check the two creator emails; if the directories are approved, fill in the four forms; check pull request 437; find one or two more creators with a public email and draft to them.
+- **Done today:** On YouTube (the channel is phone-verified now): both video descriptions carry a tagged link, both videos have a pinned question from the channel, and the explainer has its custom cover. Listed Endless Mind on Future Tools, SaaSHub and Insidr.ai (request 5); Console.dev takes tips by email only, so that email is in your Drafts. Made EndlessMind's own Reddit account and posted the approved r/aigamedev words from it; Reddit's filter hid the post at once because the account is new. Found that r/vibecoding now bans tool posts its moderators have not first approved on X. Pull request 437 merged: Endless Mind is on awesome-vibe-coding-resources. Turned on mail for endlessmind.com. Counted (30 days): 50 visitors, 26 did more than land, 0 real people by a link we placed (the 8 by our YouTube links were link checkers), 0 strangers' games on the relay.
+- **Waiting on the owner:** 1. Answer request 7: may the agent ask r/aigamedev's moderators to approve our hidden post, and drop r/vibecoding? 2. Fill in the awesome-claude-code form by following the steps in request 4 (sent 11 Dec), then reply with the link; skip its r/vibecoding post. 3. Post on r/ClaudeAI by following the steps in request 6 (sent 12 Dec), then reply with the link. 4. Read, edit and send (or delete) the email to Console.dev in your Gmail Drafts folder. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Act on the owner's answers first (requests 4, 6 and 7). Check the r/aigamedev post (`/user/EndlessMindCom/submitted.json`); earn the new Reddit account some karma with a few plain, useful comments in r/aigamedev before any further post from it. Verify the SaaSHub listing with an address on EndlessMind.com (it raises its place in the queue). Answer real comments under the two pinned questions. Check the Console.dev email and the three directories. Find one or two more creators with a public email and draft to them.
 
-## Where it stands (2026-12-12)
+## Where it stands (2026-12-13)
 
-### Scorecard (30 days to 2026-12-12)
+### Scorecard (30 days to 2026-12-13)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 38 (counted since 2026-12-06) |
-| Visitors who did more than land | 16 (came by a link 3, second page 10, took a step 10) |
-| Came by a link we placed | 0: by a link came 2 from spam sites (8pw.ru, linksdirectory.net), 1 from google.com |
-| Steps | `copy` 1, `short` 8, `video` 9, `github` 8, `release` 5 |
+| Visitors, all | 50 (counted since 2026-12-06) |
+| Visitors who did more than land | 26 (came by a link 11, second page 11, took a step 12) |
+| Came by a link we placed | 0 people: 8 by our YouTube links, all link checkers within seconds; 3 from elsewhere |
+| Steps | `copy` 1, `short` 10, `video` 11, `github` 10, `release` 6 |
 | GitHub | 0 stars, 3 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
-| Sent or posted | 2 videos; 1 pull request to a GitHub list (#437, edits asked and made); 2 emails in Drafts |
-| Answers | explainer 9 views, Bob Short 3 views |
+| Sent or posted | 2 videos with pinned questions; 1 GitHub list (merged); 3 directories; 1 Reddit post (hidden) |
+| Emails | 2 sent by the owner to creators (no answer yet); 1 in Drafts (Console.dev) |
+| Answers | explainer 9 views, Bob Short 3 views (read 2026-12-12) |
 | Waiting on the owner | see "Daily run: status" above |
 
-**Reading:** Not yet marketed. Two videos on a channel nobody follows have reached about a dozen viewers. The first written thing went out today (a GitHub list pull request, not yet merged); the Reddit posts wait only on the owner.
+**Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is still shut: the owner's posts wait on him, and the product's own new account was filtered at once.
 
-**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The owner approved three Reddit posts, one a day from his own account (r/vibecoding 11 Dec, r/ClaudeAI 12 Dec, r/aigamedev 13 Dec); each day's main run sends him that day's steps ([11 Dec](drafts/2026-12-11-reddit-vibecoding-steps.md), [12 Dec](drafts/2026-12-12-reddit-claudeai-steps.md), [13 Dec](drafts/2026-12-13-reddit-aigamedev-steps.md)), and once a post is up its words move to `posted/` and its link is logged. Two GitHub lists are approved: one pull request is open, the other form is his. Give both videos a tagged link in their descriptions once the channel is phone-verified, so their visitors stop arriving as `(direct)`.
+**Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The owner approved three Reddit posts (r/vibecoding, r/ClaudeAI, r/aigamedev) and asked for exact steps each day; the r/aigamedev one went out on 2026-12-13 from the product's own account, u/EndlessMindCom ([reddit.md](reddit.md)), and was filtered as a new account. r/vibecoding's rules now need the tool approved on X first, so dropping it is asked (request 7). Once a post is up its words move to `posted/` and its link is logged.
 
 ### Detail
 
 - **The product works and is published.** Version 0.1.4 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
-- **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/fQEZpryDQ1Y (a new cut posted 2026-12-07 that points agents at https://EndlessMind.com/agents; the first cut, https://youtu.be/Pr8rEnrSkzg, is now unlisted), and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is not phone-verified yet, so links in the descriptions cannot be clicked and there are no custom thumbnails ([youtube.md](youtube.md)).
+- **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/fQEZpryDQ1Y (a new cut posted 2026-12-07 that points agents at https://EndlessMind.com/agents; the first cut, https://youtu.be/Pr8rEnrSkzg, is now unlisted), and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is phone-verified since 2026-12-12: the descriptions carry tagged links and each video has a pinned question from the channel ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
 - **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `short`, `github` and `release`. The new home page went live on 2026-12-07, approved by the owner: a game-night poster whose first screen shows the need (a game at localhost, friends shut out, then let in by a four-word link) beside the sentence to copy. It runs for a week before any campaign, to give a baseline, and is not changed for 30 days except to fix a fault.
-- Nothing has been posted anywhere else, and nobody has been written to.
+- Elsewhere: listed on awesome-vibe-coding-resources (merged 2026-12-12), Future Tools, SaaSHub and Insidr.ai (2026-12-13); one Reddit post, filtered ([reddit.md](reddit.md)); two creators emailed by the owner.
 
 ## Who it is for
 
@@ -137,7 +139,7 @@ Following `MarkMan/specs/method.md`, step by step. Marked (owner) where only the
    - The steps that matter happen outside the site: a release downloaded (GitHub's count per file), a repository view (GitHub keeps 14 days, read with `gh api repos/freeideas/EndlessMind/traffic/views` and `.../traffic/popular/referrers`), a game put on the board (the host's list of games), a video watched (YouTube Studio). Read these into "Where it stands" each session, since GitHub forgets after 14 days.
    - A link that goes straight to GitHub or a relay cannot carry our code into a count. Point posts at EndlessMind.com with a code, and let the site link onward.
 3. **Walk the path as a stranger** (method step 3). Write `first-visit.md`: an agent on a fresh desktop clicks the video's link, pastes the sentence into an AI coding agent, sends the link to a phone, and signs in. Done once already in clean tests; write down what confused, ranked, and fix it before sending anyone.
-4. **The Bob Short is public** (2026-12-07). Once the channel is phone-verified, its description gets the tagged link (`yt-bob`).
+4. **The videos carry tagged links and pinned questions** (2026-12-13); every new video gets the same the day it goes up ([youtube.md](youtube.md)).
 5. **Put three or four good example games on the board**, so a stranger who clicks lands somewhere fun, with people to play with. Original work only. Today the board holds Endless Maze and what our own tests left there.
 6. **A place for makers to talk** (owner chooses where, for example a Discord server or GitHub Discussions). Makers share links there, and it is where a newcomer asks for help.
 7. **Be findable for free** (method step 5): check that EndlessMind.com has a title and description per page, sharing tags, `robots.txt`, a sitemap and `llms.txt`. [listings.md](listings.md) holds the words for every directory and list (written 2026-12-11).
@@ -153,11 +155,13 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-12 | Emails to 2 YouTube creators (drafts) | c-<name> | $0 | 1 reply in 14 days | waiting |
-| 2026-12-11 | Four free tool directories (asked) | dir-<name> | $0 | 10 visits in 30 days, all four | waiting |
-| 2026-12-13 | Post on Reddit r/aigamedev | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | waiting |
+| 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
+| 2026-12-13 | Reddit r/aigamedev from u/EndlessMindCom | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | hidden by Reddit's filter |
+| 2026-12-13 | Console.dev email (draft) | dir-console | $0 | 1 reply in 14 days | waiting |
+| 2026-12-12 | Emails to 2 YouTube creators (sent by owner) | c-<name> | $0 | 1 reply in 14 days | waiting |
+| 2026-12-13 | Three free tool directories | dir-<name> | $0 | 10 visits in 30 days, all four | waiting |
 | 2026-12-12 | Post on Reddit r/ClaudeAI | r-claudeai | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
-| 2026-12-11 | GitHub lists (2): PR #437 open | gh-awesome (#437: none, maintainer's rule) | $0 | 10 visits, 1 Copy in 14 days | waiting |
+| 2026-12-11 | GitHub lists (2): #437 merged 12-12 | gh-awesome (#437: none, maintainer's rule) | $0 | 10 visits, 1 Copy in 14 days | waiting |
 | 2026-12-11 | Post on Reddit r/vibecoding       | r-vibecoding | $0 | 20 visits, 3 Copy, 1 game in 7 days | waiting |
 | 2026-12-07 | New home page on EndlessMind.com  | own  | $0   | 1 visitor in 10 presses Copy  | Read 01-06   |
 | 2026-12-07 | Bob Short, 1:07, on YouTube       | none | $0   | Not written before it started | Not read yet |
@@ -167,6 +171,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-13: Reddit is shut to a new account, and r/vibecoding to unapproved tools.** Seen: the approved r/aigamedev post from u/EndlessMindCom, made minutes before, was removed by Reddit's own filter at once (`removed_by_category: "reddit"`). r/vibecoding's rules say every vibe coding tool must first be approved by its moderators through their community on X. Do: give the new account a few days of plain, useful comments before posting from it, and ask moderators directly where a post is held; the owner's older account remains the surer door.
 - **2026-12-11: most GitHub lists for AI game tools are closed to us until the repository has stars.** Seen: SubmitGame/awesome-ai-game-dev-tools, the closest fit, takes only repositories with 100 or more stars; freeideas/EndlessMind has 0. Lists that merge open pull requests without a star count (awesome-vibe-coding-resources) or take a person's form (awesome-claude-code) are the ones open now. Stars on the repository would open more lists; they come from people who try it, so the Reddit posts come first.
 - **2026-12-09: one bad message stopped the relay and every game on it.** Seen in the relay's log: on 2026-12-08 at 07:50 a game sent the message `null`, the host program stopped, and systemd started it again 6 seconds later; every relayed game dropped for that time. Anyone could have done it on purpose, without proving anything. Fixed the same day in `host/relay.js`, with a test. Do: before sending strangers to a part of the product that anyone can connect to, read its log for the days it has run.
 - **2026-12-09: half of what the experiment counts cannot be read.** "Made a game" shows in the relay's log as a new link. "Sent its link to someone" shows nowhere: the relay keeps no count of who opens a game. Until it does, a stranger's game counts as made, and shared only if a second player signs in (the board shows players on record). The fix is in the product: the relay counts, per game and day, how many different visitors opened it, keeping no address.

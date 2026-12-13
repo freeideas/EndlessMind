@@ -46,6 +46,8 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `own`          | the owner's own visits; reports leave that visitor out |
 | `yt-explainer` | the explainer video's description on YouTube           |
 | `yt-bob`       | the Bob Short's description                            |
+| `ytc-explainer` | the explainer's pinned comment, from the channel      |
+| `ytc-bob`      | the Bob Short's pinned comment, from the channel       |
 | `gh-readme`    | the project README on GitHub                           |
 | `hn`           | Hacker News (Show HN)                                  |
 | `r-vibecoding` | Reddit r/vibecoding                                    |

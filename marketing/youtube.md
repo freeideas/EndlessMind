@@ -5,7 +5,7 @@
 - Channel: EndlessMind, handle @EndlessMindCom, https://www.youtube.com/@EndlessMindCom (channel id `UC9Ci3vPWzPWRHHWIIOBc_Qg`). YouTube refused "EndlessMind.com" as the channel name.
 - It sits in the same Google account as BaitBuster's channel, so there is no password of its own in `~/creds`. It is driven from the EmeraldVM-EndlessMind desktop.
 - Profile picture (2026-12-12): [youtube-avatar.png](youtube-avatar.png), the site's icon (amber play button on #15130f), full-bleed for YouTube's round crop.
-- **Phone-verified on 2026-12-12** at https://www.youtube.com/verify with the owner's Irish mobile (ending 0131; done by MarkMan from this desktop). Links in descriptions can now be clicked, and custom thumbnails, pinned comments and videos over 15 minutes are open: add the tagged links (`yt-bob` and the explainer's) to the two descriptions.
+- **Phone-verified on 2026-12-12** at https://www.youtube.com/verify with the owner's Irish mobile (ending 0131; done by MarkMan from this desktop). Links in descriptions can be clicked, and custom thumbnails, pinned comments and videos over 15 minutes are open. Since 2026-12-13 the explainer's description links https://EndlessMind.com/?s=yt-explainer and the Bob Short's https://EndlessMind.com/?s=yt-bob, and the explainer has its custom cover picture (`video.cover.jpg`, "I made a game. Now what?").
 
 ## Videos
 
@@ -15,7 +15,7 @@
 | 2026-12-07 | Bob Short, 1:07, tall | https://youtu.be/qtMEb9UAXTQ | [videos/bob/script.md](videos/bob/script.md) |
 | 2026-12-05 | Explainer, first cut  | https://youtu.be/Pr8rEnrSkzg | Unlisted since 2026-12-07                    |
 
-The explainer (https://youtu.be/fQEZpryDQ1Y) is public, with English subtitles uploaded from `videos/explainer/out/video.srt`, and is the channel trailer (the channel has a trailer only for people who have not subscribed; there is no separate video for returning subscribers). It is marked "not made for kids" and "No" to the AI question, category People & Blogs, language English, other settings left as YouTube offers them. Its description holds the two sentences to paste into an AI coding agent, both pointing at https://EndlessMind.com/agents, the same as the Bob Short and the video itself. Its title and description are in [posted/2026-12-07-youtube-explainer.md](posted/2026-12-07-youtube-explainer.md). YouTube refused its custom cover picture (`out/video.cover.jpg`) because the channel is not phone-verified.
+The explainer (https://youtu.be/fQEZpryDQ1Y) is public, with English subtitles uploaded from `videos/explainer/out/video.srt`, and is the channel trailer (the channel has a trailer only for people who have not subscribed; there is no separate video for returning subscribers). It is marked "not made for kids" and "No" to the AI question, category People & Blogs, language English, other settings left as YouTube offers them. Its description holds the two sentences to paste into an AI coding agent, both pointing at https://EndlessMind.com/agents, the same as the Bob Short and the video itself. Its title and description are in [posted/2026-12-07-youtube-explainer.md](posted/2026-12-07-youtube-explainer.md). Its custom cover picture went up on 2026-12-13, after phone verification (the file is in `~/Downloads/explainer2/` on this account).
 
 The explainer's first cut (https://youtu.be/Pr8rEnrSkzg) is unlisted, not deleted: anyone with its link can still watch it, but it no longer shows on the channel. It pointed agents at the GitHub repository; it has the same title, so in Studio's lists tell the two apart by their IDs.
 
@@ -25,11 +25,25 @@ Uploading: in YouTube Studio's upload dialog, "Select files" opens the desktop's
 
 Driving Studio from a shell works well through the browser's debugging port (`ssh -L 9238:localhost:9238 EmeraldVM-EndlessMind`, see `AgentVM/specs/chromium.md`): the Chrome DevTools Protocol call `DOM.setFileInputFiles` hands a file on the VM to Studio's hidden file boxes (the video, and the subtitles box that appears after choosing "Upload file" in the subtitles dialog), so no file chooser is needed, and `Input.insertText` into the focused title or description box fills it the way typing would. The channel trailer is changed in Studio under Customization, Home tab, the trailer section's three-dot menu, "Change video", then Publish.
 
+## Pinned questions
+
+Every video gets one comment from the channel itself, pinned: a question its viewers want to answer, then one line naming the product with a tagged link (MarkMan `specs/agent.md`). Add one to each new video the day it goes up, and answer real comments under it the same day. The unlisted first cut gets none.
+
+| Date | Video | Code | The comment |
+|---|---|---|---|
+| 2026-12-13 | Explainer | `ytc-explainer` | see below |
+| 2026-12-13 | Bob Short | `ytc-bob` | see below |
+
+Explainer: "Should a game network belong to anyone? Ours belongs to nobody, like email: no company can switch your game off, and no company is there to blame when a player misbehaves. Freedom or chaos? Pick a side below." then "Endless Mind, free and open: make a game tonight and send your friends the link. https://EndlessMind.com/?s=ytc-explainer"
+
+Bob Short: "Bob's friends didn't believe his game was real. What's the game YOUR friends wouldn't believe you made? One line. The most unbelievable one wins." then "Endless Mind, free and open: make it tonight with your AI coding agent and send them the link. https://EndlessMind.com/?s=ytc-bob"
+
+How (2026-12-13): the browser signed in to Google with the stored password and no phone tap; switch to EndlessMind at https://www.youtube.com/account (channel switcher). In a background tab YouTube never loads comments: bring the tab to the front, pause the video, scroll `ytd-comments` into view. Pin from the comment's "Action menu" button, "Pin", then confirm.
+
 ## Plan for this place
 
-1. Phone verification (owner), then make the description's first line a tagged link (`?s=yt-explainer`) and pin a comment with the sentence to paste.
-2. After phone verification, give the Bob Short's description a tagged link with its own code, `yt-bob`.
-3. Read views and where viewers came from in YouTube Studio each session, into the campaign table in [README.md](README.md).
+1. Read views and where viewers came from in YouTube Studio each session, into the campaign table in [README.md](README.md).
+2. Answer real comments under each pinned question the same day.
 
 ## What was learned here
 
