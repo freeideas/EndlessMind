@@ -31,7 +31,7 @@ Endless Mind is free, open software for making a multiplayer browser game with a
 
 ## Privacy
 
-A player's secret phrase never leaves their device: the page that holds it proves who they are without showing it to anyone. There is no account and no email address. A game sees the player's ID and the name they chose, and, like any website, it can see their connection. A relay passes the messages between a game and its players, so it can read them. EndlessMind.com sets no cookies and runs no tracking script; its web server counts visits from a log it keeps for at most 48 hours and stores no IP address.
+A player's secret phrase never leaves their device: the page that holds it proves who they are without showing it to anyone. There is no account and no email address. A game sees the player's ID and the name they chose, and, like any website, it can see their connection. A relay passes the messages between a game and its players, so it can read them. EndlessMind.com sets no cookies and runs no tracking script; its web server counts visits from a log it keeps for at most 48 hours, and keeps each visitor's IP address for 12 months with a rough place worked out from it ([privacy](/privacy/)).
 
 ## Who makes it
 

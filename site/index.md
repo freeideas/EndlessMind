@@ -69,3 +69,4 @@ Endless Mind is free and open: the code under MIT or Apache 2.0, the protocol in
 - [Source on GitHub](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest)
 - [YouTube (@EndlessMindCom)](https://www.youtube.com/@EndlessMindCom)
+- [Privacy](https://endlessmind.com/privacy/)
