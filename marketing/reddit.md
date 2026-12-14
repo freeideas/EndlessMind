@@ -16,8 +16,9 @@
 
 | Date | Where | Code | Link | State |
 |---|---|---|---|---|
-| 2026-12-13 | r/aigamedev | `r-aigamedev` | [post](https://www.reddit.com/r/aigamedev/comments/1yjrz2f/) | removed by Reddit's filter at once |
+| 2026-12-13 | r/aigamedev | `r-aigamedev` | [post](https://www.reddit.com/r/aigamedev/comments/1yjrz2f/) | removed by Reddit's filter at once; on 12-14 no removal mark for its author, but not in the community's list; moderators asked by message 12-14 |
 
 ## What was learned here
 
 - A brand-new account's first post, with a link, was removed by Reddit's own filter within seconds (`removed_by_category: "reddit"`), not by the community. Only that community's moderators can release it. Earn some karma with plain comments before the next post from this account.
+- 2026-12-14: a message to a community's moderators goes through `https://www.reddit.com/message/compose/?to=/r/<name>` in the account's own browser (driven with Playwright `connect_over_cdp` after `agent-browser-start`): click the Title and Message boxes, insert the words, press Send; the form clears when it is sent, and it lands in their mod mail, not in the account's sent list. `/api/compose` from the page answered 401.
