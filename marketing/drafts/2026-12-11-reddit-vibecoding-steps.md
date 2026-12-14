@@ -1,5 +1,7 @@
 # Reddit r/vibecoding: your steps for Friday 11 December
 
+**Changed 2026-12-14 (request 7, yes):** r/vibecoding is dropped: its rules now remove tool posts its moderators have not first approved on X. Skip straight to "Also today: the awesome-claude-code form" at the bottom; that is all that is left of this request.
+
 Delete this page when the post is made (its words move to `posted/`, with the post's link) or the owner says no.
 
 - Approved: yes, request 2 (2026-12-10). Words as drafted in [2026-12-09-reddit-vibecoding.md](2026-12-09-reddit-vibecoding.md). Source code `r-vibecoding`.

@@ -53,6 +53,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `r-vibecoding` | Reddit r/vibecoding                                    |
 | `r-claudeai`   | Reddit r/ClaudeAI                                      |
 | `r-aigamedev`  | Reddit r/aigamedev                                     |
+| `rr-aigamedev` | replies to people in r/aigamedev who have the problem     |
 | `gh-awesome`   | lists of tools on GitHub (awesome lists)               |
 | `dir-<name>`   | a tool directory, for example `dir-futuretools`        |
 | `c-<name>`     | an email to one creator, for example `c-allaboutai`    |
