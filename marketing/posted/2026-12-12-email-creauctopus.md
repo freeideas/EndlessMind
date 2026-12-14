@@ -1,3 +1,7 @@
+To: Creauctopus <ivan@creauctopus.com>
+Subject: A quick way to put an AI-made game in front of playtesters
+Sent: Sat, 12 Dec 2026 11:54:21 +0000
+
 # Email to Creauctopus (Ivan), YouTube creator
 
 - Date: Sat, 12 Dec 2026 11:54:21 +0000, sent by the owner from Carl Free <carl@freeideas.com> (drafted by the agent, 2026-12-12)

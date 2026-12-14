@@ -1,3 +1,7 @@
+To: Kristian Fagerlie <kbfseo@gmail.com>
+Subject: An idea for a video: viewers playing your game before it ends
+Sent: Sat, 12 Dec 2026 11:54:09 +0000
+
 # Email to Kristian Fagerlie, All About AI (YouTube)
 
 - Date: Sat, 12 Dec 2026 11:54:09 +0000, sent by the owner from Carl Free <carl@freeideas.com> (drafted by the agent, 2026-12-12)
