@@ -62,28 +62,28 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-14)
+## Daily run: status (2026-12-15)
 
-- **Done today:** Sent r/aigamedev's moderators a message from our Reddit account asking them to release the hidden post (request 7, your yes), and dropped r/vibecoding from request 4. Put a privacy page on EndlessMind.com (/privacy/, linked from every page's footer): visits now keep IP addresses for 12 months with a rough place, counted on our own server. Searched Reddit for people who have the problem: in a week, one person asked how to get 4 friends into their game; drafted a helpful reply and a plain comment to a parent who built a game for their kids, and asked (request 8). Counted (30 days): 67 visitors, 28 did more than land, 0 real people by a link we placed, 0 strangers' games on the relay; no viewer comments yet under the pinned questions. Afternoon: no answers yet, no replies to the two creator emails.
-- **Waiting on the owner:** 1. Answer request 8: may the agent post 2 replies on r/aigamedev from the product's account? 2. Fill in the awesome-claude-code form by following the steps at the bottom of request 4 (sent 11 Dec), then reply with the link; its r/vibecoding part is dropped. 3. Post on r/ClaudeAI by following the steps in request 6 (sent 12 Dec), then reply with the link. 4. Read, edit and send (or delete) the email to Console.dev in your Gmail Drafts folder. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Act on request 8 first. Check whether r/aigamedev's moderators answered or released the post (inbox, and the post in the community's new list). Verify the SaaSHub listing with an address on EndlessMind.com (it needs a SaaSHub account in the product's name). Search again for people with the problem, adding r/webdev, r/godot, r/learnprogramming and the words `localhost`, `host`, `deploy`. Read the places report now that places are recorded. Answer real comments under the two pinned questions. Check the Console.dev email and the three directories. Find one or two more creators with a public email and draft to them. The host test "a game server that ... uses too much of the processor is stopped" fails in the full test run on the VM (it passes alone, and failed the same way before today's changes): look at it.
+- **Done today:** Acted on your yes to request 8: the comment to the parent was dropped, because Reddit had already removed their post, so nobody would see it; the reply on getting 4 friends into a game could not go out, because Reddit now asks our account to prove a person is behind it (asked as request 9). Searched 15 Reddit communities for people stuck at localhost: 2 asked in a week, and the one new one is in r/godot, which bans comments written by AI. Drafted and dropped an article for DEV (dev.to), whose rules bar AI-assisted articles that promote your own program. Found 3 more creators who built multiplayer games with AI, none with a public email yet. Counted (30 days): 77 visitors, 32 did more than land, 0 real people by a link we placed, 0 strangers' games on the relay.
+- **Waiting on the owner:** 1. Answer request 9: can you be at hand at 17:00 today for 3 minutes to click Reddit's "Verify you're human" for our account on the agent's desktop (Reddit blocks its comments and posts after 7 days otherwise)? 2. Fill in the awesome-claude-code form by following the steps at the bottom of request 4 (sent 11 Dec), then reply with the link; its r/vibecoding part is dropped. 3. Post on r/ClaudeAI by following the steps in request 6 (sent 12 Dec), then reply with the link. 4. Read, edit and send (or delete) the email to Console.dev in your Gmail Drafts folder. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** On a yes to request 9, verify at 17:00 with the owner, then post reply 1 of request 8 and mark it done. Search again with `uv run marketing/listen.py`; also look outside Reddit (Godot and Phaser forums, Stack Overflow, the Claude Discord) and read each place's rules on AI-written replies first. Read the About pages of the 3 new creators in our browser for a business email, and draft to any found. Try the untried places in [ideas.md](ideas.md) whose rules allow it: r/WebGames and r/playmygame with an original example game, the Claude Code Jam. Verify the SaaSHub listing. Look at the host test that fails only in the full run on the VM.
 
-## Where it stands (2026-12-14)
+## Where it stands (2026-12-15)
 
-### Scorecard (30 days to 2026-12-14)
+### Scorecard (30 days to 2026-12-15)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 67 (counted since 2026-12-06) |
-| Visitors who did more than land | 28 (came by a link 11, second page 13, took a step 13) |
+| Visitors, all | 77 (counted since 2026-12-06) |
+| Visitors who did more than land | 32 (came by a link 12, second page 13, took a step 16) |
 | Came by a link we placed | 0 people: 8 by our YouTube links, all link checkers within seconds; 3 from elsewhere |
-| Steps | `copy` 1, `short` 11, `video` 12, `github` 11, `release` 7 |
-| GitHub | 0 stars, 3 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
+| Steps | `copy` 1, `short` 11, `video` 12, `github` 12, `release` 9 |
+| GitHub | 0 stars, 4 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
 | Sent or posted | 2 videos with pinned questions; 1 GitHub list (merged); 3 directories; 1 Reddit post (hidden) |
 | Emails | 2 sent by the owner to creators (no answer yet); 1 in Drafts (Console.dev) |
-| Answers | explainer 11 views, Bob Short 18 views, no viewer comments (read 2026-12-14) |
+| Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is still shut: the owner's posts wait on him, and the product's own new account was filtered at once.
@@ -156,7 +156,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-14 | 2 replies on r/aigamedev (asked, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | waiting |
+| 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | 1 dropped; 1 waits on Reddit's check |
 | 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
 | 2026-12-13 | Reddit r/aigamedev from u/EndlessMindCom | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | hidden by Reddit's filter |
 | 2026-12-13 | Console.dev email (draft) | dir-console | $0 | 1 reply in 14 days | waiting |
@@ -173,6 +173,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-15: every door we have tried bars words written by an agent, or the agent itself.** Seen: Reddit asks u/EndlessMindCom to prove a person is behind it before it may comment or post again; r/godot bans AI-written comments; DEV bars AI-assisted articles that promote your own program; Hacker News bars generated text. Meanwhile the owner's own approved Reddit posts (requests 4 and 6) have waited since 11 and 12 December. Do: the owner's own hand on a few posts is worth more than many agent drafts; until then, aim at places whose rules allow an agent (directories, lists, our own YouTube channel and site), and read each place's rule on AI before drafting.
 - **2026-12-14: the makers in our places rarely say they have the problem.** Seen: in 7 days about 150 posts in r/aigamedev, r/vibecoding, r/ClaudeAI, r/ClaudeCode, r/gamedev, r/SideProject, r/IndieDev and r/ChatGPTCoding mention multiplayer or friends; nearly all show a game already online (Firebase, a rented server, Steam, itch.io), and one asked how to get friends in ([listening.md](listening.md)). Those who post have already solved hosting; those stuck at localhost do not post. Do: speak to the moment before the post (videos and pages that open on "my friends can't get in"), and offer makers who already host a reason beyond hosting (no accounts for players, one identity across games).
 - **2026-12-13: Reddit is shut to a new account, and r/vibecoding to unapproved tools.** Seen: the approved r/aigamedev post from u/EndlessMindCom, made minutes before, was removed by Reddit's own filter at once (`removed_by_category: "reddit"`). r/vibecoding's rules say every vibe coding tool must first be approved by its moderators through their community on X. Do: give the new account a few days of plain, useful comments before posting from it, and ask moderators directly where a post is held; the owner's older account remains the surer door.
 - **2026-12-11: most GitHub lists for AI game tools are closed to us until the repository has stars.** Seen: SubmitGame/awesome-ai-game-dev-tools, the closest fit, takes only repositories with 100 or more stars; freeideas/EndlessMind has 0. Lists that merge open pull requests without a star count (awesome-vibe-coding-resources) or take a person's form (awesome-claude-code) are the ones open now. Stars on the repository would open more lists; they come from people who try it, so the Reddit posts come first.
