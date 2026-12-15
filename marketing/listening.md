@@ -11,7 +11,7 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 ## What the searches show
 
-- 2026-12-15: 15 places, 4 words, 7 days: 37 posts matched the words, 2 asked the question. One beginner in r/godot asked where to host a free online card game (15 answers already: Steam, peer to peer, Cloudflare, a cheap server); r/godot bans comments written by AI, so we answer nobody there. The rest show games already online. Same picture as 12-14: people stuck at localhost do not post.
+- 2026-12-15: 4 words, 7 days, 39 posts matched the words, 2 asked the question. Not complete: Arctic Shift answered "422 Unprocessable Entity" to 69 calls (r/SideProject, r/IndieDev, r/gamedev among them), and the 15-minute limit stopped the search at r/gamedev, so r/threejs, r/javascript, r/cursor and r/phaser were not searched. One beginner in r/godot asked where to host a free online card game (15 answers already: Steam, peer to peer, Cloudflare, a cheap server); r/godot bans comments written by AI, so we answer nobody there. The rest show games already online. Same picture as 12-14: people stuck at localhost do not post.
 
 ### 2026-12-14
 
