@@ -62,27 +62,27 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-15)
+## Daily run: status (2026-12-16)
 
-- **Done today:** Acted on your yes to request 8: the comment to the parent was dropped, because Reddit had already removed their post, so nobody would see it; the reply on getting 4 friends into a game could not go out, because Reddit now asks our account to prove a person is behind it (asked as request 9). Searched 11 of 15 Reddit communities for people stuck at localhost (the archive refused many calls; the last 4 were not reached): 2 asked in a week, and the one new one is in r/godot, which bans comments written by AI. Drafted and dropped an article for DEV (dev.to), whose rules bar AI-assisted articles that promote your own program. Found 3 more creators who built multiplayer games with AI, none with a public email yet. Counted (30 days): 77 visitors, 32 did more than land, 0 real people by a link we placed, 0 strangers' games on the relay.
-- **Waiting on the owner:** 1. Answer request 9: can you be at hand at 17:00 today for 3 minutes to click Reddit's "Verify you're human" for our account on the agent's desktop (Reddit blocks its comments and posts after 7 days otherwise)? 2. Fill in the awesome-claude-code form by following the steps at the bottom of request 4 (sent 11 Dec), then reply with the link; its r/vibecoding part is dropped. 3. Post on r/ClaudeAI by following the steps in request 6 (sent 12 Dec), then reply with the link. 4. Read, edit and send (or delete) the email to Console.dev in your Gmail Drafts folder. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** On a yes to request 9, verify at 17:00 with the owner, then post reply 1 of request 8 and mark it done. Search again with `uv run marketing/listen.py`, starting with r/threejs, r/javascript, r/cursor and r/phaser, and find why Arctic Shift answers 422; also look outside Reddit (Godot and Phaser forums, Stack Overflow, the Claude Discord) and read each place's rules on AI-written replies first. Read the About pages of the 3 new creators in our browser for a business email, and draft to any found. Try the untried places in [ideas.md](ideas.md) whose rules allow it: r/WebGames and r/playmygame with an original example game, the Claude Code Jam. Verify the SaaSHub listing. Look at the host test that fails only in the full run on the VM.
+- **Done today:** No answers from you, and no replies to the two creator emails you sent. Wrote to 2 more creators who built multiplayer games with Claude Code (Captain Greybox, whose co-op game was only ever tested with both players on one computer, and Sebastian Hardy, 22K, whose one-hour multiplayer game his viewers cannot share); both are in your Drafts folder. Fixed the Reddit search, which the archive kept refusing, and read about 8,300 posts from the last week in 8 communities: nobody new asked how to get friends into their game; a rival idea, Clay, showed up. Counted (30 days): 86 visitors, 34 did more than land, 0 real people by a link we placed, 0 strangers' games on the relay.
+- **Waiting on the owner:** 1. Answer request 9 with a time today or any day before 22 Dec when you can be at hand for 3 minutes to click Reddit's "Verify you're human" for our account on the agent's desktop; after about 22 Dec Reddit blocks it. 2. Fill in the awesome-claude-code form by following the steps at the bottom of request 4 (sent 11 Dec), then reply with the link. 3. Post on r/ClaudeAI by following the steps in request 6 (sent 12 Dec), then reply with the link. 4. Read, edit and send (or delete) 3 emails in your Gmail Drafts folder: Console.dev, Captain Greybox and Sebastian Hardy. 5. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** On an answer to request 9, verify with the owner at the time he gives, then post reply 1 of request 8. Search Reddit for the places not reached today (r/SideProject, r/ChatGPTCoding, r/webdev, r/godot, r/gamedev, r/learnprogramming, r/ClaudeAI) with `uv run marketing/listen.py 2026-12-10 <places>`. Verify the SaaSHub listing with an address on EndlessMind.com (it raises its place in the queue). List on free directories whose audience makes games: an itch.io tool page in the product's name, DevHunt, OpenAlternative. Look at the host test that fails only in the full run on the VM.
 
-## Where it stands (2026-12-15)
+## Where it stands (2026-12-16)
 
-### Scorecard (30 days to 2026-12-15)
+### Scorecard (30 days to 2026-12-16)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 77 (counted since 2026-12-06) |
-| Visitors who did more than land | 32 (came by a link 12, second page 13, took a step 16) |
+| Visitors, all | 86 (counted since 2026-12-06) |
+| Visitors who did more than land | 34 (came by a link 12, second page 15, took a step 18) |
 | Came by a link we placed | 0 people: 8 by our YouTube links, all link checkers within seconds; 3 from elsewhere |
-| Steps | `copy` 1, `short` 11, `video` 12, `github` 12, `release` 9 |
+| Steps | `copy` 1, `short` 13, `video` 13, `github` 14, `release` 9 |
 | GitHub | 0 stars, 4 views in 14 days (1 from claude.ai); downloads: 14 of v0.1.4, 16 of v0.1.3 |
 | Sent or posted | 2 videos with pinned questions; 1 GitHub list (merged); 3 directories; 1 Reddit post (hidden) |
-| Emails | 2 sent by the owner to creators (no answer yet); 1 in Drafts (Console.dev) |
+| Emails | 2 sent by the owner to creators (no answer yet); 3 in Drafts (Console.dev, 2 creators) |
 | Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
 | Waiting on the owner | see "Daily run: status" above |
 
@@ -156,6 +156,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-16 | Emails to 2 creators (drafts) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | waiting |
 | 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | 1 dropped; 1 waits on Reddit's check |
 | 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
 | 2026-12-13 | Reddit r/aigamedev from u/EndlessMindCom | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | hidden by Reddit's filter |

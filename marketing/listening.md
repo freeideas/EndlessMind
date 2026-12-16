@@ -4,13 +4,14 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 ## How we search
 
-- Reddit through the Arctic Shift archive (arctic-shift.photon-reddit.com, `api/posts/search?subreddit=..&query=..&after=..`), which returns the last week's posts with their text; reddit.com refuses scripts. It answers "Too many requests" when asked quickly: wait 3 seconds between calls and retry after 8.
+- Reddit through the Arctic Shift archive (arctic-shift.photon-reddit.com, `api/posts/search?subreddit=..&after=..`), which returns the last week's posts with their text; reddit.com refuses scripts. Its text search (`query=`) answers "422 Timeout. Maybe slow down a bit" under load, so since 2026-12-16 [listen.py](listen.py) pages through every post of the week, 100 at a time, and matches the words itself; on a 422 it waits 20 seconds and tries again. Even so the archive refuses often: a full pass over all 15 places takes more than 40 minutes, so start with the places not reached last time (`uv run marketing/listen.py <start date> <subreddit> ...`).
 - Words: `multiplayer`, `friends`, `localhost`, `host` (2026-12-15: all four in every place below; `online` tried 12-14).
 - Places: r/aigamedev, r/vibecoding, r/ClaudeAI, r/ClaudeCode, r/gamedev, r/SideProject, r/IndieDev, r/ChatGPTCoding; from 2026-12-15 also r/webdev, r/godot, r/learnprogramming, r/threejs, r/javascript, r/cursor, r/phaser. A post counts as a find when it asks a question and names friends joining, localhost, or where to host a game (the search is [listen.py](listen.py): `uv run marketing/listen.py`).
 - Web search for first-person posts outside Reddit (2026-12-14): only months-old articles and tunnel makers' guides; no fresh first-person post.
 
 ## What the searches show
 
+- 2026-12-16: every post since 2026-12-09 in r/threejs (256), r/javascript (64), r/cursor (158), r/phaser (4), r/aigamedev (2,336), r/ClaudeCode (1,278), r/IndieDev (2,974) and the newest 1,200 of r/vibecoding; about 8,300 posts, 59 matched the words, none new asked how to get friends into a game. Not reached: r/SideProject, r/ChatGPTCoding, r/webdev, r/godot, r/gamedev, r/learnprogramming, r/ClaudeAI. Seen instead: Clay (https://clay.now), which pitches Three.js games joined into one universe (r/threejs and r/aigamedev, 2026-12-15), a rival idea to our one identity across games. Outside Reddit, two web searches found only tunnel makers' guides again.
 - 2026-12-15: 4 words, 7 days, 39 posts matched the words, 2 asked the question. Not complete: Arctic Shift answered "422 Unprocessable Entity" to 69 calls (r/SideProject, r/IndieDev, r/gamedev among them), and the 15-minute limit stopped the search at r/gamedev, so r/threejs, r/javascript, r/cursor and r/phaser were not searched. One beginner in r/godot asked where to host a free online card game (15 answers already: Steam, peer to peer, Cloudflare, a cheap server); r/godot bans comments written by AI, so we answer nobody there. The rest show games already online. Same picture as 12-14: people stuck at localhost do not post.
 
 ### 2026-12-14

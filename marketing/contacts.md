@@ -30,6 +30,18 @@ The owner wants to reach game makers like Juniper Dev (YouTube, about 531K subsc
 - **Creauctopus:** https://creauctopus.com/ gives ivan@creauctopus.com for publishing, press and questions; the name behind the channel is not stated. Draft: [drafts/2026-12-12-email-creauctopus.md](drafts/2026-12-12-email-creauctopus.md), code `c-creauctopus`.
 - **How I AI (Claire Vo):** episode https://youtu.be/xW5y2Yv_E2Y (guest Cody De Arkland). Only a sponsorship address at the show's agency (penname.co) was seen, unchecked; no email to Claire found. Not written to.
 
+## Written to 2026-12-16 (drafts in the owner's Drafts folder)
+
+- **Captain Greybox** (YouTube, about 200): "Claude Code Built My Game in Unreal, Godot and Three.js" https://www.youtube.com/watch?v=qGJW8Q_5fhc (2026-12-09): the same co-op roguelite, Ember Gate, built three times, tested with "two players in two processes". Email captaingreybox@gmail.com, on the channel's About page. Draft: [drafts/2026-12-16-email-captain-greybox.md](drafts/2026-12-16-email-captain-greybox.md), code `c-captaingreybox`.
+- **Sebastian Hardy** (YouTube @SebastianHardyAI, about 22K): the Short below. Email partnerships@sebastianhardy.ai, the "Contact" link at the foot of https://sebastianhardy.ai/. Draft: [drafts/2026-12-16-email-sebastian-hardy.md](drafts/2026-12-16-email-sebastian-hardy.md), code `c-sebastianhardy`.
+
+## Seen 2026-12-16, not written to
+
+- **Nate Pacyga** (YouTube, about 500): "Vibe Code a Claude Game" https://www.youtube.com/watch?v=yhb47MMsxeE (2026-12-11) shows his own multiplayer backend, Multiplayer Agent (https://multiplayeragent.com, info@midnightmonsters.co). A rival tool, so not pitched; worth watching.
+- **Clay** (https://clay.now, u/wrongnebulagames on Reddit): "What if every Three.js game was part of the same universe?" (r/threejs, 2026-12-15). A rival idea to our one identity across games; not pitched.
+- **Apex Forge** (31 subscribers, kyubi9tail@gmail.com): a Three.js jam game, not shown to be multiplayer. **Ryan Builds** (349K): his 5v5 game runs offline. Neither fits yet.
+- No email found for John Tan Chong Min, Pouya Eti (only support@ for his app) or Alek Blom (7 subscribers, no links); reach them only through a form or a social account, so not at all for now.
+
 ## Found 2026-12-15, no email seen yet
 
 Each made a video building a multiplayer game with an AI coding agent. No business email was seen on their sites; YouTube's "View email address" needs a signed-in browser and a puzzle. Read their About pages in the account's own browser before drafting.
