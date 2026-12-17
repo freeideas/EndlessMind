@@ -166,10 +166,12 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-17T17:25:16+00:00",
-  "answer": null,
-  "done": false,
+  "answer": "yes",
+  "done": true,
   "details": "1. Press Open the screen. If Reddit's 'Verify you're human' box is not showing, tap 'Join the conversation'.\n2. Press Verify You're Human and do what it asks.\n3. Press Done. Nothing gets posted.",
-  "handoff": "R5-3OiDH4jhzlJE0r2Itvq_hKa0E04Wu"
+  "handoff": "R5-3OiDH4jhzlJE0r2Itvq_hKa0E04Wu",
+  "answered": "2026-12-17T22:45:05+00:00",
+  "note": "Sent, but Reddit's check did not clear: after 'Verify You're Human' it asks for the account's password, then for a security key or passkey, which the VM's browser cannot give. Asked again for his own phone."
  },
  {
   "n": 16,
@@ -189,9 +191,10 @@
   "file": "marketing/drafts/2026-12-17-reddit-claudeai.md",
   "via": "drafts",
   "sent": "2026-12-17T17:33:09+00:00",
-  "answer": null,
-  "done": false,
-  "details": "1. Open this, signed in to your own Reddit account; the title is filled in: https://www.reddit.com/r/ClaudeAI/submit?type=TEXT&title=I%20asked%20Claude%20Code%20for%20a%20multiplayer%20game%2C%20and%20my%20friends%20were%20playing%20it%20from%20a%20four-word%20link%20five%20minutes%20later\n2. Copy the text below (from 'Claude Code is great') into the body. If Reddit asks for a flair, pick the one for showing a project.\n3. Press Post, paste the post's address at the top of this draft and press Send."
+  "answer": "no",
+  "done": true,
+  "details": "1. Open this, signed in to your own Reddit account; the title is filled in: https://www.reddit.com/r/ClaudeAI/submit?type=TEXT&title=I%20asked%20Claude%20Code%20for%20a%20multiplayer%20game%2C%20and%20my%20friends%20were%20playing%20it%20from%20a%20four-word%20link%20five%20minutes%20later\n2. Copy the text below (from 'Claude Code is great') into the body. If Reddit asks for a flair, pick the one for showing a project.\n3. Press Post, paste the post's address at the top of this draft and press Send.",
+  "answered": "2026-12-17T22:46:00+00:00"
  },
  {
   "n": 18,
@@ -200,8 +203,20 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-17T17:33:33+00:00",
+  "answer": "no",
+  "done": true,
+  "details": "1. Open this, signed in to GitHub as freeideas; the form is filled in: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=recommend-resource.yml&display_name=Endless%20Mind&category=Infrastructure%20%26%20DevOps&link=https%3A%2F%2Fgithub.com%2Ffreeideas%2FEndlessMind&author_name=freeideas&author_link=https%3A%2F%2Fgithub.com%2Ffreeideas&description=Free%2C%20open%20host%20program%20and%20relay%20that%20Claude%20Code%20uses%20to%20give%20a%20multiplayer%20browser%20game%20a%20public%20four-word%20link%3B%20players%20join%20with%20no%20install%20or%20account%2C%20and%20keep%20one%20identity%20across%20games.\n2. Tick the first five boxes only if they are true for you. They say: you have looked at the list (https://github.com/hesreallyhim/awesome-claude-code) and nothing on it is the same; the links work; it is made for Claude Code; you have read the rules (https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md); and you really did these things. Leave the last box empty.\n3. Press Create, then press Send on this draft.",
+  "answered": "2026-12-17T22:46:00+00:00"
+ },
+ {
+  "n": 19,
+  "kind": "do",
+  "title": "Verify the Endless Mind Reddit account on your iPhone (the screen link could not: Reddit wants a passkey)",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-17T22:54:01+00:00",
   "answer": null,
   "done": false,
-  "details": "1. Open this, signed in to GitHub as freeideas; the form is filled in: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=recommend-resource.yml&display_name=Endless%20Mind&category=Infrastructure%20%26%20DevOps&link=https%3A%2F%2Fgithub.com%2Ffreeideas%2FEndlessMind&author_name=freeideas&author_link=https%3A%2F%2Fgithub.com%2Ffreeideas&description=Free%2C%20open%20host%20program%20and%20relay%20that%20Claude%20Code%20uses%20to%20give%20a%20multiplayer%20browser%20game%20a%20public%20four-word%20link%3B%20players%20join%20with%20no%20install%20or%20account%2C%20and%20keep%20one%20identity%20across%20games.\n2. Tick the first five boxes only if they are true for you. They say: you have looked at the list (https://github.com/hesreallyhim/awesome-claude-code) and nothing on it is the same; the links work; it is made for Claude Code; you have read the rules (https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md); and you really did these things. Leave the last box empty.\n3. Press Create, then press Send on this draft."
+  "details": "Reddit's check asks for the account's password and then makes a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Reddit blocks the account after about 21 December.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation'. Tap 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password)\n4. Let it save a passkey with Face ID. Nothing gets posted.\n5. Press Send on this draft."
  }
 ]
