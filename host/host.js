@@ -500,8 +500,16 @@ export async function openGame(options) {
   async function used(pid) {
     try {
       if (Deno.build.os === "linux") {
-        const fields = (await Deno.readTextFile(`/proc/${pid}/stat`)).split(") ").pop()?.split(" ") ?? [];
-        return (Number(fields[11]) + Number(fields[12])) / 100;
+        // Deno 2.9 lets only --allow-all read another process's /proc files, so without it the
+        // file is read through `cat`, which --allow-run permits.
+        const path = `/proc/${pid}/stat`;
+        const stat = await Deno.readTextFile(path).catch(async () => {
+          const out = await new Deno.Command("cat", { args: [path], stderr: "null" }).output();
+          return out.success ? new TextDecoder().decode(out.stdout) : "";
+        });
+        const fields = stat.split(") ").pop()?.split(" ") ?? [];
+        const ticks = Number(fields[11]) + Number(fields[12]);
+        return Number.isNaN(ticks) ? null : ticks / 100;
       }
       if (Deno.build.os === "windows") return null;
       const out = await new Deno.Command("ps", { args: ["-o", "time=", "-p", String(pid)], stderr: "null" }).output();
