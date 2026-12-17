@@ -32,8 +32,8 @@ The owner wants to reach game makers like Juniper Dev (YouTube, about 531K subsc
 
 ## Written to 2026-12-16 (drafts in the owner's Drafts folder)
 
-- **Captain Greybox** (YouTube, about 200): "Claude Code Built My Game in Unreal, Godot and Three.js" https://www.youtube.com/watch?v=qGJW8Q_5fhc (2026-12-09): the same co-op roguelite, Ember Gate, built three times, tested with "two players in two processes". Email captaingreybox@gmail.com, on the channel's About page. Draft: [drafts/2026-12-16-email-captain-greybox.md](drafts/2026-12-16-email-captain-greybox.md), code `c-captaingreybox`.
-- **Sebastian Hardy** (YouTube @SebastianHardyAI, about 22K): the Short below. Email partnerships@sebastianhardy.ai, the "Contact" link at the foot of https://sebastianhardy.ai/. Draft: [drafts/2026-12-16-email-sebastian-hardy.md](drafts/2026-12-16-email-sebastian-hardy.md), code `c-sebastianhardy`.
+- **Captain Greybox** (YouTube, about 200): "Claude Code Built My Game in Unreal, Godot and Three.js" https://www.youtube.com/watch?v=qGJW8Q_5fhc (2026-12-09): the same co-op roguelite, Ember Gate, built three times, tested with "two players in two processes". Email captaingreybox@gmail.com, on the channel's About page. Sent by the owner 2026-12-17: [posted/2026-12-16-email-captain-greybox.md](posted/2026-12-16-email-captain-greybox.md), code `c-captaingreybox`.
+- **Sebastian Hardy** (YouTube @SebastianHardyAI, about 22K): the Short below. Email partnerships@sebastianhardy.ai, the "Contact" link at the foot of https://sebastianhardy.ai/. Sent by the owner 2026-12-17: [posted/2026-12-16-email-sebastian-hardy.md](posted/2026-12-16-email-sebastian-hardy.md), code `c-sebastianhardy`.
 
 ## Seen 2026-12-16, not written to
 

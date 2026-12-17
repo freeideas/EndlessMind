@@ -1,4 +1,6 @@
 Drafted: 2026-12-16T08:27Z
+Sent: Thu, 17 Dec 2026 16:03:11 +0000
+From: Carl Free <carl@freeideas.com>
 To: Sebastian Hardy <partnerships@sebastianhardy.ai>
 Subject: Your $31 multiplayer game, and the friends who can't get in
 

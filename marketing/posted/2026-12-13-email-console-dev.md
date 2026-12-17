@@ -1,4 +1,6 @@
 Drafted: 2026-12-13T10:31Z
+Sent: Thu, 17 Dec 2026 16:30:08 +0000
+From: Carl Free <carl@freeideas.com>
 To: Console.dev <hello@console.dev>
 Subject: The game works. It's stuck on localhost. (a tool for Console)
 

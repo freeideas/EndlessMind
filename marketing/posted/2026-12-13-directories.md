@@ -14,4 +14,4 @@
 - Future Tools: category Generative Code, pricing Open Source, the short description word for word. The form was sent twice by mistake; the second showed the confirmation, so a duplicate may be in their queue.
 - SaaSHub: its tagline box takes 250 characters, so it got the "One line" text, not the short tagline. Categories Game Development, Developer Tools, AI, Multiplayer Games; alternatives named: ngrok, itch.io. Queue of 1 to 12 weeks. SaaSHub says verifying the product with an address on EndlessMind.com raises its place in the queue; that domain receives mail since 2026-12-13, so this can be done now.
 - Insidr.ai: category AI Developer Tools, pricing Open source, the short description.
-- Console.dev: https://console.dev/submit now leads to its selection criteria, which say to email hello@console.dev. The email is [../drafts/2026-12-13-email-console-dev.md](../drafts/2026-12-13-email-console-dev.md).
+- Console.dev: https://console.dev/submit now leads to its selection criteria, which say to email hello@console.dev. The owner sent the email on 2026-12-17: [2026-12-13-email-console-dev.md](2026-12-13-email-console-dev.md).

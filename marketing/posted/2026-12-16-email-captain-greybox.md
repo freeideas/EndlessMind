@@ -1,4 +1,6 @@
 Drafted: 2026-12-16T08:27Z
+Sent: Thu, 17 Dec 2026 16:04:36 +0000
+From: Carl Free <carl@freeideas.com>
 To: Captain Greybox <captaingreybox@gmail.com>
 Subject: Ember Gate: two players in two processes, and then?
 
