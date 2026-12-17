@@ -50,3 +50,13 @@ Each made a video building a multiplayer game with an AI coding agent. No busine
 - **Pouya Eti** (@pouyaeti): "Claude Opus 4.8: I Built a Multiplayer Game in ONE Prompt (INSANE)" https://www.youtube.com/watch?v=z0zivsGT_vM. https://pouyaeti.com has a newsletter and social links only.
 - **Sebastian Hardy** (@SebastianHardyAI): Short "This AI built a multiplayer game in under an hour" https://www.youtube.com/shorts/EP-SswUlOek (Claude Code, about late October 2026).
 - Not checked: Alek Blom (@alekbq), "Vibe Coding an MMO" https://www.youtube.com/watch?v=wkeQFJj-c8Y.
+
+## Seen 2026-12-17, not written to
+
+A search for creators who built a multiplayer game with an AI coding agent in the last two months found only one public email, and that game is already online, so nobody was written to.
+
+- **Vibe Vibers** (711 subscribers): "I Built a Battle Royale With Claude, Codex and Grok" https://www.youtube.com/watch?v=pdziubTZ3hM (2026-11-18). Already hosted at bg.vibevibe.fun, "so you just send them the link". Email info@vibevibe.fun (in the site's page data, company Seed Labs, Inc.). Weak fit: the problem is solved for them.
+- **Ship or Scrap** (1 subscriber): "I Gave an AI Agent the One Task Everyone Says It Can't Do: Online Multiplayer." https://www.youtube.com/watch?v=fYSR9fiME5E (2026-12-08), Godot, "tested on one machine over loopback, not across the internet". The best fit; no email seen.
+- **Ömer Göçmen** (Turkish): "Claude Code ile Yaptığım Oyunu İnternette Yayınladım" https://www.youtube.com/watch?v=8hSTA6Sa3to (2026-11-27): his game "only ran on my computer", then he hosted it with a sponsor's service. No email seen.
+- **Ray Fernando** (31K): Moon Goons, a multiplayer game made in Codex, already live; contact by X only. **Meeto Games**: an 8-player kart racer with invite links, already online; no email seen.
+- Next: read the About pages of Ship or Scrap and Ömer Göçmen in the account's own browser, where "View email address" works.
