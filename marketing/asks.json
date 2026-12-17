@@ -170,5 +170,27 @@
   "done": false,
   "details": "1. Press Open the screen. If Reddit's 'Verify you're human' box is not showing, tap 'Join the conversation'.\n2. Press Verify You're Human and do what it asks.\n3. Press Done. Nothing gets posted.",
   "handoff": "R5-3OiDH4jhzlJE0r2Itvq_hKa0E04Wu"
+ },
+ {
+  "n": 16,
+  "kind": "do",
+  "title": "Put Endless Mind on the awesome-claude-code list, 2 minutes (its rules want a person to send the form)",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-17T17:33:07+00:00",
+  "answer": null,
+  "done": false,
+  "details": "1. Open this, signed in to GitHub as freeideas; the form is filled in: https://github.com/hesreallyhim/awesome-claude-code/issues/new?template=recommend-resource.yml&display_name=Endless%20Mind&category=Infrastructure%20%26%20DevOps&link=https%3A%2F%2Fgithub.com%2Ffreeideas%2FEndlessMind&author_name=freeideas&author_link=https%3A%2F%2Fgithub.com%2Ffreeideas&description=Free%2C%20open%20host%20program%20and%20relay%20that%20Claude%20Code%20uses%20to%20give%20a%20multiplayer%20browser%20game%20a%20public%20four-word%20link%3B%20players%20join%20with%20no%20install%20or%20account%2C%20and%20keep%20one%20identity%20across%20games.\n2. If Category is empty, pick 'Infrastructure & DevOps'. Tick the first five boxes (they say you have looked at the list and the links work); leave the last one empty, it is there to catch programs.\n3. Press Create, then press Send on this draft."
+ },
+ {
+  "n": 17,
+  "kind": "do",
+  "title": "Post Endless Mind on r/ClaudeAI from your own Reddit account (words you approved on 10 December)",
+  "file": "marketing/drafts/2026-12-17-reddit-claudeai.md",
+  "via": "drafts",
+  "sent": "2026-12-17T17:33:09+00:00",
+  "answer": null,
+  "done": false,
+  "details": "1. Open this, signed in to your own Reddit account; the title is filled in: https://www.reddit.com/r/ClaudeAI/submit?type=TEXT&title=I%20asked%20Claude%20Code%20for%20a%20multiplayer%20game%2C%20and%20my%20friends%20were%20playing%20it%20from%20a%20four-word%20link%20five%20minutes%20later\n2. Copy the text below (from 'Claude Code is great') into the body. If Reddit asks for a flair, pick the one for showing a project.\n3. Press Post, paste the post's address at the top of this draft and press Send."
  }
 ]
