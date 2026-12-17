@@ -154,9 +154,21 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-17T17:23:32+00:00",
-  "answer": null,
-  "done": false,
+  "answer": "taken back by the agent",
+  "done": true,
   "details": "1. Press Open the screen. Reddit's box is already showing.\n2. Press Verify You're Human and do what it asks.\n3. Press Done. Nothing gets posted.",
   "handoff": "coGQP8q8Y6VN1akNYvV7sUSEABM2IRsf"
+ },
+ {
+  "n": 15,
+  "kind": "do",
+  "title": "Tick Reddit's 'Verify you're human' for the Endless Mind account (Reddit blocks it after about 21 December)",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-17T17:25:16+00:00",
+  "answer": null,
+  "done": false,
+  "details": "1. Press Open the screen. If Reddit's 'Verify you're human' box is not showing, tap 'Join the conversation'.\n2. Press Verify You're Human and do what it asks.\n3. Press Done. Nothing gets posted.",
+  "handoff": "R5-3OiDH4jhzlJE0r2Itvq_hKa0E04Wu"
  }
 ]
