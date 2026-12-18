@@ -6,7 +6,7 @@
   "file": "marketing/drafts/2026-12-09-reddit-vibecoding.md",
   "sent": "2026-12-09T09:19:50+00:00",
   "answer": "Yes",
-  "done": false,
+  "done": true,
   "answered": "2026-12-09T10:23:47Z"
  },
  {
@@ -16,7 +16,7 @@
   "file": "marketing/drafts/2026-12-10-reddit-more.md",
   "sent": "2026-12-10T10:18:18+00:00",
   "answer": "Yes, but he needs his hand held: on each day, give him the exact steps (the link to open, the title and the body to paste, what to click) in one request, written so he can follow it without thinking (owner, 2026-12-10, given through MarkMan)",
-  "done": false
+  "done": true
  },
  {
   "n": 3,
@@ -25,7 +25,7 @@
   "file": "marketing/drafts/2026-12-10-awesome-lists.md",
   "sent": "2026-12-10T10:18:19+00:00",
   "answer": "Yes (owner, 2026-12-10, given through MarkMan)",
-  "done": false
+  "done": true
  },
  {
   "n": 4,
@@ -215,8 +215,19 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-17T22:54:01+00:00",
+  "answer": "taken back by the agent",
+  "done": true,
+  "details": "Reddit's check asks for the account's password and then makes a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Reddit blocks the account after about 21 December.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation'. Tap 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password)\n4. Let it save a passkey with Face ID. Nothing gets posted.\n5. Press Send on this draft."
+ },
+ {
+  "n": 20,
+  "kind": "do",
+  "title": "Will you verify the Endless Mind Reddit account on your iPhone, 2 minutes, before 21 December?",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-18T10:06:50+00:00",
   "answer": null,
   "done": false,
-  "details": "Reddit's check asks for the account's password and then makes a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Reddit blocks the account after about 21 December.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation'. Tap 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password)\n4. Let it save a passkey with Face ID. Nothing gets posted.\n5. Press Send on this draft."
+  "details": "Reddit blocks the account after about 21 December unless a person verifies it. Its check ends by making a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Nothing gets posted.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation', then 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password; written out in the draft)\n4. Let it save a passkey with Face ID.\n5. Press Send on this draft."
  }
 ]

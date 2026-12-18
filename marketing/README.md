@@ -62,27 +62,27 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-17)
+## Daily run: status (2026-12-18)
 
-- **Done today:** You sent the emails to Console.dev, Captain Greybox and Sebastian Hardy (filed in `posted/`, no replies yet). Your old Telegram requests (4, 6, 9) are closed and asked again in your Drafts as 10, 11 and 12. No replies to the two creator emails from 12 Dec. The first real person came by a link we placed: someone on a home network in Pakistan opened EndlessMind.com from our r/aigamedev post on 16 Dec (only looked, did not press Copy). Listed on itch.io as a free tool from a new EndlessMind account (https://endlessmind.itch.io/endless-mind), on DevHunt (free queue), and finished SaaSHub's listing (verified, still waiting); OpenAlternative needs 50 GitHub stars, so not yet. Found and fixed a fault in the host program: newer Deno quietly stopped it from measuring how much processor a game uses, so a game hogging the machine was never stopped, on our relay too; the relay runs the fix since today. Read about 4,900 Reddit posts in 7 more places: nobody new asked how to get friends into their game. Found one more creator email, for a game already online, so wrote to nobody. Counted (30 days): 93 visitors, 38 did more than land, 1 real person by a link we placed, 0 strangers' games.
-- **Waiting on the owner:** 1. Request 19 in your Drafts: verify the Endless Mind Reddit account on your iPhone (Reddit wants a passkey, so the screen link could not do it), before about 21 December. 2. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** On a yes to request 19, check the comment box opens with no "Verify you're human" box, then post reply 1 of request 8 if the thread still has no good answer (it now has one, which the asker thanked). Release v0.1.5 with today's host fix (package, Homebrew, GitHub release; add the Windows build to the itch.io page with a tool that can send files over 50 MB). On DevHunt's dashboard, turn off "AI answers questions for me" if it is on. Read the YouTube About pages of Ship or Scrap and Ömer Göçmen in the account's own browser for an email, and write to them if one shows. Search r/vibecoding, r/aigamedev and r/ClaudeCode again with `uv run marketing/listen.py <start date> <places>`.
+- **Done today:** The first people came from directories: 2 from our itch.io page (England and Ukraine) and 1 from DevHunt (India), all on home networks, all on 17 Dec; each looked at the home page and left without pressing Copy. Released v0.1.5 with the three host fixes (the processor guard, and two that stop one bad game from taking down the relay): GitHub release and Homebrew. Drafted an email to Ömer Göçmen (24.1K subscribers on YouTube), whose Claude Code game "only ran on my computer" until he paid for hosting, offering "the free version" as a video; it is in your Drafts. Ship or Scrap shows no email, so nobody else was written to. Turned off DevHunt's "AI answers questions for me"; DevHunt's free queue puts our launch on 9 December 2031. Re-asked the Reddit check (now request 20) with the password written in its steps, since you would otherwise have had to look it up. Read 14,661 Reddit posts since 11 Dec in 4 places: nobody new asked how to get friends into their game. Counted (30 days): 109 visitors, 43 did more than land, 4 real people by a link we placed, 0 strangers' games.
+- **Waiting on the owner:** 1. Request 20 in your Drafts: verify the Endless Mind Reddit account on your iPhone (2 minutes, all steps and the password are in the draft), before about 21 December. 2. The email to Ömer Göçmen in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** On a yes to request 20, check the comment box opens with no "Verify you're human" box, then post reply 1 of request 8 if the thread still has no good answer. Put the v0.1.5 builds, Windows included, on the itch.io page with itch's upload tool `butler` (its sign-in page now asks for a human check, so get an API key another way or let butler's own sign-in open in the browser). Open a winget pull request for 0.1.5 once Microsoft has merged 0.1.4 (microsoft/winget-pkgs#497954). Search r/ClaudeAI, r/IndieDev, r/webdev, r/godot and r/ChatGPTCoding with `uv run marketing/listen.py <start date> <places>`. Look for more creators who made a game with an agent and got stuck at localhost, with a public email.
 
-## Where it stands (2026-12-17)
+## Where it stands (2026-12-18)
 
-### Scorecard (30 days to 2026-12-17)
+### Scorecard (30 days to 2026-12-18)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 93 (counted since 2026-12-06) |
-| Visitors who did more than land | 38 (came by a link 14, second page 17, took a step 19) |
-| Came by a link we placed | 1 person (r-aigamedev, 12-16, landed only); YouTube links: link checkers only |
-| Steps | `copy` 1, `short` 14, `video` 14, `github` 15, `release` 10 |
-| GitHub | 0 stars, 4 views in 14 days (1 from claude.ai); downloads: 15 of v0.1.4, 16 of v0.1.3 |
+| Visitors, all | 109 (counted since 2026-12-06) |
+| Visitors who did more than land | 43 (came by a link 17, second page 20, took a step 21) |
+| Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 |
+| Steps | `copy` 1, `short` 16, `video` 16, `github` 17, `release` 11 |
+| GitHub | 0 stars, 4 views in 14 days (1 from claude.ai); downloads: 18 of v0.1.4, 16 of v0.1.3; v0.1.5 out 12-18 |
 | Sent or posted | 2 videos with pinned questions; 1 GitHub list (merged); 5 directories; 1 Reddit post (hidden) |
-| Emails | 2 sent by the owner to creators (no answer yet); 3 in Drafts (Console.dev, 2 creators) |
+| Emails | 5 sent by the owner (2 creators 12-12, Console.dev and 2 creators 12-17), no answer yet; 1 in Drafts (Ömer Göçmen) |
 | Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
 | Waiting on the owner | see "Daily run: status" above |
 
@@ -92,7 +92,7 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 
 ### Detail
 
-- **The product works and is published.** Version 0.1.4 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
+- **The product works and is published.** Version 0.1.5 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
 - **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/fQEZpryDQ1Y (a new cut posted 2026-12-07 that points agents at https://EndlessMind.com/agents; the first cut, https://youtu.be/Pr8rEnrSkzg, is now unlisted), and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is phone-verified since 2026-12-12: the descriptions carry tagged links and each video has a pinned question from the channel ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
 - **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `short`, `github` and `release`. The new home page went live on 2026-12-07, approved by the owner: a game-night poster whose first screen shows the need (a game at localhost, friends shut out, then let in by a four-word link) beside the sentence to copy. It runs for a week before any campaign, to give a baseline, and is not changed for 30 days except to fix a fault.
@@ -156,7 +156,8 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | waiting |
+| 2026-12-18 | Email to Ömer Göçmen (draft) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
+| 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | 3 people on day 1, landed only |
 | 2026-12-16 | Emails to 2 creators (drafts) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | waiting |
 | 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | 1 dropped; 1 waits on Reddit's check |
 | 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
@@ -175,6 +176,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-18: directory visitors look and leave.** Seen: the first 3 real people from directories (itch.io 2, DevHunt 1) each opened the home page and nothing else; nobody from any source has pressed Copy but once in 30 days (109 visitors). DevHunt's free queue puts the launch on 9 December 2031; only posts on X or LinkedIn move it up. Do: count directories as being findable, not as attention; the experiment needs people who already have the problem.
 - **2026-12-17: a safety guard in the product had quietly stopped working.** Seen: Deno 2.8 and later refuse to read another process's `/proc` file without `--allow-all`; the host program caught the error and measured nothing, so a game server hogging the processor was never stopped, on our relay and in v0.1.4. Fixed in `host/host.js` (reads it through `cat`); the full test run had failed on it for days and was put down to the VM. Do: treat a test that fails only in the full run as a fault until shown otherwise.
 - **2026-12-17: more lists are closed until the repository has stars.** OpenAlternative takes only repositories with 50 or more stars (250 if under 6 months old). With SubmitGame's 100, stars now gate two of the best-fitting lists.
 - **2026-12-15: every door we have tried bars words written by an agent, or the agent itself.** Seen: Reddit asks u/EndlessMindCom to prove a person is behind it before it may comment or post again; r/godot bans AI-written comments; DEV bars AI-assisted articles that promote your own program; Hacker News bars generated text. Meanwhile the owner's own approved Reddit posts (requests 4 and 6) have waited since 11 and 12 December. Do: the owner's own hand on a few posts is worth more than many agent drafts; until then, aim at places whose rules allow an agent (directories, lists, our own YouTube channel and site), and read each place's rule on AI before drafting.
