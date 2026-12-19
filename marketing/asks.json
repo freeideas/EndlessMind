@@ -226,9 +226,10 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-18T10:06:50+00:00",
-  "answer": null,
-  "done": false,
-  "details": "Reddit blocks the account after about 21 December unless a person verifies it. Its check ends by making a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Nothing gets posted.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation', then 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password; written out in the draft)\n4. Let it save a passkey with Face ID.\n5. Press Send on this draft."
+  "answer": "done",
+  "done": true,
+  "details": "Reddit blocks the account after about 21 December unless a person verifies it. Its check ends by making a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Nothing gets posted.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation', then 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password; written out in the draft)\n4. Let it save a passkey with Face ID.\n5. Press Send on this draft.",
+  "answered": "Sat, 19 Dec 2026 22:33:00 +0000"
  },
  {
   "n": null,
@@ -238,5 +239,16 @@
   "sent": "2026-12-19T09:07:30+00:00",
   "answer": "",
   "done": true
+ },
+ {
+  "n": 21,
+  "kind": "do",
+  "title": "Reddit still asks our account to verify: try once more on your iPhone, 3 minutes, before 21 December?",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-19T23:24:39+00:00",
+  "answer": null,
+  "done": false,
+  "details": "It did not take: Reddit still asks us to verify, now 'within 2 days', and no passkey was saved. Nothing gets posted.\n1. iPhone, Safari: open https://www.reddit.com/settings/account (to log in: 'Email me a one-time link', reddit@endlessmind.com, tap the link in Gmail).\n2. Tap 'Create a Passkey'. Password: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password; written out in the draft) . Let Face ID save it.\n3. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/, tap 'Join the conversation', then 'Verify You're Human' if it appears.\n4. Send this when the text box opens with no verify box. If not, write what you saw."
  }
 ]
