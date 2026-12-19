@@ -62,27 +62,27 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-18)
+## Daily run: status (2026-12-19)
 
-- **Done today:** The first people came from directories: 2 from our itch.io page (England and Ukraine) and 1 from DevHunt (India), all on home networks, all on 17 Dec; each looked at the home page and left without pressing Copy. Released v0.1.5 with the three host fixes (the processor guard, and two that stop one bad game from taking down the relay): GitHub release and Homebrew. Drafted an email to Ömer Göçmen (24.1K subscribers on YouTube), whose Claude Code game "only ran on my computer" until he paid for hosting, offering "the free version" as a video; it is in your Drafts. Ship or Scrap shows no email, so nobody else was written to. Turned off DevHunt's "AI answers questions for me"; DevHunt's free queue puts our launch on 9 December 2031. Re-asked the Reddit check (now request 20) with the password written in its steps, since you would otherwise have had to look it up. Read 14,661 Reddit posts since 11 Dec in 4 places: nobody new asked how to get friends into their game. Counted (30 days): 109 visitors, 43 did more than land, 4 real people by a link we placed, 0 strangers' games.
-- **Waiting on the owner:** 1. Request 20 in your Drafts: verify the Endless Mind Reddit account on your iPhone (2 minutes, all steps and the password are in the draft), before about 21 December. 2. The email to Ömer Göçmen in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** On a yes to request 20, check the comment box opens with no "Verify you're human" box, then post reply 1 of request 8 if the thread still has no good answer. Put the v0.1.5 builds, Windows included, on the itch.io page with itch's upload tool `butler` (its sign-in page now asks for a human check, so get an API key another way or let butler's own sign-in open in the browser). Open a winget pull request for 0.1.5 once Microsoft has merged 0.1.4 (microsoft/winget-pkgs#497954). Search r/ClaudeAI, r/IndieDev, r/webdev, r/godot and r/ChatGPTCoding with `uv run marketing/listen.py <start date> <places>`. Look for more creators who made a game with an agent and got stuck at localhost, with a public email.
+- **Done today:** All five 0.1.5 downloads are now on our itch.io page, Windows for the first time (sent with itch's upload tool, using a key now kept in ~/creds), and the old 0.1.4 files are hidden. Posted a devlog there, on our own page: "Your game works. Your friends get an error page." (https://endlessmind.itch.io/endless-mind/devlog/1880517/your-game-works-your-friends-get-an-error-page). Drafted an email to Özgür W (80K subscribers, Turkish), whose game video starts by buying a server: Endless Mind as the free night before the server; it is in your Drafts. Updated the visit counter to version 10, which now leaves out programs that click through every page, so the numbers are lower and truer. Since yesterday: 9 real visitors, 2 did more than land (Romania, Bangladesh), neither by our links and neither left a way to answer them. Read 3,033 Reddit posts since 15 Dec in 7 places: nobody asked how to get friends into a game. Rosebud now offers to host Claude Code games at a link, a rival answer. Counted (30 days): 105 visitors, 34 did more than land, 1 Copy, 0 strangers' games.
+- **Waiting on the owner:** 1. Request 20 in your Drafts: verify the Endless Mind Reddit account on your iPhone (2 minutes, all steps and the password are in the draft), before about 21 December. 2. The email to Ömer Göçmen in your Drafts: send, edit or delete it. 3. The email to Özgür W in your Drafts: send, edit or delete it. 4. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Open the itch.io devlog and answer any comment the same day; count `itch-devlog` visits and itch.io downloads. On a yes to request 20, check the comment box opens with no "Verify you're human" box, then post reply 1 of request 8 if the thread still has no good answer. Open a winget pull request for 0.1.5 once Microsoft has merged 0.1.4 (microsoft/winget-pkgs#497954, still open 12-19). Fix the itch.io page's missing player count (its classification). Search r/aigamedev, r/vibecoding, r/ClaudeCode, r/SideProject, r/gamedev, r/learnprogramming, r/javascript and r/phaser with `uv run marketing/listen.py <start date> <places>`. Look for more creators stuck at localhost with a public email; compare Rosebud's hosting offer on /compare/.
 
-## Where it stands (2026-12-18)
+## Where it stands (2026-12-19)
 
-### Scorecard (30 days to 2026-12-18)
+### Scorecard (30 days to 2026-12-19)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 109 (counted since 2026-12-06) |
-| Visitors who did more than land | 43 (came by a link 17, second page 20, took a step 21) |
+| Visitors, all | 105 (since 2026-12-06; visitlog 10 leaves out programs clicking every page) |
+| Visitors who did more than land | 34 (came by a link 18, second page 10, took a step 11) |
 | Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 |
-| Steps | `copy` 1, `short` 16, `video` 16, `github` 17, `release` 11 |
-| GitHub | 0 stars, 4 views in 14 days (1 from claude.ai); downloads: 18 of v0.1.4, 16 of v0.1.3; v0.1.5 out 12-18 |
-| Sent or posted | 2 videos with pinned questions; 1 GitHub list (merged); 5 directories; 1 Reddit post (hidden) |
-| Emails | 5 sent by the owner (2 creators 12-12, Console.dev and 2 creators 12-17), no answer yet; 1 in Drafts (Ömer Göçmen) |
+| Steps | `copy` 1, `short` 6, `video` 6, `github` 7, `release` 4 |
+| GitHub | 0 stars, 4 views in 14 days; downloads: 11 of v0.1.5, 18 of v0.1.4; itch.io 4 views, 0 downloads |
+| Sent or posted | 2 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
+| Emails | 5 sent by the owner (12-12 and 12-17), no answer yet; 2 in Drafts (Ömer Göçmen, Özgür W) |
 | Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
 | Waiting on the owner | see "Daily run: status" above |
 
@@ -156,6 +156,8 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-19 | Email to Özgür W (draft) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
+| 2026-12-19 | itch.io devlog for 0.1.5, on our own page | itch-devlog | $0 | 3 visits, 1 comment in 14 days | waiting |
 | 2026-12-18 | Email to Ömer Göçmen (draft) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
 | 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | 3 people on day 1, landed only |
 | 2026-12-16 | Emails to 2 creators (drafts) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | waiting |
