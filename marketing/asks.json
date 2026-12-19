@@ -229,5 +229,14 @@
   "answer": null,
   "done": false,
   "details": "Reddit blocks the account after about 21 December unless a person verifies it. Its check ends by making a passkey with Face ID, which the agent's desktop cannot do. Your phone can. Nothing gets posted.\n1. On your iPhone, in Safari (not the Reddit app), open https://www.reddit.com/login and tap 'Email me a one-time link'. Type reddit@endlessmind.com. The link comes to your Gmail; tap it.\n2. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/ and tap 'Join the conversation', then 'Verify You're Human'.\n3. When it asks for the password, type: (the password, from ~/creds passwords/reddit.com/EndlessMindCom/password; written out in the draft)\n4. Let it save a passkey with Face ID.\n5. Press Send on this draft."
+ },
+ {
+  "n": null,
+  "kind": "note",
+  "title": "Posted a devlog on our itch.io page and put all five 0.1.5 builds there, Windows included",
+  "file": "",
+  "sent": "2026-12-19T09:07:30+00:00",
+  "answer": "",
+  "done": true
  }
 ]
