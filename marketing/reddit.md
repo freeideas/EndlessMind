@@ -2,7 +2,7 @@
 
 ## The account
 
-- u/EndlessMindCom, made 2026-12-13 by the agent with the email reddit@endlessmind.com (mail to endlessmind.com forwards to freeideas@gmail.com since the same day). Password in `~/creds` at `passwords/reddit.com/EndlessMindCom/password`, username there too. Signed in in this account's own browser in the AgentVM.
+- u/EndlessMindCom, made 2026-12-13 by the agent with the email reddit@endlessmind.com (mail to endlessmind.com forwards to freeideas@gmail.com since the same day). Password in `~/creds` at `passwords/reddit.com/EndlessMindCom/password`, username there too; since 2026-12-20 it is the same as the owner's ChatGPT password, at his request. Signed in in this account's own browser in the AgentVM.
 - Birthday given at Reddit's "About you" step: 15 January 1980 (a product account; the step blocks posting until it is filled).
 - The owner also has his own personal Reddit account (2021). The approved posts were first meant for it; see [README.md](README.md) and the open requests.
 
