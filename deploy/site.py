@@ -24,7 +24,7 @@ AGENTS_HEADING = "## AI agents making a game for someone"
 # Folder notes and the /agents template are for people changing the site, not for visitors.
 NOT_PUBLISHED = ("README.md", "template.md")
 # How visits are counted is for the people running the site, not part of the design or the protocol.
-DOCS_NOT_PUBLISHED = ("marketing.md",)
+DOCS_NOT_PUBLISHED = ("marketing.md", "care.md")
 
 
 def outside_links(text: str, depth: int) -> str:

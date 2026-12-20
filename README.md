@@ -93,6 +93,7 @@ The person wants a link their friends can open, so do not stop at a `localhost` 
 | [DESIGN.md](specs/DESIGN.md)     | The design, the reasons behind it, and what is not decided yet |
 | [PROTOCOL.md](specs/PROTOCOL.md) | Exact formats: IDs, signing in, records, EntryPortal rules |
 | [PLAN.md](PLAN.md)               | What is left to do                                      |
+| [care.md](specs/care.md)         | How the live sites are looked after                     |
 
 ## License
 
