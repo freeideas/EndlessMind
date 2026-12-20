@@ -1,4 +1,5 @@
 Drafted: 2026-12-19T09:06Z
+Sent: 2026-12-19T23:14Z
 From: Carl Free <carl@freeideas.com>
 To: Özgür W <bilgi@ozgurw.com>
 Subject: Bostaht, and the night before the VPS

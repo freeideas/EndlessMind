@@ -1,4 +1,5 @@
 Drafted: 2026-12-18T10:09Z
+Sent: 2026-12-19T22:35Z
 From: Carl Free <carl@freeideas.com>
 To: Ömer Göçmen <omer.gocmen681@gmail.com>
 Subject: Chaos Run, and the viewer who can't buy a domain yet

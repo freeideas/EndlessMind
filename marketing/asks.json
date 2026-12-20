@@ -272,8 +272,9 @@
   "file": "",
   "via": "drafts",
   "sent": "2026-12-20T00:07:40+00:00",
-  "answer": null,
-  "done": false,
-  "details": "Done as you asked: u/EndlessMindCom's Reddit password is now the same as your ChatGPT password (carl@freeideas.com). Reddit still asks us to verify 'within 2 days', and nothing can be posted until it is done.\n1. iPhone, Safari: open https://www.reddit.com/settings/account (to log in: 'Email me a one-time link', reddit@endlessmind.com, tap the link in Gmail).\n2. Tap 'Create a Passkey'. When it asks for the password, type your ChatGPT password. Let Face ID save it.\n3. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/, tap 'Join the conversation', then 'Verify You're Human' if it appears.\n4. Send this when the text box opens with no verify box. If not, write what you saw.\nOne caution, once: one password on two sites means a leak at either opens both."
+  "answer": "no",
+  "done": true,
+  "details": "Done as you asked: u/EndlessMindCom's Reddit password is now the same as your ChatGPT password (carl@freeideas.com). Reddit still asks us to verify 'within 2 days', and nothing can be posted until it is done.\n1. iPhone, Safari: open https://www.reddit.com/settings/account (to log in: 'Email me a one-time link', reddit@endlessmind.com, tap the link in Gmail).\n2. Tap 'Create a Passkey'. When it asks for the password, type your ChatGPT password. Let Face ID save it.\n3. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/, tap 'Join the conversation', then 'Verify You're Human' if it appears.\n4. Send this when the text box opens with no verify box. If not, write what you saw.\nOne caution, once: one password on two sites means a leak at either opens both.",
+  "answered": "2026-12-20T09:37:24+00:00"
  }
 ]
