@@ -62,31 +62,31 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-19)
+## Daily run: status (2026-12-20)
 
-- **Done today:** All five 0.1.5 downloads are now on our itch.io page, Windows for the first time (sent with itch's upload tool, using a key now kept in ~/creds), and the old 0.1.4 files are hidden. Posted a devlog there, on our own page: "Your game works. Your friends get an error page." (https://endlessmind.itch.io/endless-mind/devlog/1880517/your-game-works-your-friends-get-an-error-page). Drafted an email to Özgür W (80K subscribers, Turkish), whose game video starts by buying a server: Endless Mind as the free night before the server; it is in your Drafts. Updated the visit counter to version 10, which now leaves out programs that click through every page, so the numbers are lower and truer. Since yesterday: 9 real visitors, 2 did more than land (Romania, Bangladesh), neither by our links and neither left a way to answer them. Read 3,033 Reddit posts since 15 Dec in 7 places: nobody asked how to get friends into a game. Rosebud now offers to host Claude Code games at a link, a rival answer. Counted (30 days): 105 visitors, 34 did more than land, 1 Copy, 0 strangers' games.
-- **Waiting on the owner:** 1. Request 23 in your Drafts: the Reddit password is now your ChatGPT password, as you asked; Reddit still asks our account to verify, so create the passkey and verify on your iPhone, 3 minutes, before about 21 December. 2. The email to Ömer Göçmen in your Drafts: send, edit or delete it. 3. The email to Özgür W in your Drafts: send, edit or delete it. 4. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Open the itch.io devlog and answer any comment the same day; count `itch-devlog` visits and itch.io downloads. Find the r/ClaudeAI repost (request 22, title starts 'I built Endless Mind with Claude Code') with Arctic Shift, log its link and whether it was removed, and move its words to `posted/`. On a yes to request 23, check the comment box opens with no "Verify you're human" box, then post reply 1 of request 8 only if the thread still lacks a good answer (u/acexprt answered by 12-19 and the asker thanked them). Open a winget pull request for 0.1.5 once Microsoft has merged 0.1.4 (microsoft/winget-pkgs#497954, still open 12-19). Fix the itch.io page's missing player count (its classification). Search r/aigamedev, r/vibecoding, r/ClaudeCode, r/SideProject, r/gamedev, r/learnprogramming, r/javascript and r/phaser with `uv run marketing/listen.py <start date> <places>`. Look for more creators stuck at localhost with a public email; compare Rosebud's hosting offer on /compare/.
+- **Done today:** You sent the emails to Ömer Göçmen and Özgür W last night, words as drafted; no replies yet to any of the 7 sent. Your no to the Reddit check is noted: our Reddit account loses posting about 21 December, and your r/ClaudeAI repost does not show on Reddit, so I asked whether to stop Reddit (request 24). Added Rosebud, which now hosts Claude Code games, to https://EndlessMind.com/compare/ (tests pass, live). The itch.io page now has 4 real screenshots, the explainer video and the AI-code disclosure; it cannot show a player count while it is listed as a tool. Drafted an email to DevVibe (5.35K subscribers), whose AI-built strategy game stayed on the local network because his friends play in one room; it is in your Drafts. Visit counter updated to version 12. Since yesterday nobody real did more than land. Read 6,897 Reddit posts in 8 places: nobody asked how to get friends into a game. Counted (30 days): 112 visitors, 37 did more than land, 1 Copy, 0 strangers' games.
+- **Waiting on the owner:** 1. Request 24 in your Drafts: Reddit is shut for Endless Mind; send it to stop Reddit, or reply NOTE to keep it. 2. The email to DevVibe in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Act on request 24. Check replies to the 7 sent emails. Look for up to 3 more creators stuck at localhost with a public email (contacts.md lists who was seen). Count itch.io views and downloads after the screenshots. Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954, open 12-20). Search r/ClaudeAI, r/IndieDev, r/webdev, r/godot, r/ChatGPTCoding, r/threejs and r/cursor with `uv run marketing/listen.py <start date> <places>` (Arctic Shift lagged 3 days on 12-20). Make a third video for our own YouTube channel from videos/shorts.md.
 
-## Where it stands (2026-12-19)
+## Where it stands (2026-12-20)
 
-### Scorecard (30 days to 2026-12-19)
+### Scorecard (30 days to 2026-12-20)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 105 (since 2026-12-06; visitlog 10 leaves out programs clicking every page) |
-| Visitors who did more than land | 34 (came by a link 18, second page 10, took a step 11) |
-| Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 |
+| Visitors, all | 112 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 37 (came by a link 21, second page 10, took a step 11) |
+| Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 (plus 1 data center) |
 | Steps | `copy` 1, `short` 6, `video` 6, `github` 7, `release` 4 |
-| GitHub | 0 stars, 4 views in 14 days; downloads: 11 of v0.1.5, 18 of v0.1.4; itch.io 4 views, 0 downloads |
+| GitHub | 0 stars, 2 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 4 views, 0 downloads |
 | Sent or posted | 2 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
-| Emails | 5 sent by the owner (12-12 and 12-17), no answer yet; 2 in Drafts (Ömer Göçmen, Özgür W) |
+| Emails | 7 sent by the owner (12-12, 12-17, 12-19), no answer yet |
 | Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
 | Waiting on the owner | see "Daily run: status" above |
 
-**Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is still shut: the owner's posts wait on him, and the product's own new account was filtered at once.
+**Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Seven creator emails, no answer yet.
 
 **Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The owner approved three Reddit posts (r/vibecoding, r/ClaudeAI, r/aigamedev) and asked for exact steps each day; the r/aigamedev one went out on 2026-12-13 from the product's own account, u/EndlessMindCom ([reddit.md](reddit.md)), and was filtered as a new account. r/vibecoding's rules now need the tool approved on X first, so dropping it is asked (request 7). Once a post is up its words move to `posted/` and its link is logged.
 
@@ -156,9 +156,11 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-19 | Email to Özgür W (draft) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
+| 2026-12-20 | Email to DevVibe (draft) | c-devvibe | $0 | 1 reply in 14 days | waiting |
+| 2026-12-20 | itch.io page: 4 screenshots, explainer video | dir-itchio | $0 | 1 download in 14 days | waiting |
+| 2026-12-19 | Email to Özgür W (sent 12-19) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
 | 2026-12-19 | itch.io devlog for 0.1.5, on our own page | itch-devlog | $0 | 3 visits, 1 comment in 14 days | waiting |
-| 2026-12-18 | Email to Ömer Göçmen (draft) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
+| 2026-12-18 | Email to Ömer Göçmen (sent 12-19) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
 | 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | 3 people on day 1, landed only |
 | 2026-12-16 | Emails to 2 creators (drafts) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | waiting |
 | 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | 1 dropped; 1 waits on Reddit's check |
@@ -178,6 +180,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-20: Reddit, the place our people talk most, is shut to us.** Seen: our own account loses posting about 21 December (the owner declined the passkey check), two r/ClaudeAI posts from the owner's account were removed or do not show (19 Dec), and r/vibecoding wants tools approved on X first. Seven emails to creators, the one door open, have no answer after 1 to 8 days. Do: put the daily work into creators (emails, up to 3 a day), our own YouTube channel and itch.io page, and asked the owner whether to stop Reddit (request 24).
 - **2026-12-18: directory visitors look and leave.** Seen: the first 3 real people from directories (itch.io 2, DevHunt 1) each opened the home page and nothing else; nobody from any source has pressed Copy but once in 30 days (109 visitors). DevHunt's free queue puts the launch on 9 December 2031; only posts on X or LinkedIn move it up. Do: count directories as being findable, not as attention; the experiment needs people who already have the problem.
 - **2026-12-17: a safety guard in the product had quietly stopped working.** Seen: Deno 2.8 and later refuse to read another process's `/proc` file without `--allow-all`; the host program caught the error and measured nothing, so a game server hogging the processor was never stopped, on our relay and in v0.1.4. Fixed in `host/host.js` (reads it through `cat`); the full test run had failed on it for days and was put down to the VM. Do: treat a test that fails only in the full run as a fault until shown otherwise.
 - **2026-12-17: more lists are closed until the repository has stars.** OpenAlternative takes only repositories with 50 or more stars (250 if under 6 months old). With SubmitGame's 100, stars now gate two of the best-fitting lists.

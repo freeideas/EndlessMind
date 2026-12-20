@@ -276,5 +276,16 @@
   "done": true,
   "details": "Done as you asked: u/EndlessMindCom's Reddit password is now the same as your ChatGPT password (carl@freeideas.com). Reddit still asks us to verify 'within 2 days', and nothing can be posted until it is done.\n1. iPhone, Safari: open https://www.reddit.com/settings/account (to log in: 'Email me a one-time link', reddit@endlessmind.com, tap the link in Gmail).\n2. Tap 'Create a Passkey'. When it asks for the password, type your ChatGPT password. Let Face ID save it.\n3. Open https://www.reddit.com/r/aigamedev/comments/1yht1zj/, tap 'Join the conversation', then 'Verify You're Human' if it appears.\n4. Send this when the text box opens with no verify box. If not, write what you saw.\nOne caution, once: one password on two sites means a leak at either opens both.",
   "answered": "2026-12-20T09:37:24+00:00"
+ },
+ {
+  "n": 24,
+  "kind": "decision",
+  "title": "Reddit is shut for Endless Mind: shall I stop working on it and put the time into creators, YouTube and itch.io?",
+  "file": "",
+  "via": "drafts",
+  "sent": "2026-12-20T09:46:54+00:00",
+  "answer": null,
+  "done": false,
+  "details": "Our account u/EndlessMindCom loses posting about 21 December, since the human check (request 23) was a no. Your r/ClaudeAI repost from 19 December does not show on Reddit today: Reddit's own search for 'Endless Mind' in r/ClaudeAI finds nothing, so it was likely removed or held again. Send = yes, stop Reddit. Reply NOTE: keep, if you would rather post there yourself."
  }
 ]
