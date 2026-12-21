@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The second job: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     Times of spoken words come from the voice take's Whisper transcript (work/take1.json), plus VOICE_AT. -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg: #100f0d; --card: #23201c; --line: #332e27; --fg: #f1ece2; --muted: #a79f92; --accent: #f5a733;
+  --paper: #f4ead4; --ink: #1b160e; --ink2: #5d5342; --red: #ff6b5e; --green: #5fd38a; --violet: #a78bfa;
+  --display: "Fraunces", Georgia, serif; --sans: "Noto Sans", "Liberation Sans", sans-serif; --mono: "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+#film { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1100px 700px at 80% -6%, rgba(245,167,51,.20), transparent 70%), radial-gradient(900px 600px at -10% 30%, rgba(255,107,94,.08), transparent 70%), var(--bg); }
+#grain { position: absolute; inset: 0; opacity: .45; mix-blend-mode: overlay; z-index: 50; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.abs { position: absolute; }
+.scene { position: absolute; inset: 0; }
+
+/* Scene 1: the game works on your computer; your friend's phone gets an error page */
+.win { left: 90px; top: 210px; width: 900px; border-radius: 22px; background: #1b1916; border: 3px solid #3d3832; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.chrome { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #26231f; }
+.chrome i { width: 16px; height: 16px; border-radius: 50%; background: #4a443c; }
+.chrome .addr { margin-left: 14px; flex: 1; height: 40px; border-radius: 20px; background: #12110f; color: var(--fg); font: 600 24px/40px var(--mono); padding: 0 20px; }
+.arena { position: relative; height: 330px; background: radial-gradient(circle at 50% 50%, #1f2a22, #121512); overflow: hidden;
+  background-image: linear-gradient(rgba(255,255,255,.04) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.04) 2px, transparent 2px); background-size: 60px 60px; }
+.dot { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; }
+.dot b { position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); font: 700 22px/1 var(--mono); color: var(--fg); white-space: nowrap; }
+.d-you { background: var(--accent); box-shadow: 0 0 0 8px rgba(245,167,51,.25); }
+.d-mia { background: var(--red); box-shadow: 0 0 0 8px rgba(255,107,94,.25); }
+.d-dev { background: var(--green); box-shadow: 0 0 0 8px rgba(95,211,138,.25); }
+.d-sam { background: var(--violet); box-shadow: 0 0 0 8px rgba(167,139,250,.25); }
+.count { position: absolute; right: 22px; bottom: 18px; font: 700 26px/1 var(--mono); color: var(--muted); }
+.works { position: absolute; left: 22px; bottom: 16px; font: 700 26px/1 var(--mono); color: var(--green); }
+.phone { width: 470px; height: 640px; border-radius: 56px; background: #0b0a09; border: 4px solid #4a443c; padding: 18px; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+.glass { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #000; }
+.err { position: absolute; inset: 0; background: #e7e3da; color: #3a3833; display: flex; flex-direction: column; justify-content: center; padding: 40px; font: 26px/1.35 var(--sans); gap: 14px; }
+.err strong { font: 700 38px/1.15 var(--sans); color: #1f1e1b; }
+.err .bar { position: absolute; top: 18px; left: 18px; right: 18px; height: 50px; border-radius: 25px; background: #d4cfc4; font: 600 22px/50px var(--mono); padding: 0 22px; color: #3a3833; }
+.sad { width: 64px; height: 78px; border: 5px solid #8a867d; border-radius: 4px; position: relative; margin-bottom: 8px; }
+.sad::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: 12px; height: 16px; border: 5px solid #8a867d; border-bottom: 0; border-radius: 20px 20px 0 0; }
+.sad::after { content: ""; position: absolute; left: 13px; top: 18px; width: 8px; height: 8px; background: #8a867d; box-shadow: 22px 0 0 #8a867d; }
+.tag { font: 700 26px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bubble { background: var(--paper); color: var(--ink); font: 800 34px/1.2 var(--sans); padding: 18px 26px; border-radius: 26px; box-shadow: 0 12px 26px rgba(0,0,0,.45); white-space: nowrap; }
+
+/* Scene 2: the second job */
+.head { left: 70px; right: 70px; font: 900 108px/.95 var(--display); letter-spacing: -.035em; }
+.head em { font-style: normal; color: var(--red); }
+.strip { left: 80px; width: 920px; height: 96px; background: var(--paper); color: var(--ink); border-radius: 12px; font: 900 48px/96px var(--display); letter-spacing: -.02em; padding: 0 30px; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+.strip .line { position: absolute; left: 18px; top: 50%; height: 9px; margin-top: -4px; background: var(--red); border-radius: 5px; transform-origin: left center; }
+
+/* Scene 3: one sentence */
+.ticket { left: 70px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 24px; box-shadow: 0 30px 50px rgba(245,167,51,.22), 0 3px 0 rgba(0,0,0,.5); }
+.ticket-head { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 4px dashed rgba(27,22,14,.3); font: 700 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.ticket-head span:first-child { color: var(--ink); }
+.ticket-body { padding: 36px 40px 42px; font: 600 44px/1.36 var(--mono); letter-spacing: -.02em; min-height: 420px; }
+.caret { display: inline-block; width: 4px; height: 1.1em; background: var(--ink); vertical-align: -0.15em; margin-left: 2px; }
+.agents { left: 70px; right: 70px; display: flex; gap: 18px; justify-content: center; }
+.chip { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 16px 30px; font: 800 36px/1 var(--sans); color: var(--fg); }
+
+/* Scene 4: four words */
+.clock { left: 0; right: 0; text-align: center; font: 700 34px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.dial { display: inline-block; width: 60px; height: 60px; border: 5px solid var(--accent); border-radius: 50%; position: relative; vertical-align: middle; margin-right: 18px; }
+.dial i { position: absolute; left: 50%; top: 50%; width: 5px; height: 22px; margin-left: -2.5px; background: var(--accent); transform-origin: 50% 0; border-radius: 3px; }
+.tiles { left: 70px; width: 940px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; filter: drop-shadow(0 26px 36px rgba(245,167,51,.22)); }
+.tile { background: var(--paper); color: var(--ink); font: 900 120px/1 var(--display); letter-spacing: -.03em; text-align: center; padding: 56px 0 64px; border: 0 dashed rgba(27,22,14,.35); }
+.tile:nth-child(1) { border-radius: 24px 0 0 0; border-right-width: 4px; border-bottom-width: 4px; }
+.tile:nth-child(2) { border-radius: 0 24px 0 0; border-bottom-width: 4px; }
+.tile:nth-child(3) { border-radius: 0 0 0 24px; border-right-width: 4px; }
+.tile:nth-child(4) { border-radius: 0 0 24px 0; }
+.top-label { left: 0; right: 0; text-align: center; font: 700 30px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tail { left: 40px; right: 40px; text-align: center; font: 700 36px/1.3 var(--mono); color: var(--accent); }
+
+/* Scene 5: friends tap it */
+.mini { width: 300px; height: 520px; border-radius: 40px; padding: 12px; }
+.mini .glass { border-radius: 30px; }
+.mini .err { padding: 22px; font-size: 18px; gap: 8px; }
+.mini .err strong { font-size: 26px; }
+.mini .sad { transform: scale(.7); transform-origin: left top; margin-bottom: -10px; }
+.mini .arena { position: absolute; inset: 0; height: auto; }
+.mini .dot { width: 24px; height: 24px; margin: -12px; }
+.mini .dot b { font-size: 17px; }
+.who { text-align: center; margin-top: 14px; }
+.mini-bubble { font-size: 27px; padding: 12px 18px; border-radius: 20px; }
+.stamp { font: 900 62px/1 var(--display); letter-spacing: -.02em; color: var(--accent); border: 6px solid var(--accent); border-radius: 16px; padding: 14px 26px 18px; }
+.linkbar { left: 60px; right: 60px; height: 84px; border-radius: 42px; background: #12110f; border: 3px solid var(--line); font: 700 34px/78px var(--mono); color: var(--accent); text-align: center; }
+
+/* Scene 6: end card */
+.logo { left: 50%; width: 220px; height: 220px; margin-left: -110px; }
+.brand { left: 0; right: 0; text-align: center; font: 900 128px/1 var(--display); letter-spacing: -.035em; }
+.sub { left: 0; right: 0; text-align: center; font: 700 46px/1.25 var(--sans); color: var(--muted); }
+.url { left: 0; right: 0; text-align: center; font: 900 112px/1 var(--display); letter-spacing: -.03em; color: var(--accent); }
+.url-line { left: 120px; right: 120px; height: 22px; }
+
+/* Captions: big, high contrast, above YouTube's own bottom bar */
+#cap { position: absolute; left: 50px; right: 130px; top: 1330px; text-align: center; z-index: 40; }
+#cap span.box { display: inline; background: rgba(10,9,8,.82); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px;
+  font: 800 66px/1.42 var(--sans); color: #fff; letter-spacing: -.01em; }
+#cap b { font-weight: 800; color: #fff; }
+#cap b.now { color: var(--accent); }
+</style></head><body>
+<div id="film">
+  <div id="grain"></div>
+
+  <div class="scene" id="s1">
+    <div class="abs win" id="win">
+      <div class="chrome"><i></i><i></i><i></i><span class="addr">localhost:8000</span></div>
+      <div class="arena" id="arena1"><i class="dot d-you" id="you1"><b>you</b></i><span class="works">your game: working</span><span class="count">1 player. It is you.</span></div>
+    </div>
+    <div class="abs phone" id="phone1" style="left:305px; top:640px">
+      <div class="glass"><div class="err"><span class="bar">localhost:8000</span><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div></div>
+    </div>
+    <div class="abs bubble" id="bub1" style="left:520px; top:700px">it says can't be reached??</div>
+  </div>
+
+  <div class="scene" id="s2">
+    <div class="abs head" id="head2" style="top:230px">The usual way out is <em>a second job.</em></div>
+    <div class="abs strip" id="st0">Rent a server<i class="line"></i></div>
+    <div class="abs strip" id="st1">Buy a web address<i class="line"></i></div>
+    <div class="abs strip" id="st2">Set up certificates<i class="line"></i></div>
+    <div class="abs strip" id="st3" style="font-size:41px">Build sign-up, passwords and "forgot my password"<i class="line"></i></div>
+    <div class="abs strip" id="st4">Keep track of who is who<i class="line"></i></div>
+    <div class="abs strip" id="st5">Keep it all running<i class="line"></i></div>
+  </div>
+
+  <div class="scene" id="s3">
+    <div class="abs head" id="head3" style="top:230px">Or paste <em style="color:var(--accent)">one sentence.</em></div>
+    <div class="abs ticket" id="ticket" style="top:500px">
+      <div class="ticket-head"><span>Admit your friends</span><span>Free. No account.</span></div>
+      <div class="ticket-body"><span id="typed"></span><i class="caret" id="caret"></i></div>
+    </div>
+    <div class="abs tag" id="into" style="left:0; right:0; text-align:center; top:1110px">into your AI coding agent</div>
+    <div class="abs agents" id="agents" style="top:1170px"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div>
+  </div>
+
+  <div class="scene" id="s4">
+    <div class="abs clock" id="clock" style="top:250px"><span class="dial"><i id="hand"></i></span>about five minutes later</div>
+    <div class="abs top-label" id="lab4" style="top:420px">Your game's link: four words</div>
+    <div class="abs tiles" id="tiles" style="top:490px"><div class="tile">coffee</div><div class="tile">path</div><div class="tile">plate</div><div class="tile">goose</div></div>
+    <div class="abs tail" id="tail" style="top:1010px">https://coffee-path-plate-goose<br>.relay.endlessmind.com/</div>
+  </div>
+
+  <div class="scene" id="s5">
+    <div class="abs linkbar" id="linkbar" style="top:210px">coffee-path-plate-goose.relay.endlessmind.com</div>
+    <div id="minis"></div>
+    <div class="abs stamp" id="stampA" style="left:90px; top:1110px">Nothing to install</div>
+    <div class="abs stamp" id="stampB" style="left:660px; top:1110px">No account</div>
+  </div>
+
+  <div class="scene" id="s6">
+    <svg class="abs logo" id="logo" style="top:380px" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#15130f" stroke="#332e27" stroke-width=".6"/><path d="M12 9v14l11-7z" fill="#f2a93b"/></svg>
+    <div class="abs brand" id="brand" style="top:660px">Endless Mind</div>
+    <div class="abs sub" id="sub6" style="top:820px">Free and open.<br>Make the game. Send the link.</div>
+    <div class="abs url" id="url" style="top:1060px">EndlessMind.com</div>
+    <svg class="abs url-line" id="uline" style="top:1190px" viewBox="0 0 300 20" preserveAspectRatio="none"><path id="ulpath" d="M3 13 C 60 4, 110 16, 160 9 S 250 5, 297 11" fill="none" stroke="#f5a733" stroke-width="6" stroke-linecap="round" pathLength="1"/></svg>
+  </div>
+
+  <div id="cap"></div>
+</div>
+<script>
+const VOICE_AT = 0.15;   // the voice starts this late in the film
+const LENGTH = 29.6;
+// Every caption: the script's own words, with the time each word starts (Whisper, take1).
+const CAPS = [
+  [[0.00,"Your"],[0.24,"game"],[0.54,"works."]],
+  [[1.28,"Your"],[1.52,"friends"],[1.86,"get"],[2.08,"an"],[2.20,"error"],[2.44,"page."]],
+  [[3.58,"The"],[4.14,"usual"],[4.50,"way"],[4.74,"out?"]],
+  [[5.18,"A"],[5.54,"second"],[5.88,"job."]],
+  [[6.66,"Rent"],[6.98,"a"],[7.10,"server."]],
+  [[7.54,"Buy"],[7.72,"a"],[7.82,"web"],[7.92,"address."]],
+  [[8.56,"Set"],[8.68,"up"],[8.78,"certificates."]],
+  [[9.62,"Build"],[9.78,"\"forgot"],[10.12,"my"],[10.36,"password.\""]],
+  [[11.10,"Keep"],[11.24,"it"],[11.38,"all"],[11.58,"running."]],
+  [[12.40,"Or..."]],
+  [[13.04,"paste"],[13.48,"one"],[13.80,"sentence"]],
+  [[14.22,"into"],[14.44,"your"],[14.66,"AI"],[15.02,"coding"],[15.40,"agent."]],
+  [[16.02,"About"],[16.42,"five"],[16.64,"minutes"],[16.90,"later,"]],
+  [[17.42,"your"],[17.68,"game"],[17.96,"has"],[18.18,"a"],[18.30,"link"]],
+  [[18.50,"of"],[18.70,"four"],[19.02,"words."]],
+  [[19.82,"Your"],[20.06,"friends"],[20.36,"tap"],[20.56,"it."]],
+  [[20.96,"Nothing"],[21.32,"to"],[21.54,"install."]],
+  [[22.28,"No"],[22.56,"account."]],
+];
+const CAPS_END = 23.4;   // the end card speaks for itself
+const SENTENCE = "Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.";
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outBack = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const inCubic = (x) => x * x * x;
+const W = (s) => s + VOICE_AT;   // a word time on the film's clock
+function set(el, o, tf) { if (typeof el === "string") el = $(el); el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o <= 0.001 ? "hidden" : "visible"; }
+function pop(t, at, dur = 0.35) { const p = prog(t, at, at + dur); return { o: clamp(p * 3), s: 0.6 + 0.4 * outBack(p) }; }
+
+// The three friends' phones of scene 5
+const FRIENDS = [["Mia", "I'm in!", "d-mia"], ["Dev", "that did NOT count", "d-dev"], ["Sam", "who made these rules", "d-sam"]];
+const DOTS = [["you", "d-you", 30, 55], ["Mia", "d-mia", 68, 34], ["Dev", "d-dev", 52, 72], ["Sam", "d-sam", 78, 60]];
+(function buildMinis() {
+  const box = $("minis");
+  FRIENDS.forEach(([name, says], i) => {
+    const x = 60 + i * 330;
+    box.insertAdjacentHTML("beforeend",
+      `<div class="abs mini phone" id="m${i}" style="left:${x}px; top:400px"><div class="glass">` +
+      `<div class="arena">${DOTS.map(([n, c, l, tp], k) => `<i class="dot ${c}" data-k="${k}" style="left:${l}%; top:${tp}%"><b>${n}</b></i>`).join("")}</div>` +
+      `<div class="err" id="e${i}"><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div></div></div>` +
+      `<div class="abs tag who" id="w${i}" style="left:${x}px; width:300px; top:940px">${name}</div>` +
+      `<div class="abs bubble mini-bubble" id="b${i}" style="left:${x - 10}px; top:${[370, 830, 370][i]}px">${says}</div>`);
+  });
+})();
+
+function roam(t, seed, cx, cy, ax, ay) { return [cx + ax * Math.sin(t * 1.3 + seed), cy + ay * Math.sin(t * 1.7 + seed * 2.1)]; }
+
+function draw(t) {
+  // ---------- scene 1: 0 to "The usual way out" ----------
+  const s1out = prog(t, W(3.45), W(3.85));
+  set("s1", 1 - s1out);
+  const [ux, uy] = roam(t, 0, 50, 55, 30, 25);
+  $("you1").style.left = ux + "%"; $("you1").style.top = uy + "%";
+  set("win", 1, `translateY(${-160 * inCubic(s1out)}px)`);
+  const hit = W(2.30);   // "error page": the phone shakes
+  const shake = t > hit && t < hit + 0.45 ? Math.sin((t - hit) * 70) * 18 * (1 - (t - hit) / 0.45) : 0;
+  const ph = prog(t, 0, 0.3);
+  set("phone1", 1, `translate(${shake}px, ${60 * (1 - outCubic(ph)) + 220 * inCubic(s1out)}px) rotate(${-3 + shake * 0.08}deg)`);
+  const b1 = pop(t, W(2.44));
+  set("bub1", b1.o, `scale(${b1.s}) rotate(3deg)`);
+
+  // ---------- scene 2: the second job ----------
+  const s2in = prog(t, W(3.5), W(3.9)), s2out = prog(t, W(12.95), W(13.35));
+  set("s2", s2in * (1 - s2out));
+  const hd = pop(t, W(3.55), 0.45);
+  set("head2", hd.o, `translateY(${(1 - outCubic(prog(t, W(3.55), W(4.0)))) * 60}px)`);
+  $("head2").querySelector("em").style.opacity = prog(t, W(5.2), W(5.4));
+  const STRIP_AT = [6.66, 7.54, 8.56, 9.62, 10.36, 11.10];
+  const STRIKE_AT = [12.40, 12.48, 12.56, 12.64, 12.72, 12.80];
+  for (let i = 0; i < 6; i++) {
+    const el = $("st" + i), p = prog(t, W(STRIP_AT[i]), W(STRIP_AT[i]) + 0.22);
+    const rot = [-1.6, 1.2, -0.8, 1.5, -1.3, 0.9][i];
+    const fall = inCubic(prog(t, W(12.95) + i * 0.03, W(13.4) + i * 0.03));
+    el.style.top = (600 + i * 112) + "px";
+    set(el, clamp(p * 4), `translateX(${(1 - outCubic(p)) * (i % 2 ? 700 : -700)}px) translateY(${fall * 900}px) rotate(${rot * outBack(p) + fall * 25 * (i % 2 ? 1 : -1)}deg) scale(${1 + 0.12 * (1 - p)})`);
+    const ln = el.querySelector(".line");
+    ln.style.width = `calc(${outCubic(prog(t, W(STRIKE_AT[i]), W(STRIKE_AT[i]) + 0.12))} * (100% - 36px))`;
+    el.style.color = t > W(STRIKE_AT[i]) + 0.06 ? "#8a7f6c" : "";
+  }
+
+  // ---------- scene 3: one sentence ----------
+  const s3in = prog(t, W(13.0), W(13.3)), s3out = prog(t, W(15.85), W(16.15));
+  set("s3", s3in * (1 - s3out));
+  set("head3", 1, `translateY(${(1 - outCubic(s3in)) * 50}px)`);
+  set("ticket", 1, `translateY(${(1 - outCubic(prog(t, W(13.0), W(13.45)))) * 500}px) rotate(-0.7deg)`);
+  const n = Math.round(SENTENCE.length * outCubic(prog(t, W(13.35), W(15.2))));
+  $("typed").textContent = SENTENCE.slice(0, n);
+  $("caret").style.opacity = (Math.floor(t * 3) % 2 === 0 || n < SENTENCE.length) ? 1 : 0;
+  set("into", prog(t, W(14.2), W(14.4)));
+  const ag = pop(t, W(14.66), 0.4);
+  set("agents", ag.o, `scale(${ag.s})`);
+
+  // ---------- scene 4: four words ----------
+  const s4in = prog(t, W(15.9), W(16.2)), s4out = prog(t, W(19.7), W(19.95));
+  set("s4", s4in);
+  $("hand").style.transform = `rotate(${180 + 720 * outCubic(prog(t, W(16.0), W(17.3)))}deg)`;
+  set("clock", 1 - s4out, `scale(${0.8 + 0.2 * outBack(s4in)})`);
+  set("lab4", prog(t, W(17.4), W(17.7)) * (1 - s4out));
+  [...$("tiles").children].forEach((tile, i) => {
+    const p = prog(t, W(17.95) + i * 0.17, W(17.95) + i * 0.17 + 0.3);
+    set(tile, clamp(p * 3), `translateY(${(1 - outBack(p)) * -260}px) rotate(${(1 - p) * (i % 2 ? 8 : -8)}deg)`);
+  });
+  const tilesOut = outCubic(s4out);
+  set("tiles", 1, `translateY(${-330 * tilesOut}px) scale(${1 - 0.55 * tilesOut})`);
+  $("tiles").style.opacity = 1 - prog(t, W(19.85), W(20.0));
+  set("tail", prog(t, W(18.9), W(19.15)) * (1 - s4out));
+
+  // ---------- scene 5: friends tap it ----------
+  const s5in = prog(t, W(19.8), W(20.05)), s5out = prog(t, W(23.25), W(23.5));
+  set("s5", s5in * (1 - s5out));
+  set("linkbar", 1, `scale(${0.9 + 0.1 * outCubic(s5in)})`);
+  for (let i = 0; i < 3; i++) {
+    const tap = W(20.36) + i * 0.2;
+    const m = pop(t, W(19.85) + i * 0.08, 0.35);
+    set("m" + i, m.o, `translateY(${(1 - m.s) * 200}px) rotate(${[-2, 1, 2.5][i]}deg)`);
+    set("w" + i, m.o);
+    set("e" + i, 1 - prog(t, tap, tap + 0.15), `scale(${1 + 0.15 * prog(t, tap, tap + 0.15)})`);
+    const b = pop(t, tap + 0.25);
+    set("b" + i, b.o, `scale(${b.s}) rotate(${[-3, 2, 3][i]}deg)`);
+    $("m" + i).querySelectorAll(".dot").forEach((d) => {
+      const k = +d.dataset.k, [l, tp] = [DOTS[k][2], DOTS[k][3]];
+      const [x, y] = roam(t, k * 1.7 + i, l, tp, 12, 10);
+      d.style.left = x + "%"; d.style.top = y + "%";
+    });
+  }
+  const sa = pop(t, W(20.96), 0.3), sb = pop(t, W(22.28), 0.3);
+  set("stampA", sa.o, `scale(${1 + 1.2 * (1 - outCubic(prog(t, W(20.96), W(21.2))))}) rotate(-4deg)`);
+  set("stampB", sb.o, `scale(${1 + 1.2 * (1 - outCubic(prog(t, W(22.28), W(22.52))))}) rotate(3deg)`);
+
+  // ---------- scene 6: end card ----------
+  const s6in = prog(t, W(23.35), W(23.6));
+  set("s6", s6in);
+  const lg = pop(t, W(23.4), 0.45);
+  set("logo", lg.o, `scale(${lg.s}) rotate(${(1 - lg.s) * -40}deg)`);
+  set("brand", prog(t, W(23.5), W(23.75)), `translateY(${(1 - outCubic(prog(t, W(23.5), W(23.9)))) * 40}px)`);
+  set("sub6", prog(t, W(24.6), W(24.9)));
+  const u = pop(t, W(26.35), 0.4);
+  set("url", u.o, `scale(${u.s})`);
+  set("uline", t >= W(26.7) ? 1 : 0);
+  $("ulpath").style.strokeDasharray = "1"; $("ulpath").style.strokeDashoffset = 1 - outCubic(prog(t, W(26.7), W(27.2)));
+
+  // ---------- captions ----------
+  let html = "";
+  if (t < CAPS_END) {
+    for (let c = CAPS.length - 1; c >= 0; c--) {
+      const start = c === 0 ? 0 : W(CAPS[c][0][0]) - 0.05;
+      if (t >= start) {
+        const nextStart = c + 1 < CAPS.length ? W(CAPS[c + 1][0][0]) - 0.05 : CAPS_END;
+        const words = CAPS[c];
+        if (t < nextStart) {
+          html = '<span class="box">' + words.map(([at, w], k) => {
+            const now = t >= W(at) - 0.03 && (k + 1 === words.length || t < W(words[k + 1][0]) - 0.03);
+            return `<b class="${now ? "now" : ""}">${w}</b>`;
+          }).join(" ") + "</span>";
+        }
+        break;
+      }
+    }
+  }
+  $("cap").innerHTML = html;
+  // Captions sit higher while the phones of scene 5 fill the lower screen
+  $("cap").style.top = (t > W(19.8) && t < CAPS_END ? 1290 : 1330) + "px";
+}
+window.draw = draw; window.LENGTH = LENGTH;
+draw(new URLSearchParams(location.search).has("t") ? +new URLSearchParams(location.search).get("t") : 0);
+</script>
+</body></html>

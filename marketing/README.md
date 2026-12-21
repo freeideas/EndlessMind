@@ -156,6 +156,9 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | waiting |
+| 2026-12-24 | itch.io Release Announcements post (draft) | itch-ra | $0 | 20 views, 3 visits in 14 days | not posted yet |
+| 2026-12-21 | Rocketcrab Nova added to /compare/ | own | $0 | Not a campaign: findability | live |
 | 2026-12-20 | Email to DevVibe (draft) | c-devvibe | $0 | 1 reply in 14 days | waiting |
 | 2026-12-20 | itch.io page: 4 screenshots, explainer video | dir-itchio | $0 | 1 download in 14 days | waiting |
 | 2026-12-19 | Email to Özgür W (sent 12-19) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
