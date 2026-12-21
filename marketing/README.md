@@ -4,6 +4,8 @@ How to market a product is in `MarkMan/specs/method.md`; the rules every campaig
 
 **Nothing is sent or posted without the owner's approval.** Agents draft; the owner approves; then the words move from `drafts/` to `posted/` and get a line in [log.md](log.md) the same day.
 
+**Slogan** (owner, 2026-12-21; word for word wherever we post, `MarkMan/specs/folder.md`): "Describe a game to your AI coding agent tonight, and send your friends the link."
+
 **Because of this, you are someone who** makes the games your friends play tonight.
 
 **The outcome, in the maker's words:** "I described a game after dinner, and by nine my friends were in it from their phones, arguing about the rules."
