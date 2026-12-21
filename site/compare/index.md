@@ -1,8 +1,8 @@
-# Endless Mind, itch.io, Rosebud, a free web host or a tunnel: which one for a game your AI made?
+# Endless Mind, itch.io, Rosebud, Rocketcrab Nova, a free web host or a tunnel: which one for a game your AI made?
 
 For a multiplayer game that your friends play together from a link tonight, Endless Mind is the shortest road, because it runs the game's server on your own computer and gives it a public link; for selling a game or finding strangers to play it, itch.io is the better choice, and for a game that must stay up while your computer is off, a host is.
 
-Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20). Services change their plans, so check the linked page before you decide.
+Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20, Rocketcrab Nova's on 2026-12-21). Services change their plans, so check the linked page before you decide.
 
 ## The short answer
 
@@ -11,6 +11,7 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 | Friends in your multiplayer game tonight, nothing to set up | Endless Mind                     |
 | An audience, a store page, or to sell your game           | itch.io                            |
 | A browser game hosted for you, moved into its own editor  | Rosebud                            |
+| A party game that is one HTML file, played peer to peer   | Rocketcrab Nova                    |
 | A single-player browser game online for good, for free    | a free web host                    |
 | Any local web page shown to someone for an hour           | a tunnel                           |
 
@@ -31,6 +32,12 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 - Rosebud offers two ways to put a game made with Claude Code online: send its team "the folder, a zip, or a repo" through a form and they host it, or paste the game into a new Rosebud project, ask its assistant to "Reformat this game to run on Three.js in the browser", and press publish for "a public playable link"; "you can start building and publishing on Rosebud for free" ([publish your Claude Code game](https://lab.rosebud.ai/blog/publish-your-claude-code-game-on-rosebud), May 2026). That page says to "Keep game logic client-side".
 - For multiplayer it points makers to its Multiplayer Ready template and a Supabase account, and players open the link with "no login required" ([how to make a multiplayer game](https://lab.rosebud.ai/blog/how-to-make-a-multiplayer-game)).
 - **Where it is better:** the game stays up when your computer is off, on a site built for making and sharing games, with no program to run yourself. **Where it differs:** the game moves into Rosebud (or is handed to its team) and keeps its logic in the browser, with a Supabase account for multiplayer; Endless Mind runs the server your agent already wrote, unchanged, on your own computer.
+
+## Rocketcrab Nova
+
+- Rocketcrab is a free, open source (MIT) lobby for party games played on phones in the browser. Its Nova feature: "you copy a prompt into your favorite AI, work with it to build a game, and paste the resulting one-shot HTML back into Rocketcrab. No login needed!" The game is "stored only in your browser and is sent to your friends via iframe when playing together", and players connect peer to peer with the Trystero library, with Cloudflare Durable Objects and a fallback relay for strict networks ([its maker's announcement](https://news.ycombinator.com/item?id=50642976), 25 November 2026; [source](https://github.com/tannerkrewson/rocketcrab)).
+- **Where it is better:** nothing to run at all, not even on your own computer: paste the HTML and send the party link. For a small party game that fits in one file, it is the quickest of all.
+- **Where it differs:** the whole game is one HTML file with no server of its own, and players talk to each other directly; Endless Mind runs the game server your agent writes, in as many files as it needs, on your own computer, and the same program runs on a server when the game should stay up.
 
 ## A free web host (GitHub Pages, Netlify, Cloudflare)
 
