@@ -62,28 +62,28 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-20)
+## Daily run: status (2026-12-21)
 
-- **Done today:** You sent the emails to Ömer Göçmen and Özgür W last night, words as drafted; no replies yet to any of the 7 sent. Your no to the Reddit check is noted: our Reddit account loses posting about 21 December, and your r/ClaudeAI repost does not show on Reddit, so I asked whether to stop Reddit (request 24). Added Rosebud, which now hosts Claude Code games, to https://EndlessMind.com/compare/ (tests pass, live). The itch.io page now has 4 real screenshots, the explainer video and the AI-code disclosure; it cannot show a player count while it is listed as a tool. Drafted an email to DevVibe (5.35K subscribers), whose AI-built strategy game stayed on the local network because his friends play in one room; it is in your Drafts. Visit counter updated to version 12. Since yesterday nobody real did more than land. Read 6,897 Reddit posts in 8 places: nobody asked how to get friends into a game. Counted (30 days): 112 visitors, 37 did more than land, 1 Copy, 0 strangers' games.
-- **Waiting on the owner:** 1. Request 24 in your Drafts: Reddit is shut for Endless Mind; send it to stop Reddit, or reply NOTE to keep it. 2. The email to DevVibe in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Act on request 24. Check replies to the 7 sent emails. Look for up to 3 more creators stuck at localhost with a public email (contacts.md lists who was seen). Count itch.io views and downloads after the screenshots. Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954, open 12-20). Search r/ClaudeAI, r/IndieDev, r/webdev, r/godot, r/ChatGPTCoding, r/threejs and r/cursor with `uv run marketing/listen.py <start date> <places>` (Arctic Shift lagged 3 days on 12-20). Make a third video for our own YouTube channel from videos/shorts.md.
+- **Done today:** A third video is on our YouTube channel: the 30-second Short "Made a game with AI? Your friends get an error page." (https://youtu.be/IxQ-QfyvRAM), with a pinned question; it opens on the problem in the first second. Rocketcrab Nova, a free rival for one-file party games, is now on https://EndlessMind.com/compare/ (tests pass, live). An email to How-To Academy, whose "Play With Friends" tutorial ends with "Hosting for friends comes later", is in your Drafts. An itch.io release post is ready for 24 December, when that account is a week old. Nobody real did more than land since yesterday, and no replies to the 7 sent emails. Searched 6,852 Reddit posts and the open web: nobody asking how to get friends into a game. Counted (30 days): 116 visitors, 37 did more than land, 1 Copy, 0 strangers' games; itch.io 7 views and the first 5 downloads.
+- **Waiting on the owner:** 1. Request 24 in your Drafts: Reddit is shut for Endless Mind; send it to stop Reddit, or reply NOTE to keep it. 2. The email to DevVibe in your Drafts: send, edit or delete it. 3. The email to How-To Academy in your Drafts: send, edit or delete it. 4. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Act on request 24. Check replies to the sent emails. On or after 24 December post the itch.io release announcement (`drafts/2026-12-24-itch-release-announcement.md`) with the new Short embedded. Read the new Short's views and answer comments under its pinned question; from the channel, watch and like a few videos on making games with AI. Look for more tutorial makers whose videos stop at "two tabs" (contacts.md). Search Reddit from 2026-12-18 with `uv run marketing/listen.py 2026-12-18 SideProject phaser aigamedev vibecoding ClaudeAI` first. Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-20)
+## Where it stands (2026-12-21)
 
-### Scorecard (30 days to 2026-12-20)
+### Scorecard (30 days to 2026-12-21)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 112 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors, all | 116 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
 | Visitors who did more than land | 37 (came by a link 21, second page 10, took a step 11) |
 | Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 (plus 1 data center) |
 | Steps | `copy` 1, `short` 6, `video` 6, `github` 7, `release` 4 |
-| GitHub | 0 stars, 2 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 4 views, 0 downloads |
-| Sent or posted | 2 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
+| GitHub | 0 stars, 2 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 7 views, 5 downloads |
+| Sent or posted | 3 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
 | Emails | 7 sent by the owner (12-12, 12-17, 12-19), no answer yet |
-| Answers | explainer 12 views, Bob Short 19 views, no viewer comments (read 2026-12-15) |
+| Answers | explainer 14 views, Bob Short 19 views, no viewer comments (read 2026-12-21) |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Seven creator emails, no answer yet.
@@ -156,7 +156,8 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | waiting |
+| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | live, https://youtu.be/IxQ-QfyvRAM |
+| 2026-12-21 | Email to How-To Academy (draft) | c-howtoacademy | $0 | 1 reply in 14 days | waiting |
 | 2026-12-24 | itch.io Release Announcements post (draft) | itch-ra | $0 | 20 views, 3 visits in 14 days | not posted yet |
 | 2026-12-21 | Rocketcrab Nova added to /compare/ | own | $0 | Not a campaign: findability | live |
 | 2026-12-20 | Email to DevVibe (draft) | c-devvibe | $0 | 1 reply in 14 days | waiting |
@@ -183,6 +184,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-21: the problem shows in tutorials, not in posts.** Seen: of about 25 videos since 10 November on making a multiplayer game with an AI agent, the tutorials stop at two browser tabs on one computer ("Hosting for friends comes later", How-To Academy), while makers who post already host their game; Reddit and the open web again showed nobody asking. Do: write to the makers of such tutorials (a "part 2" with friends joining), and make our own videos open on that moment.
 - **2026-12-20: Reddit, the place our people talk most, is shut to us.** Seen: our own account loses posting about 21 December (the owner declined the passkey check), two r/ClaudeAI posts from the owner's account were removed or do not show (19 Dec), and r/vibecoding wants tools approved on X first. Seven emails to creators, the one door open, have no answer after 1 to 8 days. Do: put the daily work into creators (emails, up to 3 a day), our own YouTube channel and itch.io page, and asked the owner whether to stop Reddit (request 24).
 - **2026-12-18: directory visitors look and leave.** Seen: the first 3 real people from directories (itch.io 2, DevHunt 1) each opened the home page and nothing else; nobody from any source has pressed Copy but once in 30 days (109 visitors). DevHunt's free queue puts the launch on 9 December 2031; only posts on X or LinkedIn move it up. Do: count directories as being findable, not as attention; the experiment needs people who already have the problem.
 - **2026-12-17: a safety guard in the product had quietly stopped working.** Seen: Deno 2.8 and later refuse to read another process's `/proc` file without `--allow-all`; the host program caught the error and measured nothing, so a game server hogging the processor was never stopped, on our relay and in v0.1.4. Fixed in `host/host.js` (reads it through `cat`); the full test run had failed on it for days and was put down to the VM. Do: treat a test that fails only in the full run as a fault until shown otherwise.

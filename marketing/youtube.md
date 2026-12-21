@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-21 | Second job, 0:30, tall | https://youtu.be/IxQ-QfyvRAM | [videos/second-job/](videos/second-job/README.md) |
 | 2026-12-07 | Explainer, 4:44, wide | https://youtu.be/fQEZpryDQ1Y | [videos/explainer.md](videos/explainer.md)   |
 | 2026-12-07 | Bob Short, 1:07, tall | https://youtu.be/qtMEb9UAXTQ | [videos/bob/script.md](videos/bob/script.md) |
 | 2026-12-05 | Explainer, first cut  | https://youtu.be/Pr8rEnrSkzg | Unlisted since 2026-12-07                    |
@@ -31,6 +32,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-21 | Second job | `ytc-secondjob` | in [posted/](posted/2026-12-21-youtube-second-job.md) |
 | 2026-12-13 | Explainer | `ytc-explainer` | see below |
 | 2026-12-13 | Bob Short | `ytc-bob` | see below |
 
@@ -38,7 +40,7 @@ Explainer: "Should a game network belong to anyone? Ours belongs to nobody, like
 
 Bob Short: "Bob's friends didn't believe his game was real. What's the game YOUR friends wouldn't believe you made? One line. The most unbelievable one wins." then "Endless Mind, free and open: make it tonight with your AI coding agent and send them the link. https://EndlessMind.com/?s=ytc-bob"
 
-How (2026-12-13): the browser signed in to Google with the stored password and no phone tap; switch to EndlessMind at https://www.youtube.com/account (channel switcher). In a background tab YouTube never loads comments: bring the tab to the front, pause the video, scroll `ytd-comments` into view. Pin from the comment's "Action menu" button, "Pin", then confirm.
+How (2026-12-13): the browser signed in to Google with the stored password and no phone tap; switch to EndlessMind at https://www.youtube.com/account (channel switcher). In a background tab YouTube never loads comments: bring the tab to the front, pause the video, scroll `ytd-comments` into view. Pin from the comment's "Action menu" button, "Pin", then confirm, with real mouse clicks (DesktopIA): clicks sent by script did not take on 2026-12-21.
 
 ## Plan for this place
 
