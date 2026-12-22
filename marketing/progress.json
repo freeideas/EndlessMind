@@ -5,14 +5,65 @@
   "counted": true,
   "note": "Live. Reddit is closed to its account."
  },
- "goal": [
+ "plan": {
+  "start": "2026-12-21",
+  "end": "2027-01-17",
+  "aim": "Short, funny videos bring people who like making games; tutorial makers bring theirs.",
+  "steps": [
+   {
+    "what": "YouTube Shorts",
+    "who": "agent",
+    "per_week": 3,
+    "done": [
+     {
+      "date": "2026-12-21",
+      "what": "Second job",
+      "link": "https://youtu.be/IxQ-QfyvRAM",
+      "code": "yt-secondjob",
+      "got": {
+       "views": 162
+      }
+     },
+     {
+      "date": "2026-12-22",
+      "what": "The saddest link you can send your friends",
+      "link": "https://youtu.be/mTOLDlYX_WQ",
+      "code": "yt-saddestlink"
+     }
+    ]
+   },
+   {
+    "what": "Emails to video makers",
+    "who": "you",
+    "per_week": 2,
+    "done": [
+     {
+      "date": "2026-12-21",
+      "what": "DevVibe"
+     },
+     {
+      "date": "2026-12-21",
+      "what": "How-To Academy",
+      "code": "c-howtoacademy"
+     }
+    ]
+   },
+   {
+    "what": "itch.io release announcement",
+    "who": "agent",
+    "total": 1,
+    "by": "2026-12-27",
+    "done": []
+   }
+  ]
+ },
+ "past_plans": [],
+ "response": [
   {
    "what": "strangers who make a game and share it",
-   "have": 0,
-   "need": 10
+   "have": 0
   }
  ],
- "again": null,
  "money": null,
  "last_move": {
   "date": "2026-12-21",
