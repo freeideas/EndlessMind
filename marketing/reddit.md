@@ -20,6 +20,7 @@
 
 ## What was learned here
 
+- 2026-12-22: the account now shows "Your account is restricted. Your account has been labeled as an app. To continue using Reddit, verify you're human or register as an app." Reading and searching pages still work; `fetch` of search.json from the page answers 403.
 - 2026-12-21: why PennyPinchNetwork's r/Dublin post worked and ours did not: Reddit's filter hid ours, so nobody judged its words, but it also opened on the tool where theirs opened on the reader's problem and ended on a question anyone could answer. The comparison and the steps for a next post are in MarkMan's `specs/lessons.md` (2026-12-21) and `specs/places.md` ("Reddit: before a product's first post").
 - 2026-12-20: the owner said no to the passkey check (request 23), so u/EndlessMindCom loses posting, commenting and voting about 21 December. His own r/ClaudeAI repost (request 22, sent 19 Dec) does not show in Reddit's search of r/ClaudeAI for "Endless Mind" or anywhere for "I built Endless Mind". Asked whether to stop Reddit (request 24).
 - A brand-new account's first post, with a link, was removed by Reddit's own filter within seconds (`removed_by_category: "reddit"`), not by the community. Only that community's moderators can release it. Earn some karma with plain comments before the next post from this account.

@@ -64,31 +64,31 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-21)
+## Daily run: status (2026-12-22)
 
-- **Done today:** A third video is on our YouTube channel: the 30-second Short "Made a game with AI? Your friends get an error page." (https://youtu.be/IxQ-QfyvRAM), with a pinned question; it opens on the problem in the first second. Rocketcrab Nova, a free rival for one-file party games, is now on https://EndlessMind.com/compare/ (tests pass, live). An email to How-To Academy, whose "Play With Friends" tutorial ends with "Hosting for friends comes later", is in your Drafts. An itch.io release post is ready for 24 December, when that account is a week old. Nobody real did more than land since yesterday, and no replies to the 7 sent emails. Searched 6,852 Reddit posts and the open web: nobody asking how to get friends into a game. Counted (30 days): 116 visitors, 37 did more than land, 1 Copy, 0 strangers' games; itch.io 7 views and the first 5 downloads.
-- **Waiting on the owner:** 1. The email to DevVibe in your Drafts: send, edit or delete it. 2. The email to How-To Academy in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Reddit stays (request 24 was a no): our account cannot post, so watch it there and leave posting to the owner. Check replies to the sent emails. On or after 24 December post the itch.io release announcement (`drafts/2026-12-24-itch-release-announcement.md`) with the new Short embedded. Read the new Short's views and answer comments under its pinned question; from the channel, watch and like a few videos on making games with AI. Look for more tutorial makers whose videos stop at "two tabs" (contacts.md). Search Reddit from 2026-12-18 with `uv run marketing/listen.py 2026-12-18 SideProject phaser aigamedev vibecoding ClaudeAI` first. Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+- **Done today:** A new 33-second Short is on our YouTube channel: "The saddest link you can send your friends" (https://youtu.be/mTOLDlYX_WQ), a group-chat joke that ends on your slogan, with a pinned question. Yesterday's Short had 162 views after one day (the older videos have 20 and 16), so short videos that open on the problem are our best door so far; they bring views, not visits yet. Your slogan is now word for word on the YouTube channel and all its public videos, the itch.io page and the GitHub repository, whose description was empty. Correction: the itch.io post logged as published on 19 December was only a saved draft; it is public since today. An email to Le Declic, a French tutorial maker who tells viewers to keep multiplayer "for later", is in your Drafts. No replies to the 9 sent emails, and nobody real did more than land since yesterday. Counted (30 days): 143 visitors, 48 did more than land, 1 Copy, 0 strangers' games.
+- **Waiting on the owner:** 1. The email to Le Declic in your Drafts: send, edit or delete it. 2. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Read both Shorts' views and where viewers came from, answer comments, and make the next Short in the same way (a joke with people in it, the problem in the first 2 seconds). On or after 24 December post the itch.io release announcement (`drafts/2026-12-24-itch-release-announcement.md`) with the new Short, and open it signed out to see that it is public. Check replies to the sent emails. Look for more tutorial makers who stop before real multiplayer, in other languages too. Reddit's archive (Arctic Shift) answered errors today: search again from 2026-12-18, and read r/ClaudeGameDev, new to us. Put the slogan on the home page only after its 30-day freeze (6 January). Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-21)
+## Where it stands (2026-12-22)
 
-### Scorecard (30 days to 2026-12-21)
+### Scorecard (30 days to 2026-12-22)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 116 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 37 (came by a link 21, second page 10, took a step 11) |
+| Visitors, all | 143 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 48 (came by a link 27, second page 11, took a step 15) |
 | Came by a link we placed | 4 people, all landed only: r-aigamedev 1, dir-itchio 2, dir-devhunt 1 (plus 1 data center) |
-| Steps | `copy` 1, `short` 6, `video` 6, `github` 7, `release` 4 |
-| GitHub | 0 stars, 2 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 7 views, 5 downloads |
-| Sent or posted | 3 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
-| Emails | 7 sent by the owner (12-12, 12-17, 12-19), no answer yet |
-| Answers | explainer 14 views, Bob Short 19 views, no viewer comments (read 2026-12-21) |
+| Steps | `copy` 1, `short` 7, `video` 7, `github` 8, `release` 5 |
+| GitHub | 0 stars, 3 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads |
+| Sent or posted | 4 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
+| Emails | 9 sent by the owner (12-12, 12-17, 12-19, 12-21), no answer yet |
+| Answers | "second job" 162 views and 2 likes in a day, Bob 20, explainer 16; no viewer comments (read 2026-12-22) |
 | Waiting on the owner | see "Daily run: status" above |
 
-**Reading:** Barely marketed yet. Two videos on a channel nobody follows have reached about a dozen viewers; their links can now be clicked. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Seven creator emails, no answer yet.
+**Reading:** Barely marketed yet. Short videos are the first thing that got seen: 162 views in a day for "second job", against 20 and 16 for the older two; none of those viewers has come to the site yet. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Nine emails, no answer yet.
 
 **Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The owner approved three Reddit posts (r/vibecoding, r/ClaudeAI, r/aigamedev) and asked for exact steps each day; the r/aigamedev one went out on 2026-12-13 from the product's own account, u/EndlessMindCom ([reddit.md](reddit.md)), and was filtered as a new account. r/vibecoding's rules now need the tool approved on X first, so dropping it is asked (request 7). Once a post is up its words move to `posted/` and its link is logged.
 
@@ -158,14 +158,17 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | live, https://youtu.be/IxQ-QfyvRAM |
-| 2026-12-21 | Email to How-To Academy (draft) | c-howtoacademy | $0 | 1 reply in 14 days | waiting |
+| 2026-12-22 | Short "the saddest link" (33 s; one joke, told as a group chat) | yt-saddestlink, ytc-saddestlink | $0 | 150 views, 2 visits, 1 comment in 14 days | live, https://youtu.be/mTOLDlYX_WQ |
+| 2026-12-22 | Email to Le Déclic (draft) | c-ledeclic | $0 | 1 reply in 14 days | waiting |
+| 2026-12-22 | GitHub repository: slogan, link, topics (all were empty) | gh-about | $0 | 2 visits in 30 days | live |
+| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | 162 views, 0 visits, 0 comments on day 1 |
+| 2026-12-21 | Email to How-To Academy (sent 12-21) | c-howtoacademy | $0 | 1 reply in 14 days | waiting |
 | 2026-12-24 | itch.io Release Announcements post (draft) | itch-ra | $0 | 20 views, 3 visits in 14 days | not posted yet |
 | 2026-12-21 | Rocketcrab Nova added to /compare/ | own | $0 | Not a campaign: findability | live |
-| 2026-12-20 | Email to DevVibe (draft) | c-devvibe | $0 | 1 reply in 14 days | waiting |
+| 2026-12-20 | Email to DevVibe (sent 12-21) | c-devvibe | $0 | 1 reply in 14 days | waiting |
 | 2026-12-20 | itch.io page: 4 screenshots, explainer video | dir-itchio | $0 | 1 download in 14 days | waiting |
 | 2026-12-19 | Email to Özgür W (sent 12-19) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
-| 2026-12-19 | itch.io devlog for 0.1.5, on our own page | itch-devlog | $0 | 3 visits, 1 comment in 14 days | waiting |
+| 2026-12-19 | itch.io devlog for 0.1.5 (public only since 12-22) | itch-devlog | $0 | 3 visits, 1 comment in 14 days | waiting |
 | 2026-12-18 | Email to Ömer Göçmen (sent 12-19) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
 | 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | 3 people on day 1, landed only |
 | 2026-12-16 | Emails to 2 creators (drafts) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | waiting |
@@ -186,6 +189,8 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-22: look at a post signed out before writing that it is up.** Seen: the itch.io devlog logged as posted on 19 December was a saved draft for 3 days (404 to everyone but us); the signed-in browser showed the page as if public, and "0 visits, no comments" was read as a result. Do: after every post, open its address without signing in (`curl` is enough) and log it only when it answers.
+- **2026-12-22: a Short that opens on the problem gets seen.** Seen: "second job" (29.6 s, the error page in the first 2 seconds) had 162 views in one day; the Bob Short (67 s) had 20 in 15 days. Nobody came to the site from it. Do: keep making short ones, one a day at most, and work next on the step from watching to visiting.
 - **2026-12-21: the problem shows in tutorials, not in posts.** Seen: of about 25 videos since 10 November on making a multiplayer game with an AI agent, the tutorials stop at two browser tabs on one computer ("Hosting for friends comes later", How-To Academy), while makers who post already host their game; Reddit and the open web again showed nobody asking. Do: write to the makers of such tutorials (a "part 2" with friends joining), and make our own videos open on that moment.
 - **2026-12-20: Reddit, the place our people talk most, is shut to us.** Seen: our own account loses posting about 21 December (the owner declined the passkey check), two r/ClaudeAI posts from the owner's account were removed or do not show (19 Dec), and r/vibecoding wants tools approved on X first. Seven emails to creators, the one door open, have no answer after 1 to 8 days. Do: put the daily work into creators (emails, up to 3 a day), our own YouTube channel and itch.io page, and asked the owner whether to stop Reddit (request 24).
 - **2026-12-18: directory visitors look and leave.** Seen: the first 3 real people from directories (itch.io 2, DevHunt 1) each opened the home page and nothing else; nobody from any source has pressed Copy but once in 30 days (109 visitors). DevHunt's free queue puts the launch on 9 December 2031; only posts on X or LinkedIn move it up. Do: count directories as being findable, not as attention; the experiment needs people who already have the problem.

@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-22 | The saddest link, 0:33, tall | https://youtu.be/mTOLDlYX_WQ | [videos/sad-link/](videos/sad-link/README.md) |
 | 2026-12-21 | Second job, 0:30, tall | https://youtu.be/IxQ-QfyvRAM | [videos/second-job/](videos/second-job/README.md) |
 | 2026-12-07 | Explainer, 4:44, wide | https://youtu.be/fQEZpryDQ1Y | [videos/explainer.md](videos/explainer.md)   |
 | 2026-12-07 | Bob Short, 1:07, tall | https://youtu.be/qtMEb9UAXTQ | [videos/bob/script.md](videos/bob/script.md) |
@@ -32,6 +33,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-22 | The saddest link | `ytc-saddestlink` | in [posted/](posted/2026-12-22-youtube-saddest-link.md) |
 | 2026-12-21 | Second job | `ytc-secondjob` | in [posted/](posted/2026-12-21-youtube-second-job.md) |
 | 2026-12-13 | Explainer | `ytc-explainer` | see below |
 | 2026-12-13 | Bob Short | `ytc-bob` | see below |
@@ -49,4 +51,5 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 ## What was learned here
 
-Nothing measured yet.
+- 2026-12-22: a hook in the first 2 seconds and under 35 seconds works far better here. The Short "second job" had 162 views and 2 likes after one day; the Bob Short had 20 views in 15 days and the 4:44 explainer 16. Nobody commented, and nobody came to the site by its links (the 5 visits with its codes came within 90 seconds of posting: link checkers). So Shorts get seen, but do not bring visits yet.
+- 2026-12-22: upload, publish, comment and pin all work from Playwright through the debugging port (pinning on the `/shorts/<id>` page too). Open one Studio page at a time: four at once all timed out. In the upload dialog the file goes to `ytcp-uploads-dialog input[type=file]`; the video's link is not an `a.ytcp-video-info`. If a script stops half way, the draft is under Shorts: use its "Edit draft", do not upload again.

@@ -11,7 +11,13 @@ Written once and reused, so every listing says the same thing (plan step 7 in [R
 - **Tags:** multiplayer, browser games, Claude Code, Codex, OpenCode, open source
 - **Alternatives it is compared with:** ngrok, itch.io (see https://EndlessMind.com/compare/)
 
-## Tagline (under 60 characters)
+## Slogan (word for word, wherever it fits)
+
+```
+Describe a game to your AI coding agent tonight, and send your friends the link.
+```
+
+## Tagline (only where the slogan is too long: under 60 characters)
 
 ```
 Send friends a link to the game your AI agent built

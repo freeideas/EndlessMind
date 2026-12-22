@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The saddest link: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     Times of spoken words come from the voice take's Whisper transcript (work/take1.json), plus VOICE_AT. -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg: #100f0d; --card: #23201c; --line: #332e27; --fg: #f1ece2; --muted: #a79f92; --accent: #f5a733;
+  --paper: #f4ead4; --ink: #1b160e; --ink2: #5d5342; --red: #ff6b5e; --green: #5fd38a; --violet: #a78bfa;
+  --display: "Fraunces", Georgia, serif; --sans: "Noto Sans", "Liberation Sans", sans-serif; --mono: "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+#film { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1100px 700px at 80% -6%, rgba(245,167,51,.20), transparent 70%), radial-gradient(900px 600px at -10% 30%, rgba(255,107,94,.08), transparent 70%), var(--bg); }
+#grain { position: absolute; inset: 0; opacity: .45; mix-blend-mode: overlay; z-index: 50; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.abs { position: absolute; }
+.scene { position: absolute; inset: 0; }
+
+/* Scene 1: the game works on your computer; your friend's phone gets an error page */
+.win { left: 90px; top: 210px; width: 900px; border-radius: 22px; background: #1b1916; border: 3px solid #3d3832; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.chrome { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 22px; background: #26231f; }
+.chrome i { width: 16px; height: 16px; border-radius: 50%; background: #4a443c; }
+.chrome .addr { margin-left: 14px; flex: 1; height: 40px; border-radius: 20px; background: #12110f; color: var(--fg); font: 600 24px/40px var(--mono); padding: 0 20px; }
+.arena { position: relative; height: 330px; background: radial-gradient(circle at 50% 50%, #1f2a22, #121512); overflow: hidden;
+  background-image: linear-gradient(rgba(255,255,255,.04) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.04) 2px, transparent 2px); background-size: 60px 60px; }
+.dot { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; }
+.dot b { position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%); font: 700 22px/1 var(--mono); color: var(--fg); white-space: nowrap; }
+.d-you { background: var(--accent); box-shadow: 0 0 0 8px rgba(245,167,51,.25); }
+.d-mia { background: var(--red); box-shadow: 0 0 0 8px rgba(255,107,94,.25); }
+.d-dev { background: var(--green); box-shadow: 0 0 0 8px rgba(95,211,138,.25); }
+.d-sam { background: var(--violet); box-shadow: 0 0 0 8px rgba(167,139,250,.25); }
+.count { position: absolute; right: 22px; bottom: 18px; font: 700 26px/1 var(--mono); color: var(--muted); }
+.works { position: absolute; left: 22px; bottom: 16px; font: 700 26px/1 var(--mono); color: var(--green); }
+.phone { width: 470px; height: 640px; border-radius: 56px; background: #0b0a09; border: 4px solid #4a443c; padding: 18px; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+.glass { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #000; }
+.err { position: absolute; inset: 0; background: #e7e3da; color: #3a3833; display: flex; flex-direction: column; justify-content: center; padding: 40px; font: 26px/1.35 var(--sans); gap: 14px; }
+.err strong { font: 700 38px/1.15 var(--sans); color: #1f1e1b; }
+.err .bar { position: absolute; top: 18px; left: 18px; right: 18px; height: 50px; border-radius: 25px; background: #d4cfc4; font: 600 22px/50px var(--mono); padding: 0 22px; color: #3a3833; }
+.sad { width: 64px; height: 78px; border: 5px solid #8a867d; border-radius: 4px; position: relative; margin-bottom: 8px; }
+.sad::before { content: ""; position: absolute; left: 12px; right: 12px; bottom: 12px; height: 16px; border: 5px solid #8a867d; border-bottom: 0; border-radius: 20px 20px 0 0; }
+.sad::after { content: ""; position: absolute; left: 13px; top: 18px; width: 8px; height: 8px; background: #8a867d; box-shadow: 22px 0 0 #8a867d; }
+.tag { font: 700 26px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bubble { background: var(--paper); color: var(--ink); font: 800 34px/1.2 var(--sans); padding: 18px 26px; border-radius: 26px; box-shadow: 0 12px 26px rgba(0,0,0,.45); white-space: nowrap; }
+
+/* Scene 2: the second job */
+.head { left: 70px; right: 70px; font: 900 108px/.95 var(--display); letter-spacing: -.035em; }
+.head em { font-style: normal; color: var(--red); }
+.strip { left: 80px; width: 920px; height: 96px; background: var(--paper); color: var(--ink); border-radius: 12px; font: 900 48px/96px var(--display); letter-spacing: -.02em; padding: 0 30px; white-space: nowrap; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+.strip .line { position: absolute; left: 18px; top: 50%; height: 9px; margin-top: -4px; background: var(--red); border-radius: 5px; transform-origin: left center; }
+
+/* Scene 3: one sentence */
+.ticket { left: 70px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 24px; box-shadow: 0 30px 50px rgba(245,167,51,.22), 0 3px 0 rgba(0,0,0,.5); }
+.ticket-head { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 4px dashed rgba(27,22,14,.3); font: 700 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+.ticket-head span:first-child { color: var(--ink); }
+.ticket-body { padding: 36px 40px 42px; font: 600 44px/1.36 var(--mono); letter-spacing: -.02em; min-height: 420px; }
+.caret { display: inline-block; width: 4px; height: 1.1em; background: var(--ink); vertical-align: -0.15em; margin-left: 2px; }
+.agents { left: 70px; right: 70px; display: flex; gap: 18px; justify-content: center; }
+.chip { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 16px 30px; font: 800 36px/1 var(--sans); color: var(--fg); }
+
+/* Scene 4: four words */
+.clock { left: 0; right: 0; text-align: center; font: 700 34px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.dial { display: inline-block; width: 60px; height: 60px; border: 5px solid var(--accent); border-radius: 50%; position: relative; vertical-align: middle; margin-right: 18px; }
+.dial i { position: absolute; left: 50%; top: 50%; width: 5px; height: 22px; margin-left: -2.5px; background: var(--accent); transform-origin: 50% 0; border-radius: 3px; }
+.tiles { left: 70px; width: 940px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; filter: drop-shadow(0 26px 36px rgba(245,167,51,.22)); }
+.tile { background: var(--paper); color: var(--ink); font: 900 120px/1 var(--display); letter-spacing: -.03em; text-align: center; padding: 56px 0 64px; border: 0 dashed rgba(27,22,14,.35); }
+.tile:nth-child(1) { border-radius: 24px 0 0 0; border-right-width: 4px; border-bottom-width: 4px; }
+.tile:nth-child(2) { border-radius: 0 24px 0 0; border-bottom-width: 4px; }
+.tile:nth-child(3) { border-radius: 0 0 0 24px; border-right-width: 4px; }
+.tile:nth-child(4) { border-radius: 0 0 24px 0; }
+.top-label { left: 0; right: 0; text-align: center; font: 700 30px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tail { left: 40px; right: 40px; text-align: center; font: 700 36px/1.3 var(--mono); color: var(--accent); }
+
+/* Scene 5: friends tap it */
+.mini { width: 300px; height: 520px; border-radius: 40px; padding: 12px; }
+.mini .glass { border-radius: 30px; }
+.mini .err { padding: 22px; font-size: 18px; gap: 8px; }
+.mini .err strong { font-size: 26px; }
+.mini .sad { transform: scale(.7); transform-origin: left top; margin-bottom: -10px; }
+.mini .arena { position: absolute; inset: 0; height: auto; }
+.mini .dot { width: 24px; height: 24px; margin: -12px; }
+.mini .dot b { font-size: 17px; }
+.who { text-align: center; margin-top: 14px; }
+.mini-bubble { font-size: 27px; padding: 12px 18px; border-radius: 20px; }
+.stamp { font: 900 62px/1 var(--display); letter-spacing: -.02em; color: var(--accent); border: 6px solid var(--accent); border-radius: 16px; padding: 14px 26px 18px; }
+.linkbar { left: 60px; right: 60px; height: 84px; border-radius: 42px; background: #12110f; border: 3px solid var(--line); font: 700 34px/78px var(--mono); color: var(--accent); text-align: center; }
+
+/* Scene 6: end card */
+.logo { left: 50%; width: 220px; height: 220px; margin-left: -110px; }
+.brand { left: 0; right: 0; text-align: center; font: 900 128px/1 var(--display); letter-spacing: -.035em; }
+.sub { left: 0; right: 0; text-align: center; font: 700 46px/1.25 var(--sans); color: var(--muted); }
+.url { left: 0; right: 0; text-align: center; font: 900 112px/1 var(--display); letter-spacing: -.03em; color: var(--accent); }
+.url-line { left: 120px; right: 120px; height: 22px; }
+
+/* Captions: big, high contrast, above YouTube's own bottom bar */
+#cap { position: absolute; left: 50px; right: 130px; top: 1330px; text-align: center; z-index: 40; }
+#cap span.box { display: inline; background: rgba(10,9,8,.82); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px;
+  font: 800 66px/1.42 var(--sans); color: #fff; letter-spacing: -.01em; }
+#cap b { font-weight: 800; color: #fff; }
+#cap b.now { color: var(--accent); }
+
+/* The group chat */
+#chat { position: absolute; left: 50px; top: 120px; width: 980px; height: 1180px; border-radius: 48px; background: #171512; border: 3px solid #3d3832; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+.chead { height: 120px; display: flex; align-items: center; gap: 24px; padding: 0 36px; background: #24211d; font: 800 42px/1 var(--sans); }
+.chead small { display: block; font: 600 26px/1 var(--sans); color: var(--muted); margin-top: 10px; }
+.av { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 900 36px/1 var(--display); color: var(--ink); flex: none; }
+.msg { position: absolute; display: flex; gap: 18px; align-items: flex-end; }
+.msg.me { right: 36px; transform-origin: right bottom; } .msg.them { left: 36px; transform-origin: left bottom; }
+.msg .txt { max-width: 760px; padding: 24px 34px; border-radius: 38px; font: 700 46px/1.25 var(--sans); }
+.me .txt { background: var(--accent); color: var(--ink); border-bottom-right-radius: 10px; }
+.them .txt { background: #35302a; color: var(--fg); border-bottom-left-radius: 10px; }
+.txt .nm { display: block; font: 700 26px/1 var(--sans); margin-bottom: 10px; }
+.txt.url1 { font: 700 54px/1.2 var(--mono); letter-spacing: -.03em; text-decoration: underline; text-underline-offset: 10px; }
+.half { position: absolute; width: 450px; height: 400px; top: 860px; border-radius: 28px; overflow: hidden; border: 4px solid #4a443c; background: #0b0a09; }
+.half .arena { position: absolute; inset: 0; height: auto; }
+.half .err { padding: 30px; } .half .err strong { font-size: 34px; }
+.lab { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px; text-align: center; font: 800 30px/1 var(--sans); background: rgba(10,9,8,.88); color: var(--fg); }
+.typing { position: absolute; left: 40px; font: 700 34px/1 var(--sans); color: var(--muted); }
+.card4 { background: var(--paper); color: var(--ink); border-radius: 30px; padding: 26px 34px 30px; width: 800px; }
+.card4 .w { display: grid; grid-template-columns: 1fr 1fr; font: 900 96px/1.12 var(--display); letter-spacing: -.03em; text-align: center; }
+.card4 .t { white-space: nowrap; font: 700 25px/1.2 var(--mono); text-align: center; color: var(--ink2); margin-top: 12px; }
+.slogan { position: absolute; left: 70px; right: 70px; top: 420px; font: 900 112px/1.04 var(--display); letter-spacing: -.035em; }
+.slogan b { font-weight: 900; } .slogan b.hot { color: var(--accent); }
+</style></head><body>
+<div id="film">
+  <div id="grain"></div>
+  <div class="scene" id="a"><div id="chat">
+    <div class="chead"><span class="av" style="background:var(--violet)">G</span><div>Game night<small id="sub">You, Mia, Dev, Sam</small></div></div>
+    <div id="p1">
+      <div class="msg me" id="m0" style="top:160px"><div class="txt">I MADE A GAME. Play it!!</div></div>
+      <div class="msg me" id="m1" style="top:290px"><div class="txt url1">http://localhost:3000</div></div>
+      <div class="half" id="h0" style="left:30px; top:470px"><div class="arena" id="ar"><i class="dot d-you" id="you"><b>you</b></i></div><div class="lab" style="color:var(--green)">your computer: it works</div></div>
+      <div class="half" id="h1" style="left:496px; top:470px"><div class="err"><span class="sad"></span><strong>This site can't be reached</strong><span>localhost refused to connect.</span></div><div class="lab" style="color:var(--red)">their phones</div></div>
+      <div class="msg them" id="m2" style="top:470px"><span class="av" style="background:var(--red)">M</span><div class="txt"><span class="nm" style="color:var(--red)">Mia</span>you made this up</div></div>
+      <div class="msg them" id="m3" style="top:670px"><span class="av" style="background:var(--green)">D</span><div class="txt"><span class="nm" style="color:var(--green)">Dev</span>I want a refund</div></div>
+      <div class="msg me" id="m4" style="top:880px"><div class="txt">it was FREE</div></div>
+    </div>
+    <div id="p2">
+      <div class="msg me" id="n0" style="top:170px"><div class="txt">ok. try THIS one</div></div>
+      <div class="msg me" id="n1" style="top:310px"><div class="card4"><div class="w"><span>coffee</span><span>path</span><span>plate</span><span>goose</span></div><div class="t">coffee-path-plate-goose.relay.endlessmind.com</div></div></div>
+      <div class="typing" id="ty" style="top:760px">Mia is typing...</div>
+      <div class="msg me" id="n2" style="top:860px"><div class="txt">hello?</div></div>
+      <div class="msg me" id="n3" style="top:1000px"><div class="txt">guys??</div></div>
+    </div>
+  </div></div>
+  <div class="scene" id="s3">
+    <div class="abs head" style="top:230px">Paste <em style="color:var(--accent)">one sentence.</em></div>
+    <div class="abs ticket" id="ticket" style="top:500px"><div class="ticket-head"><span>Admit your friends</span><span>Free. No account.</span></div><div class="ticket-body"><span id="typed"></span></div></div>
+    <div class="abs agents" id="agents" style="top:1150px"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div>
+  </div>
+  <div class="scene" id="s5"><div class="abs head" style="top:200px; text-align:center">Now playing: <em style="color:var(--accent)">everyone.</em></div><div id="minis"></div></div>
+  <div class="scene" id="s6"><div class="slogan" id="slogan"></div><div class="abs url" id="url" style="top:1230px">EndlessMind.com</div>
+    <svg class="abs url-line" id="uline" style="top:1360px" viewBox="0 0 300 20" preserveAspectRatio="none"><path id="ulpath" d="M3 13 C 60 4, 110 16, 160 9 S 250 5, 297 11" fill="none" stroke="#f5a733" stroke-width="6" stroke-linecap="round" pathLength="1"/></svg></div>
+  <div id="cap"></div>
+</div>
+<script>
+const VOICE_AT = 0.1, LENGTH = 33;
+// The script's own words with the time each starts (Whisper, work/take1.json)
+const CAPS = [
+ [[0,"This"],[.32,"is"],[.5,"the"],[.68,"saddest"],[1.22,"link"]], [[1.44,"you"],[1.62,"can"],[1.8,"send"],[2.12,"your"],[2.28,"friends."]],
+ [[3.3,"On"],[3.9,"your"],[4.1,"computer,"]], [[4.7,"it"],[4.84,"opens"],[5.12,"your"],[5.3,"game."]],
+ [[5.92,"On"],[6.26,"theirs?"]], [[6.88,"An"],[7.4,"error"],[7.78,"page."]],
+ [[8.82,"Mia"],[9.32,"thinks"],[9.58,"you"],[9.74,"made"],[9.94,"it"],[10.06,"up."]], [[10.7,"Dev"],[10.94,"wants"],[11.24,"a"],[11.38,"refund."]],
+ [[12.22,"The"],[12.52,"game"],[12.88,"was"],[13.2,"free."]],
+ [[14.32,"So"],[14.92,"paste"],[15.24,"one"],[15.5,"sentence"]], [[15.86,"into"],[16.06,"your"],[16.24,"AI"],[16.56,"coding"],[16.9,"agent."]],
+ [[17.58,"Back"],[17.88,"comes"],[18.14,"a"],[18.26,"link"]], [[18.42,"of"],[18.6,"four"],[18.9,"words."]],
+ [[19.42,"And"],[19.94,"the"],[20.06,"chat"],[20.34,"goes..."]], [[20.8,"silent."]], [[22.94,"Because"],[23.54,"they"],[23.92,"are"],[24.1,"all"],[24.44,"playing."]]];
+const CAPS_END = 25.45;
+const SLOGAN = [[25.58,"Describe"],[26.18,"a"],[26.36,"game"],[26.58,"to"],[26.74,"your"],[26.92,"AI"],[27.26,"coding"],[27.62,"agent"],[27.94,"tonight,",1],[28.24,"and"],[28.68,"send"],[28.98,"your"],[29.18,"friends"],[29.48,"the"],[29.64,"link.",1]];
+const SENTENCE = "Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.";
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outBack = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
+const W = (s) => s + VOICE_AT;
+function set(id, o, tf) { const el = $(id); el.style.opacity = o; el.style.transform = tf || ""; el.style.visibility = o <= .001 ? "hidden" : "visible"; }
+function pop(id, t, at, gone = 1) { const p = prog(t, at, at + .3); set(id, clamp(p * 3) * gone, `scale(${.6 + .4 * outBack(p)})`); }
+const DOTS = [["you", "d-you", 30, 55], ["Mia", "d-mia", 68, 34], ["Dev", "d-dev", 52, 72], ["Sam", "d-sam", 78, 60]];
+["Mia", "Dev", "Sam"].forEach((name, i) => $("minis").insertAdjacentHTML("beforeend",
+  `<div class="abs mini phone" id="q${i}" style="left:${60 + i * 330}px; top:540px"><div class="glass"><div class="arena">${DOTS.map(([n, c], k) => `<i class="dot ${c}" data-k="${k}"><b>${n}</b></i>`).join("")}</div></div></div><div class="abs tag who" style="left:${60 + i * 330}px; width:300px; top:1080px">${name}</div>`));
+$("slogan").innerHTML = SLOGAN.map(([, w, hot]) => `<b class="${hot ? "hot" : ""}">${w}</b>`).join(" ");
+const roam = (t, s, cx, cy, ax, ay) => [cx + ax * Math.sin(t * 1.9 + s), cy + ay * Math.sin(t * 2.5 + s * 2.1)];
+function draw(t) {
+  // the chat, twice: before the sentence and after it
+  const first = 1 - prog(t, W(14.2), W(14.45)), second = prog(t, W(17.45), W(17.7)) * (1 - prog(t, W(22.8), W(23.0)));
+  set("a", Math.max(first, second)); $("p1").style.display = t < W(16) ? "" : "none"; $("p2").style.display = t < W(16) ? "none" : "";
+  set("m0", 1); const d = prog(t, .05, .4); set("m1", 1, `scale(${1 + .15 * (1 - outCubic(d))})`);
+  const hg = 1 - prog(t, W(8.5), W(8.7));
+  pop("h0", t, W(3.5), hg); pop("h1", t, W(6.1), hg);
+  const e = t - W(7.4), sh = e > 0 && e < .45 ? Math.sin(e * 70) * 16 * (1 - e / .45) : 0;
+  $("h1").style.transform += ` translateX(${sh}px)`;
+  const [x, y] = roam(t, 0, 50, 45, 32, 25); $("you").style.left = x + "%"; $("you").style.top = y + "%";
+  pop("m2", t, W(8.82)); pop("m3", t, W(10.7)); pop("m4", t, W(12.3));
+  pop("n0", t, W(17.5)); pop("n1", t, W(18.2));
+  set("ty", t > W(19.3) && t < W(20.7) ? 1 : 0); $("ty").textContent = "Mia is typing" + ".".repeat(1 + Math.floor(t * 4) % 3);
+  pop("n2", t, W(21.3)); pop("n3", t, W(22.1));
+  $("sub").textContent = t > W(20.8) ? "You" + " (nobody else is here)" : "You, Mia, Dev, Sam";
+  // one sentence
+  set("s3", prog(t, W(14.3), W(14.55)) * (1 - prog(t, W(17.35), W(17.6))));
+  set("ticket", 1, `translateY(${(1 - outCubic(prog(t, W(14.3), W(14.8)))) * 500}px) rotate(-.7deg)`);
+  $("typed").textContent = SENTENCE.slice(0, Math.round(SENTENCE.length * outCubic(prog(t, W(14.6), W(16.5)))));
+  pop("agents", t, W(16.2));
+  // everyone is playing
+  set("s5", prog(t, W(22.9), W(23.1)) * (1 - prog(t, W(25.35), W(25.55))));
+  for (let i = 0; i < 3; i++) {
+    pop("q" + i, t, W(22.94) + i * .1);
+    $("q" + i).querySelectorAll(".dot").forEach((el) => { const k = +el.dataset.k, [px, py] = roam(t, k * 1.7, DOTS[k][2], DOTS[k][3], 14, 13); el.style.left = px + "%"; el.style.top = py + "%"; });
+  }
+  // the slogan, word by word
+  set("s6", prog(t, W(25.4), W(25.6)));
+  [...$("slogan").children].forEach((el, k) => { el.style.opacity = t >= W(SLOGAN[k][0]) - .04 ? 1 : .13; });
+  pop("url", t, W(30.0)); set("uline", t >= W(30.4) ? 1 : 0);
+  $("ulpath").style.strokeDasharray = "1"; $("ulpath").style.strokeDashoffset = 1 - outCubic(prog(t, W(30.4), W(30.9)));
+  let html = "";
+  if (t < CAPS_END) for (let c = CAPS.length - 1; c >= 0; c--) if (c === 0 || t >= W(CAPS[c][0][0]) - .05) {
+    html = '<span class="box">' + CAPS[c].map(([at, w], k, a) => `<b class="${t >= W(at) - .03 && (k + 1 === a.length || t < W(a[k + 1][0]) - .03) ? "now" : ""}">${w}</b>`).join(" ") + "</span>"; break;
+  }
+  $("cap").innerHTML = html;
+}
+window.draw = draw; window.LENGTH = LENGTH; draw(0);
+</script>
+</body></html>

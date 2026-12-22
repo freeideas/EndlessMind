@@ -1,6 +1,6 @@
 # itch.io devlog: Endless Mind 0.1.5
 
-Posted 2026-12-19 by the agent on the product's own itch.io page (account EndlessMind), type "Major update", cover `site/pictures/four-friends.jpg`, source code `itch-devlog`: https://endlessmind.itch.io/endless-mind/devlog/1880517/your-game-works-your-friends-get-an-error-page . Words as posted:
+Published 2026-12-22 (saved on 2026-12-19 as a draft and logged as posted by mistake) by the agent on the product's own itch.io page (account EndlessMind), type "Major update", cover `site/pictures/four-friends.jpg`, source code `itch-devlog`: https://endlessmind.itch.io/endless-mind/devlog/1880517/your-game-works-your-friends-get-an-error-page . Words as posted:
 
 ---
 
@@ -23,4 +23,4 @@ Change "a small game" to the game you want: a 3D shooter, a block-building game,
 
 So, what would you make first for your group chat? Tell me below.
 
-Two short videos and the whole story: https://EndlessMind.com/?s=itch-devlog
+Describe a game to your AI coding agent tonight, and send your friends the link: https://EndlessMind.com/?s=itch-devlog

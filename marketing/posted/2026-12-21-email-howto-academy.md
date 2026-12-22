@@ -1,4 +1,5 @@
 Drafted: 2026-12-21T08:55Z
+Sent: 2026-12-21T15:59Z
 From: Carl Free <carl@freeideas.com>
 To: How-To Academy <typotypo2021@gmail.com>
 Subject: Part two of "Play With Friends": the friends

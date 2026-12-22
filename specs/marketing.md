@@ -48,6 +48,10 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `yt-bob`       | the Bob Short's description                            |
 | `ytc-explainer` | the explainer's pinned comment, from the channel      |
 | `ytc-bob`      | the Bob Short's pinned comment, from the channel       |
+| `yt-secondjob`, `ytc-secondjob` | the "second job" Short: description, pinned comment |
+| `yt-saddestlink`, `ytc-saddestlink` | the "saddest link" Short: description, pinned comment |
+| `itch-devlog`  | the devlog on our itch.io page                         |
+| `gh-about`     | the website link beside the GitHub repository          |
 | `gh-readme`    | the project README on GitHub                           |
 | `hn`           | Hacker News (Show HN)                                  |
 | `r-vibecoding` | Reddit r/vibecoding                                    |
@@ -74,5 +78,5 @@ Add `--json` for a program to read.
 
 - Caddy rules: `/etc/caddy/Caddyfile`, at the top of the catch-all `https://` block: the `log endlessmind` block, the `@not_logged` matcher used by `log_skip`, the `@em_markdown` rule that answers `Accept: text/markdown` with a page's Markdown, and `@em_go` for the `/go/` headers. The log is `/var/log/caddy/endlessmind.log` (owner `caddy`, mode 0640). The file before this change: `/etc/caddy/Caddyfile.before-endlessmind-log-2026-12-06`.
 - Only the spellings `endlessmind.com`, `www.endlessmind.com`, `EndlessMind.com` and `www.EndlessMind.com` are logged. Caddy's `hostnames` tells capitals apart, so any other spelling is skipped on purpose rather than left to fall into the system journal.
-- Tool and database: `~/EndlessMindCount/visitlog.py` (an unchanged copy of `MarkMan/tools/visitlog.py`, version 10; the version before is kept beside it as `visitlog.py.v9-bak`; to update, copy it again), `~/EndlessMindCount/visits.sqlite3`, and the place files `dbip-city-lite.mmdb` and `dbip-asn-lite.mmdb`, refreshed by `ace`'s cron on the 3rd of each month at 04:30 (`visitlog.py geo .` in that folder). The report ends with a Places section (MarkMan's measurement.md, "The report"). To delete one person on request: `UPDATE place SET ip = '' WHERE ip = '<their ip>'` in the database.
+- Tool and database: `~/EndlessMindCount/visitlog.py` (an unchanged copy of `MarkMan/tools/visitlog.py`, version 12; to update, copy it again), `~/EndlessMindCount/visits.sqlite3`, and the place files `dbip-city-lite.mmdb` and `dbip-asn-lite.mmdb`, refreshed by `ace`'s cron on the 3rd of each month at 04:30 (`visitlog.py geo .` in that folder). The report ends with a Places section (MarkMan's measurement.md, "The report"). To delete one person on request: `UPDATE place SET ip = '' WHERE ip = '<their ip>'` in the database.
 - Timer: `/etc/systemd/system/visitlog-endlessmind.timer` runs `visitlog-endlessmind.service` every five minutes as `ace` with group `caddy`; the service holds the exact command and step patterns. Its output: `sudo journalctl -u visitlog-endlessmind`.
