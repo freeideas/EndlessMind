@@ -1,6 +1,6 @@
 # YouTube Short: Dad is the monster
 
-Posted 2026-12-23 by the agent on the product's own channel EndlessMind (@EndlessMindCom), public: LINK . Not made for kids, AI use "Yes" (synthetic narrator). Project: [videos/dad-monster/](../videos/dad-monster/README.md).
+Posted 2026-12-23 by the agent on the product's own channel EndlessMind (@EndlessMindCom), public: https://youtube.com/shorts/4qbChye0uHk . Not made for kids, AI use "Yes" (synthetic narrator). Project: [videos/dad-monster/](../videos/dad-monster/README.md).
 
 **Title:** Dad is cheating at family game night. Make HIM the monster.
 

@@ -8,4 +8,4 @@ Ideas on the home page that the owner wants as short videos (2026-12-07). One ro
 | The usual way out is a second job (the crossed-out list) | Why this exists, step 2    | [second-job/README.md](second-job/README.md)   |
 | The error page, told as a group chat                    | Why this exists, step 1     | [sad-link/README.md](sad-link/README.md)       |
 | Four words are a whole game, ready to send              | Why this exists, the stubs  | Not written                                    |
-| Send the link and let them argue about the rules        | The first screen            | Not written                                    |
+| Send the link and let them argue about the rules        | The first screen            | [dad-monster/README.md](dad-monster/README.md) |

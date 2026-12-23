@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-23 | Dad is the monster, 0:29, tall | https://youtu.be/4qbChye0uHk | [videos/dad-monster/](videos/dad-monster/README.md) |
 | 2026-12-22 | The saddest link, 0:33, tall | https://youtu.be/mTOLDlYX_WQ | [videos/sad-link/](videos/sad-link/README.md) |
 | 2026-12-21 | Second job, 0:30, tall | https://youtu.be/IxQ-QfyvRAM | [videos/second-job/](videos/second-job/README.md) |
 | 2026-12-07 | Explainer, 4:44, wide | https://youtu.be/fQEZpryDQ1Y | [videos/explainer.md](videos/explainer.md)   |
@@ -33,6 +34,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-23 | Dad is the monster | `ytc-dadmonster` | in [posted/](posted/2026-12-23-youtube-dad-monster.md) |
 | 2026-12-22 | The saddest link | `ytc-saddestlink` | in [posted/](posted/2026-12-22-youtube-saddest-link.md) |
 | 2026-12-21 | Second job | `ytc-secondjob` | in [posted/](posted/2026-12-21-youtube-second-job.md) |
 | 2026-12-13 | Explainer | `ytc-explainer` | see below |
@@ -51,5 +53,7 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 ## What was learned here
 
+- 2026-12-23: Shorts keep growing on the second day: "second job" went from 162 to 1,123 views in 24 hours, "the saddest link" reached 738 in its first day. 87% and 94% of views come from the Shorts feed, almost none from search, so the first 2 seconds matter and the title's search words do not. Studio showed only 63 unique viewers for "second job" while its views said 1.1K; that number lags by a day or more, so read it again. First real comment (@privateuse-l6x on "the saddest link": "is this ad from 1980. pretty cool i like the voice style"), answered the same day: keep this narrator.
+- 2026-12-23: working from a shell: 40 old tabs restored with the browser slowed everything; freezing them (`Page.setWebLifecycleState` "frozen" through CDP) helped without closing any. Studio's analytics pages need about 20 seconds before their numbers show. After "Publish", Studio may say "We're still checking your content": press "Got it", wait about 3 minutes, publish then. Pinning works from Playwright with `page.mouse.click` on the comment's menu button.
 - 2026-12-22: a hook in the first 2 seconds and under 35 seconds works far better here. The Short "second job" had 162 views and 2 likes after one day; the Bob Short had 20 views in 15 days and the 4:44 explainer 16. Nobody commented, and nobody came to the site by its links (the 5 visits with its codes came within 90 seconds of posting: link checkers). So Shorts get seen, but do not bring visits yet.
 - 2026-12-22: upload, publish, comment and pin all work from Playwright through the debugging port (pinning on the `/shorts/<id>` page too). Open one Studio page at a time: four at once all timed out. In the upload dialog the file goes to `ytcp-uploads-dialog input[type=file]`; the video's link is not an `a.ytcp-video-info`. If a script stops half way, the draft is under Shorts: use its "Edit draft", do not upload again.

@@ -12,6 +12,8 @@
 - **r/vibecoding**: "All vibe coding startups must first submit their tool for mod approval via the Vibe Coding Community on X.com" (https://x.com/i/communities/1898129646782497027); project posts must explain how it was built; "fully generated AI slop isn't allowed". So our approved post would be removed unless the tool is approved on X first.
 - **r/ClaudeAI**: showing your project is welcome if it was built with Claude or Claude Code, or for Claude, by you, with "a clear description of what was built, how Claude helped in detail, and what it does", and free to try. Our approved words say what it does but not how Claude helped build it.
 
+- **r/ClaudeGameDev** (read 2026-12-23): promotion is allowed without spamming, any cost must be stated, and the post must say how Claude was used and with what other tools ("I used Claude" is not enough). Posts there are mostly showcases, about 28 a day. Draft: [drafts/2026-12-23-reddit-claudegamedev.md](drafts/2026-12-23-reddit-claudegamedev.md), for the owner's own account (request 25).
+
 ## Posts
 
 | Date | Where | Code | Link | State |

@@ -84,3 +84,11 @@ A search for creators who built a multiplayer game with an AI coding agent in th
 - **Le Déclic** (Bertrand Marquette, @ledeclicmag, 537, French): "Créer un jeu vidéo avec Claude et y faire jouer tes amis en ligne" https://www.youtube.com/watch?v=fn_d_Svriks (2026-12-06, 259 views). A one-file game with a shared list of best times on Hostinger (his affiliate link); real-time multiplayer "demande un vrai serveur de jeu ... garde ça pour plus tard". Email contact@le-declic.net, on the site's legal page. Drafted 12-22: [drafts/2026-12-22-email-le-declic.md](drafts/2026-12-22-email-le-declic.md), code `c-ledeclic`.
 - **Drunken Coder** (125, Thai): a side-scroller for two with Phaser and a WebSocket server, tested in two windows (https://www.youtube.com/watch?v=tZOJKl-Nijo, 2026-12-18). A good fit; no email looked up yet beyond the channel's description, which shows none.
 - **Not written to:** SJE After-Hours (883; online shooter, already joined from his phone by a link), MechaPizzAI (5,840, French; MMO already hosted, sponsored by Hostinger), Backer Hamada (Unreal), Easy AI Coding (11.8K; single player). Friends.dev and Co-op Anything do other jobs (shared editing; co-op mods for bought games), so they are not on /compare/.
+
+## Seen 2026-12-23
+
+About 90 results from this week in 5 languages looked through; nobody new to write to.
+
+- **Lucas Botkin** (317K): "Making A Multiplayer Titanfall Shooter In 3 Weeks With Opus 5.5" https://www.youtube.com/watch?v=P78x0AuidKY (2026-12-22), with a chapter called "I Never Want To Do Multiplayer Ever Again". A browser game in Three.js, but already online with its own server, so the stuck moment is past.
+- **Not written to:** Excel Celestine (5.4K; the video also promotes free followers for Instagram), Luke Byrne (sponsored, hosted), Worth Making (own site), Mat Galaxsi (a mod), Chrisstrat (Unity, bots), Freddy Sáez (Godot MMO with its own server), Max Blade (single player).
+- Streamers making games with AI on camera (xQc, DrDisRespect, Asmongold) are the week's wave: their viewers are the people a Short should speak to.
