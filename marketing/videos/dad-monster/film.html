@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dad is the monster: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     Times of spoken words come from the voice take's Whisper transcript (work/take1.json), plus VOICE_AT. -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg: #100f0d; --card: #23201c; --line: #332e27; --fg: #f1ece2; --muted: #a79f92; --accent: #f5a733;
+  --paper: #f4ead4; --ink: #1b160e; --ink2: #5d5342; --red: #ff6b5e; --green: #5fd38a; --violet: #a78bfa;
+  --display: "Fraunces", Georgia, serif; --sans: "Noto Sans", "Liberation Sans", sans-serif; --mono: "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+#film { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1100px 700px at 80% -6%, rgba(245,167,51,.20), transparent 70%), radial-gradient(900px 600px at -10% 30%, rgba(255,107,94,.08), transparent 70%), var(--bg); }
+.scene, .abs { position: absolute; } .scene { inset: 0; }
+.head { left: 60px; right: 60px; font: 900 112px/.98 var(--display); letter-spacing: -.035em; text-align: center; }
+.head em { font-style: normal; color: var(--accent); }
+/* the table */
+#table { left: 140px; top: 520px; width: 800px; height: 620px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #7a4d27, #4b2d15); border: 14px solid #3a2210; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+#board { left: 390px; top: 690px; width: 300px; height: 260px; background: var(--paper); border-radius: 16px; display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; padding: 14px; transform: rotate(-4deg); }
+#board i { border-radius: 8px; background: #d9c9a3; } #board i:nth-child(3n) { background: var(--accent); } #board i:nth-child(7n) { background: var(--red); } #board i:nth-child(5n) { background: var(--green); }
+.face { position: absolute; width: 230px; height: 270px; }
+.face .nm { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 800 32px/1 var(--sans); }
+/* the rules */
+#scroll { left: 170px; top: 330px; width: 740px; overflow: hidden; background: var(--paper); color: var(--ink); border-radius: 14px; box-shadow: 0 40px 70px rgba(0,0,0,.65); }
+#scroll h2 { font: 900 110px/1 var(--display); text-align: center; padding: 34px 0 20px; letter-spacing: -.03em; }
+#lines { padding: 0 44px; font: 600 33px/1.42 var(--sans); }
+#lines p { margin-bottom: 18px; }
+#clock { right: 80px; top: 200px; font: 700 72px/1 var(--mono); color: #fff; background: var(--red); border-radius: 20px; padding: 20px 28px; }
+/* Dad */
+.cardx { width: 150px; height: 210px; border-radius: 16px; background: #fffaf0; color: var(--red); border: 4px solid #cbbd9b; font: 900 100px/200px var(--display); text-align: center; }
+.stamp { font: 900 92px/1 var(--display); letter-spacing: -.02em; color: var(--red); border: 9px solid var(--red); border-radius: 20px; padding: 18px 34px 26px; white-space: nowrap; background: rgba(16,15,13,.8); }
+/* one sentence */
+#ticket { left: 70px; top: 470px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 24px; box-shadow: 0 30px 50px rgba(245,167,51,.22); }
+#ticket .th { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 4px dashed rgba(27,22,14,.3); font: 700 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+#typed { padding: 34px 40px 40px; font: 600 41px/1.36 var(--mono); letter-spacing: -.02em; min-height: 590px; } #typed b { background: rgba(255,107,94,.35); }
+#agents { left: 40px; right: 40px; top: 1200px; display: flex; gap: 18px; justify-content: center; }
+.chip { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 16px 30px; font: 800 36px/1 var(--sans); }
+/* the game */
+.arena { position: absolute; overflow: hidden; background-color: #151a16; background-image: linear-gradient(rgba(255,255,255,.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.06) 2px, transparent 2px); background-size: 70px 70px; }
+#big { left: 50px; top: 330px; width: 980px; height: 940px; border-radius: 40px; border: 5px solid #4a443c; }
+.dot { position: absolute; border-radius: 50%; transform: translate(-50%,-50%); } .dot b { position: absolute; bottom: 112%; left: 50%; transform: translateX(-50%); font: 800 34px/1 var(--sans); white-space: nowrap; }
+.wall { position: absolute; background: #5b4a35; border-radius: 10px; }
+.mon { position: absolute; transform: translate(-50%,-50%); }
+#card4 { left: 90px; top: 480px; width: 900px; background: var(--paper); color: var(--ink); border-radius: 34px; padding: 50px 30px 46px; box-shadow: 0 30px 60px rgba(245,167,51,.25); }
+#card4 .w { display: grid; grid-template-columns: 1fr 1fr; font: 900 136px/1.2 var(--display); letter-spacing: -.03em; text-align: center; }
+#card4 .t { font: 700 28px/1.2 var(--mono); text-align: center; color: var(--ink2); margin-top: 26px; letter-spacing: -.02em; }
+.phone { width: 300px; height: 470px; border-radius: 44px; background: #0b0a09; border: 5px solid #4a443c; } .phone .arena { inset: 12px; border-radius: 30px; background-size: 40px 40px; } .phone .dot b { font-size: 20px; }
+.who { width: 300px; text-align: center; font: 800 38px/1 var(--sans); }
+.bub { font: 800 44px/1.15 var(--sans); padding: 22px 32px; border-radius: 34px; color: var(--ink); white-space: nowrap; box-shadow: 0 12px 26px rgba(0,0,0,.5); }
+#slogan { left: 70px; right: 60px; top: 330px; font: 900 114px/1.04 var(--display); letter-spacing: -.035em; } #slogan b.hot { color: var(--accent); }
+#url { left: 0; right: 0; top: 1190px; text-align: center; font: 900 116px/1 var(--display); letter-spacing: -.03em; color: var(--accent); }
+#cap { position: absolute; left: 50px; right: 130px; top: 1330px; text-align: center; z-index: 40; }
+#cap span { background: rgba(10,9,8,.85); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px; font: 800 68px/1.42 var(--sans); }
+#cap b.now { color: var(--accent); }
+</style></head><body><div id="film">
+<div class="scene" id="a"><div class="abs head" id="ah" style="top:210px">FAMILY<br><em>GAME NIGHT</em></div><div class="abs" id="table"></div><div class="abs" id="board"></div><div id="faces"></div></div>
+<div class="scene" id="r"><div class="abs" id="scroll"><h2>THE RULES</h2><div id="lines"></div></div><div class="abs" id="clock"></div></div>
+<div class="scene" id="d"><div class="abs cardx" id="c1" style="left:640px;top:830px">A</div><div class="abs cardx" id="c2" style="left:640px;top:830px">A</div><div class="abs cardx" id="c3" style="left:640px;top:830px">A</div><div id="bigdad"></div><div class="abs stamp" id="st1" style="left:150px;top:220px">CHEATING</div><div class="abs stamp" id="st2" style="left:210px;top:1130px;color:var(--fg);border-color:var(--fg)">PROOF: none</div></div>
+<div class="scene" id="p"><div class="abs head" style="top:220px">Paste <em>one sentence.</em></div><div class="abs" id="ticket"><div class="th"><span style="color:var(--ink)">Admit your family</span><span>Free. No account.</span></div><div id="typed"></div></div><div class="abs" id="agents"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div></div>
+<div class="scene" id="m"><div class="abs head" id="mh" style="top:190px"></div><div class="arena" id="big"></div></div>
+<div class="scene" id="l"><div class="abs head" style="top:250px">Send <em>this.</em></div><div class="abs" id="card4"><div class="w"><span>coffee</span><span>path</span><span>plate</span><span>goose</span></div><div class="t">coffee-path-plate-goose.relay.endlessmind.com</div></div></div>
+<div class="scene" id="g"><div id="phones"></div><div class="abs bub" id="b1" style="left:60px;top:780px;background:var(--red)">that's CHEATING</div><div class="abs bub" id="b2" style="right:60px;top:920px;background:var(--green)">walls don't count!!</div><div class="abs bub" id="b3" style="left:150px;top:1060px;background:var(--accent)">Dad: read the rules</div></div>
+<div class="scene" id="s"><div class="abs" id="slogan"></div><div class="abs" id="url">EndlessMind.com</div></div>
+<div id="cap"></div></div>
+<script>
+const VOICE_AT = 0.1, LENGTH = 29;
+const CAPS = [
+ [[0,"Every"],[.34,"family"],[.7,"game"],[.98,"night"]], [[1.24,"ends"],[1.48,"the"],[1.7,"same"],[2.02,"way."]],
+ [[2.78,"Somebody"],[3.12,"reads"],[3.54,"the"],[3.76,"rules."]], [[4.14,"For"],[4.88,"forty"],[5.28,"minutes."]],
+ [[6.18,"Dad"],[6.44,"is"],[6.62,"cheating."]], [[7.36,"Nobody"],[7.6,"can"],[7.84,"prove"],[8.1,"it."]],
+ [[8.54,"So"],[8.74,"make"],[8.94,"your"],[9.14,"own"],[9.32,"game!"]], [[10.06,"Paste"],[10.3,"one"],[10.58,"sentence"]], [[10.9,"into"],[11.22,"your"],[11.4,"AI"],[11.68,"coding"],[12.02,"agent."]],
+ [[12.9,"Dad"],[13.18,"is"],[13.4,"the"],[13.54,"monster."]], [[14.24,"Everyone"],[14.52,"else..."],[14.88,"RUNS."]],
+ [[16.18,"Back"],[16.46,"comes"],[16.72,"a"],[16.88,"link"]], [[17.04,"of"],[17.22,"four"],[17.48,"words."]], [[18.2,"They"],[18.34,"tap"],[18.64,"it."]],
+ [[19.02,"And"],[19.14,"now"],[19.34,"they"],[19.5,"are"],[19.62,"arguing"]], [[20,"about"],[20.3,"YOUR"],[20.64,"rules."]]];
+const CAPS_END = 21.6;
+const SLOGAN = [[21.72,"Describe"],[22.18,"a"],[22.34,"game"],[22.54,"to"],[22.72,"your"],[22.86,"AI"],[23.1,"coding"],[23.46,"agent"],[23.82,"tonight,",1],[24.18,"and"],[24.6,"send"],[24.84,"your"],[25,"friends"],[25.3,"the"],[25.52,"link.",1]];
+const S1 = "Make me a small game that my family and I can play together, using Endless Mind (https://EndlessMind.com/agents). ", S2 = "Dad is the monster. Everyone else runs.", S3 = " I want a link I can send them.";
+const RULES = ["1. The youngest player goes first, unless it is a Tuesday.", "2. Roll both dice. Ignore one of them.", "7. A turn is not a turn until the turn token has been turned.", "14b. See rule 9.", "9. See rule 14b.", "22. Blue cards are red cards if played at night.", "31. Players may not sigh.", "36. The loser puts the game away.", "40. For rules 41 to 96, see the other booklet."];
+const $ = (id) => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3), outBack = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2), W = (s) => s + VOICE_AT;
+function set(id, o, tf) { const e = $(id); e.style.opacity = o; e.style.transform = tf || ""; e.style.visibility = o <= .001 ? "hidden" : "visible"; }
+function pop(id, t, at, extra = "") { const p = prog(t, at, at + .28); set(id, clamp(p * 3), `scale(${.55 + .45 * outBack(p)}) ${extra}`); }
+const show = (id, t, a, b) => set(id, t >= a && t < b ? 1 : 0);
+// A face: head, hair or beard, eyes that look (lx, ly), and a mouth
+function face(color, o) {
+  const { lx = 0, ly = 0, lid = 0, mouth = "flat", dad = 0, hair = "#3a2a1a" } = o;
+  const m = { flat: "M75 158 H125", smirk: "M72 156 Q105 176 132 146", yawn: "M100 158 m-16 0 a16 20 0 1 0 32 0 a16 20 0 1 0 -32 0" }[mouth];
+  return `<svg viewBox="0 0 200 215" width="100%"><path d="M20 100 Q20 14 100 14 Q180 14 180 100 L176 80 Q100 40 24 80Z" fill="${hair}"/><circle cx="100" cy="112" r="80" fill="${color}"/><path d="M22 96 Q28 26 100 24 Q172 26 178 96 Q140 52 22 96Z" fill="${hair}"/>
+  ${[68, 132].map((x) => `<circle cx="${x}" cy="112" r="18" fill="#fff"/><circle cx="${x + lx * 9}" cy="${112 + ly * 8}" r="8" fill="#1b160e"/><rect x="${x - 20}" y="92" width="40" height="${40 * lid}" fill="${color}"/>`).join("")}
+  ${dad ? `<path d="M62 146 Q82 130 100 143 Q118 130 138 146 Q118 154 100 149 Q82 154 62 146Z" fill="${hair}"/><path d="M46 88 L88 ${mouth === "smirk" ? 96 : 88}M154 ${mouth === "smirk" ? 80 : 88} L112 88" stroke="${hair}" stroke-width="8" stroke-linecap="round"/>` : ""}
+  <path d="${m}" stroke="#1b160e" stroke-width="7" fill="${mouth === "yawn" ? "#1b160e" : "none"}" stroke-linecap="round"/></svg>`;
+}
+const FAM = [["Mum", "#ff8f84", 425, 400, "#6b2f1a"], ["Dad", "#f5b95a", 815, 590, "#4a3220"], ["Mia", "#7fdca2", 425, 1000, "#22303a"], ["Leo", "#b9a3fb", 35, 590, "#8a4b1c"]];
+FAM.forEach(([n, c, x, y], i) => $("faces").insertAdjacentHTML("beforeend", `<div class="face" id="f${i}" style="left:${x}px;top:${y}px"><div class="in"></div><div class="nm" style="color:${c}">${n}</div></div>`));
+$("bigdad").innerHTML = '<div class="face" id="bd" style="left:210px;top:420px;width:620px;height:700px"></div>';
+$("board").innerHTML = "<i></i>".repeat(20); $("lines").innerHTML = RULES.map((r) => `<p>${r}</p>`).join("");
+const monster = (w, bite) => `<svg viewBox="0 0 200 200" width="${w}"><path d="M20 190 V95 Q20 20 100 20 Q180 20 180 95 V190 L153 168 L127 190 L100 168 L73 190 L47 168Z" fill="#f5a733"/><path d="M48 38 L30 2 L76 24Z M152 38 L170 2 L124 24Z" fill="#fff3d6"/><circle cx="70" cy="82" r="19" fill="#fff"/><circle cx="130" cy="82" r="19" fill="#fff"/><circle cx="74" cy="85" r="9"/><circle cx="126" cy="85" r="9"/><path d="M48 60 L92 72 M152 60 L108 72" stroke="#1b160e" stroke-width="9" stroke-linecap="round"/><path d="M46 ${118 - bite * 6} H154 Q150 ${140 + bite * 26} 100 ${140 + bite * 28} Q50 ${140 + bite * 26} 46 ${118 - bite * 6}Z" fill="#1b160e"/><path d="M56 116 l10 17 l10 -17z M88 116 l12 19 l12 -19z M124 116 l10 17 l10 -17z" fill="#fff"/></svg>`;
+const WALLS = [[14, 22, 26, 5], [58, 16, 5, 28], [22, 62, 5, 24], [60, 74, 28, 5]];
+const RUN = [["Mum", "#ff8f84", 0], ["Mia", "#7fdca2", 2.2], ["Leo", "#b9a3fb", 4.3]];
+function arena(el, k, t, size, bite, label) {
+  const mx = 50 + 24 * Math.cos(t * 2.2), my = 52 + 22 * Math.sin(t * 2.2);
+  let h = WALLS.map(([x, y, w, v]) => `<div class="wall" style="left:${x}%;top:${y}%;width:${w}%;height:${v}%"></div>`).join("");
+  RUN.forEach(([n, c, s], i) => { const a = t * 2.2 + 1.25 + i * 1.15, x = 50 + 37 * Math.cos(a) + 2 * Math.sin(t * 9 + s), y = 54 + 33 * Math.sin(a) + 2 * Math.cos(t * 11 + s);
+    h += `<i class="dot" style="left:${x}%;top:${y}%;width:${size}px;height:${size}px;background:${c};box-shadow:0 0 0 ${size / 5}px ${c}44"><b style="color:${c}">${n}</b></i>`; });
+  el.innerHTML = h + `<div class="mon" style="left:${mx}%;top:${my}%">${monster(size * k, bite)}</div>`;
+}
+$("phones").innerHTML = ["Mum", "Mia", "Leo"].map((n, i) => `<div class="abs phone" id="q${i}" style="left:${50 + i * 340}px;top:250px"><div class="arena"></div></div><div class="abs who" style="left:${50 + i * 340}px;top:190px;color:${RUN[i][1]}">${n}</div>`).join("");
+$("slogan").innerHTML = SLOGAN.map(([, w, h]) => `<b class="${h ? "hot" : ""}">${w}</b>`).join(" ");
+function draw(t) {
+  // game night: everybody bored, Dad looking at the cards
+  show("a", t, -1, W(2.7)); const z = 1.12 - .12 * outCubic(prog(t, 0, .5)); $("a").style.transform = `scale(${z})`;
+  FAM.forEach(([n, c, , , hair], i) => { const dad = n === "Dad", yawn = n === "Leo" && t > 1.2;
+    $("f" + i).firstChild.innerHTML = face(c, { hair, dad, lid: dad ? 0 : .42 + .1 * Math.sin(t * 2 + i), lx: dad ? Math.sin(t * 5) : 0, ly: dad ? .4 : .6, mouth: dad ? "smirk" : yawn ? "yawn" : "flat" });
+    $("f" + i).style.transform = `rotate(${3 * Math.sin(t * 1.8 + i * 1.6)}deg)`; });
+  // the rules unroll while the clock runs to forty minutes
+  show("r", t, W(2.7), W(6.1)); const u = prog(t, W(2.75), W(3.9)); $("scroll").style.height = 190 + 760 * outCubic(u) + "px";
+  $("lines").style.transform = `translateY(${-190 * prog(t, W(3.9), W(6.1))}px)`; $("scroll").style.transform = `rotate(${-1.5 + .5 * Math.sin(t * 3)}deg)`; $("scroll").querySelector("h2").style.cssText = "position:relative;z-index:2;background:var(--paper)";
+  pop("clock", t, W(3.9)); $("clock").textContent = String(Math.round(1 + 39 * prog(t, W(4.1), W(5.3)))).padStart(2, "0") + ":00"; if (t < W(3.9)) $("clock").style.visibility = "hidden";
+  // Dad
+  show("d", t, W(6.1), W(8.5)); const look = t < W(7.36) ? Math.sin(t * 7) : .2;
+  $("bd").innerHTML = face("#f5b95a", { hair: "#4a3220", dad: 1, lx: look, ly: .1, mouth: "smirk" });
+  [["c1", 0], ["c2", .18], ["c3", .36]].forEach(([c, dl], i) => { const q = outCubic(prog(t, W(6.35) + dl, W(6.8) + dl)); set(c, 1, `translate(${q * (150 + i * 45)}px,${q * (-190 + i * 150)}px) rotate(${q * (18 + i * 22)}deg)`); });
+  pop("st1", t, W(6.62), "rotate(-7deg)"); pop("st2", t, W(7.84), "rotate(4deg)");
+  // one sentence
+  show("p", t, W(8.5), W(12.85)); set("ticket", 1, `translateY(${(1 - outCubic(prog(t, W(8.5), W(9)))) * 700}px) rotate(-.7deg)`);
+  let n = Math.round((S1 + S2 + S3).length * prog(t, W(9.1), W(11.9))); const cut = (s) => { const r = s.slice(0, Math.max(0, n)); n -= s.length; return r; };
+  $("typed").innerHTML = cut(S1) + `<b>${cut(S2)}</b>` + cut(S3); pop("agents", t, W(11.3));
+  // the monster
+  show("m", t, W(12.85), W(16.1)); $("mh").innerHTML = t < W(14.24) ? "DAD: <em>monster</em>" : "EVERYONE ELSE: <em>run</em>"; $("mh").style.fontSize = t < W(14.24) ? "112px" : "92px";
+  if (t >= W(12.8) && t < W(16.2)) { const grow = outBack(prog(t, W(13.45), W(13.85))), sh = prog(t, W(13.5), W(13.6)) * (1 - prog(t, W(13.6), W(14.2)));
+    arena($("big"), 1.2 + 3.6 * grow, t * (t < W(14.88) ? 1 : 1), 62, .5 + .5 * Math.sin(t * 16)); $("big").style.transform = `translate(${Math.sin(t * 80) * 14 * sh}px,${Math.cos(t * 70) * 12 * sh}px)`; }
+  // the link
+  show("l", t, W(16.1), W(18.15)); pop("card4", t, W(16.2), "rotate(-1.5deg)");
+  // everybody plays, and argues
+  show("g", t, W(18.15), W(21.6));
+  if (t >= W(18.1) && t < W(21.7)) for (let i = 0; i < 3; i++) { pop("q" + i, t, W(18.2) + i * .12); arena($("q" + i).firstChild, 3, t, 26, .5 + .5 * Math.sin(t * 16)); }
+  pop("b1", t, W(19.3), "rotate(-3deg)"); pop("b2", t, W(19.8), "rotate(2deg)"); pop("b3", t, W(20.35), "rotate(-1deg)");
+  if (t < W(18.15) || t >= W(21.6)) ["b1", "b2", "b3", "q0", "q1", "q2"].forEach((x) => { $(x).style.visibility = "hidden"; });
+  // hide children whose scene is over (they set their own visibility)
+  if ($("d").style.visibility === "hidden") ["c1", "c2", "c3", "st1", "st2"].forEach((x) => { $(x).style.visibility = "hidden"; });
+  if ($("p").style.visibility === "hidden") ["ticket", "agents"].forEach((x) => { $(x).style.visibility = "hidden"; });
+  if ($("l").style.visibility === "hidden") $("card4").style.visibility = "hidden";
+  if ($("r").style.visibility === "hidden") $("clock").style.visibility = "hidden";
+  show("s", t, W(21.6), 99); [...$("slogan").children].forEach((e, k) => { e.style.opacity = t >= W(SLOGAN[k][0]) - .04 ? 1 : .13; });
+  pop("url", t, W(21.9)); if (t < W(21.9)) $("url").style.visibility = "hidden";
+  let html = "";
+  if (t < CAPS_END) for (let c = CAPS.length - 1; c >= 0; c--) if (c === 0 || t >= W(CAPS[c][0][0]) - .05) {
+    html = "<span>" + CAPS[c].map(([at, w], k, a) => `<b class="${t >= W(at) - .03 && (k + 1 === a.length || t < W(a[k + 1][0]) - .03) ? "now" : ""}">${w}</b>`).join(" ") + "</span>"; break; }
+  $("cap").innerHTML = html;
+}
+window.draw = draw; draw(0);
+</script></body></html>

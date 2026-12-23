@@ -158,6 +158,7 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-23 | Short "Dad is the monster" (29 s; address on screen for the last 7 s) | yt-dadmonster, ytc-dadmonster | $0 | 700 views, 3 visits, 2 comments in 14 days | live |
 | 2026-12-22 | Short "the saddest link" (33 s; one joke, told as a group chat) | yt-saddestlink, ytc-saddestlink | $0 | 150 views, 2 visits, 1 comment in 14 days | live, https://youtu.be/mTOLDlYX_WQ |
 | 2026-12-22 | Email to Le Déclic (draft) | c-ledeclic | $0 | 1 reply in 14 days | waiting |
 | 2026-12-22 | GitHub repository: slogan, link, topics (all were empty) | gh-about | $0 | 2 visits in 30 days | live |

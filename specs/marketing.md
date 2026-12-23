@@ -50,6 +50,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `ytc-bob`      | the Bob Short's pinned comment, from the channel       |
 | `yt-secondjob`, `ytc-secondjob` | the "second job" Short: description, pinned comment |
 | `yt-saddestlink`, `ytc-saddestlink` | the "saddest link" Short: description, pinned comment |
+| `yt-dadmonster`, `ytc-dadmonster` | the "Dad is the monster" Short: description, pinned comment |
 | `itch-devlog`  | the devlog on our itch.io page                         |
 | `gh-about`     | the website link beside the GitHub repository          |
 | `gh-readme`    | the project README on GitHub                           |

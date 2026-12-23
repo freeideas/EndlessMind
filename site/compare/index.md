@@ -1,8 +1,8 @@
-# Endless Mind, itch.io, Rosebud, Rocketcrab Nova, a free web host or a tunnel: which one for a game your AI made?
+# Endless Mind, itch.io, Rosebud, Rocketcrab Nova, antics, a free web host or a tunnel: which one for a game your AI made?
 
 For a multiplayer game that your friends play together from a link tonight, Endless Mind is the shortest road, because it runs the game's server on your own computer and gives it a public link; for selling a game or finding strangers to play it, itch.io is the better choice, and for a game that must stay up while your computer is off, a host is.
 
-Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20, Rocketcrab Nova's on 2026-12-21). Services change their plans, so check the linked page before you decide.
+Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20, Rocketcrab Nova's on 2026-12-21, antics's on 2026-12-23). Services change their plans, so check the linked page before you decide.
 
 ## The short answer
 
@@ -12,6 +12,7 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 | An audience, a store page, or to sell your game           | itch.io                            |
 | A browser game hosted for you, moved into its own editor  | Rosebud                            |
 | A party game that is one HTML file, played peer to peer   | Rocketcrab Nova                    |
+| A small multiplayer game that stays up with your computer off | antics                         |
 | A single-player browser game online for good, for free    | a free web host                    |
 | Any local web page shown to someone for an hour           | a tunnel                           |
 
@@ -38,6 +39,13 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 - Rocketcrab is a free, open source (MIT) lobby for party games played on phones in the browser. Its Nova feature: "you copy a prompt into your favorite AI, work with it to build a game, and paste the resulting one-shot HTML back into Rocketcrab. No login needed!" The game is "stored only in your browser and is sent to your friends via iframe when playing together", and players connect peer to peer with the Trystero library, with Cloudflare Durable Objects and a fallback relay for strict networks ([its maker's announcement](https://news.ycombinator.com/item?id=50642976), 25 November 2026; [source](https://github.com/tannerkrewson/rocketcrab)).
 - **Where it is better:** nothing to run at all, not even on your own computer: paste the HTML and send the party link. For a small party game that fits in one file, it is the quickest of all.
 - **Where it differs:** the whole game is one HTML file with no server of its own, and players talk to each other directly; Endless Mind runs the game server your agent writes, in as many files as it needs, on your own computer, and the same program runs on a server when the game should stay up.
+
+## antics
+
+- antics hosts browser games and passes the players' messages between them. Your AI coding agent adds it through a small add-on (an MCP server) or a JavaScript library, then uploads the game as one HTML file or a folder, up to 3 MB a file and 12 MB in all, and you get a link. "Deploying needs no account", and players need none either ([add multiplayer](https://antics.gg/add-multiplayer)).
+- Free without an account: 8 players in a room, and rooms end after 24 hours. Free with a Google sign-in: 16 players in a room, and links that do not expire. A game whose rules run on its own server needs the Pro plan, which has a waiting list and no price yet ([pricing](https://antics.gg/pricing)).
+- **Where it is better:** the game stays up when your computer is off, with no program to run and no server to look after.
+- **Where it differs:** the game is written for antics's library and lives on antics's servers, and on the free plans the players' own browsers run it. Endless Mind runs the game server your agent writes on your own computer, its program is open source, and players can carry one name and their records from game to game.
 
 ## A free web host (GitHub Pages, Netlify, Cloudflare)
 
