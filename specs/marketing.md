@@ -57,6 +57,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `hn`           | Hacker News (Show HN)                                  |
 | `r-vibecoding` | Reddit r/vibecoding                                    |
 | `r-claudeai`   | Reddit r/ClaudeAI                                      |
+| `r-claudegamedev` | Reddit r/ClaudeGameDev                             |
 | `r-aigamedev`  | Reddit r/aigamedev                                     |
 | `rr-aigamedev` | replies to people in r/aigamedev who have the problem     |
 | `gh-awesome`   | lists of tools on GitHub (awesome lists)               |
