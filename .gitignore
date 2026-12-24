@@ -26,3 +26,6 @@ marketing/videos/second-job/work/
 marketing/videos/sad-link/work/
 # The "dad is the monster" Short: the same.
 marketing/videos/dad-monster/work/
+
+# Every video's working files: frames, sound, stills
+marketing/videos/*/work/
