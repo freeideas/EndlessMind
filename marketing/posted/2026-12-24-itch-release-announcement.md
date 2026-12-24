@@ -1,4 +1,6 @@
-Post on or after 2026-12-24 (the itch.io account was made 2026-12-17, and nothing with a link goes out from an account under a week old), under the standing yes, in https://itch.io/board/10022/release-announcements from the EndlessMind account. The board's rules (read 2026-12-21): self-promotion "to a reasonable level"; each topic needs a link to the itch.io page, a quick summary and at least one embedded image or video; no link dumps. Embed `site/pictures/four-friends.jpg` and the newest Short (https://youtu.be/4qbChye0uHk). Then open the topic signed out to see that it is public. Source code `itch-ra`. Everything below the line goes out as written.
+# itch.io: Release Announcements topic
+
+Posted 2026-12-24 by the agent from the EndlessMind account under the standing yes, tag Free, today's Short embedded: https://itch.io/t/7902761 (checked signed out). Source code `itch-ra`.
 
 ---
 
@@ -16,4 +18,8 @@ In about five minutes your browser game has a link of four words, like coffee-pa
 
 Downloads for Windows, macOS and Linux: https://endlessmind.itch.io/endless-mind (on a Mac also `brew install freeideas/tap/endlessmind`).
 
+How it works, with the sentence ready to copy: https://EndlessMind.com/?s=itch-ra
+
 I made it, so tell me straight: what is the first game you would send your group chat?
+
+Describe a game to your AI coding agent tonight, and send your friends the link.

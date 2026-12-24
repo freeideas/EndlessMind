@@ -85,6 +85,13 @@ A search for creators who built a multiplayer game with an AI coding agent in th
 - **Drunken Coder** (125, Thai): a side-scroller for two with Phaser and a WebSocket server, tested in two windows (https://www.youtube.com/watch?v=tZOJKl-Nijo, 2026-12-18). A good fit; no email looked up yet beyond the channel's description, which shows none.
 - **Not written to:** SJE After-Hours (883; online shooter, already joined from his phone by a link), MechaPizzAI (5,840, French; MMO already hosted, sponsored by Hostinger), Backer Hamada (Unreal), Easy AI Coding (11.8K; single player). Friends.dev and Co-op Anything do other jobs (shared editing; co-op mods for bought games), so they are not on /compare/.
 
+## Seen 2026-12-24
+
+About 100 results from this week in 7 languages looked through, one fit.
+
+- **Keeran Jagadesan** (@keeranjagadesan, 192): "Turn Your Family Into a Christmas Video Game With Claude" https://www.youtube.com/watch?v=x0ZW5DGq2Dc (2026-12-22, 3,208 views). His free game (MIT, github.com/kjagsadvisors/keeran.ai, `family-video-game`) uses phones as controllers, and "everybody's phone has to be on the same Wi-Fi as this computer". Email keeranj@kjagsadvisors.com, on keeranai.com. Drafted 12-24: [drafts/2026-12-24-email-keeran-jagadesan.md](drafts/2026-12-24-email-keeran-jagadesan.md), code `c-keeran`. His game cannot simply be given a link (the TV is the stage, and the family photo is promised to stay on the computer), and the draft says so.
+- **Not written to:** Murtuza Ahmed (7; one-file quiz for the TV), Easy AI Coding (11.9K; single player), OakTree Games (Steam), Luke Byrne (sponsored), Perry (38; One Piece characters, Godot), r3js (own platform with a multiplayer room, live.r3js.org).
+
 ## Seen 2026-12-23
 
 About 90 results from this week in 5 languages looked through; nobody new to write to.

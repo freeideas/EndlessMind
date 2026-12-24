@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "ready": {
   "use": true,
   "counted": true,
@@ -20,7 +20,7 @@
       "link": "https://youtu.be/IxQ-QfyvRAM",
       "code": "yt-secondjob",
       "got": {
-       "views": 1123
+       "views": 1120
       }
      },
      {
@@ -29,14 +29,24 @@
       "link": "https://youtu.be/mTOLDlYX_WQ",
       "code": "yt-saddestlink",
       "got": {
-       "views": 738
+       "views": 742,
+       "comments": 1
       }
      },
      {
       "date": "2026-12-23",
       "what": "Dad is the monster",
       "link": "https://youtu.be/4qbChye0uHk",
-      "code": "yt-dadmonster"
+      "code": "yt-dadmonster",
+      "got": {
+       "views": 153
+      }
+     },
+     {
+      "date": "2026-12-24",
+      "what": "Christmas dinner. Count the phones.",
+      "link": "https://youtu.be/ePcYGmYVnCY",
+      "code": "yt-sprouts"
      }
     ]
    },
@@ -60,7 +70,14 @@
     "what": "itch.io release announcement",
     "who": "agent",
     "total": 1,
-    "done": []
+    "done": [
+     {
+      "date": "2026-12-24",
+      "what": "Release announcement",
+      "link": "https://itch.io/t/7902761",
+      "code": "itch-ra"
+     }
+    ]
    }
   ]
  },
@@ -73,8 +90,8 @@
  ],
  "money": null,
  "last_move": {
-  "date": "2026-12-22",
-  "what": "First viewer comment on a Short: \"pretty cool i like the voice style\"; two Shorts passed 1,800 views together"
+  "date": "2026-12-23",
+  "what": "A viewer of the explainer pressed Copy, and 13 minutes later the Claude app read our page for AI agents"
  },
  "experiment": {
   "id": "2026-12-08",

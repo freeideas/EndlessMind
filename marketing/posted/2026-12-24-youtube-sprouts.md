@@ -1,6 +1,6 @@
 # YouTube Short: Grandma throws sprouts
 
-Posted 2026-12-24 by the agent on the product's own channel EndlessMind (@EndlessMindCom), public: LINK . Not made for kids, AI use "Yes" (synthetic narrator). Project: [videos/sprouts/](../videos/sprouts/README.md).
+Posted 2026-12-24 by the agent on the product's own channel EndlessMind (@EndlessMindCom), public: https://youtube.com/shorts/ePcYGmYVnCY . Not made for kids, AI use "Yes" (synthetic narrator). Project: [videos/sprouts/](../videos/sprouts/README.md).
 
 **Title:** Christmas dinner. Count the phones. (Grandma is cheating.)
 

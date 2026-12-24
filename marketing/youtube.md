@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-24 | Grandma throws sprouts, 0:31, tall | https://youtu.be/ePcYGmYVnCY | [videos/sprouts/](videos/sprouts/README.md) |
 | 2026-12-23 | Dad is the monster, 0:29, tall | https://youtu.be/4qbChye0uHk | [videos/dad-monster/](videos/dad-monster/README.md) |
 | 2026-12-22 | The saddest link, 0:33, tall | https://youtu.be/mTOLDlYX_WQ | [videos/sad-link/](videos/sad-link/README.md) |
 | 2026-12-21 | Second job, 0:30, tall | https://youtu.be/IxQ-QfyvRAM | [videos/second-job/](videos/second-job/README.md) |
@@ -34,6 +35,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-24 | Grandma throws sprouts | `ytc-sprouts` | in [posted/](posted/2026-12-24-youtube-sprouts.md) |
 | 2026-12-23 | Dad is the monster | `ytc-dadmonster` | in [posted/](posted/2026-12-23-youtube-dad-monster.md) |
 | 2026-12-22 | The saddest link | `ytc-saddestlink` | in [posted/](posted/2026-12-22-youtube-saddest-link.md) |
 | 2026-12-21 | Second job | `ytc-secondjob` | in [posted/](posted/2026-12-21-youtube-second-job.md) |
@@ -53,6 +55,9 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 ## What was learned here
 
+- 2026-12-24: YouTube's app takes a closing bracket into a link: "(https://EndlessMind.com/agents)" in a description opened `/agents%29`, which was not found, for a real viewer of the explainer, twice. The site answers that address since today; still, in a description put no bracket or full stop right after a link.
+- 2026-12-24: the Shorts feed stops after about two days: "second job" went 162, 1,123, 1,120 and "the saddest link" 738, 742. "Dad is the monster" had 153 after one day. The explainer, with 18 views in all, brought the first viewer who pressed Copy.
+- 2026-12-24: driving the browser: the Google session was gone again and the stored password was enough. The channel is picked at `/channel_switcher?next=%2Faccount&feature=settings`; without those two words the page stayed empty.
 - 2026-12-23: Shorts keep growing on the second day: "second job" went from 162 to 1,123 views in 24 hours, "the saddest link" reached 738 in its first day. 87% and 94% of views come from the Shorts feed, almost none from search, so the first 2 seconds matter and the title's search words do not. Studio showed only 63 unique viewers for "second job" while its views said 1.1K; that number lags by a day or more, so read it again. First real comment (@privateuse-l6x on "the saddest link": "is this ad from 1980. pretty cool i like the voice style"), answered the same day: keep this narrator.
 - 2026-12-23: working from a shell: 40 old tabs restored with the browser slowed everything; freezing them (`Page.setWebLifecycleState` "frozen" through CDP) helped without closing any. Studio's analytics pages need about 20 seconds before their numbers show. After "Publish", Studio may say "We're still checking your content": press "Got it", wait about 3 minutes, publish then. Pinning works from Playwright with `page.mouse.click` on the comment's menu button.
 - 2026-12-22: a hook in the first 2 seconds and under 35 seconds works far better here. The Short "second job" had 162 views and 2 likes after one day; the Bob Short had 20 views in 15 days and the 4:44 explainer 16. Nobody commented, and nobody came to the site by its links (the 5 visits with its codes came within 90 seconds of posting: link checkers). So Shorts get seen, but do not bring visits yet.

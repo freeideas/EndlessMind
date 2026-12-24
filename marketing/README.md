@@ -64,28 +64,28 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-23)
+## Daily run: status (2026-12-24)
 
-- **Done today:** The third Short of the week is up: "Dad is cheating at family game night. Make HIM the monster." (https://youtu.be/4qbChye0uHk), 29 seconds, with a pinned question. The week's goal of three is met. The two earlier Shorts took off: "second job" has 1,123 views (162 yesterday), "the saddest link" 738 in its first day. The first viewer comment ever ("is this ad from 1980. pretty cool i like the voice style") is answered. One visitor from Sweden came from YouTube to the home page, and 89 seconds later the page the sentence points at (/agents/) was opened from the same home: the first sign of a video leading to the second step. No game came of it that we can see. A new direct rival, antics.gg, hosts AI-made multiplayer games free and keeps them up when the maker's computer is off; it is on EndlessMind.com/compare/ now. No replies to the 9 sent emails. Counted (30 days): 162 visitors, 54 did more than land, 1 Copy, 0 strangers' games.
-- **Waiting on the owner:** 1. The Reddit post for r/ClaudeGameDev in your Drafts: open its link, press Post, then Send (its rules allow makers to promote). 2. The email to Le Déclic in your Drafts: send, edit or delete it. 3. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** From 24 December, post the itch.io release announcement (`drafts/2026-12-24-itch-release-announcement.md`) and open it signed out. Read the three Shorts' views, unique viewers and how long people stay, and answer comments. If the r/ClaudeGameDev post went up, check that it shows and draft answers. Plan next week's three Shorts around the week's wave, streamers making their own games with AI. Check replies to the sent emails. Put the slogan on the home page only after its 30-day freeze (6 January). Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+- **Done today:** The first stranger we know of who went all the way to the paste: on 23 December a viewer of the explainer on a phone tapped the link in its description, got "not found" twice (YouTube's app takes the closing bracket into the link), found the home page by our other link, pressed Copy, and 13 minutes later the Claude app read our page for AI agents. No game came of it: that app cannot run programs on a computer, and our page did not say what to do then. Both faults are fixed and live: the bracket link works, and EndlessMind.com/agents now helps a person who lands there and a chat app that can only plan the game. Fourth Short is up for Christmas Eve, "Christmas dinner. Count the phones." (https://youtu.be/ePcYGmYVnCY), question pinned. The itch.io release announcement is up (https://itch.io/t/7902761). An email to Keeran Jagadesan, whose family Christmas game needs everyone on one Wi-Fi, is in your Drafts. Counted (30 days): 174 visitors, 61 did more than land, 2 Copy, 0 strangers' games.
+- **Waiting on the owner:** 1. The Reddit post for r/ClaudeGameDev in your Drafts: open its link, press Post, then Send (its rules allow makers to promote). 2. The email to Le Déclic in your Drafts: send, edit or delete it. 3. The email to Keeran Jagadesan in your Drafts: send, edit or delete it; it fits best while it is still Christmas. 4. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Read the views of "Count the phones" and "Dad is the monster", and answer comments on the Shorts and the itch.io topic. See whether anyone else gets from Copy to the agents page, and whether a new link shows on the relay. Make the next Short of the plan (8 left), with no bracket after a link in its description. Make a hands-on page or video for people who watch on a phone but build on a computer, since that is where the first one was lost. Put the slogan on the home page only after its 30-day freeze (6 January). Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-23)
+## Where it stands (2026-12-24)
 
-### Scorecard (30 days to 2026-12-23)
+### Scorecard (30 days to 2026-12-24)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 162 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 54 (came by a link 33, second page 11, took a step 15; some are link checkers) |
-| Came by a link we placed | 6 people: YouTube 1 (went on to /agents/), dir-itchio 3, r-aigamedev 1, dir-devhunt 1 |
-| Steps | `copy` 1, `short` 7, `video` 7, `github` 8, `release` 5 |
+| Visitors, all | 174 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 61 (came by a link 40, second page 11, took a step 16; some are link checkers) |
+| Came by a link we placed | 7 people: YouTube 2 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 3, r-aigamedev 1, dir-devhunt 1 |
+| Steps | `copy` 2, `short` 7, `video` 7, `github` 8, `release` 5 |
 | GitHub | 0 stars, 3 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads |
-| Sent or posted | 5 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog |
+| Sent or posted | 6 videos, pinned questions; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog, 1 itch.io topic |
 | Emails | 9 sent by the owner (12-12, 12-17, 12-19, 12-21), no answer yet |
-| Answers | "second job" 1,123 views, "saddest link" 738, Bob 21; 1 viewer comment, answered (read 2026-12-23) |
+| Answers | "second job" 1,120 views, "saddest link" 742, "Dad is the monster" 153, Bob 21, explainer 18; 1 viewer comment, answered (read 2026-12-24) |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Nine emails, no answer yet.
@@ -158,15 +158,18 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-23 | Short "Dad is the monster" (29 s; address on screen for the last 7 s) | yt-dadmonster, ytc-dadmonster | $0 | 700 views, 3 visits, 2 comments in 14 days | live, https://youtu.be/4qbChye0uHk |
+| 2026-12-24 | Short "Count the phones" (31 s; opens by telling the viewer to count) | yt-sprouts, ytc-sprouts | $0 | 700 views, 3 visits, 2 comments in 14 days | live, https://youtu.be/ePcYGmYVnCY |
+| 2026-12-24 | Email to Keeran Jagadesan (draft) | c-keeran | $0 | 1 reply in 14 days | waiting |
+| 2026-12-24 | /agents: bracket link fixed, help for people and chat apps | own | $0 | Not a campaign: a fault | live |
+| 2026-12-23 | Short "Dad is the monster" (29 s; address on screen for the last 7 s) | yt-dadmonster, ytc-dadmonster | $0 | 700 views, 3 visits, 2 comments in 14 days | day 1: 153 views, 0 comments, 0 visits by its links; https://youtu.be/4qbChye0uHk |
 | 2026-12-23 | Post on Reddit r/ClaudeGameDev, owner's account (draft) | r-claudegamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | waiting |
 | 2026-12-23 | antics.gg added to /compare/ | own | $0 | Not a campaign: findability | live |
-| 2026-12-22 | Short "the saddest link" (33 s; one joke, told as a group chat) | yt-saddestlink, ytc-saddestlink | $0 | 150 views, 2 visits, 1 comment in 14 days | day 1: 738 views, 1 comment, 0 visits by its links; https://youtu.be/mTOLDlYX_WQ |
+| 2026-12-22 | Short "the saddest link" (33 s; one joke, told as a group chat) | yt-saddestlink, ytc-saddestlink | $0 | 150 views, 2 visits, 1 comment in 14 days | day 2: 742 views, 1 comment, 0 visits by its links; https://youtu.be/mTOLDlYX_WQ |
 | 2026-12-22 | Email to Le Déclic (draft) | c-ledeclic | $0 | 1 reply in 14 days | waiting |
 | 2026-12-22 | GitHub repository: slogan, link, topics (all were empty) | gh-about | $0 | 2 visits in 30 days | live |
-| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | day 2: 1,123 views, 0 visits by its links, 0 comments |
+| 2026-12-21 | Short "second job" (29.6 s; hook in the first 2 s) | yt-secondjob, ytc-secondjob | $0 | 50 views, 2 visits, 1 comment in 14 days | day 3: 1,120 views, 0 visits by its links, 0 comments |
 | 2026-12-21 | Email to How-To Academy (sent 12-21) | c-howtoacademy | $0 | 1 reply in 14 days | waiting |
-| 2026-12-24 | itch.io Release Announcements post (draft) | itch-ra | $0 | 20 views, 3 visits in 14 days | not posted yet |
+| 2026-12-24 | itch.io Release Announcements post | itch-ra | $0 | 20 views, 3 visits in 14 days | live, https://itch.io/t/7902761 |
 | 2026-12-21 | Rocketcrab Nova added to /compare/ | own | $0 | Not a campaign: findability | live |
 | 2026-12-20 | Email to DevVibe (sent 12-21) | c-devvibe | $0 | 1 reply in 14 days | waiting |
 | 2026-12-20 | itch.io page: 4 screenshots, explainer video | dir-itchio | $0 | 1 download in 14 days | waiting |
@@ -192,6 +195,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-24: the first real walk down our path broke in two places we had never looked at.** Seen: in the server's log, a viewer of the explainer (18 views) tapped the link in its description on a phone and got "not found" twice, since YouTube's app took the closing bracket of our own sentence into the link; they still pressed Copy, and 13 minutes later the Claude app read /agents (the timing makes it the same person, not proven). The path assumed a computer with a coding agent; they had a phone and a chat. Do: open every link from a phone the day it goes up, never end a link with a bracket, read the "not found" lines in the log each run, and plan for people who watch on a phone and build on a computer. A long video with 18 views brought more than Shorts with 1,900.
 - **2026-12-23: a rival now does the easy case better.** Seen: antics.gg makes an AI-built browser game multiplayer from one prompt, needs no account for 8 players, and the game stays up when the maker's computer is off (rooms end after 24 hours; no end with a free Google sign-in). Our link stops when the maker's computer sleeps. What only we have: the maker's own game server runs free, the program is open source, and one identity goes from game to game. Do: lead with what is ours, and never claim to be the only one-sentence way.
 - **2026-12-23: Shorts grow after the first day, and the step to the site is still the leak.** Seen: about 1,860 views on two Shorts, no visit by their tagged links, and one visitor from youtube.com without a code (likely typed or a channel link) who went on to /agents/. Do: judge a Short after 2 days, not 1; keep the address on screen longer (tried in "Dad is the monster"), and count youtube.com visits beside the codes.
 - **2026-12-22: look at a post signed out before writing that it is up.** Seen: the itch.io devlog logged as posted on 19 December was a saved draft for 3 days (404 to everyone but us); the signed-in browser showed the page as if public, and "0 visits, no comments" was read as a result. Do: after every post, open its address without signing in (`curl` is enough) and log it only when it answers.

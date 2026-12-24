@@ -64,6 +64,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `rr-aigamedev` | replies to people in r/aigamedev who have the problem     |
 | `gh-awesome`   | lists of tools on GitHub (awesome lists)               |
 | `dir-<name>`   | a tool directory, for example `dir-futuretools`        |
+| `c-keeran`     | an email to Keeran Jagadesan                           |
 | `c-<name>`     | an email to one creator, for example `c-allaboutai`    |
 
 Open any page with `?s=own` once a day when testing. Links without a code are filed under the referring site or `(direct)`.
