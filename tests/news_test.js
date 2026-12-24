@@ -232,3 +232,11 @@ Deno.test("pull_news: a pushed piece is published, a deleted one taken away, and
   await assert.rejects(Deno.stat(join(web, "news/2026-12-08-a")));
   assert.ok((await Deno.readTextFile(join(web, "news/index.html"))).includes("Nothing here yet"));
 });
+
+Deno.test("/agents) is the same page as /agents, since YouTube takes the sentence's closing bracket into the link", async () => {
+  const web = await publish(await Deno.makeTempDir());
+  const agents = await Deno.readTextFile(join(web, "agents/index.html"));
+  assert.ok(agents.includes("Are you a person"));
+  assert.equal(await Deno.readTextFile(join(web, "agents)/index.html")), agents);
+  assert.equal(await Deno.readTextFile(join(web, "agents).md")), await Deno.readTextFile(join(web, "agents.md")));
+});

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Grandma throws sprouts: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     Times of spoken words come from the voice's Whisper transcript (work/voice.json) and its pauses, plus VOICE_AT. -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg: #100f0d; --card: #23201c; --line: #332e27; --fg: #f1ece2; --muted: #a79f92; --accent: #f5a733;
+  --paper: #f4ead4; --ink: #1b160e; --ink2: #5d5342; --red: #ff6b5e; --green: #5fd38a; --violet: #a78bfa;
+  --display: "Fraunces", Georgia, serif; --sans: "Noto Sans", "Liberation Sans", sans-serif; --mono: "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+#film { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(1100px 700px at 80% -6%, rgba(245,167,51,.20), transparent 70%), radial-gradient(900px 600px at -10% 30%, rgba(255,107,94,.12), transparent 70%), var(--bg); }
+.scene, .abs { position: absolute; } .scene { inset: 0; }
+.head { left: 40px; right: 40px; font: 900 112px/.98 var(--display); letter-spacing: -.035em; text-align: center; }
+.head em { font-style: normal; color: var(--accent); }
+/* dinner, seen from above */
+#table { left: 300px; top: 420px; width: 480px; height: 800px; border-radius: 230px; background: radial-gradient(circle at 50% 40%, #b3332c, #7c1d19); border: 14px solid #f1e4c6; box-shadow: 0 40px 70px rgba(0,0,0,.6); }
+.food { position: absolute; }
+.person { position: absolute; width: 230px; height: 322px; }
+.person .nm { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 800 32px/1 var(--sans); }
+.ph { position: absolute; width: 74px; height: 118px; border-radius: 16px; background: linear-gradient(160deg, #dff1ff, #86bdf5); border: 7px solid #0b0a09; box-shadow: 0 0 46px 12px rgba(140,195,255,.55); }
+.num { position: absolute; font: 900 150px/1 var(--display); color: var(--accent); text-shadow: 0 8px 0 rgba(0,0,0,.6); }
+.stamp { font: 900 150px/1 var(--display); letter-spacing: -.02em; color: var(--accent); border: 11px solid var(--accent); border-radius: 26px; padding: 22px 44px 34px; white-space: nowrap; background: rgba(16,15,13,.9); }
+/* one sentence */
+#ticket { left: 70px; top: 440px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 24px; box-shadow: 0 30px 50px rgba(245,167,51,.22); }
+#ticket .th { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 4px dashed rgba(27,22,14,.3); font: 700 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+#typed { padding: 34px 40px 40px; font: 600 41px/1.36 var(--mono); letter-spacing: -.02em; min-height: 600px; } #typed b { background: rgba(95,211,138,.5); }
+#agents { left: 40px; right: 40px; top: 1190px; display: flex; gap: 18px; justify-content: center; }
+.chip { background: var(--card); border: 3px solid var(--line); border-radius: 40px; padding: 16px 30px; font: 800 36px/1 var(--sans); }
+/* the game */
+.arena { position: absolute; overflow: hidden; background: linear-gradient(#16283a, #1d3346 70%, #e9f1f7 70%, #cfdfeb); }
+.arena > * { position: absolute; }
+#big { left: 50px; top: 400px; width: 980px; height: 880px; border-radius: 40px; border: 5px solid #4a443c; }
+.phone { position: absolute; border-radius: 40px; background: #0b0a09; border: 5px solid #4a443c; } .phone .arena { inset: 11px; border-radius: 27px; }
+.pl { transform-origin: 50% 100%; }
+.pl b { position: absolute; bottom: 104%; left: 50%; transform: translateX(-50%); font: 800 34px/1 var(--sans); white-space: nowrap; }
+.phone .pl b { font-size: 0; }
+.who { position: absolute; text-align: center; font: 800 38px/1 var(--sans); }
+#card4 { left: 90px; top: 480px; width: 900px; background: var(--paper); color: var(--ink); border-radius: 34px; padding: 50px 30px 46px; box-shadow: 0 30px 60px rgba(245,167,51,.25); }
+#card4 .w { display: grid; grid-template-columns: 1fr 1fr; font: 900 136px/1.2 var(--display); letter-spacing: -.03em; text-align: center; }
+#card4 .t { font: 700 28px/1.2 var(--mono); text-align: center; color: var(--ink2); margin-top: 26px; letter-spacing: -.02em; }
+.bub { font: 800 46px/1.15 var(--sans); padding: 22px 32px; border-radius: 34px; color: var(--ink); white-space: nowrap; box-shadow: 0 12px 26px rgba(0,0,0,.5); }
+#slogan { left: 70px; right: 60px; top: 330px; font: 900 114px/1.04 var(--display); letter-spacing: -.035em; } #slogan b.hot { color: var(--accent); }
+#url { left: 0; right: 0; top: 1190px; text-align: center; font: 900 116px/1 var(--display); letter-spacing: -.03em; color: var(--accent); }
+#cap { position: absolute; left: 50px; right: 130px; top: 1340px; text-align: center; z-index: 40; }
+#cap span { background: rgba(10,9,8,.85); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px; font: 800 68px/1.42 var(--sans); }
+#cap b.now { color: var(--accent); }
+</style></head><body><div id="film">
+<div class="scene" id="a"><div id="zoom" class="scene"><div class="abs" id="table"></div><div id="food"></div><div id="people"></div></div><div class="abs head" id="ah" style="top:135px"></div></div>
+<div class="scene" id="n"><div id="nan" class="abs" style="left:240px;top:470px;width:600px"></div><div class="abs ph" id="g1" style="left:70px;top:820px;width:210px;height:340px;border-width:14px;border-radius:40px"></div><div class="abs ph" id="g2" style="left:800px;top:820px;width:210px;height:340px;border-width:14px;border-radius:40px"></div><div class="num" id="n1" style="left:130px;top:650px">1</div><div class="num" id="n2" style="left:850px;top:650px">2</div><div class="abs head" style="top:220px">GRANDMA</div></div>
+<div class="scene" id="b"><div class="abs head" style="top:230px;font-size:96px">Phones in the basket,<br><em>please.</em></div><div class="abs" id="basket" style="left:190px;top:560px;width:700px"></div><div class="abs stamp" id="st" style="left:170px;top:760px">SO DON'T.</div></div>
+<div class="scene" id="q"><div class="abs head" style="top:190px">The <em>same</em> game.</div><div id="six"></div></div>
+<div class="scene" id="p"><div class="abs head" style="top:210px">Paste <em>one sentence.</em></div><div class="abs" id="ticket"><div class="th"><span style="color:var(--ink)">Admit your family</span><span>Free. No account.</span></div><div id="typed"></div></div><div class="abs" id="agents"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div></div>
+<div class="scene" id="m"><div class="abs head" id="mh" style="top:170px;font-size:100px"></div><div class="arena" id="big"></div></div>
+<div class="scene" id="l"><div class="abs head" style="top:250px">Send <em>this.</em></div><div class="abs" id="card4"><div class="w"><span>coffee</span><span>path</span><span>plate</span><span>goose</span></div><div class="t">coffee-path-plate-goose.relay.endlessmind.com</div></div></div>
+<div class="scene" id="g"><div id="three"></div><div class="abs bub" id="b1" style="left:60px;top:850px;background:var(--red)">that was a CARROT!!</div><div class="abs bub" id="b2" style="right:60px;top:985px;background:var(--green)">Dad ducked too EARLY</div><div class="abs bub" id="b3" style="left:120px;top:1120px;background:var(--accent)">Grandma: again.</div></div>
+<div class="scene" id="s"><div class="abs" id="slogan"></div><div class="abs" id="url">EndlessMind.com</div></div>
+<div id="cap"></div></div>
+<script>
+const VOICE_AT = 0.1, LENGTH = 31.2;
+const CAPS = [
+ [[0,"Christmas"],[.42,"dinner."]], [[1.25,"Count"],[1.5,"the"],[1.7,"phones."]],
+ [[3.87,"Six"],[4.1,"people."]], [[4.93,"Seven"],[5.25,"phones."]], [[6.61,"Grandma"],[7,"has"],[7.3,"two."]],
+ [[8.13,"You"],[8.36,"will"],[8.5,"never"],[8.74,"get"],[8.95,"them"]], [[9.1,"to"],[9.2,"put"],[9.34,"the"],[9.46,"phones"],[9.75,"down."]],
+ [[10.43,"So"],[10.65,"don't."]], [[11.44,"Put"],[11.68,"everybody"]], [[12.05,"in"],[12.24,"the"],[12.34,"same"],[12.6,"game!"]],
+ [[13.32,"Paste"],[13.64,"one"],[13.98,"sentence"]], [[14.3,"into"],[14.58,"your"],[14.76,"AI"],[15.02,"coding"],[15.4,"agent."]],
+ [[16.2,"Grandma"],[16.5,"throws"],[16.95,"sprouts."]], [[17.82,"Everyone"],[18.08,"else..."],[18.9,"DUCKS."]],
+ [[19.74,"Back"],[19.92,"comes"],[20.15,"a"],[20.28,"link"]], [[20.46,"of"],[20.64,"four"],[20.9,"words."]], [[21.63,"They"],[21.8,"tap"],[22.04,"it."]],
+ [[22.51,"And"],[22.7,"now,"],[23,"nobody"],[23.65,"is"],[23.88,"quiet."]]];
+const CAPS_END = 24.5;
+const SLOGAN = [[24.6,"Describe"],[25.16,"a"],[25.3,"game"],[25.54,"to"],[25.74,"your"],[25.88,"AI"],[26.14,"coding"],[26.5,"agent"],[26.85,"tonight,",1],[27.2,"and"],[27.58,"send"],[27.78,"your"],[27.96,"friends"],[28.22,"the"],[28.38,"link.",1]];
+const S1 = "Make me a small game that my family and I can play together, using Endless Mind (https://EndlessMind.com/agents). ", S2 = "Grandma throws sprouts. Everyone else ducks.", S3 = " I want a link I can send them.";
+const $ = (id) => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3), outBack = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2), W = (s) => s + VOICE_AT;
+function set(id, o, tf) { const e = $(id); e.style.opacity = o; e.style.transform = tf || ""; e.style.visibility = o <= .001 ? "hidden" : "visible"; }
+function pop(id, t, at, extra = "") { const p = prog(t, at, at + .28); set(id, clamp(p * 3), `scale(${.55 + .45 * outBack(p)}) ${extra}`); }
+const show = (id, t, a, b) => set(id, t >= a && t < b ? 1 : 0);
+// A face in a paper crown; kind: "" | "dad" | "nan" | "pop"
+function face(color, o) {
+  const { lx = 0, ly = 0, lid = 0, mouth = "flat", kind = "", hair = "#3a2a1a", crown = "#a78bfa" } = o;
+  const m = { flat: "M78 162 H122", smirk: "M72 156 Q105 178 134 144", wow: "M100 156 m-14 0 a14 16 0 1 0 28 0 a14 16 0 1 0 -28 0" }[mouth];
+  const old = kind === "nan" || kind === "pop";
+  return `<svg viewBox="0 -30 200 245" width="100%" style="overflow:visible">
+  ${kind === "nan" ? `<circle cx="100" cy="6" r="34" fill="${hair}"/><circle cx="24" cy="112" r="26" fill="${hair}"/><circle cx="176" cy="112" r="26" fill="${hair}"/>` : ""}
+  <circle cx="100" cy="112" r="80" fill="${color}"/>${kind === "pop" ? `<path d="M20 120 Q14 80 34 70 L40 112Z M180 120 Q186 80 166 70 L160 112Z" fill="${hair}"/>` : `<path d="M22 96 Q28 26 100 24 Q172 26 178 96 Q140 52 22 96Z" fill="${hair}"/>`}
+  <path d="M34 66 L28 2 L58 32 L78 -8 L100 28 L122 -8 L142 32 L172 2 L166 66 Q100 34 34 66Z" fill="${crown}" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+  ${[68, 132].map((x) => `<circle cx="${x}" cy="112" r="18" fill="#fff"/><circle cx="${x + lx * 9}" cy="${112 + ly * 8}" r="8" fill="#1b160e"/><rect x="${x - 20}" y="92" width="40" height="${40 * lid}" fill="${color}"/>`).join("")}
+  ${old ? `<g fill="none" stroke="#2b2119" stroke-width="6"><circle cx="68" cy="112" r="25"/><circle cx="132" cy="112" r="25"/><path d="M93 110 Q100 104 107 110"/></g>` : ""}
+  ${kind === "dad" ? `<path d="M62 146 Q82 130 100 143 Q118 130 138 146 Q118 154 100 149 Q82 154 62 146Z" fill="${hair}"/>` : ""}
+  <path d="${m}" stroke="#1b160e" stroke-width="7" fill="${mouth === "wow" ? "#1b160e" : "none"}" stroke-linecap="round"/></svg>`;
+}
+const FAM = [["Mum", "#ff8f84", "", "#6b2f1a", "#5fd38a"], ["Dad", "#f5b95a", "dad", "#4a3220", "#ff6b5e"], ["Mia", "#7fdca2", "", "#22303a", "#f5a733"], ["Leo", "#b9a3fb", "", "#8a4b1c", "#5fd38a"], ["Grandpa", "#f2c7a5", "pop", "#cfcac2", "#a78bfa"], ["Grandma", "#f7cdb4", "nan", "#e9e6e0", "#ff6b5e"]];
+const F = (i, o) => face(FAM[i][1], { kind: FAM[i][2], hair: FAM[i][3], crown: FAM[i][4], ...o });
+const SEAT = [[50, 375], [800, 375], [50, 670], [800, 660], [50, 965], [800, 1000]];
+FAM.forEach(([n, c], i) => $("people").insertAdjacentHTML("beforeend", `<div class="person" style="left:${SEAT[i][0]}px;top:${SEAT[i][1]}px"><div id="f${i}"></div><div class="nm" style="color:${c}">${n}</div></div><div class="ph" id="h${i}" style="left:${i % 2 ? 748 : 258}px;top:${SEAT[i][1] + 150}px"></div>`));
+const sprout = (d) => `<svg viewBox="0 0 100 100" width="${d}" style="display:block"><circle cx="50" cy="50" r="46" fill="#6fbf4a"/><path d="M50 96 Q8 70 22 22 Q48 40 50 96 Q52 40 78 22 Q92 70 50 96Z" fill="#8fd968"/><path d="M50 94 V34 M50 70 L32 48 M50 70 L68 48" stroke="#d8f5bd" stroke-width="5" fill="none"/></svg>`;
+const turkey = `<svg viewBox="0 0 260 200" width="250"><ellipse cx="130" cy="140" rx="126" ry="54" fill="#f1e4c6"/><ellipse cx="130" cy="104" rx="86" ry="62" fill="#b8682a"/><ellipse cx="112" cy="84" rx="40" ry="20" fill="#d98a45"/><path d="M52 120 Q12 104 22 78" stroke="#b8682a" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M208 120 Q248 104 238 78" stroke="#b8682a" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="20" cy="70" r="13" fill="#fff"/><circle cx="240" cy="70" r="13" fill="#fff"/></svg>`;
+const bowl = `<svg viewBox="0 0 200 150" width="190"><g transform="translate(26,8)">${[[0, 26], [36, 4], [76, 0], [108, 26], [36, 36], [74, 34]].map(([x, y]) => `<circle cx="${x + 20}" cy="${y + 22}" r="24" fill="#6fbf4a" stroke="#4d9330" stroke-width="3"/><path d="M${x + 20} ${y + 42} V${y + 14}" stroke="#d8f5bd" stroke-width="4"/>`).join("")}</g><path d="M8 72 H192 Q182 146 100 146 Q18 146 8 72Z" fill="#f4ead4"/></svg>`;
+// the seventh phone stands behind the bowl of sprouts, in sight from the first frame
+$("food").innerHTML = `<div class="food" style="left:415px;top:640px">${turkey}</div><div class="food" style="left:505px;top:490px;width:26px;height:120px;background:#f4ead4;border-radius:8px"></div><div class="food" style="left:496px;top:436px;width:44px;height:60px;border-radius:50% 50% 45% 45%;background:#f5a733;box-shadow:0 0 60px 20px rgba(245,167,51,.5)"></div><div class="ph" id="h6" style="left:590px;top:935px"></div><div class="food" style="left:505px;top:990px">${bowl}</div>`;
+$("basket").innerHTML = `<svg viewBox="0 0 700 640" width="700"><path d="M150 250 Q350 -90 550 250" stroke="#8a5a2b" stroke-width="30" fill="none"/><path d="M70 250 H630 L570 610 H130Z" fill="#b57a3f"/><path d="M70 250 H630 L622 300 H78Z" fill="#8a5a2b"/>${[0, 1, 2, 3].map((r) => [...Array(9)].map((_, c) => `<rect x="${140 + c * 47 + (r % 2) * 16}" y="${326 + r * 68}" width="36" height="40" rx="8" fill="#9a642f"/>`).join("")).join("")}<ellipse cx="350" cy="250" rx="280" ry="46" fill="#2a1a0c"/><g stroke="#bbb4a8" stroke-width="3" fill="none"><path d="M96 246 L230 262 M110 238 Q150 262 160 286 M96 246 L190 290 M130 252 Q140 262 136 272 M170 256 Q178 268 170 282"/></g></svg><div id="moth" style="position:absolute;left:320px;top:130px"><svg viewBox="0 0 80 50" width="90"><path d="M40 25 Q10 -10 4 20 Q8 46 40 27 Q72 46 76 20 Q70 -10 40 25Z" fill="#a79f92"/><rect x="37" y="12" width="6" height="28" rx="3" fill="#5d5342"/></svg></div>`;
+// the game: Grandma on the roof line throws, the others duck in the snow
+const PL = [0, 1, 2, 3, 4], X0 = [12, 31, 50, 69, 88];
+function arena(el, t, w, h, duck, only) {
+  const gx = (tt) => 50 + 30 * Math.sin(tt * 1.9), gw = w * .25; let s = "";
+  for (let i = Math.floor((t - 1) / .24); i <= t / .24; i++) { const at = i * .24, age = (t - at) / .85; if (age < 0 || age > 1) continue;
+    const x0 = gx(at), x1 = X0[((i * 7) % 5 + 5) % 5] + ((i * 13) % 7) - 3, d = w * .085, x = x0 + (x1 - x0) * age, y = 27 + 62 * age - 14 * Math.sin(age * Math.PI);
+    s += `<div style="left:${x * w / 100 - d / 2}px;top:${y * h / 100 - d / 2}px;transform:rotate(${age * 500 + i * 40}deg)">${sprout(d)}</div>`; }
+  PL.forEach((i, k) => { const pw = w * .155, x = X0[k] + 3 * Math.sin(t * 5 + k * 2), dk = duck(k);
+    s += `<div class="pl" style="left:${x * w / 100 - pw / 2}px;top:${h * .93 - pw * 1.2}px;width:${pw}px;transform:translateY(${Math.abs(Math.sin(t * 7 + k)) * -12 * (1 - dk) * w / 900}px) scale(${1 + .28 * dk},${1 - .52 * dk})"><b style="color:${FAM[i][1]}">${FAM[i][0]}</b>${F(i, { mouth: "wow", ly: -.8, lx: (gx(t) - x) / 60 })}</div>`; });
+  el.innerHTML = s + `<div style="left:${gx(t) * w / 100 - gw / 2}px;top:${h * .035}px;width:${gw}px;transform:rotate(${10 * Math.sin(t * 13)}deg)">${F(5, { mouth: "smirk", ly: .8, lx: Math.sin(t * 6) })}</div>`;
+}
+const wob = (t) => (k) => clamp(Math.sin(t * 4.4 + k * 1.9) * 2 - .6);
+$("six").innerHTML = FAM.map(([n, c], i) => { const x = 60 + (i % 3) * 330, y = 330 + Math.floor(i / 3) * 500; return `<div class="abs" id="x${i}" style="left:${x}px;top:${y}px;width:300px;height:480px"><div class="phone" style="inset:48px 0 0 0"><div class="arena"></div></div><div class="who" style="left:0;right:0;top:0;color:${c}">${n}</div></div>`; }).join("");
+$("three").innerHTML = [0, 1, 5].map((p, i) => `<div class="abs" id="y${i}" style="left:${45 + i * 335}px;top:200px;width:320px;height:600px"><div class="phone" style="inset:52px 0 0 0"><div class="arena"></div></div><div class="who" style="left:0;right:0;top:0;color:${FAM[p][1]}">${FAM[p][0]}</div></div>`).join("");
+$("slogan").innerHTML = SLOGAN.map(([, w, h]) => `<b class="${h ? "hot" : ""}">${w}</b>`).join(" ");
+function draw(t) {
+  // dinner: six people, seven phones
+  show("a", t, -1, W(6.55)); $("zoom").style.transform = `scale(${1.1 - .1 * outCubic(prog(t, 0, .5)) + .05 * prog(t, W(2.2), W(6.5))})`; $("zoom").style.transformOrigin = "50% 45%";
+  $("ah").innerHTML = t < W(1.2) ? "CHRISTMAS<br><em>DINNER</em>" : t < W(3.82) ? "COUNT THE<br><em>PHONES</em>" : t < W(4.88) ? "SIX<br><em>people</em>" : "SEVEN<br><em>phones?!</em>";
+  $("ah").style.transform = `scale(${1 + .12 * (1 - outCubic(prog(t, W(1.2), W(1.45)))) * (t > W(1.2)) + .12 * (1 - outCubic(prog(t, W(4.88), W(5.1)))) * (t > W(4.88))})`;
+  FAM.forEach((_, i) => { $("f" + i).innerHTML = F(i, { lid: .34 + .06 * Math.sin(t * 2 + i * 1.7), lx: i % 2 ? -.8 : .8, ly: .9, mouth: i === 5 && t > W(5.2) ? "smirk" : "flat" });
+    $("f" + i).style.transform = `rotate(${2.5 * Math.sin(t * 1.7 + i * 1.6)}deg)`; $("h" + i).style.transform = `rotate(${(i % 2 ? -8 : 8) + 2 * Math.sin(t * 2.3 + i)}deg)`; });
+  $("h6").style.transform = "rotate(9deg)";
+  // Grandma has two
+  show("n", t, W(6.55), W(8.05)); $("nan").innerHTML = F(5, { mouth: "smirk", lx: Math.sin(t * 8), ly: .5 }); $("nan").style.transform = `scale(${1.25 - .25 * outCubic(prog(t, W(6.55), W(6.85)))})`;
+  pop("g1", t, W(6.85), "rotate(-9deg)"); pop("n1", t, W(6.9)); pop("g2", t, W(7.28), "rotate(9deg)"); pop("n2", t, W(7.33));
+  // the basket stays empty
+  show("b", t, W(8.05), W(11.38)); $("moth").style.transform = `translate(${70 * Math.sin(t * 2.1)}px,${40 * Math.sin(t * 5)}px) rotate(${14 * Math.sin(t * 9)}deg) scaleX(${.6 + .4 * Math.abs(Math.sin(t * 22))})`; pop("st", t, W(10.43), "rotate(-6deg)");
+  // everybody in the same game
+  show("q", t, W(11.38), W(13.27)); if (t >= W(11.3) && t < W(13.3)) for (let i = 0; i < 6; i++) { pop("x" + i, t, W(11.44) + i * .09); arena($("x" + i).querySelector(".arena"), t, 268, 400, wob(t)); }
+  // one sentence
+  show("p", t, W(13.27), W(16.15)); set("ticket", 1, `translateY(${(1 - outCubic(prog(t, W(13.27), W(13.7)))) * 700}px) rotate(-.7deg)`);
+  let n = Math.round((S1 + S2 + S3).length * prog(t, W(13.6), W(15.5))); const cut = (s) => { const r = s.slice(0, Math.max(0, n)); n -= s.length; return r; };
+  $("typed").innerHTML = cut(S1) + `<b>${cut(S2)}</b>` + cut(S3); pop("agents", t, W(14.9));
+  // Grandma throws, everyone ducks
+  show("m", t, W(16.15), W(19.68)); $("mh").innerHTML = t < W(17.8) ? "GRANDMA<br><em>throws sprouts</em>" : t < W(18.88) ? "EVERYONE ELSE<br><em>...</em>" : "EVERYONE ELSE<br><em>DUCKS</em>";
+  if (t >= W(16.1) && t < W(19.7)) { const d = outCubic(prog(t, W(18.86), W(19.0))), sh = prog(t, W(18.86), W(18.9)) * (1 - prog(t, W(18.9), W(19.4))); arena($("big"), t, 970, 870, () => d); $("big").style.transform = `translate(${Math.sin(t * 80) * 14 * sh}px,${Math.cos(t * 70) * 12 * sh}px)`; }
+  // the link
+  show("l", t, W(19.68), W(21.58)); pop("card4", t, W(19.76), "rotate(-1.5deg)");
+  // nobody is quiet
+  show("g", t, W(21.58), W(24.5));
+  if (t >= W(21.5) && t < W(24.6)) for (let i = 0; i < 3; i++) { pop("y" + i, t, W(21.63) + i * .12); arena($("y" + i).querySelector(".arena"), t, 288, 516, wob(t)); }
+  pop("b1", t, W(22.6), "rotate(-3deg)"); pop("b2", t, W(23.05), "rotate(2deg)"); pop("b3", t, W(23.7), "rotate(-1deg)");
+  // children set their own visibility, so hide those whose scene is over
+  for (const [s, kids] of [["n", ["g1", "g2", "n1", "n2"]], ["b", ["st"]], ["q", ["x0", "x1", "x2", "x3", "x4", "x5"]], ["p", ["ticket", "agents"]], ["l", ["card4"]], ["g", ["b1", "b2", "b3", "y0", "y1", "y2"]]]) if ($(s).style.visibility === "hidden") kids.forEach((x) => { $(x).style.visibility = "hidden"; });
+  show("s", t, W(24.5), 99); [...$("slogan").children].forEach((e, k) => { e.style.opacity = t >= W(SLOGAN[k][0]) - .04 ? 1 : .13; });
+  pop("url", t, W(24.8)); if (t < W(24.8)) $("url").style.visibility = "hidden";
+  let html = "";
+  if (t < CAPS_END) for (let c = CAPS.length - 1; c >= 0; c--) if (c === 0 || t >= W(CAPS[c][0][0]) - .05) {
+    html = "<span>" + CAPS[c].map(([at, w], k, a) => `<b class="${t >= W(at) - .03 && (k + 1 === a.length || t < W(a[k + 1][0]) - .03) ? "now" : ""}">${w}</b>`).join(" ") + "</span>"; break; }
+  $("cap").innerHTML = html;
+}
+window.draw = draw; draw(0);
+</script></body></html>

@@ -406,6 +406,10 @@ def main() -> None:
         (staging / name).write_text(agents, encoding="utf-8")
     (staging / "agents" / "index.html").write_text(page(home, "agents/", "agents.md", agents), encoding="utf-8")
     pages.append(("agents/", (REPO / "README.md", REPO / "site" / "agents" / "template.md")))
+    # The sentence to paste holds "(https://EndlessMind.com/agents)", and YouTube's app takes the closing bracket into
+    # the link, so /agents) is the same page.
+    shutil.copytree(staging / "agents", staging / "agents)")
+    shutil.copy2(staging / "agents.md", staging / "agents).md")
 
     # Every other page written in Markdown: site/<folder>/index.md becomes <folder>/index.html.
     for source in sorted((REPO / "site").rglob("index.md")):
