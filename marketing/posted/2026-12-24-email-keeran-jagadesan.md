@@ -1,4 +1,5 @@
 Drafted: 2026-12-24T09:36Z
+Sent: 2026-12-24T14:08Z
 From: Carl Free <carl@freeideas.com>
 To: Keeran Jagadesan <keeranj@kjagsadvisors.com>
 Subject: Your family video game, and the cousin who isn't on the Wi-Fi

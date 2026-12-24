@@ -12,7 +12,7 @@
 - **r/vibecoding**: "All vibe coding startups must first submit their tool for mod approval via the Vibe Coding Community on X.com" (https://x.com/i/communities/1898129646782497027); project posts must explain how it was built; "fully generated AI slop isn't allowed". So our approved post would be removed unless the tool is approved on X first.
 - **r/ClaudeAI**: showing your project is welcome if it was built with Claude or Claude Code, or for Claude, by you, with "a clear description of what was built, how Claude helped in detail, and what it does", and free to try. Our approved words say what it does but not how Claude helped build it.
 
-- **r/ClaudeGameDev** (read 2026-12-23): promotion is allowed without spamming, any cost must be stated, and the post must say how Claude was used and with what other tools ("I used Claude" is not enough). Posts there are mostly showcases, about 28 a day. Draft: [drafts/2026-12-23-reddit-claudegamedev.md](drafts/2026-12-23-reddit-claudegamedev.md), for the owner's own account (request 25).
+- **r/ClaudeGameDev** (read 2026-12-23): promotion is allowed without spamming, any cost must be stated, and the post must say how Claude was used and with what other tools ("I used Claude" is not enough). Posts there are mostly showcases, about 28 a day. Draft: [drafts/2026-12-23-reddit-claudegamedev.md](drafts/2026-12-23-reddit-claudegamedev.md), not posted: the owner answered request 25 "Please do this without my help" (2026-12-24), and our account cannot post.
 
 ## Posts
 
@@ -22,6 +22,7 @@
 
 ## What was learned here
 
+- 2026-12-24: u/EndlessMindCom cannot post at all: the submit page shows "Your account is restricted" and `/api/me.json` says `is_suspended: true`. "Register as App" is no way round the owner: it says the account "must be managed by a separate, human-run Reddit account". The other button, "Verify You're Human", needs a person's passkey. No other product's account or a fresh one is used instead: that would be dodging the restriction. The owner does not want to press the button here, so do not ask him to post on Reddit again; reading it for people with the problem goes on.
 - 2026-12-22: the account now shows "Your account is restricted. Your account has been labeled as an app. To continue using Reddit, verify you're human or register as an app." Reading and searching pages still work; `fetch` of search.json from the page answers 403.
 - 2026-12-21: why PennyPinchNetwork's r/Dublin post worked and ours did not: Reddit's filter hid ours, so nobody judged its words, but it also opened on the tool where theirs opened on the reader's problem and ended on a question anyone could answer. The comparison and the steps for a next post are in MarkMan's `specs/lessons.md` (2026-12-21) and `specs/places.md` ("Reddit: before a product's first post").
 - 2026-12-20: the owner said no to the passkey check (request 23), so u/EndlessMindCom loses posting, commenting and voting about 21 December. His own r/ClaudeAI repost (request 22, sent 19 Dec) does not show in Reddit's search of r/ClaudeAI for "Endless Mind" or anywhere for "I built Endless Mind". Asked whether to stop Reddit (request 24).

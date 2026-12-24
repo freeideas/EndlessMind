@@ -1,4 +1,5 @@
 Drafted: 2026-12-22T09:45Z
+Sent: 2026-12-24T13:21Z
 From: Carl Free <carl@freeideas.com>
 To: Bertrand Marquette <contact@le-declic.net>
 Subject: "Garde ça pour plus tard": the multiplayer half of your game tutorial
