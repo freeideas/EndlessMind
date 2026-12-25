@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clown. Sausage. Hen. Vessel. | Endless Mind</title>
+<meta name="description" content="Four words are a whole game. Whoever has the sausage is the clown, everyone else is a hen. Play it now, then make your own.">
+<link rel="canonical" href="https://endlessmind.com/hen/">
+<meta property="og:title" content="Clown. Sausage. Hen. Vessel.">
+<meta property="og:description" content="Four words are a whole game. Whoever has the sausage is the clown, everyone else is a hen.">
+<meta property="og:url" content="https://endlessmind.com/hen/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://endlessmind.com/pictures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+.play-now { display: inline-block; margin: .6rem 0 .4rem; background: var(--accent); color: var(--accent-ink); font: 900 clamp(1.6rem, 7vw, 2.2rem)/1 var(--display); padding: 1.2rem 1.8rem 1.3rem; border-radius: 16px; text-decoration: none; }
+.offer .copy, .offer .send { display: inline-block; margin: 0 .5rem .8rem 0; }
+.offer .copy[hidden] { display: none; }
+.offer .send { color: var(--fg); border-color: var(--fg); }
+footer { padding: 1.5rem 1.25rem 3rem; max-width: 46rem; margin: 0 auto; }
+footer a { margin-right: 1rem; }
+</style></head><body>
+<!-- Where the Short "Say these four words out loud" sends people (EndlessMind.com/hen). Most of them hold a phone,
+     and a game is made on a computer, so the second step is a sentence they can send to themselves. -->
+<main class="page">
+<h1>Clown. Sausage. Hen. Vessel.</h1>
+<p>Whoever has the sausage is the clown. Everyone else is a hen. The ship is already moving.</p>
+<p><a class="play-now" href="/go/hen/">Take the sausage</a></p>
+<p>Nothing to install, no account. Send those four words to a friend and they are on the same ship:<br><a href="/go/hen/">clown-sausage-hen-vessel.relay.endlessmind.com</a></p>
+<h2>Now make the one your friends deserve</h2>
+<p>This game began as a sentence to an AI coding agent. Yours can too. It takes a computer, so if you are on your phone, send the sentence to yourself.</p>
+<div class="offer">
+<blockquote><p class="sentence" id="sentence">Make me a small game that my friends and I can play together, using Endless Mind: https://EndlessMind.com/agents - Whoever has the sausage is the clown. Everyone else is a hen. I want a link I can send them.</p></blockquote>
+<p><button class="copy" type="button" hidden>Copy</button>
+<a class="send" href="mailto:?subject=Make%20a%20game%20with%20Endless%20Mind&amp;body=Paste%20this%20into%20Claude%20Code%2C%20Codex%20or%20OpenCode%20on%20your%20computer%3A%0A%0AMake%20me%20a%20small%20game%20that%20my%20friends%20and%20I%20can%20play%20together%2C%20using%20Endless%20Mind%3A%20https%3A%2F%2FEndlessMind.com%2Fagents%20-%20Whoever%20has%20the%20sausage%20is%20the%20clown.%20Everyone%20else%20is%20a%20hen.%20I%20want%20a%20link%20I%20can%20send%20them.">Send this to my computer</a></p>
+<p class="status" role="status"></p>
+</div>
+<p>Change the sausage to anything you like. Paste it into Claude Code, Codex or OpenCode. Free and open. <a href="/">What Endless Mind is</a></p>
+</main>
+<footer><p><a href="/">Endless Mind</a> <a href="/privacy/">Privacy</a></p></footer>
+<script>
+(() => {
+  const box = document.querySelector(".offer"), text = document.getElementById("sentence").textContent.trim();
+  const btn = box.querySelector(".copy"), send = box.querySelector(".send");
+  btn.hidden = false;
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(text); } catch {
+      getSelection().selectAllChildren(document.getElementById("sentence"));
+      document.execCommand("copy");
+    }
+    btn.textContent = "Copied";
+    box.querySelector(".status").textContent = "Now paste it into your AI coding agent on your computer.";
+    fetch("/go/copied.txt?" + Date.now(), { cache: "no-store" }).catch(() => {});
+  });
+  if (navigator.share) send.addEventListener("click", (e) => {
+    e.preventDefault();
+    navigator.share({ title: "Make a game with Endless Mind", text: "Paste this into Claude Code, Codex or OpenCode on your computer: " + text }).catch(() => {});
+  });
+})();
+</script>
+</body></html>

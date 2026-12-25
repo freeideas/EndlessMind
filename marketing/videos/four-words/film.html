@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Four words: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     Times of spoken words come from the voice's Whisper transcript (work/voice.json) and its pauses, plus VOICE_AT.
+     The hens, the clown and the sausage are the game's own drawing code (examples/clown/index.html). -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg: #100f0d; --card: #23201c; --line: #332e27; --fg: #f1ece2; --accent: #f5a733; --paper: #f4ead4; --ink: #1b160e; --ink2: #5d5342;
+  --display: "Fraunces", Georgia, serif; --sans: "Noto Sans", "Liberation Sans", sans-serif; --mono: "DejaVu Sans Mono", monospace; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); color: var(--fg); font-family: var(--sans); }
+#film { position: absolute; inset: 0; overflow: hidden; }
+canvas, .abs { position: absolute; } canvas { inset: 0; }
+#head { left: 30px; right: 30px; top: 150px; font: 900 122px/.98 var(--display); letter-spacing: -.035em; text-align: center; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 40px rgba(0,0,0,.6); }
+#head em { font-style: normal; color: var(--accent); }
+#ticket { left: 70px; top: 440px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 24px; box-shadow: 0 30px 50px rgba(245,167,51,.22); }
+#ticket .th { height: 84px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 4px dashed rgba(27,22,14,.3); font: 700 24px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+#typed { padding: 34px 40px 40px; font: 600 42px/1.36 var(--mono); letter-spacing: -.02em; min-height: 590px; } #typed b { background: rgba(245,167,51,.55); }
+#addr { left: 70px; top: 430px; width: 940px; background: var(--paper); color: var(--ink); border-radius: 34px; padding: 34px 20px 34px; box-shadow: 0 30px 60px rgba(245,167,51,.25); text-align: center; }
+#addr .w { font: 900 128px/1.08 var(--display); letter-spacing: -.03em; }
+#addr .t { font: 700 31px/1.3 var(--mono); color: var(--ink2); margin-top: 26px; letter-spacing: -.03em; }
+#addr .r { display: inline-block; margin-top: 30px; font: 800 44px/1 var(--sans); background: var(--ink); color: var(--accent); padding: 18px 34px; border-radius: 40px; }
+#slogan { left: 70px; right: 60px; top: 300px; font: 900 114px/1.04 var(--display); letter-spacing: -.035em; } #slogan b.hot { color: var(--accent); }
+#url { left: 0; right: 0; top: 1150px; text-align: center; font: 900 104px/1 var(--display); letter-spacing: -.035em; color: var(--accent); }
+#sub { left: 60px; right: 60px; top: 1290px; text-align: center; font: 800 44px/1.25 var(--sans); }
+#cap { left: 50px; right: 130px; top: 1345px; text-align: center; z-index: 40; }
+#cap span { background: rgba(10,9,8,.85); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px; font: 800 68px/1.42 var(--sans); }
+#cap b.now { color: var(--accent); }
+</style></head><body><div id="film">
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div class="abs" id="ticket"><div class="th"><span style="color:var(--ink)">Admit your friends</span><span>Free. No account.</span></div><div id="typed"></div></div>
+<div class="abs" id="addr"><div class="w">clown<br>sausage<br>hen<br>vessel</div><div class="t">clown-sausage-hen-vessel.relay.endlessmind.com</div><div class="r">It is real. Go in.</div></div>
+<div class="abs" id="head"></div>
+<div class="abs" id="slogan"></div><div class="abs" id="url">EndlessMind.com/hen</div><div class="abs" id="sub">Those four words are a real game. Go and take the sausage.</div>
+<div class="abs" id="cap"></div></div>
+<script>
+const AMBER = "#f5a733", PAPER = "#f4ead4", DARK = "#100f0d";
+const VOICE_AT = 0.1, LENGTH = 32.4, W = (s) => s + VOICE_AT;
+const $ = (id) => document.getElementById(id), c = $("cv").getContext("2d");
+// ---- from examples/clown/index.html ----
+function disc(x, y, r, color) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fill();
+}
+function oval(x, y, rx, ry, turn, color) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+  c.fill();
+}
+function line(points, color, width, close) {
+  c.strokeStyle = color;
+  c.lineWidth = width;
+  c.lineCap = c.lineJoin = "round";
+  c.beginPath();
+  points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  if (close) c.closePath();
+  c.stroke();
+}
+function sausage(x, y, r, turn) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  c.lineCap = "round";
+  const bend = () => {
+    c.beginPath();
+    c.moveTo(-r * .75, 0);
+    c.quadraticCurveTo(0, -r * .55, r * .75, 0);
+    c.stroke();
+  };
+  c.strokeStyle = DARK;
+  c.lineWidth = r * .68;
+  bend();
+  c.strokeStyle = "#c97866";
+  c.lineWidth = r * .52;
+  bend();
+  c.strokeStyle = "#efb0a0";
+  c.lineWidth = r * .12;
+  c.beginPath();
+  c.moveTo(-r * .45, -r * .3);
+  c.quadraticCurveTo(0, -r * .52, r * .45, -r * .3);
+  c.stroke();
+  disc(-r * .9, r * .03, r * .1, "#8d4a3d");
+  disc(r * .9, r * .03, r * .1, "#8d4a3d");
+  c.restore();
+}
+
+/** A hen or a clown, centred at x,y with radius r, looking left (-1) or right (1). */
+function creature(x, y, r, face, clown, hop) {
+  oval(x, y + r * .85, r * .9, r * .3, 0, "#100f0d55");
+  y -= hop;
+  if (clown) {
+    for (const side of [-1, 1]) {
+      disc(x + side * r * .85, y - r * .35, r * .36, "#f07b1d");
+      disc(x + side * r * .98, y - r * .02, r * .28, "#f07b1d");
+      disc(x + side * r * .62, y - r * .68, r * .25, "#f07b1d");
+    }
+    disc(x, y - r * .1, r * .82, "#ffe3c4");
+    for (let i = 0; i < 7; i++) disc(x + (i - 3) * r * .3, y + r * (.66 - (i - 3) ** 2 * .025), r * .24, i % 2 ? AMBER : PAPER);
+    for (const side of [-1, 1]) {
+      oval(x + side * r * .3, y - r * .33, r * .14, r * .22, 0, "#fff");
+      disc(x + side * r * .3 + face * r * .04, y - r * .3, r * .09, DARK);
+    }
+    disc(x + face * r * .06, y - r * .04, r * .22, "#e3362b");
+    c.strokeStyle = "#b4231c";
+    c.lineWidth = r * .12;
+    c.beginPath();
+    c.arc(x, y + r * .02, r * .42, .5, Math.PI - .5);
+    c.stroke();
+    sausage(x + face * r * .85, y + r * .42, r * .9, -face * .5);
+    return;
+  }
+  oval(x - face * r * .82, y - r * .25, r * .42, r * .22, face * .6, "#fff");
+  for (let i = -1; i <= 1; i++) disc(x + i * r * .27 + face * r * .1, y - r * (.92 - (i ? 0 : .14)), r * .21, "#e3362b");
+  disc(x, y, r * .9, "#fff");
+  oval(x - face * r * .25, y + r * .18, r * .45, r * .3, -face * .35, "#e8e2d5");
+  disc(x + face * r * .34, y - r * .25, r * .13, DARK);
+  c.fillStyle = "#f28c1b";
+  c.beginPath();
+  c.moveTo(x + face * r * .72, y - r * .22);
+  c.lineTo(x + face * r * 1.3, y + r * .02);
+  c.lineTo(x + face * r * .72, y + r * .2);
+  c.fill();
+  disc(x + face * r * .68, y + r * .34, r * .13, "#e3362b");
+}
+
+// ---- the film ----
+const CAPS = [
+ [[0,"Say"],[.3,"these"],[.54,"four"],[.9,"words"]], [[1.36,"out"],[1.6,"loud."]], [[2.45,"Clown."]], [[3.23,"Sausage."]], [[4.29,"Hen."]], [[4.99,"Vessel."]],
+ [[6.09,"Congratulations."]], [[7.09,"You"],[7.34,"just"],[7.62,"said"]], [[7.94,"a"],[8.26,"whole"],[8.62,"video"],[9,"game."]],
+ [[9.7,"Whoever"],[9.96,"has"],[10.28,"the"],[10.46,"sausage"]], [[10.82,"is"],[11.18,"the"],[11.38,"clown."]], [[12.16,"Everyone"],[12.4,"else..."]], [[13.24,"is"],[13.36,"a"],[13.52,"hen."]],
+ [[14.22,"One"],[14.5,"sentence,"]], [[14.86,"pasted"],[15.46,"into"],[15.66,"an"]], [[15.86,"AI"],[16.12,"coding"],[16.48,"agent,"]], [[16.86,"and"],[17.28,"four"],[17.6,"words"]], [[18,"came"],[18.2,"back."]],
+ [[19.08,"Say"],[19.24,"them"],[19.38,"to"],[19.52,"Grandma:"]], [[20.2,"she"],[20.4,"has"],[20.62,"the"],[20.76,"sausage."]],
+ [[21.7,"Now."]], [[22.24,"No"],[22.42,"scrolling"],[22.74,"back."]], [[23.48,"What"],[23.62,"were"]], [[23.82,"the"],[23.94,"four"],[24.18,"words?"]]];
+const CAPS_END = 24.85;
+const SLOGAN = [[24.95,"Describe"],[25.46,"a"],[25.64,"game"],[25.84,"to"],[26,"your"],[26.14,"AI"],[26.46,"coding"],[26.8,"agent"],[27.16,"tonight,",1],[27.55,"and"],[27.86,"send"],[28.1,"your"],[28.26,"friends"],[28.4,"the"],[28.6,"link.",1]];
+const S1 = "Make me a small game that my friends and I can play together, using Endless Mind: https://EndlessMind.com/agents - ", S2 = "Whoever has the sausage is the clown. Everyone else is a hen. On a ship.", S3 = " I want a link I can send them.";
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3), outBack = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2);
+function set(id, o, tf) { const e = $(id); e.style.opacity = o; e.style.transform = tf || ""; e.style.visibility = o <= .001 ? "hidden" : "visible"; }
+function pop(id, t, at, end, extra = "") { const p = prog(t, at, at + .28); set(id, t >= at && t < end ? clamp(p * 3) : 0, `scale(${.55 + .45 * outBack(p)}) ${extra}`); }
+function text(s, x, y, size, color, font = '900 @px Fraunces', edge = 0) { c.font = font.replace("@", size); c.textAlign = "center"; c.textBaseline = "middle"; if (edge) { c.strokeStyle = DARK; c.lineWidth = edge; c.lineJoin = "round"; c.strokeText(s, x, y); } c.fillStyle = color; c.fillText(s, x, y); }
+function rr(x, y, w, h, r, fill, stroke, lw) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
+
+function night() { c.fillStyle = DARK; c.fillRect(0, 0, 1080, 1920); for (const [x, y, r, col] of [[860, -80, 900, "245,167,51,.22"], [-60, 700, 800, "255,107,94,.13"]]) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col})`); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920); } }
+function sea(t) { c.fillStyle = "#16283a"; c.fillRect(0, 0, 1080, 1920); for (let r = 0; r < 26; r++) for (let k = -1; k < 8; k++) { const x = k * 170 + (r % 2) * 85 + Math.sin(t * 1.1 + r) * 24, y = r * 78 + Math.sin(t * 1.4 + k + r) * 6; line([[x, y], [x + 20, y - 10], [x + 40, y]], "#f4ead426", 4); } }
+const X0 = 70, X1 = 1010, Y0 = 430, Y1 = 1560;
+const hull = (g) => { c.beginPath(); c.moveTo(540, Y0 - 190 - g); c.quadraticCurveTo(X1 + g, Y0 - 60, X1 + g, Y0 + 330); c.lineTo(X1 + g, Y1); c.quadraticCurveTo(X1 + g, Y1 + 130 + g, 540, Y1 + 130 + g); c.quadraticCurveTo(X0 - g, Y1 + 130 + g, X0 - g, Y1); c.lineTo(X0 - g, Y0 + 330); c.quadraticCurveTo(X0 - g, Y0 - 60, 540, Y0 - 190 - g); c.closePath(); };
+function ship(t) { sea(t); hull(44); c.fillStyle = DARK; c.fill(); hull(30); c.fillStyle = "#5a3419"; c.fill(); c.save(); hull(0); c.fillStyle = "#96602f"; c.fill(); c.clip();
+  for (let x = 70, n = 0; x < 1080; x += 94, n++) { line([[x, 0], [x, 1920]], "#6d421e", 4); for (let y = (n * 257) % 480; y < 1920; y += 480) line([[x, y], [x + 94, y]], "#6d421e", 4); }
+  for (const r of [92, 66, 40]) { c.strokeStyle = "#c9a56b88"; c.lineWidth = 15; c.beginPath(); c.arc(540, 640, r, 0, 7); c.stroke(); } c.restore(); hull(14); c.strokeStyle = "#b07a3e"; c.lineWidth = 9; c.stroke(); }
+/** Everyone's own clown or hen. Grandma has glasses and a bun. */
+function who(x, y, r, face, clown, hop, name, granny, color = PAPER) {
+  if (granny) disc(x - face * r * .1, y - hop - r * (clown ? 1.0 : 1.12), r * .3, "#cfcac2");
+  creature(x, y, r, face, clown, hop);
+  if (granny) { c.strokeStyle = "#2b2119"; c.lineWidth = r * .08; const e = clown ? [[-.3, -.32], [.3, -.32]] : [[face * .34, -.25], [face * -.12, -.25]]; for (const [a, b] of e) { c.beginPath(); c.arc(x + a * r, y - hop + b * r, r * .25, 0, 7); c.stroke(); } }
+  if (name) text(name, x, y - hop - r * 1.62, r * .52, color, '800 @px "Noto Sans"', r * .14);
+}
+// the chase: the clown runs a loop, the hens run where the clown was a moment ago
+const loop = (t) => [540 + 330 * Math.sin(t * 1.9), 930 + 210 * Math.sin(t * 3.8 + .6)];
+function chase(t, r, names, granny) {
+  const all = names.map(([n, lag, dx, dy, col], i) => { const [x, y] = loop(t - lag), [x2] = loop(t - lag + .05); return { n, x: x + dx, y: y + dy, f: Math.sign(x2 - x) || 1, i, col }; }).sort((a, b) => a.y - b.y);
+  for (const a of all) who(a.x, a.y, r, a.f, a.i === 0, Math.abs(Math.sin(t * 11 + a.i * 1.3)) * r * .3, a.n, a.i === granny, a.i === 0 ? AMBER : a.col);
+}
+const WORDS4 = ["CLOWN", "SAUSAGE", "HEN", "VESSEL"], SAID = [2.45, 3.23, 4.29, 4.99];
+function boat(x, y, s) { c.save(); c.translate(x, y); c.scale(s, s); line([[0, 30], [0, -95]], "#5a3419", 11); c.fillStyle = PAPER; c.beginPath(); c.moveTo(8, -95); c.quadraticCurveTo(92, -45, 72, 12); c.lineTo(8, 12); c.fill(); c.fillStyle = AMBER; c.beginPath(); c.moveTo(-8, -80); c.lineTo(-62, 12); c.lineTo(-8, 12); c.fill(); c.fillStyle = "#96602f"; c.beginPath(); c.moveTo(-100, 26); c.lineTo(100, 26); c.quadraticCurveTo(80, 92, 40, 92); c.lineTo(-46, 92); c.quadraticCurveTo(-84, 88, -100, 26); c.fill(); line([[-96, 34], [96, 34]], "#5a3419", 9); for (const k of [-70, -10, 50]) line([[k, 100], [k + 22, 90], [k + 44, 100]], "#8fc3ff", 7); c.restore(); }
+function icon(i, x, y, r, t, b) { if (i === 0) creature(x - r * .2, y, r, 1, true, b); else if (i === 1) sausage(x, y + r * .15 - b, r * 1.25, Math.sin(t * 3) * .12); else if (i === 2) creature(x, y, r, 1, false, b); else boat(x, y - b * .5, r / 82); }
+/** The four cards. back: 0 face up, 1 face down. */
+function cards(t, back, lit) {
+  for (let i = 0; i < 4; i++) { const said = t >= W(SAID[i]) && t < W(6), now = said && t < W(SAID[i] + .75), k = lit && now ? 1 + .1 * Math.sin(prog(t, W(SAID[i]), W(SAID[i] + .4)) * Math.PI) : 1;
+    const x = 290 + (i % 2) * 500, y = 640 + (i > 1 ? 1 : 0) * 460, turn = [-.03, .025, .02, -.03][i] + (back ? Math.sin(t * 9 + i * 2) * .025 : 0);
+    c.save(); c.translate(x, y); c.rotate(turn); c.scale(k * (back ? Math.max(.02, Math.abs(Math.cos(Math.PI * prog(t, W(21.62) + i * .07, W(21.95) + i * .07)))) : 1), k);
+    const hidden = back && t > W(21.785) + i * .07;
+    rr(-228, -205, 456, 410, 34, hidden ? "#23201c" : PAPER, hidden || (lit && said) ? AMBER : "#00000000", 12);
+    if (hidden) text("?", 0, 10, 290, AMBER);
+    else { icon(i, 0, -52, 92, t, lit && now ? Math.abs(Math.sin((t - SAID[i]) * 9)) * 26 : 0); text(WORDS4[i], 0, 138, 88, "#1b160e"); }
+    c.restore(); } }
+function confetti(t, from) { for (let i = 0; i < 90; i++) { const a = t - from; if (a < 0) return; const x = 540 + Math.sin(i * 12.9) * 620 * outCubic(clamp(a / .9)), y = 900 - Math.abs(Math.cos(i * 7.3)) * 900 * outCubic(clamp(a / .7)) + 520 * a * a; c.save(); c.translate(x, y); c.rotate(a * 6 + i); c.fillStyle = [AMBER, "#ff6b5e", "#5fd38a", "#a78bfa", PAPER][i % 5]; c.fillRect(-13, -8, 26, 16); c.restore(); } }
+$("slogan").innerHTML = SLOGAN.map(([, w, h]) => `<b class="${h ? "hot" : ""}">${w}</b>`).join(" ");
+const HENS = [["Leo", 0, 0, 0], ["Dad", .34, -30, 90, PAPER], ["Mia", .56, 70, -90, PAPER], ["Sam", .80, -60, 60, PAPER], ["Grandma", 1.08, 30, -20, PAPER]];
+const GRAN = [["GRANDMA", 0, 0, 0], ["Leo", .36, -30, 100, PAPER], ["Dad", .60, 70, -90, PAPER], ["Mia", .86, -60, 60, PAPER], ["Sam", 1.14, 30, -20, PAPER]];
+
+function draw(t) {
+  let head = "";
+  if (t < W(6)) { night(); cards(t, false, true); head = "SAY THESE<br><em>OUT LOUD</em>"; }
+  else if (t < W(9.6)) { ship(t); chase(t, 78, HENS, 4); confetti(t, W(6.05)); head = t < W(7.05) ? "CONGRATU-<br>LATIONS" : "YOU SAID A<br><em>VIDEO GAME</em>"; }
+  else if (t < W(12.05)) { ship(t); const k = outBack(prog(t, W(9.6), W(9.95))); const y = 960;
+    if (t < W(11.18)) { sausage(540, y, 330 * k, Math.sin(t * 4) * .12); head = "WHO HAS THE<br><em>SAUSAGE</em>"; }
+    else { who(500, y, 250 * (1.12 - .12 * outCubic(prog(t, W(11.18), W(11.45)))), 1, true, Math.abs(Math.sin(t * 8)) * 34, "Leo", false, AMBER); head = "IS THE<br><em>CLOWN</em>"; } }
+  else if (t < W(14.1)) { ship(t); const up = t >= W(13.3); const L = [["Dad", 290, 800], ["Mia", 790, 800], ["Sam", 290, 1180], ["Grandma", 790, 1180]];
+    L.forEach(([n, x, y], i) => { const k = outBack(prog(t, W(12.1) + i * .09, W(12.4) + i * .09)); if (k > .02) who(x, y, 132 * k, i % 2 ? -1 : 1, false, up ? Math.abs(Math.sin(t * 10 + i)) * 46 : 0, n, i === 3); });
+    head = up ? "IS A <em>HEN</em>" : "EVERYONE<br>ELSE..."; }
+  else if (t < W(18.8)) { night(); head = t < W(16.86) ? "PASTE <em>ONE</em><br>SENTENCE" : "<em>FOUR WORDS</em><br>COME BACK"; }
+  else if (t < W(21.55)) { ship(t); const g = t >= W(20.2); chase(t, g ? 92 : 78, g ? GRAN : HENS, g ? 0 : 4); head = g ? "SHE HAS THE<br><em>SAUSAGE</em>" : "NOW TELL<br><em>GRANDMA</em>"; }
+  else if (t < W(24.85)) { night(); cards(t, true, false); head = t < W(23.4) ? "<em>NO</em> SCROLLING<br>BACK" : "WHAT WERE<br><em>THEY?</em>"; }
+  else { night(); for (let i = 0; i < 4; i++) who(180 + i * 240, 1660, 74, 1, i === 3, Math.abs(Math.sin(t * 9 + i * 1.2)) * 26, "", i === 3); }
+  $("head").innerHTML = head;
+  set("ticket", t >= W(14.1) && t < W(16.86) ? 1 : 0, `translateY(${(1 - outCubic(prog(t, W(14.1), W(14.45)))) * 700}px) rotate(-.7deg)`);
+  let n = Math.round((S1 + S2 + S3).length * prog(t, W(14.3), W(16.2))); const cut = (s) => { const r = s.slice(0, Math.max(0, n)); n -= s.length; return r; };
+  $("typed").innerHTML = cut(S1) + `<b>${cut(S2)}</b>` + cut(S3);
+  pop("addr", t, W(16.86), W(18.8), "rotate(-1.2deg)");
+  set("slogan", t >= W(24.85) ? 1 : 0); [...$("slogan").children].forEach((e, k) => { e.style.opacity = t >= W(SLOGAN[k][0]) - .04 ? 1 : .13; });
+  pop("url", t, W(25.2), 99); pop("sub", t, W(26), 99);
+  let html = "";
+  if (t < W(CAPS_END)) for (let k = CAPS.length - 1; k >= 0; k--) if (k === 0 || t >= W(CAPS[k][0][0]) - .05) {
+    html = "<span>" + CAPS[k].map(([at, w], j, a) => `<b class="${t >= W(at) - .03 && (j + 1 === a.length || t < W(a[j + 1][0]) - .03) ? "now" : ""}">${w}</b>`).join(" ") + "</span>"; break; }
+  $("cap").innerHTML = html;
+}
+window.draw = draw; draw(0); document.fonts.ready.then(() => draw(0));
+</script></body></html>

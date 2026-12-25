@@ -13,6 +13,7 @@ A page view is a GET answered 200 with an HTML page, a Markdown page or `/llms.t
 | Step      | What it means                             | What is counted                             |
 | --------- | ----------------------------------------- | ------------------------------------------- |
 | `copy`    | someone pressed Copy beside the sentence  | `/go/copied.txt`, fetched by the button     |
+| `hen`     | someone went from `/hen/` to our game there | `/go/hen/`, which forwards to the game      |
 | `video`   | someone pressed play on the explainer     | `/go/video/`, which forwards to YouTube     |
 | `short`   | someone pressed play on the Bob Short     | `/go/short/`, which forwards to YouTube     |
 | `github`  | someone went to the source on GitHub      | `/go/github/`, which forwards there         |
@@ -52,6 +53,8 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `yt-saddestlink`, `ytc-saddestlink` | the "saddest link" Short: description, pinned comment |
 | `yt-dadmonster`, `ytc-dadmonster` | the "Dad is the monster" Short: description, pinned comment |
 | `yt-sprouts`, `ytc-sprouts` | the "Grandma throws sprouts" Short: description, pinned comment |
+| `yt-hen` | the "four words" Short's description (its film and pinned comment show EndlessMind.com/hen, counted as the page `/hen/`) |
+| `clown`        | the "Make your own game like this" link inside Clown Sausage Hen Vessel |
 | `itch-ra`      | our topic on itch.io's Release Announcements board |
 | `itch-devlog`  | the devlog on our itch.io page                         |
 | `gh-about`     | the website link beside the GitHub repository          |
