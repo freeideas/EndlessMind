@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Clown Sausage Hen Vessel</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #16283a; color: #f4ead4; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .3rem .8rem calc(.5rem + env(safe-area-inset-bottom)); font-size: .8rem; pointer-events: none; }
+#foot a, #foot button { pointer-events: auto; color: #f4ead4; opacity: .85; font: inherit; }
+#foot button { background: #100f0d99; border: 1px solid #f4ead455; border-radius: 8px; padding: .25rem .7rem; cursor: pointer; }
+#panel { position: fixed; right: .6rem; bottom: 3rem; max-width: calc(100% - 1.2rem); max-height: 75%; overflow: auto; padding: .8rem 1rem; border-radius: 12px; background: #100f0df2; border: 1px solid #f5a733; }
+#panel[hidden] { display: none; }
+</style>
+</head>
+<body>
+<canvas id="sea" aria-label="The deck of the ship"></canvas>
+<div id="panel" hidden><div id="signin"></div></div>
+<div id="foot">
+  <a href="https://EndlessMind.com/?s=clown">Make your own game like this</a>
+  <button id="who" type="button">Sign in</button>
+</div>
+<script type="module">
+import { mountSignIn } from "./endlessmind/signin.js";
+import { play as connect } from "./endlessmind/play.js";
+import { H, halfWidth, R, W, WIN } from "./world.js";
+
+const $ = (id) => document.getElementById(id);
+const canvas = $("sea"), c = canvas.getContext("2d");
+const AMBER = "#f5a733", PAPER = "#f4ead4", DARK = "#100f0d";
+
+let you = null; // { id, name, player }
+let state = null; // the latest picture from the game server
+let heardAt = 0;
+let online = false;
+const shown = new Map(); // where each one is drawn, by id
+
+// ---- fitting the ship to the screen: bow up on a tall screen, bow to the right on a wide one ----
+
+let wide = false, scale = 1, ox = 0, oy = 0, vw = 0, vh = 0, top = 0;
+function fit() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  vw = innerWidth;
+  vh = innerHeight;
+  canvas.width = vw * ratio;
+  canvas.height = vh * ratio;
+  c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  wide = vw > vh;
+  top = 112;
+  const room = vh - top - 50;
+  const [w, h] = wide ? [H, W] : [W, H];
+  scale = Math.min((vw - 14) / (w + 30), room / (h + 55));
+  ox = (vw - w * scale) / 2;
+  oy = top + (room - h * scale) / 2;
+}
+addEventListener("resize", fit);
+fit();
+const at = (x, y) => (wide ? [ox + (H - y) * scale, oy + x * scale] : [ox + x * scale, oy + y * scale]);
+
+// ---- drawing ----
+
+function disc(x, y, r, color) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fill();
+}
+function oval(x, y, rx, ry, turn, color) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.ellipse(x, y, rx, ry, turn, 0, Math.PI * 2);
+  c.fill();
+}
+function line(points, color, width, close) {
+  c.strokeStyle = color;
+  c.lineWidth = width;
+  c.lineCap = c.lineJoin = "round";
+  c.beginPath();
+  points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  if (close) c.closePath();
+  c.stroke();
+}
+function write(text, x, y, size, color, align = "center", edge = true) {
+  c.font = `800 ${size}px system-ui, -apple-system, "Segoe UI", sans-serif`;
+  c.textAlign = align;
+  c.textBaseline = "middle";
+  if (edge) {
+    c.strokeStyle = DARK;
+    c.lineWidth = Math.max(3, size / 5);
+    c.lineJoin = "round";
+    c.strokeText(text, x, y);
+  }
+  c.fillStyle = color;
+  c.fillText(text, x, y);
+}
+
+function outline(grow) {
+  const points = [];
+  const stretch = (y) => y + (y / H * 2 - 1) * grow;
+  for (let y = 0; y <= H; y += 25) points.push(at(W / 2 + halfWidth(y) + grow, stretch(y)));
+  for (let y = H; y >= 0; y -= 25) points.push(at(W / 2 - halfWidth(y) - grow, stretch(y)));
+  return points;
+}
+function shape(points) {
+  c.beginPath();
+  points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.closePath();
+}
+
+function drawSea(now, wave) {
+  c.fillStyle = "#16283a";
+  c.fillRect(0, 0, vw, vh);
+  const drift = wave * now * .25;
+  for (let row = 0; row * 46 < vh + 46; row++) {
+    for (let col = -1; col * 90 < vw + 90; col++) {
+      const x = col * 90 + (((row % 2) * 45 + Math.sin(now / 900 + row) * 12 + drift) % 90);
+      const y = row * 46 + Math.sin(now / 700 + col + row) * 3;
+      line([[x, y], [x + 10, y - 5], [x + 20, y]], wave ? "#f4ead455" : "#f4ead41c", 2);
+    }
+  }
+}
+
+function drawShip() {
+  shape(outline(26));
+  c.fillStyle = DARK;
+  c.fill();
+  shape(outline(18));
+  c.fillStyle = "#5a3419";
+  c.fill();
+  c.save();
+  shape(outline(0));
+  c.fillStyle = "#96602f";
+  c.fill();
+  c.clip();
+  for (let x = 0, n = 0; x < W; x += 50, n++) {
+    line([at(x, 0), at(x, H)], "#6d421e", 2);
+    for (let y = (n * 137) % 260; y < H; y += 260) line([at(x, y), at(x + 50, y)], "#6d421e", 2);
+  }
+  // A hatch and a coil of rope: paint on the deck, nothing to bump into.
+  line([at(225, 600), at(375, 600), at(375, 730), at(225, 730)], "#5a341988", 10 * scale, true);
+  for (let x = 250; x < 375; x += 25) line([at(x, 605), at(x, 725)], "#5a341966", 6 * scale);
+  for (const r of [50, 36, 22]) {
+    c.strokeStyle = "#c9a56b88";
+    c.lineWidth = 8 * scale;
+    c.beginPath();
+    c.arc(...at(W / 2, 270), r * scale, 0, Math.PI * 2);
+    c.stroke();
+  }
+  c.restore();
+  line(outline(9), "#b07a3e", 5 * scale, true);
+}
+
+function sausage(x, y, r, turn) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  c.lineCap = "round";
+  const bend = () => {
+    c.beginPath();
+    c.moveTo(-r * .75, 0);
+    c.quadraticCurveTo(0, -r * .55, r * .75, 0);
+    c.stroke();
+  };
+  c.strokeStyle = DARK;
+  c.lineWidth = r * .68;
+  bend();
+  c.strokeStyle = "#c97866";
+  c.lineWidth = r * .52;
+  bend();
+  c.strokeStyle = "#efb0a0";
+  c.lineWidth = r * .12;
+  c.beginPath();
+  c.moveTo(-r * .45, -r * .3);
+  c.quadraticCurveTo(0, -r * .52, r * .45, -r * .3);
+  c.stroke();
+  disc(-r * .9, r * .03, r * .1, "#8d4a3d");
+  disc(r * .9, r * .03, r * .1, "#8d4a3d");
+  c.restore();
+}
+
+/** A hen or a clown, centred at x,y with radius r, looking left (-1) or right (1). */
+function creature(x, y, r, face, clown, hop) {
+  oval(x, y + r * .85, r * .9, r * .3, 0, "#100f0d55");
+  y -= hop;
+  if (clown) {
+    for (const side of [-1, 1]) {
+      disc(x + side * r * .85, y - r * .35, r * .36, "#f07b1d");
+      disc(x + side * r * .98, y - r * .02, r * .28, "#f07b1d");
+      disc(x + side * r * .62, y - r * .68, r * .25, "#f07b1d");
+    }
+    disc(x, y - r * .1, r * .82, "#ffe3c4");
+    for (let i = 0; i < 7; i++) disc(x + (i - 3) * r * .3, y + r * (.66 - (i - 3) ** 2 * .025), r * .24, i % 2 ? AMBER : PAPER);
+    for (const side of [-1, 1]) {
+      oval(x + side * r * .3, y - r * .33, r * .14, r * .22, 0, "#fff");
+      disc(x + side * r * .3 + face * r * .04, y - r * .3, r * .09, DARK);
+    }
+    disc(x + face * r * .06, y - r * .04, r * .22, "#e3362b");
+    c.strokeStyle = "#b4231c";
+    c.lineWidth = r * .12;
+    c.beginPath();
+    c.arc(x, y + r * .02, r * .42, .5, Math.PI - .5);
+    c.stroke();
+    sausage(x + face * r * .85, y + r * .42, r * .9, -face * .5);
+    return;
+  }
+  oval(x - face * r * .82, y - r * .25, r * .42, r * .22, face * .6, "#fff");
+  for (let i = -1; i <= 1; i++) disc(x + i * r * .27 + face * r * .1, y - r * (.92 - (i ? 0 : .14)), r * .21, "#e3362b");
+  disc(x, y, r * .9, "#fff");
+  oval(x - face * r * .25, y + r * .18, r * .45, r * .3, -face * .35, "#e8e2d5");
+  disc(x + face * r * .34, y - r * .25, r * .13, DARK);
+  c.fillStyle = "#f28c1b";
+  c.beginPath();
+  c.moveTo(x + face * r * .72, y - r * .22);
+  c.lineTo(x + face * r * 1.3, y + r * .02);
+  c.lineTo(x + face * r * .72, y + r * .2);
+  c.fill();
+  disc(x + face * r * .68, y + r * .34, r * .13, "#e3362b");
+}
+
+function drawEveryone(now, dt) {
+  if (!state) return;
+  const since = Math.min((now - heardAt) / 1000, .1);
+  const ease = 1 - Math.exp(-dt * 18);
+  const list = [];
+  for (const [id, x, y, vx, vy, name, score, dizzy] of state.p) {
+    let s = shown.get(id);
+    const tx = x + vx * since * .6, ty = y + vy * since * .6;
+    if (!s || Math.hypot(tx - s.x, ty - s.y) > 250) shown.set(id, (s = { x: tx, y: ty, face: 1 }));
+    s.x += (tx - s.x) * ease;
+    s.y += (ty - s.y) * ease;
+    const across = wide ? -vy : vx;
+    if (Math.abs(across) > 30) s.face = Math.sign(across);
+    list.push({ id, name, score, dizzy, s, moving: Math.hypot(vx, vy) > 20 });
+  }
+  const spot = (a) => at(a.s.x, a.s.y);
+  // Lower ones in front, and the clown in front of everyone.
+  list.sort((a, b) => Number(a.id === state.clown) - Number(b.id === state.clown) || spot(a)[1] - spot(b)[1]);
+  const r = Math.max(R * scale, 13);
+  const safe = state.safe - (now - heardAt) > 0;
+  for (const a of list) {
+    const [x, y] = spot(a);
+    const clown = a.id === state.clown;
+    if (a.id === you?.id) {
+      c.strokeStyle = AMBER;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(x, y + r * .8, r * 1.25, r * .55, 0, 0, Math.PI * 2);
+      c.stroke();
+    }
+    c.globalAlpha = clown && safe && Math.floor(now / 130) % 2 ? .35 : 1;
+    creature(x, y, r, a.s.face, clown, a.moving ? Math.abs(Math.sin(now / 80 + a.id)) * r * .18 : 0);
+    c.globalAlpha = 1;
+    if (a.dizzy) for (let i = 0; i < 3; i++) {
+      const turn = now / 150 + i * 2.1;
+      write("*", x + Math.cos(turn) * r, y - r * .9 + Math.sin(turn) * r * .3, r, AMBER);
+    }
+  }
+  // Your own label is written last, so nothing covers it.
+  for (const a of [...list].sort((a, b) => Number(a.id === you?.id) - Number(b.id === you?.id))) {
+    const [x, y] = spot(a);
+    const text = a.id === you?.id ? "YOU" : a.name;
+    write(text, Math.max(45, Math.min(vw - 45, x)), y - r * 1.55, 12, a.id === you?.id ? AMBER : PAPER);
+  }
+}
+
+function drawTop() {
+  write("Get the sausage. Keep the sausage.", vw / 2, 18, Math.min(18, vw / 21), AMBER);
+  if (!state) return;
+  const rank = [...state.p].sort((a, b) => b[6] - a[6]);
+  const mine = rank.find((a) => a[0] === you?.id);
+  const best = rank.slice(0, 4);
+  if (mine && !best.includes(mine)) best[3] = mine;
+  const width = Math.min(vw - 20, 440), left = (vw - width) / 2, cell = width / 2;
+  best.forEach((a, i) => {
+    const x = left + (i % 2) * cell + 4, y = 36 + Math.floor(i / 2) * 33, w = cell - 8;
+    c.fillStyle = "#100f0dbb";
+    c.fillRect(x, y, w, 29);
+    c.fillStyle = a[0] === state.clown ? "#c97866" : "#f4ead433";
+    c.fillRect(x, y + 25, (w * a[6]) / WIN, 4);
+    const me = a[0] === you?.id;
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w - 36, 25);
+    c.clip();
+    write(me ? `You: ${a[5]}` : a[5], x + 6, y + 13, 12, me ? AMBER : PAPER, "left", false);
+    c.restore();
+    write(`${Math.floor(a[6])}s`, x + w - 6, y + 13, 14, PAPER, "right", false);
+  });
+}
+
+function banner(now) {
+  const y = top + (vh - top) * .42;
+  if (!online) return write("Lost the ship. Swimming back...", vw / 2, y, 18, PAPER);
+  if (!state) return;
+  if (state.over) {
+    c.fillStyle = "#100f0de6";
+    c.fillRect(0, y - 70, vw, 140);
+    const me = state.over.id === you?.id;
+    write(me ? "YOU WIN!" : `${state.over.name} wins!`, vw / 2, y - 25, me ? 38 : Math.min(28, vw / 15), AMBER);
+    sausage(vw / 2, y + 15, 28, Math.sin(now / 200) * .4);
+    write("More sausage in a moment.", vw / 2, y + 48, 15, PAPER);
+  } else if (state.wave) {
+    write("BIG WAVE!", vw / 2, top + 14, 22, PAPER);
+  } else if (state.clown === you?.id) {
+    write("You are the clown. RUN!", vw / 2, top + 4, 15, AMBER);
+  }
+}
+
+// ---- steering: a joystick where the finger lands, or the keys ----
+
+let stick = null; // { id, x, y, dx, dy }
+const held = new Set();
+const KEYS = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r" };
+const REACH = 45;
+canvas.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  $("panel").hidden = true;
+  stick = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (stick?.id !== e.pointerId) return;
+  let dx = e.clientX - stick.x, dy = e.clientY - stick.y;
+  const long = Math.hypot(dx, dy);
+  if (long > REACH) {
+    // The stick follows a finger that goes further, so turning back answers at once.
+    stick.x += dx * (1 - REACH / long);
+    stick.y += dy * (1 - REACH / long);
+    dx *= REACH / long;
+    dy *= REACH / long;
+  }
+  stick.dx = dx;
+  stick.dy = dy;
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  canvas.addEventListener(type, (e) => stick?.id === e.pointerId && (stick = null));
+}
+const keyOf = (e) => KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+addEventListener("keydown", (e) => {
+  if (e.target instanceof HTMLInputElement || !keyOf(e) || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  held.add(keyOf(e));
+});
+addEventListener("keyup", (e) => held.delete(keyOf(e)));
+addEventListener("blur", () => {
+  held.clear();
+  stick = null;
+});
+
+let sent = "0,0", sentAt = 0;
+function steer(now) {
+  let x = (held.has("r") ? 1 : 0) - (held.has("l") ? 1 : 0);
+  let y = (held.has("d") ? 1 : 0) - (held.has("u") ? 1 : 0);
+  if (stick && Math.hypot(stick.dx, stick.dy) > 6) {
+    x = stick.dx / REACH * 1.3;
+    y = stick.dy / REACH * 1.3;
+  }
+  const long = Math.max(1, Math.hypot(x, y));
+  [x, y] = [x / long, y / long];
+  if (wide) [x, y] = [y, -x];
+  const next = `${x.toFixed(2)},${y.toFixed(2)}`;
+  if (next === sent || now - sentAt < 50 || !online) return;
+  sent = next;
+  sentAt = now;
+  server.send({ type: "steer", x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) });
+}
+
+// ---- the loop, and the line to the game server ----
+
+let previous = performance.now();
+function frame(now) {
+  const dt = Math.min((now - previous) / 1000, .1);
+  previous = now;
+  steer(now);
+  const wave = state?.wave ?? 0;
+  drawSea(now, wave);
+  c.save();
+  if (wave) {
+    // The whole ship leans into the wave.
+    c.translate(vw / 2, vh / 2);
+    c.rotate(wave * (wide ? .02 : .035));
+    c.translate(-vw / 2, -vh / 2 + (wide ? wave * 8 : 0));
+  }
+  drawShip();
+  drawEveryone(now, dt);
+  c.restore();
+  drawTop();
+  banner(now);
+  if (stick) {
+    c.globalAlpha = .6;
+    line([[stick.x, stick.y], [stick.x + stick.dx, stick.y + stick.dy]], PAPER, 3);
+    c.beginPath();
+    c.arc(stick.x, stick.y, REACH, 0, Math.PI * 2);
+    c.stroke();
+    disc(stick.x + stick.dx, stick.y + stick.dy, 20, AMBER);
+    c.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const server = connect({
+  onMessage(m) {
+    if (m.type === "you") {
+      you = m;
+      shown.clear();
+      sent = "0,0";
+    } else if (m.type === "t") {
+      state = m;
+      heardAt = performance.now();
+    } else if (m.type === "record") {
+      // Give the host a moment to keep the record, then show the Claim button.
+      setTimeout(async () => {
+        await signIn.refresh();
+        $("panel").hidden = false;
+      }, 1000);
+    }
+  },
+  onOpen: () => (online = true),
+  onClose: () => (online = false),
+});
+
+$("who").onclick = () => ($("panel").hidden = !$("panel").hidden);
+// The game server learns who is playing when a display connects, so connect again after signing in or out.
+const signIn = mountSignIn($("signin"), {
+  onChange(me) {
+    $("who").textContent = me?.player ? (me.claims > 0 ? "Claim your record" : "Signed in") : "Sign in";
+    if (you && (me?.player ?? null) !== you.player) server.reconnect();
+  },
+});
+</script>
+</body>
+</html>

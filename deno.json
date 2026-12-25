@@ -9,6 +9,7 @@
     "maze": "deno task run examples/maze",
     "monster": "deno task run examples/monster",
     "counter": "deno task run examples/counter",
+    "clown": "deno task run examples/clown",
     "pack": "deno run --allow-read --allow-write host/main.js pack",
     "host": "deno run --allow-read --allow-write --allow-net --allow-run --allow-sys=uid --allow-env=ENDLESSMIND_COMMAND host/main.js host"
   },
