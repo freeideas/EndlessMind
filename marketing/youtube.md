@@ -55,6 +55,16 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 1. Read views and where viewers came from in YouTube Studio each session, into the campaign table in [README.md](README.md).
 2. Answer real comments under each pinned question the same day.
 
+## Where people leave
+
+Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @EndlessMindCom` (MarkMan `specs/method.md`, step 9), newest first; read it before writing the next Short.
+
+- 2026-12-25 ("Count the phones" and "4 words" had no graph yet, Studio runs about two days behind):
+  - "Dad is the monster" (159 views, so a rough graph): 0:11.5 to 0:13.0, 73% to 52%, at "into your AI coding agent".
+  - "The saddest link" (742 views): 0:16.8 to 0:18.5, 64% to 51%, at the same words. Also 0:28.2 to 0:29.9, 34% to 21%, on the closing card.
+  - "Second job" (1,121 views): 0:03.9 to 0:05.5, 114% to 93%, when the joke gives way to the text "The usual way out is a second job".
+- **To try in the next Short (one change only):** keep the characters on screen and the joke running while the sentence is pasted, instead of a page of text, then compare the fall at that moment with these.
+
 ## What was learned here
 
 - 2026-12-25: Studio's Analytics, Engagement, "How viewers engaged" says how many people stayed when a Short came up in the feed: "Count the phones" 53.8%, "the saddest link" 49.5%, "Dad is the monster" 32.6% ("second job" did not load). In views: 1,077 in one day, 742, and 158. The Short that lost two of three opened on a general remark ("Every family game night ends the same way"); the best opened with an order. Open with an order or a sharp picture, never a remark.
