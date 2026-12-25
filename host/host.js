@@ -17,6 +17,7 @@ import { pack, serveRelease } from "./release.js";
 import { checkWasm } from "./sealed.js";
 
 const MEMORY_MB = 64; // a game server that needs more memory than this is stopped
+const NURSERY_MB = 8; // room for short-lived things; with the engine's tiny default for so small a memory, a busy game server spends its share of the processor tidying up
 const PING_MS = 2000; // how often a game server is asked whether it is still answering
 const DEAF_MS = 6000; // one that has not answered for this long is stopped
 const RESTART_MS = 1000; // a stopped game server is not started again sooner than this
@@ -423,7 +424,7 @@ export async function openGame(options) {
       await checkImports(entry, folder);
     }
     const child = new Deno.Command(Deno.execPath(), {
-      args: ["run", ...SEAL, `--v8-flags=--max-old-space-size=${options.memory ?? MEMORY_MB}`, entry],
+      args: ["run", ...SEAL, `--v8-flags=--max-old-space-size=${options.memory ?? MEMORY_MB},--max-semi-space-size=${NURSERY_MB}`, entry],
       cwd: folder,
       clearEnv: true,
       stdin: "piped",
