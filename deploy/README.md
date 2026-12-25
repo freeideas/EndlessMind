@@ -27,6 +27,8 @@ One host runs at `https://relay.endlessmind.com/` as the systemd unit in [endles
 | `<site name>.relay.endlessmind.com` | Each game run somewhere with `--relay` that it relays      |
 | `<ID>.relay.endlessmind.com`        | The same game at its long address, which sends browsers on |
 
+Our example game Clown Sausage Hen Vessel runs beside it as [endless-clown.service](endless-clown.service), through the relay like any maker's game, at https://clown-sausage-hen-vessel.relay.endlessmind.com/. Its link depends on `examples/clown/.data/realm-secret.txt` in that checkout (ignored by Git), so keep that file.
+
 - **Names.** Cloudflare has two records, `relay.endlessmind.com` and `*.relay.endlessmind.com`, both pointing straight at ordinarydata. `maze.endlessmind.com` and `garden.endlessmind.com` forward to the host.
 - **Certificate.** One certificate covers both names, so a new game never waits for one, at its site name or its long address. Certbot gets and renews it by proving control of the names through Cloudflare, with the token in `/etc/letsencrypt/cloudflare.ini` (`certbot certonly --dns-cloudflare --dns-cloudflare-credentials /etc/letsencrypt/cloudflare.ini --cert-name relay.endlessmind.com -d relay.endlessmind.com -d '*.relay.endlessmind.com'`). After each renewal, [relay-certificate-hook.sh](relay-certificate-hook.sh), installed as `/etc/letsencrypt/renewal-hooks/deploy/endless-relay.sh`, copies it to `/etc/caddy/certs/` and reloads Caddy.
 - **Caddy.** A site of its own in `/etc/caddy/Caddyfile` for the two names uses that certificate and passes everything to `127.0.0.1:8790`.

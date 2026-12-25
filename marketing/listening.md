@@ -11,6 +11,7 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 ## What the searches show
 
+- 2026-12-25: Arctic Shift is still down (error 500). Hacker News since 22 December, four searches: multiplayer games shown, all already online. YouTube this week, 8 searches in 5 languages: one maker with the problem (Yazan Ai, two players on one keyboard, below); most of the rest is Roblox made with Claude.
 - 2026-12-24: Arctic Shift is still down (error 500). Hacker News since 2026-12-16: two Show HN multiplayer games, both already online. Two web searches: nobody with the problem. YouTube this week: people make Christmas games for the family with Claude (quizzes for the TV, phones as controllers on one Wi-Fi), which is the moment our newest Short speaks to.
 - 2026-12-23: Arctic Shift is still down ("Technical difficulties") and Reddit answers 403 to list reads from the page, so only r/ClaudeGameDev was read, on its own page: 28 posts from the last day, none asking how to get friends in; beginners ask how to start. Its rules (read signed in): "Promotion is allowed, but do not spam posts or commenting on old posts. If there is a cost, it must be explicitly stated"; a post "must state how you used Claude in your game dev workflow". The best-fitting open door on Reddit so far. Hacker News and three web searches: nobody with the problem. YouTube, this week, 7 searches in 5 languages: streamers (xQc, DrDisRespect, Asmongold) making their own games with AI on camera fill the results. New rival found: antics.gg, now on /compare/.
 - 2026-12-22: Arctic Shift was down (error 500, or nothing, for all 7 places asked from 2026-12-18), so Reddit was read through its own search page: 3 searches, nobody with the problem. Two web searches: no first-person post from December. New place to read: r/ClaudeGameDev (45K weekly visitors, "Post your game, questions, or workflows"); its rules are not read yet.
@@ -32,6 +33,7 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 | Date | Where | Their words | What became of it |
 |---|---|---|---|
+| 2026-12-25 | [YouTube, Yazan Ai](https://www.youtube.com/watch?v=26YIQcTLogg) | "Two players. One computer ... my brothers took over my PC" (Three.js racing game made with Codex; asks what to add) | Answered from our channel the same day, no link: [posted/](posted/2026-12-25-youtube-comment-yazan.md) |
 | 2026-12-13 | [r/godot](https://www.reddit.com/r/godot/comments/1yjneci/) | "How can I host an online game ... for either extremely cheap or for free?" (Godot card game) | Not answered: r/godot bans comments written by AI (rule 4) |
 | 2026-12-13 | [r/aigamedev](https://www.reddit.com/r/aigamedev/comments/1yk0vy7/) | "I used Claude to build a multiplayer game for my kids in just 2 days" (hosted on Firebase) | Approved (request 8), dropped 12-15: Reddit's filter removed the post itself, so nobody would see the comment |
 | 2026-12-12 | [r/gamedev](https://www.reddit.com/r/gamedev/comments/1yizb0a/) | "My game only works 2v2 ... and dedicated servers cost money" (Unity) | Not answered: r/gamedev bars promotion, and it is not a browser game |

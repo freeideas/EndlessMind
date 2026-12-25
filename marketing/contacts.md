@@ -99,3 +99,10 @@ About 90 results from this week in 5 languages looked through; nobody new to wri
 - **Lucas Botkin** (317K): "Making A Multiplayer Titanfall Shooter In 3 Weeks With Opus 5.5" https://www.youtube.com/watch?v=P78x0AuidKY (2026-12-22), with a chapter called "I Never Want To Do Multiplayer Ever Again". A browser game in Three.js, but already online with its own server, so the stuck moment is past.
 - **Not written to:** Excel Celestine (5.4K; the video also promotes free followers for Instagram), Luke Byrne (sponsored, hosted), Worth Making (own site), Mat Galaxsi (a mod), Chrisstrat (Unity, bots), Freddy Sáez (Godot MMO with its own server), Max Blade (single player).
 - Streamers making games with AI on camera (xQc, DrDisRespect, Asmongold) are the week's wave: their viewers are the people a Short should speak to.
+
+## Seen 2026-12-25
+
+About 160 results from this week in 5 languages; nobody with both the problem and an email.
+
+- **Yazan Ai** (@YazanTries1, 1,080): "I Built a Racing Game With AI… Then My Brothers Took Over" https://www.youtube.com/watch?v=26YIQcTLogg (2026-12-25). A Three.js game made with Codex, two players on one keyboard. The best fit so far, but no email on the channel, so answered in a comment ([posted/](posted/2026-12-25-youtube-comment-yazan.md)). If he answers, help him there.
+- **Not written to:** HillPhantom (51.5K; browser hangout, already online), Kensho (2,270, Portuguese; browser game already online, sponsored), Jonatan Ohlén (4; already on Vercel), Drunk Panda TV (11; co-op horror game, no email), Bactera Dev (22, Portuguese; early prototype), Omni Play (own online games).

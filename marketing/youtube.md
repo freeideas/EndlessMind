@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-25 | Four words, 0:32, tall | https://youtu.be/_Q0-657EB7g | [videos/four-words/](videos/four-words/README.md) |
 | 2026-12-24 | Grandma throws sprouts, 0:31, tall | https://youtu.be/ePcYGmYVnCY | [videos/sprouts/](videos/sprouts/README.md) |
 | 2026-12-23 | Dad is the monster, 0:29, tall | https://youtu.be/4qbChye0uHk | [videos/dad-monster/](videos/dad-monster/README.md) |
 | 2026-12-22 | The saddest link, 0:33, tall | https://youtu.be/mTOLDlYX_WQ | [videos/sad-link/](videos/sad-link/README.md) |
@@ -35,6 +36,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-25 | Four words | none: it names EndlessMind.com/hen | in [posted/](posted/2026-12-25-youtube-four-words.md) |
 | 2026-12-24 | Grandma throws sprouts | `ytc-sprouts` | in [posted/](posted/2026-12-24-youtube-sprouts.md) |
 | 2026-12-23 | Dad is the monster | `ytc-dadmonster` | in [posted/](posted/2026-12-23-youtube-dad-monster.md) |
 | 2026-12-22 | The saddest link | `ytc-saddestlink` | in [posted/](posted/2026-12-22-youtube-saddest-link.md) |
@@ -55,6 +57,10 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 ## What was learned here
 
+- 2026-12-25: Studio's Analytics, Engagement, "How viewers engaged" says how many people stayed when a Short came up in the feed: "Count the phones" 53.8%, "the saddest link" 49.5%, "Dad is the monster" 32.6% ("second job" did not load). In views: 1,077 in one day, 742, and 158. The Short that lost two of three opened on a general remark ("Every family game night ends the same way"); the best opened with an order. Open with an order or a sharp picture, never a remark.
+- 2026-12-25: links in a Short's description and comments cannot be tapped (YouTube's help page, MarkMan `specs/lessons.md`, 2026-12-24). The one link that can is "Related video": all Shorts since 21 December now point to the explainer. Do it for each new one, and show a short address on screen (EndlessMind.com/hen).
+- 2026-12-25: uploading takes four shared commands, no clicking (browser signed in and switched to EndlessMind): `YT_PORT=9238 YT_CHANNEL_ID=UC9Ci3vPWzPWRHHWIIOBc_Qg YT_AI=Yes uv run ../BleepingCensorShip/scripts/upload.py VIDEO THUMB.jpg TITLE.txt DESC.txt` (unlisted); `uv run ../BaitBuster/scripts/yt_desktop.py publish ID`; the same with `related ID "send your friends a link"`; `YT_PORT=9238 YT_HANDLE=@EndlessMindCom YT_NAME=EndlessMind uv run ../BleepingCensorShip/scripts/pin.py ID PIN.txt`. A comment elsewhere: `YT_HANDLE=@EndlessMindCom uv run ../BaitBuster/scripts/yt_desktop.py comment URL WORDS.txt`.
+- 2026-12-25: signing in to Google again: `desktopia --transport vnc://EmeraldVM-EndlessMind type-secret google/freeideas/password --element <the text_field>`, then Return. Without the `--transport` DesktopIA says Linux is not supported.
 - 2026-12-24: YouTube's app takes a closing bracket into a link: "(https://EndlessMind.com/agents)" in a description opened `/agents%29`, which was not found, for a real viewer of the explainer, twice. The site answers that address since today; still, in a description put no bracket or full stop right after a link.
 - 2026-12-24: the Shorts feed stops after about two days: "second job" went 162, 1,123, 1,120 and "the saddest link" 738, 742. "Dad is the monster" had 153 after one day. The explainer, with 18 views in all, brought the first viewer who pressed Copy.
 - 2026-12-24: driving the browser: the Google session was gone again and the stored password was enough. The channel is picked at `/channel_switcher?next=%2Faccount&feature=settings`; without those two words the page stayed empty.

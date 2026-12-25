@@ -35,6 +35,7 @@ ssh ordinarydata.com 'journalctl -q -u endless-host --since 2026-12-09 --no-page
 ```
 
 - The 23 different links up to 2026-12-09 are all taken to be our own tests: nothing had been posted anywhere. A link first seen after a post went out, and not from one of our tests, is a stranger's game.
+- Since 2026-12-25 our example Clown Sausage Hen Vessel is always on through the relay (realm ID `r5zutz3mjh6zpw3rtiiin6xjmeqqmcq2xgkdawl7sgfsrehk2kaq`): it is ours, not a stranger's.
 - Not counted yet: whether a game's link was opened by anyone but its maker. The relay keeps no count of who opens a game, and Caddy does not log the relay's names. Until it does, "sent the link to someone" cannot be read.
 - `https://relay.endlessmind.com/endlessmind/host.json` lists the games relayed at this moment, and `endlessmind/board.json` every game with its players on record.
 
