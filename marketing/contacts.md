@@ -1,6 +1,6 @@
 # Contacts: creators and people to reach
 
-Nobody has been written to yet. Each note is written for one person, drafted in `drafts/`, approved by the owner, and logged in [log.md](log.md) when sent. Rules for sending mail as the product: `MarkMan/specs/accounts.md`. Every line below is **found in a source**, 2026-12-06, not seen by us.
+Nobody has been written to yet. Each note is written for one person, drafted in `drafts/`, approved by the owner, and logged in [log.md](log.md) when sent. Rules for sending mail as the product: `FrontDesk/specs/accounts.md`. Every line below is **found in a source**, 2026-12-06, not seen by us.
 
 ## What we offer a creator
 

@@ -1,6 +1,6 @@
 # Looking after Endless Mind
 
-What a care run does here ([MarkMan's care.md](../../MarkMan/specs/care.md) is the order; this page is what is particular to this product). Written 2026-12-20. Not published on the site (`DOCS_NOT_PUBLISHED` in `deploy/site.py`).
+What a care run does here ([FrontDesk's care.md](../../FrontDesk/specs/care.md) is the order; this page is what is particular to this product). Written 2026-12-20. Not published on the site (`DOCS_NOT_PUBLISHED` in `deploy/site.py`).
 
 ## Chores
 

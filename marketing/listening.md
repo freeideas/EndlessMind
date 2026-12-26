@@ -1,6 +1,6 @@
 # Listening: people who say they have the problem
 
-The problem Endless Mind solves, in people's words: "my AI made a multiplayer game, it runs at localhost, and my friends can't get in", or "how do I host my game so my friends can play it". Kept as [MarkMan's agent.md](../../MarkMan/specs/agent.md) step 5 says: the search words, the places, each find, and what became of it. Newest first.
+The problem Endless Mind solves, in people's words: "my AI made a multiplayer game, it runs at localhost, and my friends can't get in", or "how do I host my game so my friends can play it". Kept as [FrontDesk's agent.md](../../FrontDesk/specs/agent.md) step 5 says: the search words, the places, each find, and what became of it. Newest first.
 
 ## How we search
 

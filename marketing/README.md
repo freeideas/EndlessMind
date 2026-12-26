@@ -55,7 +55,7 @@ The owner, 2026-12-06: people make great games with their AI coding agents in on
 
 ## The experiment now
 
-Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how](../../MarkMan/specs/agent.md)). Written before it began, so a miss cannot be reread as a hit.
+Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how](../../FrontDesk/specs/agent.md)). Written before it began, so a miss cannot be reread as a hit.
 
 - **Guess:** People who make games with AI agents will try it.
 - **Action:** Posts where they already talk, each with a tagged link.
