@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "ready": {
   "use": true,
   "counted": true,
@@ -20,7 +20,7 @@
       "link": "https://youtu.be/IxQ-QfyvRAM",
       "code": "yt-secondjob",
       "got": {
-       "views": 1121,
+       "views": 935,
        "likes": 2
       }
      },
@@ -30,7 +30,7 @@
       "link": "https://youtu.be/mTOLDlYX_WQ",
       "code": "yt-saddestlink",
       "got": {
-       "views": 742,
+       "views": 743,
        "likes": 3,
        "comments": 1
       }
@@ -41,7 +41,7 @@
       "link": "https://youtu.be/4qbChye0uHk",
       "code": "yt-dadmonster",
       "got": {
-       "views": 158,
+       "views": 161,
        "likes": 2
       }
      },
@@ -51,7 +51,7 @@
       "link": "https://youtu.be/ePcYGmYVnCY",
       "code": "yt-sprouts",
       "got": {
-       "views": 1077,
+       "views": 1220,
        "likes": 5
       }
      },
@@ -59,7 +59,17 @@
       "date": "2026-12-25",
       "what": "Say these 4 words out loud",
       "link": "https://youtu.be/_Q0-657EB7g",
-      "code": "yt-hen"
+      "code": "yt-hen",
+      "got": {
+       "views": 1227,
+       "likes": 3
+      }
+     },
+     {
+      "date": "2026-12-26",
+      "what": "Don't move. Grandma is looking.",
+      "link": "https://youtu.be/2ziaCJHo-rw",
+      "code": "yt-freeze"
      }
     ]
    },

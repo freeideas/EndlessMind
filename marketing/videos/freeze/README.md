@@ -6,7 +6,7 @@ The one way it is better than the last Short, chosen beforehand from [where peop
 
 ## Script, word for word
 
-> Don't move. Grandma is looking. If your thumb moves... you are out. She turned around. Run! FREEZE! Dad moved. He says he was only breathing. Dad is out. Nobody bought this game. We told a computer: Grandma is looking. Nobody move. It made the game, and a link for the whole family. Shh. She is looking again. You moved. Describe a game to your AI coding agent tonight, and send your friends the link. EndlessMind dot com. She is still looking.
+> Don't move. Grandma is looking. If your thumb moves... you are out. She turned around. Run! FREEZE! Dad moved. He says he was only breathing. Dad is out. Nobody bought this game. We told the computer: Grandma is looking. Nobody move. It made the game, and a link for the whole family. Shh. She is looking again. You moved. Describe a game to your AI coding agent tonight, and send your friends the link. EndlessMind dot com. She is still looking.
 
 The narrator is `bait-buster-narrator` (ElevenLabs, eleven_v3, stability 0.5), take 1 of two, with the tags `[whispering]`, `[pause]`, `[excited]`, `[dramatic]`, `[deadpan]`, `[flatly]`, `[mischievously]`, `[laughs]`, `[warmly]` and `[cheerful]`.
 

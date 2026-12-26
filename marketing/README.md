@@ -64,28 +64,28 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-25)
+## Daily run: status (2026-12-26)
 
-- **Done today:** Fifth Short of the plan is up: "Say these 4 words out loud" (https://youtu.be/_Q0-657EB7g). The four words, clown, sausage, hen, vessel, are the real address of a small new game, always on, that anyone can join from a phone; EndlessMind.com/hen leads there, then offers a sentence to send to your own computer, which is where the first viewer who tried was lost. YouTube's own numbers show why some Shorts fail: "Dad is the monster" lost two of three people at its first sentence, "Count the phones" kept more than half and had 1,077 views in a day, so this one opens with an order too. All five Shorts now carry the one link a Short allows, to the explainer. One comment to a maker whose brothers share one keyboard to play his AI-made racing game. Counted (30 days): 187 visitors, 69 did more than land, 2 Copy (none new), 0 strangers' games.
-- **Waiting on the owner:** 1. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Read visits to /hen/, the step `hen`, and how many stayed for the new Short (Studio, Engagement). See that the comment to Yazan Ai is still up and answer him if he wrote. Check for replies to the 11 emails; the two sent on 12 December reach their 14 days tomorrow. Make the next Short (7 left), opening with an order. Email makers who show the problem and give an address (4 left in the plan). Put the slogan on the home page only after its 30-day freeze (6 January). Open a winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+- **Done today:** Sixth Short of the plan is up: "Don't move. Grandma is looking." (https://youtu.be/2ziaCJHo-rw). It orders the viewer not to move their thumb. The game in it is real: we gave a fresh AI agent, which knew only our public page, that one sentence, and it had a working game with a link in about a minute; two players could play it, and it now stays on at celery-still-again-between.relay.endlessmind.com. That walk also found four gaps in our instructions for AI agents (where the program is, how to stop it, how screen and server talk, a dead link), all fixed and live. Yesterday's Short had our best first day: 1,227 views, and 58.7% stayed. But nobody real opened EndlessMind.com/hen from it: our Shorts are watched and do not yet bring visitors. One comment to a maker whose video opens on our exact problem. Counted (30 days): 205 visitors, 78 did more than land, 2 Copy (none new), 0 strangers' games.
+- **Waiting on the owner:** 1. The email to Easy AI Coding (11.9K subscribers), who offered viewers a multiplayer game next: it is in your Drafts, to edit and send. 2. Read and sharpen the draft core values in `marketing/core-values.md`.
+- **Next run:** Make a wide video of 2 to 3 minutes instead of another Short, for people who search "how do my friends join the game Claude made": a real screen, one sentence, a real phone joining; the explainer brought our only Copy from video with 18 views, while about 4,300 Short views brought one known visitor. (It could not go out today: one post a day per place.) Read how many stayed for "Don't move" and its fall at 0:15 to 0:19. See that the comments to WillMakesTV and Yazan Ai are up and answer them if they wrote. Close the Console.dev row (14 days on 27 December). 6 Shorts and 3 emails left in the plan once Easy AI Coding is sent. Home page slogan after 6 January. Winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-25)
+## Where it stands (2026-12-26)
 
-### Scorecard (30 days to 2026-12-25)
+### Scorecard (30 days to 2026-12-26)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 187 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 69 (came by a link 46, second page 11, took a step 18; some are link checkers) |
+| Visitors, all | 205 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 78 (came by a link 54, second page 11, took a step 19; many are link checkers) |
 | Came by a link we placed | 7 people: YouTube 2 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 3, r-aigamedev 1, dir-devhunt 1 |
-| Steps | `copy` 2, `short` 8, `video` 8, `github` 8, `release` 5 (`hen` counted from 12-25) |
-| GitHub | 0 stars, 3 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads |
-| Sent or posted | 7 videos, pinned questions; 1 YouTube comment; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog, 1 itch.io topic |
+| Steps | `copy` 2, `short` 8, `video` 8, `github` 8, `release` 5 `hen` 1 (our own test) |
+| GitHub | 0 stars, 4 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads |
+| Sent or posted | 8 videos, pinned questions; 2 YouTube comments; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog, 1 itch.io topic |
 | Emails | 11 sent by the owner (12-12, 12-17, 12-19, 12-21, 12-24), no answer yet |
-| Answers | "second job" 1,121 views, "Count the phones" 1,077, "saddest link" 742, "Dad" 158, Bob 21, explainer 18; 1 viewer comment |
+| Answers | "4 words" 1,227 views, "Count the phones" 1,220, "second job" 935 (YouTube took some away), "saddest link" 743, "Dad" 161, Bob 21, explainer 18; 1 viewer comment |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Eleven emails, no answer yet.
@@ -158,10 +158,13 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-25 | Short "Say these 4 words" (32 s; the words are a real game) | yt-hen, page /hen/ | $0 | 1,000 views, 10 at /hen/, 3 comments in 14 days | live, https://youtu.be/_Q0-657EB7g |
+| 2026-12-26 | Short "Don't move" (33 s; the sentence told inside the scene) | yt-freeze | $0 | 1,200 views, 60% stay, 2 comments in 14 days | live, https://youtu.be/2ziaCJHo-rw |
+| 2026-12-26 | Email to Easy AI Coding (draft) | c-easyaicoding | $0 | 1 reply in 14 days | waiting for the owner |
+| 2026-12-26 | Comment to WillMakesTV on YouTube | none | $0 | 1 reply in 7 days | live |
+| 2026-12-25 | Short "Say these 4 words" (32 s; the words are a real game) | yt-hen, page /hen/ | $0 | 1,000 views, 10 at /hen/, 3 comments in 14 days | day 1: 1,227 views, 0 comments, 0 at /hen/; https://youtu.be/_Q0-657EB7g |
 | 2026-12-25 | "Related video" link to the explainer on 5 Shorts | none | $0 | Explainer from 18 to 30 views in 14 days | live |
 | 2026-12-25 | Comment to Yazan Ai on YouTube | none | $0 | 1 reply in 7 days | live |
-| 2026-12-24 | Short "Count the phones" (31 s; opens by telling the viewer to count) | yt-sprouts, ytc-sprouts | $0 | 700 views, 3 visits, 2 comments in 14 days | day 1: 1,077 views, 0 comments, 0 visits by its links; https://youtu.be/ePcYGmYVnCY |
+| 2026-12-24 | Short "Count the phones" (31 s; opens by telling the viewer to count) | yt-sprouts, ytc-sprouts | $0 | 700 views, 3 visits, 2 comments in 14 days | day 2: 1,220 views, 0 comments, 0 visits by its links; https://youtu.be/ePcYGmYVnCY |
 | 2026-12-24 | Email to Keeran Jagadesan (sent 12-24) | c-keeran | $0 | 1 reply in 14 days | waiting |
 | 2026-12-24 | /agents: bracket link fixed, help for people and chat apps | own | $0 | Not a campaign: a fault | live |
 | 2026-12-23 | Short "Dad is the monster" (29 s; address on screen for the last 7 s) | yt-dadmonster, ytc-dadmonster | $0 | 700 views, 3 visits, 2 comments in 14 days | day 2: 158 views, 0 comments, 0 visits by its links; https://youtu.be/4qbChye0uHk |
@@ -185,7 +188,7 @@ One row per thing tried. Write the expected result before it starts and the real
 | 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
 | 2026-12-13 | Reddit r/aigamedev from u/EndlessMindCom | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | **Not measured**: hidden by Reddit's filter |
 | 2026-12-13 | Console.dev email (draft) | dir-console | $0 | 1 reply in 14 days | waiting |
-| 2026-12-12 | Emails to 2 YouTube creators (sent by owner) | c-<name> | $0 | 1 reply in 14 days | waiting |
+| 2026-12-12 | Emails to 2 YouTube creators (sent by owner) | c-<name> | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-13 | Three free tool directories | dir-<name> | $0 | 10 visits in 30 days, all four | waiting |
 | 2026-12-12 | Post on Reddit r/ClaudeAI | r-claudeai | $0 | 20 visits, 3 Copy, 1 game in 7 days | **Not measured**: removed or not shown by Reddit |
 | 2026-12-11 | GitHub lists (2): #437 merged 12-12 | gh-awesome (#437: none, maintainer's rule) | $0 | 10 visits, 1 Copy in 14 days | **Not measured**: the list allows no code in the link |
@@ -198,6 +201,7 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-26: the sentence works; getting people to say it does not.** Seen: a fresh AI agent, given only our sentence, had a two-player game and a public link in about a minute. Seen the same day: a Short whose whole point was four words to type had 1,227 views and no real visitor at /hen. About 4,300 Short views have brought one known visitor; the explainer, with 18 views, brought the only Copy from a video. Someone scrolling Shorts is not at a computer with a coding agent. Do: keep Shorts for being known, and make the next video for people who search with the problem in hand.
 - **2026-12-25: the first sentence decides a Short, and an order beats a remark.** Seen in YouTube Studio: 53.8% stayed for "Count the phones", 49.5% for "the saddest link", 32.6% for "Every family game night ends the same way"; views in the same order per day (1,077, 742, 158). Links under a Short cannot be tapped, which is why about 3,100 views brought no visit by our tagged links. Do: open with something the viewer does; put a short address on screen that leads to something to play, and set "Related video".
 - **2026-12-24: the first real walk down our path broke in two places we had never looked at.** Seen: in the server's log, a viewer of the explainer (18 views) tapped the link in its description on a phone and got "not found" twice, since YouTube's app took the closing bracket of our own sentence into the link; they still pressed Copy, and 13 minutes later the Claude app read /agents (the timing makes it the same person, not proven). The path assumed a computer with a coding agent; they had a phone and a chat. Do: open every link from a phone the day it goes up, never end a link with a bracket, read the "not found" lines in the log each run, and plan for people who watch on a phone and build on a computer. A long video with 18 views brought more than Shorts with 1,900.
 - **2026-12-23: a rival now does the easy case better.** Seen: antics.gg makes an AI-built browser game multiplayer from one prompt, needs no account for 8 players, and the game stays up when the maker's computer is off (rooms end after 24 hours; no end with a free Google sign-in). Our link stops when the maker's computer sleeps. What only we have: the maker's own game server runs free, the program is open source, and one identity goes from game to game. Do: lead with what is ours, and never claim to be the only one-sentence way.

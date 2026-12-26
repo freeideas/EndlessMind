@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-26 | Don't move, 0:33, tall | https://youtu.be/2ziaCJHo-rw | [videos/freeze/](videos/freeze/README.md) |
 | 2026-12-25 | Four words, 0:32, tall | https://youtu.be/_Q0-657EB7g | [videos/four-words/](videos/four-words/README.md) |
 | 2026-12-24 | Grandma throws sprouts, 0:31, tall | https://youtu.be/ePcYGmYVnCY | [videos/sprouts/](videos/sprouts/README.md) |
 | 2026-12-23 | Dad is the monster, 0:29, tall | https://youtu.be/4qbChye0uHk | [videos/dad-monster/](videos/dad-monster/README.md) |
@@ -36,6 +37,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-26 | Don't move | none: it names the game's four words | in [posted/](posted/2026-12-26-youtube-dont-move.md) |
 | 2026-12-25 | Four words | none: it names EndlessMind.com/hen | in [posted/](posted/2026-12-25-youtube-four-words.md) |
 | 2026-12-24 | Grandma throws sprouts | `ytc-sprouts` | in [posted/](posted/2026-12-24-youtube-sprouts.md) |
 | 2026-12-23 | Dad is the monster | `ytc-dadmonster` | in [posted/](posted/2026-12-23-youtube-dad-monster.md) |
