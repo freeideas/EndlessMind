@@ -1,4 +1,5 @@
 Drafted: 2026-12-26T09:15Z
+Sent: 2026-12-26T15:20Z
 From: Carl Free <carl@freeideas.com>
 To: Easy AI Coding <helloeasyaicoding@gmail.com>
 Subject: Shadow Switch, and the friend who calls "switch!"
