@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Grandma is looking: Endless Mind Short</title>
+<!-- One frame of the film per call to draw(t), t in seconds. render.py calls it for every frame.
+     words.js (written by trim.py) says when each word of the script is heard; everything is timed from it.
+     work/game/ holds frames of the real game, examples/grandma, being played. -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #100f0d; color: #f1ece2; font-family: "Noto Sans", "Liberation Sans", sans-serif; }
+canvas, .abs { position: absolute; } canvas { left: 0; top: 0; }
+#head { left: 20px; right: 20px; top: 130px; font: 900 136px/.96 "Fraunces", serif; letter-spacing: -.035em; text-align: center; text-shadow: 0 7px 0 rgba(0,0,0,.6), 0 0 40px rgba(0,0,0,.7); }
+#head em, #slogan b.hot { font-style: normal; color: #f5a733; }
+#slogan { left: 60px; right: 60px; top: 190px; font: 900 124px/1.04 "Fraunces", serif; letter-spacing: -.035em; }
+#url { left: 0; right: 0; top: 1190px; text-align: center; font: 900 128px/1 "Fraunces", serif; letter-spacing: -.04em; color: #f5a733; text-shadow: 0 7px 0 rgba(0,0,0,.6); }
+#cap { left: 50px; right: 130px; top: 1375px; text-align: center; }
+#cap span { background: rgba(10,9,8,.88); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 6px 18px; border-radius: 14px; font: 800 68px/1.42 "Noto Sans", sans-serif; }
+#cap b.now { color: #f5a733; }
+</style></head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div class="abs" id="head"></div><div class="abs" id="slogan"></div><div class="abs" id="url">EndlessMind.com</div><div class="abs" id="cap"></div>
+<script src="words.js"></script>
+<script>
+const VOICE_AT = 0.1, LENGTH = 33.4, AMBER = "#f5a733", PAPER = "#f4ead4", DARK = "#1b160e";
+const $ = (id) => document.getElementById(id), c = $("cv").getContext("2d");
+const TEXT = "Don't move. | Grandma is looking. | If your thumb moves... | you are out. | She turned around. | Run! | FREEZE! | Dad moved. | He says he was | only breathing. | Dad is out. | Nobody bought | this game. | We told a computer: | \"Grandma is looking. | Nobody move.\" | It made the game, | and a link | for the whole family. | Shh. | She is looking again. | You moved. | Describe a game to your AI coding agent tonight, and send your friends the link. | EndlessMind dot com. | She is still | looking.";
+const LINES = []; let k = 0;
+for (const l of TEXT.split("|")) LINES.push(l.trim().split(" ").map((w) => [HEARD[k][0] + VOICE_AT, w, k++]));
+const at = (i) => HEARD[i][0] + VOICE_AT;                      // when word i of the script is heard
+const T = { look: at(2), thumb: at(5), out1: at(9), turn: at(12), run: at(15), freeze: at(16), dad: at(17), breath: at(19), dadout: at(25), bought: at(28), told: at(32), say: at(36), made: at(41), link: at(45), shh: at(52), moved: at(57), slogan: at(59), still: at(77) };
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3), outBack = (x) => 1 + 2.9 * Math.pow(x - 1, 3) + 1.9 * Math.pow(x - 1, 2), mix = (a, b, p) => a + (b - a) * p;
+function disc(x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); c.fill(); }
+function oval(x, y, rx, ry, a, col) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, 7); c.fill(); }
+function line(p, col, w) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.beginPath(); p.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); }
+function rr(x, y, w, h, r, fill, stroke, lw) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); } }
+function text(s, x, y, size, col, edge = 0, font = '800 @px "Noto Sans"') { c.font = font.replace("@", size); c.textAlign = "center"; c.textBaseline = "middle"; if (edge) { c.strokeStyle = DARK; c.lineWidth = edge; c.lineJoin = "round"; c.strokeText(s, x, y); } c.fillStyle = col; c.fillText(s, x, y); }
+function at2(x, y, s, a, f) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); f(); c.restore(); }
+function stamp(s, x, y, size, t, from, a = -.16) { const p = prog(t, from, from + .16); if (t < from) return; at2(x, y, 2.4 - 1.4 * outCubic(p), a, () => { c.globalAlpha = clamp(p * 2); c.font = `900 ${size}px Fraunces`; const w = c.measureText(s).width + size * .6; rr(-w / 2, -size * .66, w, size * 1.3, 18, "#100f0dcc", "#ff4a3d", size * .1); text(s, 0, size * .04, size, "#ff4a3d", 0, "900 @px Fraunces"); }); }
+
+function room(t) {
+  c.fillStyle = "#5b2430"; c.fillRect(0, 0, 1080, 960); c.fillStyle = "#6a2c39"; for (let x = 0; x < 1080; x += 120) c.fillRect(x, 0, 60, 960);
+  c.fillStyle = "#8a5a36"; c.fillRect(0, 900, 1080, 1020); for (let y = 900; y < 1920; y += 92) line([[0, y], [1080, y]], "#6f4527", 5);
+  c.fillStyle = "#3d1922"; c.fillRect(0, 880, 1080, 26);
+  // fairy lights
+  line(Array.from({ length: 28 }, (_, i) => [i * 40, 66 + 26 * Math.sin(i * .77)]), "#241015", 6);
+  for (let i = 1; i < 27; i += 2) { const on = Math.sin(t * 4 + i * 2) > 0; const x = i * 40, y = 84 + 26 * Math.sin(i * .77), col = [AMBER, "#ff6b5e", "#5fd38a", "#8fb8ff"][(i >> 1) % 4]; if (on) disc(x, y, 30, col + "33"); disc(x, y, 14, on ? col : col + "88"); }
+}
+/** Grandma: turned 0 = looks at us, 1 = shows the back of her head. */
+function gran(x, y, r, turned, lx, ly, wide = 0, grin = false) {
+  const flip = Math.cos(Math.PI * turned), back = flip < 0;
+  oval(x, y + r * 1.75, r * 1.55, r * 1.1, 0, "#4a3a2a"); rr(x - r * 1.5, y - r * .5, r * 3, r * 2.6, r * .6, "#6d7f4e"); // the armchair
+  oval(x, y + r * 1.55, r * 1.05, r * .85, 0, "#8d6bb5"); // her cardigan
+  c.save(); c.translate(x, y); c.scale(Math.max(.06, Math.abs(flip)), 1);
+  disc(0, -r * 1.12, r * .42, "#d8d4cc"); disc(0, -r * .06, r * 1.08, "#d8d4cc");
+  if (back) { disc(0, -r * .1, r * 1.02, "#e6e2da"); c.strokeStyle = "#bdb8ae"; c.lineWidth = r * .05; for (const q of [.3, .55, .8]) { c.beginPath(); c.arc(0, -r * .5, r * q, .3, Math.PI - .3); c.stroke(); } disc(0, -r * .78, r * .4, "#cfcac0"); c.restore(); return; }
+  oval(0, r * .1, r * .9, r * .92, 0, "#f7cdb4"); oval(-r * .52, r * .42, r * .17, r * .12, 0, "#f0a58f"); oval(r * .52, r * .42, r * .17, r * .12, 0, "#f0a58f");
+  for (const s of [-1, 1]) { const er = r * (.27 + .07 * wide); disc(s * r * .38, 0, er, "#fff"); disc(s * r * .38 + lx * er * .5, ly * er * .5, r * (.12 - .035 * wide), DARK); c.strokeStyle = "#2b2119"; c.lineWidth = r * .07; c.beginPath(); c.arc(s * r * .38, 0, r * .37, 0, 7); c.stroke(); line([[s * r * .16, -r * .44], [s * r * .62, -r * (.58 - .1 * wide)]], "#a9a499", r * .09); }
+  line([[-r * .04, -r * .03], [r * .04, -r * .03]], "#2b2119", r * .07);
+  if (grin) { c.strokeStyle = DARK; c.lineWidth = r * .07; c.beginPath(); c.arc(0, r * .34, r * .3, .25, Math.PI - .25); c.stroke(); } else line([[-r * .22, r * .6], [0, r * .54], [r * .22, r * .6]], DARK, r * .07);
+  c.restore();
+}
+function beams(x, y, r, lx, a) { for (const s of [-1, 1]) { const ex = x + s * r * .38, tx = ex + lx * 420; const g = c.createLinearGradient(ex, y, tx, 1500); g.addColorStop(0, `rgba(255,244,190,${.62 * a})`); g.addColorStop(1, "rgba(255,244,190,0)"); c.fillStyle = g; c.beginPath(); c.moveTo(ex - 12, y); c.lineTo(ex + 12, y); c.lineTo(tx + 210, 1500); c.lineTo(tx - 210, 1500); c.fill(); } }
+const FAM = [["Mia", "#7fdca2", "#22303a"], ["Dad", "#f5b95a", "#4a3220"], ["Leo", "#b9a3fb", "#8a4b1c"], ["Mum", "#ff8f84", "#6b2f1a"]];
+/** One of the family. run: phase of the legs; shake: trembling; flat: lying on the floor. */
+function kid(i, x, y, s, o) {
+  const [name, col, hair] = FAM[i], { ph = 0, shake = 0, t = 0, flat = 0, phone = false, laptop = false, eyes = [0, -.8], mouth = "wow" } = o;
+  oval(x, y + 118 * s, 78 * s, 20 * s, 0, "#0006");
+  at2(x + Math.sin(t * 61 + i) * 4 * shake, y + 95 * s * flat, s, flat * Math.PI / 2, () => {
+    const a = Math.sin(ph), b = Math.cos(ph);
+    line([[-14, 50], [-14 + a * 34, 84], [-24 + a * 52, 112 - Math.max(0, b) * 26]], "#2c2a3a", 19); line([[14, 50], [14 - a * 34, 84], [8 - a * 52, 112 - Math.max(0, -b) * 26]], "#2c2a3a", 19);
+    rr(-40, -20, 80, 84, 34, col); if (laptop) { rr(-50, -12, 100, 62, 8, "#23201c", "#c9c4b8", 6); disc(0, 18, 11, AMBER); rr(-60, 48, 120, 13, 5, "#c9c4b8"); line([[-38, 0], [-66, 26], [-52, 48]], col, 16); line([[38, 0], [66, 24], [50 + (o.tap || 0) * 8, 46 - (o.tap || 0) * 20]], col, 16); }
+    else if (phone) { line([[-36, 2], [-58, 22], [-26, 26]], col, 17); line([[36, 2], [58, 22], [26, 26]], col, 17); rr(-22, -8, 44, 66, 8, "#100f0d", PAPER, 4); rr(-15, 0, 30, 48, 3, AMBER); }
+    else { line([[-34, 0], [-64, 6 - a * 34], [-56 + a * 30, -30 - a * 24]], col, 17); line([[34, 0], [64, 6 + a * 34], [56 + a * 30, -30 + a * 24]], col, 17); }
+    disc(0, -74, 56, col); c.fillStyle = hair; c.beginPath(); c.arc(0, -80, 58, Math.PI * 1.02, -.02 * Math.PI); c.quadraticCurveTo(20, -108, 0, -104); c.quadraticCurveTo(-30, -108, -58, -80); c.fill();
+    if (flat > .5) for (const q of [-20, 20]) { line([[q - 9, -83], [q + 9, -65]], DARK, 6); line([[q + 9, -83], [q - 9, -65]], DARK, 6); }
+    else for (const q of [-20, 20]) { disc(q, -72, 15, "#fff"); disc(q + eyes[0] * 6, -72 + eyes[1] * 6, 7, DARK); }
+    if (i === 1) { c.fillStyle = hair; c.beginPath(); c.ellipse(-12, -48, 15, 7, .2, 0, 7); c.ellipse(12, -48, 15, 7, -.2, 0, 7); c.fill(); }
+    if (mouth === "wow") oval(0, -38, 8, 9, 0, DARK); else line([[-14, -38], [14, -38]], DARK, 6);
+    if (shake) for (const q of [-1, 1]) oval(q * 62, -100 - ((t * 60 + q * 9) % 20), 6, 10, 0, "#9fd4ff");
+  });
+  if (name && !o.noname) text(name, x, y - 158 * s, 36 * s + 8, PAPER, 10);
+}
+/** The viewer's own thumb, coming up from the bottom of the screen. */
+function thumb(x, y, s, a, t, sweat, out) {
+  at2(x, y, s, a, () => { rr(-105, -150, 210, 900, 105, "#e9b08e", "#a86b4b", 8); rr(-62, -122, 124, 132, 56, "#ffdcc6", "#c98d6c", 5); line([[-52, 90], [52, 90]], "#c98d6c", 7); line([[-44, 114], [44, 114]], "#c98d6c", 6);
+    if (out) { line([[-34, -78], [-10, -54]], DARK, 9); line([[-10, -78], [-34, -54]], DARK, 9); line([[10, -78], [34, -54]], DARK, 9); line([[34, -78], [10, -54]], DARK, 9); } else for (const q of [-24, 24]) { disc(q, -66, 19, "#fff"); disc(q, -74, 9, DARK); }
+    line([[-14, -26], [14, -26]], DARK, 7); if (sweat) for (let i = 0; i < 3; i++) { const p = (t * 1.5 + i / 3) % 1; oval([-128, 128, -122][i], -90 + p * 160, 11, 17, 0, `rgba(159,212,255,${1 - p})`); }
+    text("YOU", 0, 50, 58, "#fff", 14); });
+}
+const GAME = []; const N = 90; // three seconds, 30 a second
+ for (let i = 1; i <= N; i++) { const im = new Image(); im.src = `work/game/${String(i).padStart(4, "0")}.jpg`; GAME.push(im); }
+window.ready = () => Promise.all([document.fonts.ready, ...GAME.map((i) => i.decode())]);
+const X = [160, 410, 670, 920];
+// how far up the floor the family has come: they run only while she has her back turned
+const ran = (t) => outCubic(prog(t, T.run - .1, T.freeze)) * 210;
+$("slogan").innerHTML = LINES[22].map(([, w]) => `<b class="${/tonight|link/.test(w) ? "hot" : ""}">${w}</b>`).join(" ");
+function set(id, o, tf = "") { const e = $(id); e.style.opacity = o; e.style.transform = tf; e.style.visibility = o < .01 ? "hidden" : "visible"; }
+
+function draw(t) {
+  c.setTransform(1, 0, 0, 1, 0, 0); let head = ""; const end = t >= T.slogan;
+  const back = prog(t, T.turn + .1, T.turn + .3) * (1 - prog(t, T.freeze - .02, T.freeze + .1)), looking = back < .5;
+  const sh = t > T.freeze ? Math.exp(-(t - T.freeze) * 7) : 0, sh2 = t > T.moved ? Math.exp(-(t - T.moved) * 7) : 0;
+  const S = (sh + sh2) * 26; c.save(); c.translate(Math.sin(t * 90) * S, Math.cos(t * 77) * S);
+  // the camera leans in on Dad, then on Leo
+  const zd = outCubic(prog(t, T.dad - .05, T.dad + .3)) * (1 - outCubic(prog(t, T.bought - .1, T.bought + .3))), zl = outCubic(prog(t, T.told - .1, T.told + .3)) * (1 - outCubic(prog(t, T.made - .1, T.made + .15)));
+  const z = 1 + .75 * zd + .42 * zl, fx = mix(540, 470, zd) + 90 * zl, fy = mix(900, 1010, Math.max(zd, zl)); c.translate(540, 900); c.scale(z, z); c.translate(-fx, -fy);
+  room(t);
+  let lx = Math.sin(t * 2.3) * .9, ly = .55, wide = 0, gr = 205, gx = 540, gy = 590;
+  if (t < T.look) { lx = 0; ly = .1; wide = 1; gr = 300 - 25 * prog(t, 0, T.look); gy = 700; }
+  if (t >= T.thumb && t < T.turn) { lx = -.05; ly = .95; wide = 1; }
+  if (t >= T.freeze && t < T.bought) { lx = -.35; ly = .9; wide = 1; }
+  if (t >= T.told && t < T.made) { lx = .38; ly = .85; wide = prog(t, T.say, T.say + .3); }
+  if (t >= T.made && t < T.shh) { lx = 0; ly = .9; wide = .3; }
+  if (t >= T.shh && t < T.slogan) { const p = outCubic(prog(t, T.shh, T.moved - .1)); gr = 205 + 130 * p; gy = 590 + 90 * p; lx = 0; ly = .8; wide = 1; }
+  const floor = 1190 - ran(t);
+  if (!end) {
+    if (looking && t > T.look) beams(gx, gy, gr, lx, .8);
+    gran(gx, gy, gr, back, lx, ly, wide);
+    if (t > T.look - .2) [0, 3, 2, 1].forEach((i) => {
+      const rise = outBack(prog(t, T.look - .2 + i * .06, T.look + .15 + i * .06)); if (rise < .02) return;
+      const mv = back > .5, ph = mv ? t * 19 + i * 1.7 : [1.1, 2.4, .5, 4.2][i] * (t > T.freeze ? 1 : 0);
+      const dadMoves = i === 1 && t >= T.dad && t < T.dadout, flat = i === 1 ? outCubic(prog(t, T.dadout + .15, T.dadout + .4)) : 0;
+      const o = { t, ph: ph + (dadMoves ? Math.sin(t * 16) * .35 : 0), shake: mv || t < T.freeze ? 0 : flat ? 0 : .8, flat, noname: i === 1 && t > T.dadout, eyes: [i < 2 ? .3 : -.3, -.9], mouth: mv ? "wow" : "flat" };
+      if (i === 2 && t > T.bought + .2 && t < T.made) { o.laptop = true; o.shake = .5; o.tap = t > T.say - .3 ? Math.max(0, Math.sin(t * 26)) : 0; }
+      if (t >= T.link) o.phone = t >= T.link + i * .1;
+      const breath = i === 1 && t >= T.breath && t < T.dadout ? 1 + .07 * Math.sin(t * 9) : 1;
+      kid(i, X[i], floor + [40, 0, 0, 40][i] + (1 - rise) * 500 - (mv ? Math.abs(Math.sin(t * 19 + i)) * 24 : 0), breath * 1.02, o);
+    });
+    stamp("OUT", X[1] - 40, floor + 170, 80, t, T.dadout + .42);
+    const dim = Math.max(zd, zl) * (end ? 0 : 1); if (dim > .01) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, `rgba(20,8,12,${.95 * dim})`); g.addColorStop(.68, `rgba(20,8,12,${.86 * dim})`); g.addColorStop(1, 'rgba(20,8,12,0)'); c.fillStyle = g; c.fillRect(0, 0, 1080, 560); c.restore(); }
+    if (t >= T.say - .1 && t < T.made) { const p = outBack(prog(t, T.say - .1, T.say + .15)); at2(640, 758, p, -.03, () => { rr(-265, -98, 530, 178, 28, PAPER); c.fillStyle = PAPER; c.beginPath(); c.moveTo(20, 70); c.lineTo(80, 70); c.lineTo(46, 118); c.fill(); const n = Math.round(33 * prog(t, T.say, at(40) + .15)); const s = "Grandma is looking. Nobody move.".slice(0, n); text(s.slice(0, 19), 0, -44, 46, DARK); text(s.slice(20), 0, 24, 46, DARK); }); }
+  }
+  c.restore();
+  // the real game on a phone, with Grandma still behind it
+  if (t >= T.made && t < T.shh) { const p = outBack(prog(t, T.made, T.made + .25)), q = prog(t, T.shh - .18, T.shh); at2(540, 850 + q * q * 1500, p * .98, -.025, () => { const h = 940, w = h * .5; rr(-w / 2 - 24, -h / 2 - 24, w + 48, h + 48, 64, "#0b0a09", "#57503f", 7); c.save(); c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 42); c.clip(); c.fillStyle = "#2c1d2e"; c.fillRect(-w / 2, -h / 2, w, h); if (GAME.length) { const im = GAME[Math.min(GAME.length - 1, Math.floor((t - T.made) * 30))], s = w / im.width; c.drawImage(im, -w / 2, -h / 2, w, im.height * s); } c.restore(); });
+    const l = outBack(prog(t, T.link, T.link + .22)); if (t >= T.link) at2(540, 1235 + q * q * 1500, l, .02, () => { rr(-430, -66, 860, 132, 66, AMBER); text("celery-still-again-between", 0, 2, 56, DARK); }); }
+  // you
+  if (t >= T.thumb - .1 && !end) { const up = outBack(prog(t, T.thumb - .1, T.thumb + .25)), hide = t > T.freeze + .3 && t < T.shh - .1 ? 1 : 0, mv = back > .5 ? Math.sin(t * 22) * .16 : 0, j = t > T.moved - .25 ? Math.sin(prog(t, T.moved - .25, T.moved + .1) * Math.PI) * .5 : 0;
+    if (!hide) thumb(540 + mv * 260 + j * 200, 1950 - 210 * up - Math.abs(mv) * 200, 1.0, mv + j + Math.sin(t * 40) * .008, t, back < .5, t > T.moved + .1);
+    stamp("OUT", 540, 1700, 170, t, T.moved + .12); }
+  if (end) { c.fillStyle = "#100f0d"; c.fillRect(0, 0, 1080, 1920); const g = c.createRadialGradient(860, -80, 0, 860, -80, 1000); g.addColorStop(0, "rgba(245,167,51,.22)"); g.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+    const st = outCubic(prog(t, T.still - .15, T.still + .3)); // the game goes on under the words, then she leans in again
+    const cyc = (t * .8) % 2, b2 = st > 0 ? 0 : cyc < 1 ? prog(cyc, 0, .15) : 1 - prog(cyc, 1, 1.1), run2 = b2 > .5;
+    if (st < 1) { c.fillStyle = "#8a5a36"; c.fillRect(0, 1640, 1080, 280); gran(930, 1560, 88, b2, -.9, .3, 1); FAM.forEach((_, i) => { const x = 90 + i * 165 + ((t - T.slogan) * 26); kid(i, x, 1640 - (run2 ? Math.abs(Math.sin(t * 19 + i)) * 20 : 0), .82, { t, ph: run2 ? t * 19 + i * 1.7 : 1 + i, shake: run2 ? 0 : .7, eyes: [.9, 0], noname: true, mouth: run2 ? "wow" : "flat" }); }); }
+    if (st > 0) { c.globalAlpha = st; room(t); c.globalAlpha = 1; gran(540, 1500 - 800 * st, 275, 0, 0, .1, 1); } }
+  // big words at the top
+  if (t < T.look) head = "<em>DON'T</em><br>MOVE"; else if (t < T.thumb) head = "GRANDMA<br>IS <em>LOOKING</em>"; else if (t < T.turn) head = "YOUR THUMB<br><em>MOVES?</em> OUT"; else if (t < T.run) head = "SHE TURNED<br>AROUND"; else if (t < T.freeze) head = "<em>RUN!</em>"; else if (t < T.dad) head = "<em>FREEZE!</em>"; else if (t < T.breath) head = "DAD<br><em>MOVED</em>"; else if (t < T.dadout) head = "\"I WAS<br><em>BREATHING</em>\""; else if (t < T.bought) head = "DAD IS<br><em>OUT</em>"; else if (t < T.told) head = "NOBODY<br><em>BOUGHT</em> THIS"; else if (t < T.made) head = "ONE<br><em>SENTENCE</em>"; else if (t < T.link) head = "A <em>REAL</em> GAME"; else if (t < T.shh) head = "AND A <em>LINK</em>"; else if (t < T.moved) head = "SHE IS<br><em>LOOKING</em>"; else if (!end) head = "YOU<br><em>MOVED</em>";
+  else if (t >= T.still - .05) head = "STILL<br><em>LOOKING</em>";
+  $("head").innerHTML = head; const start = [0, T.look, T.thumb, T.turn, T.run, T.freeze, T.dad, T.breath, T.dadout, T.bought, T.told, T.made, T.link, T.shh, T.moved, T.still].filter((x) => x <= t + .01).pop() ?? 0;
+  set("head", 1, `scale(${1 + .16 * (1 - outCubic(prog(t, start, start + .22)))})`);
+  const slog = end && t < T.still - .05; set("slogan", slog ? 1 : 0); [...$("slogan").children].forEach((e, i) => { e.style.opacity = t >= LINES[22][i][0] - .04 ? 1 : .15; });
+  const up = prog(t, T.slogan + .2, T.slogan + .5); set("url", end ? clamp(up * 3) : 0, `scale(${.6 + .4 * outBack(up)})`);
+  let html = ""; for (let i = LINES.length - 1; i >= 0; i--) if (t >= LINES[i][0][0] - .05 || i === 0) { if (i !== 22 && i !== 23) html = "<span>" + LINES[i].map(([a, w], j, l) => `<b class="${t >= a - .03 && (j + 1 === l.length || t < l[j + 1][0] - .03) ? "now" : ""}">${w}</b>`).join(" ") + "</span>"; break; }
+  $("cap").innerHTML = html;
+}
+window.draw = draw; window.TIMES = T; draw(0);
+</script></body></html>

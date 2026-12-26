@@ -1,0 +1,23 @@
+# systemd unit for our example game Grandma Is Looking on ordinarydata, run the way any maker runs
+# one: `endlessmind run <folder> --relay`, at https://celery-still-again-between.relay.endlessmind.com/.
+# The link is made from examples/grandma/.data/realm-secret.txt, which is not in Git: keep that file.
+# Install: sudo cp deploy/endless-grandma.service /etc/systemd/system/ && sudo systemctl enable --now endless-grandma
+
+[Unit]
+Description=Endless Mind example game: Grandma Is Looking, through the relay
+After=network-online.target endless-host.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ace
+Group=ace
+WorkingDirectory=/home/ace/Desktop/prjx/EveryGame
+Environment=HOME=/home/ace
+MemoryMax=512M
+ExecStart=/home/ace/.local/bin/deno run --allow-read --allow-write --allow-net --allow-run host/main.js run examples/grandma --port 8797 --relay https://relay.endlessmind.com/ --store /home/ace/.endlessmind-grandma
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Grandma Is Looking</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2b1d2e; color: #fff6e9; font: 16px/1.35 system-ui, sans-serif; }
+body { display: flex; flex-direction: column; height: 100dvh; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .5rem .7rem; }
+h1 { margin: 0; font-size: 1.15rem; }
+button { font: inherit; }
+#invite { border: 0; border-radius: 9px; padding: .45rem .8rem; background: #ffd166; color: #2b1d2e; font-weight: 700; }
+#stage { flex: 1; min-height: 0; position: relative; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#say { padding: .5rem; text-align: center; font-weight: 800; font-size: 1.25rem; min-height: 3.6rem; }
+#signin { touch-action: auto; font-size: .85rem; padding: .3rem .7rem .6rem; max-height: 60dvh; overflow: auto; }
+</style>
+</head>
+<body>
+<header><h1>Grandma Is Looking</h1><button id="invite">Invite friends</button></header>
+<div id="stage"><canvas id="c" aria-label="Grandma's living room"></canvas></div>
+<div id="say" aria-live="polite">Connecting...</div>
+<div id="signin"></div>
+<script type="module">
+import { mountSignIn } from "./endlessmind/signin.js";
+import { play } from "./endlessmind/play.js";
+const $ = (id) => document.getElementById(id);
+const c = $("c"), g = c.getContext("2d");
+let s = null, down = false, knownId, flash = 0, lastCaught = 0;
+const shown = new Map();
+
+const server = play({
+  onMessage(m) {
+    if (m.type !== "s") return;
+    s = m; window.state = m;
+    knownId = m.id;
+    const me = m.all.find((r) => r[0] === m.you);
+    if (me) { if (me[6] > lastCaught) { flash = performance.now() + 1200; navigator.vibrate?.(200); } lastCaught = me[6]; }
+    const caught = performance.now() < flash;
+    $("say").textContent = m.phase === "won" ? `${m.winner} reached Grandma! New round soon.`
+      : caught ? "CAUGHT! Back to the start."
+      : m.phase === "looking" ? "SHE'S LOOKING. FREEZE!"
+      : m.phase === "turning" ? "Hmm? She's turning..."
+      : "Hold anywhere (or Space) to RUN";
+  },
+  onOpen() { down = false; },
+  onClose() { $("say").textContent = "Connection lost. Coming back..."; },
+});
+mountSignIn($("signin"), { onChange: (me) => knownId !== undefined && (me?.player ?? null) !== knownId && server.reconnect() });
+
+function hold(v) { if (v === down) return; down = v; server.send({ type: "hold", down: v }); }
+const ui = (e) => e.target.closest?.("#signin, button, input, a");
+addEventListener("pointerdown", (e) => { if (ui(e)) return; e.preventDefault(); hold(true); });
+for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, () => hold(false));
+addEventListener("contextmenu", (e) => e.preventDefault());
+const KEYS = ["Space", "ArrowUp", "KeyW"];
+addEventListener("keydown", (e) => { if (ui(e) || !KEYS.includes(e.code)) return; e.preventDefault(); hold(true); });
+addEventListener("keyup", (e) => { if (KEYS.includes(e.code)) hold(false); });
+document.addEventListener("visibilitychange", () => document.hidden && hold(false));
+$("invite").onclick = async () => {
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) await navigator.share({ title: "Grandma Is Looking", text: "Nobody move. Come play:", url });
+    else { await navigator.clipboard.writeText(url); $("invite").textContent = "Link copied"; }
+  } catch { $("invite").textContent = "Copy the address bar"; }
+};
+
+const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const box = (x, y, w, h, fill) => { g.fillStyle = fill; g.fillRect(x, y, w, h); };
+
+function grandma(x, y, u, phase) {
+  // chair and dress
+  box(x - 38 * u, y - 25 * u, 76 * u, 60 * u, "#7a3b2e");
+  g.fillStyle = "#8f6bb3"; g.beginPath(); g.moveTo(x - 34 * u, y + 40 * u); g.lineTo(x - 17 * u, y - 14 * u); g.lineTo(x + 17 * u, y - 14 * u); g.lineTo(x + 34 * u, y + 40 * u); g.fill();
+  const hx = x, hy = y - 32 * u;
+  disc(hx, hy - 24 * u, 11 * u, "#d9d9e3"); // bun
+  disc(hx, hy, 23 * u, "#d9d9e3");
+  if (phase === "looking" || phase === "won") {
+    disc(hx, hy + 3 * u, 19 * u, "#f1c3a1");
+    g.strokeStyle = "#30222f"; g.lineWidth = 2.5 * u;
+    for (const d of [-8, 8]) { disc(hx + d * u, hy, 7 * u, "#fff"); g.beginPath(); g.arc(hx + d * u, hy, 7 * u, 0, 7); g.stroke(); disc(hx + d * u, hy, 2.6 * u, phase === "won" ? "#30222f" : "#c1121f"); }
+    g.beginPath(); g.arc(hx, hy + (phase === "won" ? 9 : 16) * u, 6 * u, phase === "won" ? .2 : 3.5, phase === "won" ? 2.9 : 5.9); g.stroke();
+  } else {
+    if (phase === "turning") { disc(hx + 14 * u, hy + 3 * u, 11 * u, "#f1c3a1"); disc(hx + 18 * u, hy, 2.5 * u, "#30222f"); }
+    g.strokeStyle = "#b5b5c4"; g.lineWidth = 2 * u;
+    for (const d of [-9, 0, 9]) { g.beginPath(); g.moveTo(hx + d * u, hy - 12 * u); g.quadraticCurveTo(hx + d * u * 1.6, hy, hx + d * u, hy + 15 * u); g.stroke(); }
+  }
+}
+
+function draw(now) {
+  requestAnimationFrame(draw);
+  const d = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+  if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+  g.setTransform(d, 0, 0, d, 0, 0);
+  const phase = s?.phase ?? "turned", u = Math.min(W / 360, H / 480, 1.6);
+  const top = 115 * u;
+  box(0, 0, W, top, phase === "looking" ? "#8c2f39" : "#4f6d5a");
+  box(0, top, W, H - top, "#a9744f");
+  for (let y = top; y < H; y += 34) box(0, y, W, 2, "#8d5d3f");
+  box(W / 2 - 70 * u, top, 140 * u, H - top - 45 * u, "#b23a48");
+  box(W / 2 - 60 * u, top, 120 * u, H - top - 55 * u, "#c9596a");
+  for (const x of [W * .1, W * .76]) { box(x, 22 * u, 48 * u, 58 * u, "#e9c46a"); box(x + 5 * u, 27 * u, 38 * u, 48 * u, "#fdf0d5"); disc(x + 24 * u, 46 * u, 10 * u, "#6d597a"); }
+  grandma(W / 2, 92 * u, u, phase);
+  const line = top + 38 * u, start = H - 40 * u;
+  box(0, start + 14 * u, W, 3, "#fff6e955");
+  if (!s) return;
+  const n = s.all.length, lane = W / Math.max(n, 3);
+  s.all.forEach(([conn, name, hue, at, holding, wins], i) => {
+    let v = shown.get(conn) ?? at;
+    v = at < v ? at : v + (at - v) * .25;
+    shown.set(conn, v);
+    const x = W / 2 + (i - (n - 1) / 2) * lane, y = start - (start - line) * v;
+    const run = holding && phase !== "looking" && phase !== "won";
+    const r = 13 * u, kick = run ? Math.sin(now / 60 + conn) * 7 * u : 0, col = `hsl(${hue} 75% 60%)`;
+    g.strokeStyle = "#2b1d2e"; g.lineWidth = 4 * u; g.beginPath();
+    g.moveTo(x - 5 * u, y); g.lineTo(x - 6 * u + kick, y + 15 * u); g.moveTo(x + 5 * u, y); g.lineTo(x + 6 * u - kick, y + 15 * u); g.stroke();
+    disc(x, y - 4 * u, r, col); disc(x, y - 21 * u, 9 * u, "#f1c3a1"); disc(x, y - 25 * u, 7 * u, col);
+    if (conn === s.you) { g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y + 16 * u, 17 * u, 6 * u, 0, 0, 7); g.stroke(); }
+    if (n <= 6 || conn === s.you) {
+      g.font = `700 ${Math.max(11, 12 * u)}px system-ui`; g.textAlign = "center"; g.fillStyle = "#fff";
+      g.fillText((conn === s.you ? "You: " : "") + name + (wins ? ` (${wins})` : ""), x, y + 34 * u, Math.max(lane - 4, 60));
+    }
+  });
+  if (now < flash) box(0, 0, W, H, "#e0202055");
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

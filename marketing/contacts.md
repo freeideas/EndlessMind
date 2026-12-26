@@ -106,3 +106,11 @@ About 160 results from this week in 5 languages; nobody with both the problem an
 
 - **Yazan Ai** (@YazanTries1, 1,080): "I Built a Racing Game With AI… Then My Brothers Took Over" https://www.youtube.com/watch?v=26YIQcTLogg (2026-12-25). A Three.js game made with Codex, two players on one keyboard. The best fit so far, but no email on the channel, so answered in a comment ([posted/](posted/2026-12-25-youtube-comment-yazan.md)). If he answers, help him there.
 - **Not written to:** HillPhantom (51.5K; browser hangout, already online), Kensho (2,270, Portuguese; browser game already online, sponsored), Jonatan Ohlén (4; already on Vercel), Drunk Panda TV (11; co-op horror game, no email), Bactera Dev (22, Portuguese; early prototype), Omni Play (own online games).
+
+## Seen 2026-12-26
+
+About 60 results from this week in 3 languages.
+
+- **Easy AI Coding** (11.9K): "How to Create a 2D Game with Claude Code" https://www.youtube.com/watch?v=LyvU21TxXrw (2026-12-23). A one-player game, but the video plays it as two people ("I'll move and jump. You say switch"), ends with "send the file to a friend", and its description offers "a multiplayer platformer" as the next one. Email helloeasyaicoding@gmail.com, in the video's description. In the owner's Drafts: [drafts/](drafts/2026-12-26-email-easy-ai-coding.md), code `c-easyaicoding`.
+- **WillMakesTV** (312): "How to Host a Browser Game You Built With AI" https://www.youtube.com/watch?v=jgM065Kwx-4 (2026-12-21) opens on our exact problem. No email, so one comment ([posted/](posted/2026-12-26-youtube-comment-willmakestv.md)).
+- **Not written to:** Josh Creates With AI (2,710; single player, hosted with Tiiny Host, no email), r3js and Retired Byte (rival platforms), The AI Engineer Interview (6; two players on one keyboard, already online).

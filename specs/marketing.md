@@ -36,6 +36,7 @@ ssh ordinarydata.com 'journalctl -q -u endless-host --since 2026-12-09 --no-page
 
 - The 23 different links up to 2026-12-09 are all taken to be our own tests: nothing had been posted anywhere. A link first seen after a post went out, and not from one of our tests, is a stranger's game.
 - Since 2026-12-25 our example Clown Sausage Hen Vessel is always on through the relay (realm ID `r5zutz3mjh6zpw3rtiiin6xjmeqqmcq2xgkdawl7sgfsrehk2kaq`): it is ours, not a stranger's.
+- Since 2026-12-26 our example Grandma Is Looking (https://celery-still-again-between.relay.endlessmind.com/) is always on too. The link panther-solar-alter-someone (first seen 2026-12-25) joins and leaves in the same seconds as a test game of ours from 5 December, so it is taken to be on the owner's computer.
 - Not counted yet: whether a game's link was opened by anyone but its maker. The relay keeps no count of who opens a game, and Caddy does not log the relay's names. Until it does, "sent the link to someone" cannot be read.
 - `https://relay.endlessmind.com/endlessmind/host.json` lists the games relayed at this moment, and `endlessmind/board.json` every game with its players on record.
 
@@ -55,6 +56,8 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `yt-dadmonster`, `ytc-dadmonster` | the "Dad is the monster" Short: description, pinned comment |
 | `yt-sprouts`, `ytc-sprouts` | the "Grandma throws sprouts" Short: description, pinned comment |
 | `yt-hen` | the "four words" Short's description (its film and pinned comment show EndlessMind.com/hen, counted as the page `/hen/`) |
+| `yt-freeze` | the "Don't move" Short's description |
+| `c-easyaicoding` | an email to Easy AI Coding |
 | `clown`        | the "Make your own game like this" link inside Clown Sausage Hen Vessel |
 | `itch-ra`      | our topic on itch.io's Release Announcements board |
 | `itch-devlog`  | the devlog on our itch.io page                         |

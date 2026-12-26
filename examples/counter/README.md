@@ -1,6 +1,6 @@
 # Shared Button
 
-AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#ai-agents-making-a-game-for-someone).
+AI agents making a game for someone: first read [the instructions for AI coding agents](https://EndlessMind.com/agents).
 
 A tiny example game with a game server written in Rust and compiled to WebAssembly. Everyone presses one shared button and sees the count, which is kept across restarts. It shows `game.wasm` in place of `game.js`; the display is plain JavaScript as in any game.
 

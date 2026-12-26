@@ -1,6 +1,6 @@
 # Clown Sausage Hen Vessel
 
-AI agents making a game for someone: first read "AI agents making a game for someone" in [the main README](../../README.md#ai-agents-making-a-game-for-someone).
+AI agents making a game for someone: first read [the instructions for AI coding agents](https://EndlessMind.com/agents).
 
 A small example game for one player or many, on the deck of a ship seen from above. Whoever holds the sausage is the clown; everyone else is a hen. Touch the clown to take the sausage. The first to hold it for 60 seconds in all wins the round. On a phone, drag anywhere to steer; on a computer, use the arrows or W A S D.
 

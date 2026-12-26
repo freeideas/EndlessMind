@@ -59,11 +59,14 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @EndlessMindCom` (MarkMan `specs/method.md`, step 9), newest first; read it before writing the next Short.
 
+- 2026-12-26 ("4 words" and "Don't move" have no graph yet):
+  - "Count the phones" (1,220 views; 54.5% stayed when it came up in the feed): 0:14.9 to 0:16.5, 62% to 49%, at "into your AI coding agent", the same page of text as in the others; 0:09.4 to 0:11.0, 88% to 75%, at "So don't"; 0:26.5 to 0:28.1, 30% to 17%, in the closing sentence.
+  - "4 words": 58.7% stayed in the feed, the best so far.
 - 2026-12-25 ("Count the phones" and "4 words" had no graph yet, Studio runs about two days behind):
   - "Dad is the monster" (159 views, so a rough graph): 0:11.5 to 0:13.0, 73% to 52%, at "into your AI coding agent".
   - "The saddest link" (742 views): 0:16.8 to 0:18.5, 64% to 51%, at the same words. Also 0:28.2 to 0:29.9, 34% to 21%, on the closing card.
   - "Second job" (1,121 views): 0:03.9 to 0:05.5, 114% to 93%, when the joke gives way to the text "The usual way out is a second job".
-- **To try in the next Short (one change only):** keep the characters on screen and the joke running while the sentence is pasted, instead of a page of text, then compare the fall at that moment with these.
+- **Tried on 2026-12-26 in "Don't move":** the sentence is told inside the scene, with the joke running, instead of on a page of text. Compare its fall at 0:15 to 0:19 with the 12 to 21 points the others lose there.
 
 ## What was learned here
 
