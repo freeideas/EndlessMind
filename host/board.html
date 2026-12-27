@@ -10,6 +10,9 @@ h1 { margin: 0 0 .3rem; }
 h2 { margin: 0; font-size: 1.25rem; }
 .small { font-size: .9em; opacity: .8; }
 #signin { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #8884; border-radius: 12px; }
+summary { cursor: pointer; }
+#search { font: inherit; width: 100%; padding: .5rem .7rem; border: 1px solid #888; border-radius: 8px; }
+#results { margin: .4rem 0; }
 #games { list-style: none; margin: 0; padding: 0; }
 #games li { margin: 1rem 0; padding: 1rem; border: 1px solid #8884; border-radius: 12px; }
 #games p { margin: .4rem 0; }
@@ -19,16 +22,29 @@ button.wish { font: inherit; cursor: pointer; padding: .35rem .9rem; border-radi
 </head>
 <body>
 <h1>Games</h1>
-<p class="small">The games this host knows of, those with the most players on record first. Only players with play this host trusts are counted. A visit, when a player signs in and lets the game show it, counts for less than play: it says they came, not what they did. A wish asks hosts to run a game: sign in, then wish. Your newest wish counts, for a week.</p>
+<details class="small">
+  <summary>How games are ranked and how to wish</summary>
+  <p>Games with the most players on record come first. This host counts players who have played a game it trusts. A public visit shows someone signed in and counts for less than a record of play.</p>
+  <p>Want more hosts to run a game? Sign in, choose "Wish for this game" and claim the record. Only your latest wish counts, for one week.</p>
+</details>
 <div id="signin"></div>
 <p id="said" role="status"></p>
+<label for="search">Find a game</label>
+<input id="search" type="search" placeholder="Name, description or host">
+<p id="results" class="small" role="status">Loading games...</p>
+<button id="retry" hidden>Try again</button>
 <ol id="games"></ol>
 <script type="module">
 import { mountSignIn } from "./signin.js";
 
 const list = document.querySelector("#games");
 const said = document.querySelector("#said");
+const search = document.querySelector("#search");
+const results = document.querySelector("#results");
+const retry = document.querySelector("#retry");
 let me = null;
+let searchText = [];
+let request = 0;
 
 /** @param {string} tag @param {Record<string, any>} [props] @param {(Node | string)[]} [children] */
 const el = (tag, props = {}, children = []) => {
@@ -41,12 +57,44 @@ const count = (n, one, many) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 /** Only an ordinary web address becomes a link. @param {string} address @param {string} text */
 const link = (address, text) => (/^https?:\/\//.test(address) ? el("a", { href: address, textContent: text }) : text);
 
+function filterGames() {
+  const words = search.value.trim().toLowerCase().split(/\s+/);
+  let shown = 0;
+  searchText.forEach((game, i) => {
+    const matches = words.every((word) => game.includes(word));
+    list.children[i].hidden = !matches;
+    if (matches) shown++;
+  });
+  results.textContent = !searchText.length ? "This host knows of no games yet."
+    : !shown ? "No games match. Try another word or clear the search."
+    : shown === searchText.length ? count(shown, "game", "games")
+    : `Showing ${shown} of ${searchText.length} games`;
+}
+
 async function draw() {
-  const board = await (await fetch("./board.json", { cache: "no-store" })).json();
+  const mine = ++request;
+  search.oninput = null;
+  retry.hidden = true;
+  results.textContent = "Loading games...";
+  let board;
+  try {
+    const response = await fetch("./board.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(response.statusText);
+    board = await response.json();
+  } catch {
+    if (mine !== request) return;
+    list.replaceChildren();
+    results.textContent = "Could not load the games.";
+    retry.hidden = false;
+    return;
+  }
+  if (mine !== request) return;
+  searchText = [];
   list.replaceChildren(...board.games.map((game) => {
     // Every release of the game is the same game: show each place it is played.
     const hosts = game.releases.flatMap((release) => release.hosts);
     const relayed = game.releases.flatMap((release) => release.relayed);
+    searchText.push([game.name, game.description, ...hosts.map((host) => host.address), ...relayed].join(" ").toLowerCase());
     const places = hosts.flatMap((host) => [link(host.play, new URL(host.address).host), ", "]).slice(0, -1);
     const home = relayed.flatMap((play) => [link(play, "its maker's computer"), ", "]).slice(0, -1);
     const where = hosts.length
@@ -65,8 +113,10 @@ async function draw() {
       el("p", {}, [el("button", { className: "wish", textContent: "Wish for this game", onclick: () => wish(game) })]),
     ]);
   }));
-  if (!board.games.length) list.replaceChildren(el("li", { textContent: "This host knows of no games yet." }));
+  search.oninput = filterGames;
+  filterGames();
 }
+retry.onclick = draw;
 
 async function wish(game) {
   if (!me?.player) {
@@ -85,11 +135,13 @@ async function wish(game) {
 }
 
 // The box says so whenever the player signs in or out or claims a record: a wish, most likely.
+draw();
 const signIn = mountSignIn(document.querySelector("#signin"), {
   onChange(now) {
+    const first = me === null;
     me = now;
     if (!now.claims) said.textContent = "";
-    draw();
+    if (!first) draw();
   },
 });
 </script>

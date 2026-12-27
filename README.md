@@ -46,7 +46,7 @@ A realm can give you signed **records**: "in good standing as of 1 December", or
 
 You find realms on **boards**: realms whose purpose is listing other realms, run by anyone. There are no likes or votes. Boards rank realms by real play: public records from players who are themselves known to play in realms the board trusts. Playing a realm a lot is the strongest recommendation you can give. Most realms link to a board, and endlessmind.com lists boards to start from.
 
-Every host has a board of its own at `endlessmind/board` under its address. It lists the games that the hosts it knows run, with where to play each one and how much play is on record for it. There you can also **wish** for a game: a record, signed like any other, that asks hosts to run it. Your newest wish counts, for a week.
+Every host has a board of its own at `endlessmind/board` under its address. It lists the games that the hosts it knows run, with where to play each one and how much play is on record for it. Search by game name, description or host. Your search stays in your browser. You can also **wish** for a game: a record, signed like any other, that asks hosts to run it. Your newest wish counts, for a week.
 
 ## Getting the program
 
