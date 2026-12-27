@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Localhost: wide video</title>
+<!-- draw(t) draws the film at second t. Spoken words' times come from work/data.js (prepare.py). -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg:#100f0d; --fg:#f1ece2; --muted:#a79f92; --accent:#f5a733; --paper:#f4ead4; --ink:#1b160e; --ink2:#5d5342; --red:#ff6b5e; --green:#5fd38a;
+  --display:"Fraunces",Georgia,serif; --sans:"Noto Sans","Liberation Sans",sans-serif; --mono:"DejaVu Sans Mono",monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--fg); font-family:var(--sans); }
+#film { position:absolute; inset:0; overflow:hidden; background:radial-gradient(1200px 700px at 88% -8%,rgba(245,167,51,.18),transparent 70%),radial-gradient(900px 700px at -8% 60%,rgba(255,107,94,.07),transparent 70%),var(--bg); }
+.scene,.abs { position:absolute; } .scene { inset:0; }
+.win { position:absolute; border-radius:20px; background:#1b1916; border:3px solid #3d3832; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.bar { height:60px; display:flex; align-items:center; gap:11px; padding:0 22px; background:#26231f; }
+.bar i { width:15px; height:15px; border-radius:50%; background:#4a443c; }
+.bar b { margin-left:14px; flex:1; height:38px; border-radius:19px; background:#12110f; font:600 23px/38px var(--mono); padding:0 20px; white-space:nowrap; }
+canvas { display:block; }
+.phone { position:absolute; width:424px; border-radius:52px; background:#0b0a09; border:4px solid #4a443c; padding:17px; box-shadow:0 40px 70px rgba(0,0,0,.6); }
+.glass { position:relative; border-radius:36px; overflow:hidden; background:#fff; width:384px; }
+.pbar { height:52px; background:#e4dfd5; color:#3a3833; font:600 17px/52px var(--mono); text-align:center; white-space:nowrap; overflow:hidden; }
+.h { position:absolute; font:900 92px/1 var(--display); letter-spacing:-.03em; }
+.lab { position:absolute; font:700 27px/1.3 var(--mono); color:var(--muted); }
+.bubble { position:absolute; background:var(--accent); color:var(--ink); font:800 36px/1.25 var(--sans); padding:20px 30px; border-radius:30px 30px 6px 30px; box-shadow:0 12px 26px rgba(0,0,0,.45); }
+.card { position:absolute; left:140px; width:1640px; height:220px; background:var(--paper); color:var(--ink); border-radius:24px; padding:36px 48px 0 170px; box-shadow:0 20px 40px rgba(0,0,0,.45); }
+.card .n { position:absolute; left:52px; top:38px; font:900 130px/1 var(--display); color:#c98a26; }
+.card h2 { font:900 62px/1.05 var(--display); letter-spacing:-.02em; } .card p { font:600 34px/1.35 var(--sans); color:var(--ink2); margin-top:12px; }
+.tile { position:absolute; width:400px; height:230px; background:var(--paper); color:var(--ink); border-radius:22px; font:900 92px/220px var(--display); letter-spacing:-.03em; text-align:center; }
+.step { font:700 34px/1 var(--sans); padding:19px 0; color:#5b554b; } .step.on { color:var(--fg); } .step s { text-decoration:none; color:var(--green); display:inline-block; width:50px; }
+.ticket { position:absolute; left:140px; width:1640px; background:var(--paper); color:var(--ink); border-radius:26px; padding:44px 56px; font:600 47px/1.42 var(--mono); letter-spacing:-.02em; box-shadow:0 26px 50px rgba(245,167,51,.2); }
+.chip { display:inline-block; background:#23201c; border:3px solid #332e27; border-radius:40px; padding:17px 34px; margin-right:22px; font:800 37px/1 var(--sans); }
+#cap { position:absolute; left:0; right:0; bottom:34px; text-align:center; font:700 38px/1.2 var(--sans); z-index:40; }
+#cap span { background:rgba(10,9,8,.86); padding:8px 24px; border-radius:12px; }
+</style></head><body><div id="film">
+
+<div class="scene" id="A"><div class="win" id="Aw" style="left:260px;top:70px;width:1400px;height:860px"><div class="bar"><i></i><i></i><i></i><b>http://localhost:3000</b></div><canvas id="Ag" style="width:1394px;height:794px"></canvas></div>
+  <div class="bubble" id="Ab" style="right:170px;top:640px">Play my game!<br>http://localhost:3000</div></div>
+
+<div class="scene" id="B"><div class="phone" style="left:300px;top:70px"><div class="glass" style="height:810px"><div class="pbar">localhost:3000</div><img src="work/error.png" style="width:384px;margin-top:0"></div></div>
+  <div class="h" style="left:860px;top:330px;color:var(--red)" id="B1">Your friend<br>gets this.</div><div class="lab" style="left:864px;top:570px;font-size:36px" id="B2">localhost refused to connect</div></div>
+
+<div class="scene" id="C"><div class="h" style="left:140px;top:60px;font-size:78px"><span style="color:var(--accent)">localhost</span> = this computer</div>
+  <div class="win" id="Cw" style="left:140px;top:190px;width:1000px;height:680px"><div class="bar"><i></i><i></i><i></i><b>http://localhost:3000</b></div><canvas id="Cg" style="width:994px;height:614px"></canvas></div>
+  <div class="phone" id="Cp" style="left:1310px;top:180px"><div class="glass" style="height:660px"><div class="pbar">localhost:3000</div><img src="work/error.png" style="width:384px"></div></div>
+  <div class="bubble" id="Cb" style="left:1190px;top:560px;background:var(--red);color:#fff">No penguins in here.</div></div>
+
+<div class="scene" id="D"><div class="h" style="left:140px;top:56px">Three ways out</div>
+  <div class="card" id="D1" style="top:190px"><div class="n">1</div><h2>A web host</h2><p>Your game stays up for good.<br>With a game server in it, you need a host that runs servers.</p></div>
+  <div class="card" id="D2" style="top:434px"><div class="n">2</div><h2>A tunnel <span style="font-size:42px">(ngrok, Cloudflare)</span></h2><p>Lends your computer a public address. Quick.<br>Check what the free plan allows before game night.</p></div>
+  <div class="card" id="D3" style="top:678px;background:var(--accent)"><div class="n" style="color:#7a4b06">3</div><h2>Endless Mind <span style="font-size:42px">(we make this one)</span></h2><p style="color:#3b2a0c">Free and open source.<br>Your coding agent does the work.</p></div></div>
+
+<div class="scene" id="E"><div class="lab" style="left:100px;top:96px;color:var(--accent)">THE REAL SCREEN, CLAUDE CODE</div>
+  <div class="win" style="left:60px;top:160px;width:1800px;height:190px;background:#15130f"><img id="Ei" style="position:absolute;left:-10px;top:-870px;width:1820px"></div>
+  <div class="ticket" id="Et" style="top:440px"></div></div>
+
+<div class="scene" id="F"><div class="win" style="left:60px;top:80px;width:1220px;height:760px;background:#15130f"><div class="bar"><i></i><i></i><i></i><b>Claude Code</b></div><img id="Fi" style="width:1214px;margin-top:2px"></div>
+  <div class="h" id="Fc" style="left:1340px;top:90px;font-size:150px;color:var(--accent)"></div><div class="lab" style="left:1346px;top:256px">REAL TIME, SPED UP</div><div class="abs" id="Fs" style="left:1346px;top:360px"></div></div>
+
+<div class="scene" id="G"><div class="win" style="left:60px;top:90px;width:1800px;height:300px;background:#15130f"><img id="Gi" src="work/term/answer.jpg" style="position:absolute;left:-60px;top:-124px;width:2700px"></div>
+  <div class="tile" style="left:100px;top:520px">bird</div><div class="tile" style="left:540px;top:520px">box</div><div class="tile" style="left:980px;top:520px">prefer</div><div class="tile" style="left:1420px;top:520px">average</div></div>
+
+<div class="scene" id="H"><div class="win" style="left:90px;top:90px;width:1180px;height:790px"><div class="bar"><i></i><i></i><i></i><b>bird-box-prefer-average.relay.endlessmind.com</b></div><canvas id="Hg" style="width:1174px;height:724px"></canvas></div>
+  <div class="phone" style="left:1380px;top:70px"><div class="glass" style="height:810px"><div class="pbar" id="Hb" style="font-size:14px">bird-box-prefer-average.relay...</div><div class="abs" id="Hm" style="inset:0;background:#efe9dd;padding:120px 26px"><div style="background:#fff;border-radius:22px;padding:24px;color:var(--ink);font:600 25px/1.4 var(--sans)">Penguins. Now.<br><u style="color:#1c5fc4;word-break:break-all">https://bird-box-prefer-average .relay.endlessmind.com</u></div></div><canvas id="Hp" style="width:384px;height:758px"></canvas><div class="abs" id="Ht" style="width:90px;height:90px;margin:-45px;border-radius:50%;background:rgba(245,167,51,.5);left:200px;top:215px"></div></div></div>
+  <div class="lab" style="left:96px;top:930px" id="Hl">You</div><div class="lab" style="left:1510px;top:930px" id="Hr">Your friend</div></div>
+
+<div class="scene" id="I"><div class="h" style="left:140px;top:70px">Two things to know</div>
+  <div class="card" id="I1" style="top:230px;height:290px"><div class="n">1</div><h2>Computer asleep, penguins gone.</h2><p id="I1p" style="font-size:42px">To keep the game up all the time,<br>run the same program on a server.</p></div>
+  <div class="card" id="I2" style="top:570px;height:290px"><div class="n">2</div><h2>Anyone with the link can play.</h2><p style="font-size:42px" id="I2p">Send it to people you like.<br>Or people you'd like to shove.</p></div></div>
+
+<div class="scene" id="J"><div class="lab" style="left:144px;top:80px;color:var(--accent)">PASTE THIS IN THE FOLDER WITH YOUR GAME</div>
+  <div class="ticket" style="top:140px">My friends can't open localhost. Move this game to Endless Mind and give me a link I can send them: https://EndlessMind.com/agents</div>
+  <div class="abs" id="Jc" style="left:140px;top:480px"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div></div>
+
+<div class="scene" id="K"><div class="h" style="left:140px;right:140px;top:230px;font-size:98px;line-height:1.1" id="K1">Describe a game to your AI coding agent tonight, and send your friends the link.</div>
+  <div class="h" style="left:140px;top:690px;font-size:128px;color:var(--accent)" id="K2">EndlessMind.com</div></div>
+
+<div id="cap"><span></span></div></div>
+<script src="work/data.js"></script>
+<script>
+const VOICE_AT = .2, $ = i => document.getElementById(i), at = i => WORDS[i][0] + VOICE_AT;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => 1 - (1 - clamp(x)) ** 3;
+const back = x => { x = clamp(x); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
+const rise = (el, t, t0, d = 40) => { const p = ease((t - t0) / .45); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * d}px)`; };
+const pop = (el, t, t0) => { el.style.opacity = t >= t0 ? 1 : 0; el.style.transform = `scale(${back((t - t0) / .35)})`; };
+const near = (m, t) => { let lo = 0, hi = m.log.length - 1; while (lo < hi) { const k = (lo + hi + 1) >> 1; m.log[k][0] <= t ? lo = k : hi = k - 1; } return m.log[lo][1]; };
+const gA = gameScreen($('Ag'), 1000, 570, 1.4), gC = gameScreen($('Cg'), 800, 494, 1.25), gH = gameScreen($('Hg'), 960, 592, 1.25), gP = gameScreen($('Hp'), 384, 758, 1);
+const CUTS = { A: 0, B: at(26) - .1, C: at(38) - .15, D: at(66) - .1, E: at(164) - .15, F: at(201) - .1, G: at(237) - .1, H: at(249) - .1, I: at(273) - .15, J: at(326) - .15, K: at(349) - .15 };
+const NAMES = Object.keys(CUTS), LENGTH = 126.5;
+const SENT = "My friends can't open localhost. Move this game to Endless Mind and give me a link I can send them: https://EndlessMind.com/agents";
+// captions: up to 8 words, ending where a sentence ends
+const LINES = []; { let cur = []; WORDS.forEach(([s, w], i) => { cur.push(i); const joined = w.endsWith('-'); if (!joined && ((/[.?!]$/.test(w) || i === 330 || i === 335 || i === 339) && !(WORDS[i + 1] || [0, ''])[1].startsWith('.com') || cur.length >= 9 || /,$/.test(w) && cur.length > 5)) { LINES.push(cur); cur = []; } }); if (cur.length) LINES.push(cur); }
+const TEXT = LINES.map(l => l.map(i => WORDS[i][1]).join(' ').replace(/- /g, '').replace(/ \.com/g, '.com').replace(/\.com \/ /g, '.com/'));
+const pic = (el, src) => { if (el.dataset.s !== src) { el.dataset.s = src; el.src = src; } return el.decode().catch(() => {}); };
+const pad = (n) => String(n).padStart(4, '0');
+window.draw = async t => {
+  let now = NAMES[0]; for (const n of NAMES) if (t >= CUTS[n]) now = n;
+  for (const n of NAMES) $(n).style.display = n === now ? '' : 'none';
+  const ms = t * 1000, s0 = CUTS[now], waits = [];
+  if (now !== 'A' && now !== 'K') { const p = ease((t - s0) / .3); $(now).style.opacity = .25 + .75 * p; $(now).style.transform = `translateX(${(1 - p) * 40}px)`; }
+  if (now === 'A') { gA(near(LOCAL, 15 + t), LOCAL.ids[0], ms, null); $('Aw').style.transform = `scale(${1 + t * .004})`; pop($('Ab'), t, at(21)); }
+  if (now === 'B') { rise($('B1'), t, at(27)); rise($('B2'), t, at(31)); }
+  if (now === 'C') { gC(near(LOCAL, 4.5 + (t - s0)), LOCAL.ids[0], ms, null);
+    const f = t > at(50) ? 1 : t > at(43) ? 0 : .5; $('Cw').style.opacity = f === 1 ? .35 : 1; $('Cp').style.opacity = f === 0 ? .3 : 1; pop($('Cb'), t, at(60)); }
+  if (now === 'D') { [['D1', 71], ['D2', 111], ['D3', 142]].forEach(([i, w], k) => { rise($(i), t, at(w)); const next = [111, 142, 999][k]; if (next < 999 && t > at(next)) $(i).style.opacity = .4; }); }
+  if (now === 'E') { waits.push(pic($('Ei'), `work/term/type${pad(1 + Math.round(clamp((t - at(168)) / 9) * 104))}.jpg`));
+    const n = Math.round(clamp((t - at(170)) / (at(200) - at(170))) * SENT.length); $('Et').textContent = SENT.slice(0, n) + '\u00a0'; $('Et').style.opacity = n ? 1 : 0; }
+  if (now === 'F') { const p = clamp((t - s0) / (at(231) - s0)); waits.push(pic($('Fi'), `work/term/work${pad(1 + Math.round(p * 163))}.jpg`));
+    const c = Math.round(29 + p * 205); $('Fc').textContent = `${Math.floor(c / 60)}:${String(c % 60).padStart(2, '0')}`;
+    $('Fs').innerHTML = [['reads the page', 202], ['gets the program', 206], ['moves the game', 210], ['starts it', 219], ['tests it', 223]].map(([x, w]) => `<div class="step ${t > at(w) ? 'on' : ''}"><s>${t > at(w) ? '✓' : '·'}</s>${x}</div>`).join(''); }
+  if (now === 'G') { [241, 242, 243, 244].forEach((w, i) => pop($('G').querySelectorAll('.tile')[i], t, at(w))); }
+  if (now === 'H') { const T = at(255) + .15, m = 49.8 - (at(270) + .3 - t); // Red, who is "you", falls just after "Not for long"
+    const s = near(ONLINE, m), fr = s.players.find(p => p.id === ONLINE.ids[1]); gH(s, ONLINE.ids[0], ms, null);
+    $('Hm').style.display = t < T ? '' : 'none'; $('Hb').style.visibility = t < T ? 'hidden' : 'visible'; $('Hp').style.visibility = t < T ? 'hidden' : 'visible';
+    $('Ht').style.opacity = t > T - .35 && t < T + .1 ? 1 : 0; gP(s, ONLINE.ids[1], ms, fr && fr.alive && s.phase === 'playing' ? { x0: 192, y0: 620, x: 192 + Math.cos(fr.face) * 50, y: 620 + Math.sin(fr.face) * 50 } : null); }
+  if (now === 'I') { rise($('I1'), t, at(277)); $('I1p').style.opacity = ease((t - at(292)) / .4); rise($('I2'), t, at(307)); $('I2p').style.opacity = ease((t - at(314)) / .4); }
+  if (now === 'J') { const c = $('Jc').children; [334, 336, 338].forEach((w, i) => pop(c[i], t, at(w))); }
+  if (now === 'K') { rise($('K1'), t, s0); pop($('K2'), t, at(364)); $('K2').style.transformOrigin = '0 50%'; }
+  let line = ''; LINES.forEach((l, i) => { if (t >= at(l[0]) - .05) { const end = i + 1 < LINES.length ? at(LINES[i + 1][0]) - .05 : at(365) + .9; line = t < Math.min(end, at(l[l.length - 1]) + 1.3) ? TEXT[i] : ''; } });
+  $('cap').firstElementChild.textContent = line; $('cap').style.opacity = line && now !== 'K' ? 1 : 0;
+  await Promise.all(waits);
+};
+window.ready = async () => { await document.fonts.load('900 40px Fraunces'); await Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {}))); return { LENGTH, CUTS, TEXT }; };
+</script></body></html>

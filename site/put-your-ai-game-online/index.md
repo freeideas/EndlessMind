@@ -16,9 +16,17 @@ Ask your agent to do it: it follows [the instructions for AI coding agents](/age
 
 If you are comparing ways to do this, see [Endless Mind, itch.io, a free web host or a tunnel](/compare/).
 
+## You already have the game
+
+Open your AI coding agent in the folder with the game, and paste this:
+
+> My friends can't open localhost. Move this game to Endless Mind and give me a link I can send them: https://EndlessMind.com/agents
+
+When we tried it with a penguin game Claude Code had made at `localhost:3000`, it kept the game's rules as they were, and the link came after 3 minutes 54 seconds. That game is still up: [shove a penguin](https://bird-box-prefer-average.relay.endlessmind.com/) (bring a friend, it needs two).
+
 ## Try it tonight
 
-1. Copy this sentence:
+1. No game yet? Copy this sentence:
 
    > Make me a small game that my friends and I can play together, using Endless Mind (https://EndlessMind.com/agents). I want a link I can send them.
 

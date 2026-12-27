@@ -57,6 +57,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `yt-dadmonster`, `ytc-dadmonster` | the "Dad is the monster" Short: description, pinned comment |
 | `yt-sprouts`, `ytc-sprouts` | the "Grandma throws sprouts" Short: description, pinned comment |
 | `yt-hen` | the "four words" Short's description (its film and pinned comment show EndlessMind.com/hen, counted as the page `/hen/`) |
+| `yt-localhost` | the wide video "How do my friends play the game Claude Code made?": description |
 | `yt-freeze` | the "Don't move" Short's description |
 | `c-easyaicoding` | an email to Easy AI Coding |
 | `clown`        | the "Make your own game like this" link inside Clown Sausage Hen Vessel |
