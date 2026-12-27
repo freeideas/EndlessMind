@@ -114,3 +114,10 @@ About 60 results from this week in 3 languages.
 - **Easy AI Coding** (11.9K): "How to Create a 2D Game with Claude Code" https://www.youtube.com/watch?v=LyvU21TxXrw (2026-12-23). A one-player game, but the video plays it as two people ("I'll move and jump. You say switch"), ends with "send the file to a friend", and its description offers "a multiplayer platformer" as the next one. Email helloeasyaicoding@gmail.com, in the video's description. Sent 12-26: [posted/2026-12-26-email-easy-ai-coding.md](posted/2026-12-26-email-easy-ai-coding.md), code `c-easyaicoding`.
 - **WillMakesTV** (312): "How to Host a Browser Game You Built With AI" https://www.youtube.com/watch?v=jgM065Kwx-4 (2026-12-21) opens on our exact problem. No email, so one comment ([posted/](posted/2026-12-26-youtube-comment-willmakestv.md)).
 - **Not written to:** Josh Creates With AI (2,710; single player, hosted with Tiiny Host, no email), r3js and Retired Byte (rival platforms), The AI Engineer Interview (6; two players on one keyboard, already online).
+
+## Seen 2026-12-27
+
+About 125 results from this week in 5 languages; nobody with both the problem and an email.
+
+- **Dark** (German, 1,810): "2 Wochen lang habe ich mit Claude ein Spiel gebaut" https://www.youtube.com/watch?v=hP_VnUKER2c (2026-12-25), Heerbann, a medieval strategy game to download. Its multiplayer failed over the internet, then worked. No email in the description, so one comment. If he answers, help him there; part 2 is announced.
+- **Not written to:** Dockhold (104; sells hosting), Glowbugs TV (2,570; made on Stash, a rival), The AI Engineer Interview (6; two players on one keyboard, already online).

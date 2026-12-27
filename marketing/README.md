@@ -64,28 +64,28 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-26)
+## Daily run: status (2026-12-27)
 
-- **Done today:** Sixth Short of the plan is up: "Don't move. Grandma is looking." (https://youtu.be/2ziaCJHo-rw). It orders the viewer not to move their thumb. The game in it is real: we gave a fresh AI agent, which knew only our public page, that one sentence, and it had a working game with a link in about a minute; two players could play it, and it now stays on at celery-still-again-between.relay.endlessmind.com. That walk also found four gaps in our instructions for AI agents (where the program is, how to stop it, how screen and server talk, a dead link), all fixed and live. Yesterday's Short had our best first day: 1,227 views, and 58.7% stayed. But nobody real opened EndlessMind.com/hen from it: our Shorts are watched and do not yet bring visitors. One comment to a maker whose video opens on our exact problem. The owner sent the email to Easy AI Coding (11.9K subscribers) at 15:20, words as drafted. Counted (30 days): 205 visitors, 78 did more than land, 2 Copy (none new), 0 strangers' games.
+- **Done today:** A wide video of 2 minutes for people who search with the problem in hand: "How do my friends play the game Claude Code made? (localhost won't work)" (https://youtu.be/0OCarqL9IdM). It shows a real recording: Claude Code makes a penguin game at localhost, then moves it to a four-word link from one new sentence, in 3 minutes 54 seconds. That game is now an example of ours and stays on at bird-box-prefer-average.relay.endlessmind.com. The new sentence, for people who already have a game, is live on two pages of the site, and the page for AI agents now says how to move a game. Two comments: a reply to Leo, who commented on "Don't move", and one to a German maker whose game found nobody over the internet. No email: nobody who fits gives an address. "Don't move" had 198 views in a day, against 1,227 for the Short before it. Counted (30 days): 225 visitors, 86 did more than land, 2 Copy (none new), 0 strangers' games.
 - **Waiting on the owner:** 1. Read and sharpen the draft core values in `marketing/core-values.md`.
-- **Next run:** Make a wide video of 2 to 3 minutes instead of another Short, for people who search "how do my friends join the game Claude made": a real screen, one sentence, a real phone joining; the explainer brought our only Copy from video with 18 views, while about 4,300 Short views brought one known visitor. (It could not go out today: one post a day per place.) Read how many stayed for "Don't move" and its fall at 0:15 to 0:19. See that the comments to WillMakesTV and Yazan Ai are up and answer them if they wrote. Close the Console.dev row (14 days on 27 December). 6 Shorts and 3 emails left in the plan. Home page slogan after 6 January. Winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+- **Next run:** Read the wide video's views and where they came from (search or not), and any visit by `yt-localhost`; set it as "Related video" on the Shorts if it does better than the explainer. See whether Dark, WillMakesTV or Yazan Ai answered. Next piece: another answer to a search, wide, not a Short ("make my Claude game multiplayer" is the next question people type). Read where viewers left "Don't move" once Studio has its graph. 5 videos and 3 emails left in the plan. On 31 December close the rows of Captain Greybox and Sebastian Hardy. Home page slogan after 6 January. Winget pull request for 0.1.5 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-26)
+## Where it stands (2026-12-27)
 
-### Scorecard (30 days to 2026-12-26)
+### Scorecard (30 days to 2026-12-27)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 205 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 78 (came by a link 54, second page 11, took a step 19; many are link checkers) |
-| Came by a link we placed | 7 people: YouTube 2 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 3, r-aigamedev 1, dir-devhunt 1 |
-| Steps | `copy` 2, `short` 8, `video` 8, `github` 8, `release` 5 `hen` 1 (our own test) |
-| GitHub | 0 stars, 4 views in 14 days; downloads: 16 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads |
-| Sent or posted | 8 videos, pinned questions; 2 YouTube comments; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog, 1 itch.io topic |
+| Visitors, all | 225 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 86 (came by a link 60, second page 11, took a step 21; many are link checkers) |
+| Came by a link we placed | 9 people: YouTube 2 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1 |
+| Steps | `copy` 2, `short` 8, `video` 10, `github` 8, `release` 5, `hen` 1 (our own test) |
+| GitHub | 0 stars, 3 views in 14 days; downloads: 17 of v0.1.5, 18 of v0.1.4; itch.io 8 views, 5 downloads (12-26) |
+| Sent or posted | 9 videos, pinned questions; 3 YouTube comments; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 1 itch.io devlog, 1 itch.io topic |
 | Emails | 12 sent by the owner (12-12, 12-17, 12-19, 12-21, 12-24, 12-26), no answer yet |
-| Answers | "4 words" 1,227 views, "Count the phones" 1,220, "second job" 935 (YouTube took some away), "saddest link" 743, "Dad" 161, Bob 21, explainer 18; 1 viewer comment |
+| Answers | "4 words" 1,229 views, "Count the phones" 1,222, "second job" 935, "saddest link" 743, "Don't move" 198 (one day), "Dad" 161, Bob 21, explainer 18; 2 viewer comments |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Twelve emails, no answer yet.
@@ -158,7 +158,10 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-26 | Short "Don't move" (33 s; the sentence told inside the scene) | yt-freeze | $0 | 1,200 views, 60% stay, 2 comments in 14 days | live, https://youtu.be/2ziaCJHo-rw |
+| 2026-12-27 | Wide video "How do my friends play..." (2:06; real screen) | yt-localhost | $0 | 60 views, 3 visits, 1 Copy in 14 days | live, https://youtu.be/0OCarqL9IdM |
+| 2026-12-27 | Sentence for people who already have a game, 2 pages and /agents | own | $0 | Not a campaign: a gap | live |
+| 2026-12-27 | Comment to Dark on YouTube (German) | none | $0 | 1 reply in 7 days | live |
+| 2026-12-26 | Short "Don't move" (33 s; the sentence told inside the scene) | yt-freeze | $0 | 1,200 views, 60% stay, 2 comments in 14 days | day 1: 198 views, 1 comment; https://youtu.be/2ziaCJHo-rw |
 | 2026-12-26 | Email to Easy AI Coding (sent 12-26) | c-easyaicoding | $0 | 1 reply in 14 days | waiting |
 | 2026-12-26 | Comment to WillMakesTV on YouTube | none | $0 | 1 reply in 7 days | live |
 | 2026-12-25 | Short "Say these 4 words" (32 s; the words are a real game) | yt-hen, page /hen/ | $0 | 1,000 views, 10 at /hen/, 3 comments in 14 days | day 1: 1,227 views, 0 comments, 0 at /hen/; https://youtu.be/_Q0-657EB7g |
@@ -187,7 +190,7 @@ One row per thing tried. Write the expected result before it starts and the real
 | 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | **Not measured**: neither was posted |
 | 2026-12-13 | Pinned questions, tagged links on 2 videos | ytc-, yt- | $0 | Not written before it started | 0 people yet |
 | 2026-12-13 | Reddit r/aigamedev from u/EndlessMindCom | r-aigamedev | $0 | 10 visits, 2 Copy, 1 game in 7 days | **Not measured**: hidden by Reddit's filter |
-| 2026-12-13 | Console.dev email (draft) | dir-console | $0 | 1 reply in 14 days | waiting |
+| 2026-12-13 | Console.dev email (draft) | dir-console | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-12 | Emails to 2 YouTube creators (sent by owner) | c-<name> | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-13 | Three free tool directories | dir-<name> | $0 | 10 visits in 30 days, all four | waiting |
 | 2026-12-12 | Post on Reddit r/ClaudeAI | r-claudeai | $0 | 20 visits, 3 Copy, 1 game in 7 days | **Not measured**: removed or not shown by Reddit |
@@ -201,6 +204,8 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-27: we had no words for the person who already has the game.** Seen: every page of ours, and the sentence on them, said "make me a game", while people who search for this have one running at localhost. Given one sentence about moving it, Claude Code kept the game's rules as they were, changed only how screen and server talk, and gave a working link in 3 minutes 54 seconds, without help. Do: lead with moving a game wherever people arrive from a search, and keep "make me a game" for those who have only an idea.
+- **2026-12-27: a Short's views swing six times over with nothing we can point to.** Seen: "Don't move" 198 in a day, the two before it 1,077 and 1,227. Do: do not read one Short's first day as a verdict on its idea.
 - **2026-12-26: the sentence works; getting people to say it does not.** Seen: a fresh AI agent, given only our sentence, had a two-player game and a public link in about a minute. Seen the same day: a Short whose whole point was four words to type had 1,227 views and no real visitor at /hen. About 4,300 Short views have brought one known visitor; the explainer, with 18 views, brought the only Copy from a video. Someone scrolling Shorts is not at a computer with a coding agent. Do: keep Shorts for being known, and make the next video for people who search with the problem in hand.
 - **2026-12-25: the first sentence decides a Short, and an order beats a remark.** Seen in YouTube Studio: 53.8% stayed for "Count the phones", 49.5% for "the saddest link", 32.6% for "Every family game night ends the same way"; views in the same order per day (1,077, 742, 158). Links under a Short cannot be tapped, which is why about 3,100 views brought no visit by our tagged links. Do: open with something the viewer does; put a short address on screen that leads to something to play, and set "Related video".
 - **2026-12-24: the first real walk down our path broke in two places we had never looked at.** Seen: in the server's log, a viewer of the explainer (18 views) tapped the link in its description on a phone and got "not found" twice, since YouTube's app took the closing bracket of our own sentence into the link; they still pressed Copy, and 13 minutes later the Claude app read /agents (the timing makes it the same person, not proven). The path assumed a computer with a coding agent; they had a phone and a chat. Do: open every link from a phone the day it goes up, never end a link with a bracket, read the "not found" lines in the log each run, and plan for people who watch on a phone and build on a computer. A long video with 18 views brought more than Shorts with 1,900.

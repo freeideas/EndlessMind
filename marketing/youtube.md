@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-27 | Friends and localhost, 2:06, wide | https://youtu.be/0OCarqL9IdM | [videos/localhost/](videos/localhost/README.md) |
 | 2026-12-26 | Don't move, 0:33, tall | https://youtu.be/2ziaCJHo-rw | [videos/freeze/](videos/freeze/README.md) |
 | 2026-12-25 | Four words, 0:32, tall | https://youtu.be/_Q0-657EB7g | [videos/four-words/](videos/four-words/README.md) |
 | 2026-12-24 | Grandma throws sprouts, 0:31, tall | https://youtu.be/ePcYGmYVnCY | [videos/sprouts/](videos/sprouts/README.md) |
@@ -37,6 +38,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-27 | Friends and localhost | none: it names the game's four words | in [posted/](posted/2026-12-27-youtube-localhost.md) |
 | 2026-12-26 | Don't move | none: it names the game's four words | in [posted/](posted/2026-12-26-youtube-dont-move.md) |
 | 2026-12-25 | Four words | none: it names EndlessMind.com/hen | in [posted/](posted/2026-12-25-youtube-four-words.md) |
 | 2026-12-24 | Grandma throws sprouts | `ytc-sprouts` | in [posted/](posted/2026-12-24-youtube-sprouts.md) |
@@ -61,7 +63,9 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @EndlessMindCom` (MarkMan `specs/method.md`, step 9), newest first; read it before writing the next Short.
 
-- 2026-12-26 ("4 words" and "Don't move" have no graph yet):
+- 2026-12-27 ("Don't move" has no graph yet; "4 words" has its first):
+  - "4 words" (1,229 views; 58.5% stayed in the feed): 0:15.4 to 0:17.0, 70% to 46%, the steepest fall of any of ours, at the same place as in the others.
+- 2026-12-26 ("4 words" and "Don't move" had no graph yet):
   - "Count the phones" (1,220 views; 54.5% stayed when it came up in the feed): 0:14.9 to 0:16.5, 62% to 49%, at "into your AI coding agent", the same page of text as in the others; 0:09.4 to 0:11.0, 88% to 75%, at "So don't"; 0:26.5 to 0:28.1, 30% to 17%, in the closing sentence.
   - "4 words": 58.7% stayed in the feed, the best so far.
 - 2026-12-25 ("Count the phones" and "4 words" had no graph yet, Studio runs about two days behind):
@@ -71,6 +75,8 @@ Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @En
 - **Tried on 2026-12-26 in "Don't move":** the sentence is told inside the scene, with the joke running, instead of on a page of text. Compare its fall at 0:15 to 0:19 with the 12 to 21 points the others lose there.
 
 ## What was learned here
+
+- 2026-12-27: `upload.py` and `pin.py` work for a wide video too (it prints a `/shorts/` link, but YouTube plays it as an ordinary video). Leave the desktop's browser on an empty tab while rendering: a tab with moving pictures took more than one processor core and slowed everything.
 
 - 2026-12-25: Studio's Analytics, Engagement, "How viewers engaged" says how many people stayed when a Short came up in the feed: "Count the phones" 53.8%, "the saddest link" 49.5%, "Dad is the monster" 32.6% ("second job" did not load). In views: 1,077 in one day, 742, and 158. The Short that lost two of three opened on a general remark ("Every family game night ends the same way"); the best opened with an order. Open with an order or a sharp picture, never a remark.
 - 2026-12-25: links in a Short's description and comments cannot be tapped (YouTube's help page, MarkMan `specs/lessons.md`, 2026-12-24). The one link that can is "Related video": all Shorts since 21 December now point to the explainer. Do it for each new one, and show a short address on screen (EndlessMind.com/hen).

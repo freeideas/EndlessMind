@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "ready": {
   "use": true,
   "counted": true,
@@ -51,7 +51,7 @@
       "link": "https://youtu.be/ePcYGmYVnCY",
       "code": "yt-sprouts",
       "got": {
-       "views": 1220,
+       "views": 1222,
        "likes": 5
       }
      },
@@ -61,7 +61,7 @@
       "link": "https://youtu.be/_Q0-657EB7g",
       "code": "yt-hen",
       "got": {
-       "views": 1227,
+       "views": 1229,
        "likes": 3
       }
      },
@@ -69,7 +69,18 @@
       "date": "2026-12-26",
       "what": "Don't move. Grandma is looking.",
       "link": "https://youtu.be/2ziaCJHo-rw",
-      "code": "yt-freeze"
+      "code": "yt-freeze",
+      "got": {
+       "views": 198,
+       "likes": 1,
+       "comments": 1
+      }
+     },
+     {
+      "date": "2026-12-27",
+      "what": "How do my friends play the game Claude Code made? (a wide video in place of a Short)",
+      "link": "https://youtu.be/0OCarqL9IdM",
+      "code": "yt-localhost"
      }
     ]
    },

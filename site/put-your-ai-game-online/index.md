@@ -22,7 +22,7 @@ Open your AI coding agent in the folder with the game, and paste this:
 
 > My friends can't open localhost. Move this game to Endless Mind and give me a link I can send them: https://EndlessMind.com/agents
 
-When we tried it with a penguin game Claude Code had made at `localhost:3000`, it kept the game's rules as they were, and the link came after 3 minutes 54 seconds. That game is still up: [shove a penguin](https://bird-box-prefer-average.relay.endlessmind.com/) (bring a friend, it needs two).
+When we tried it with a penguin game Claude Code had made at `localhost:3000`, it kept the game's rules as they were, and the link came after 3 minutes 54 seconds. That game is still up: [shove a penguin](https://bird-box-prefer-average.relay.endlessmind.com/) (bring a friend, it needs two). [Watch it happen](https://youtu.be/0OCarqL9IdM), 2 minutes.
 
 ## Try it tonight
 
