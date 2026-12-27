@@ -23,6 +23,8 @@ const MAX_OPEN = 200; // how many requests and lines one game may have open at o
 const ANSWER_MS = 60 * 1000; // how long a relay waits for a game to start answering a request
 const BUFFER = 1024 * 1024; // the game waits while this many bytes are still on their way to the relay
 const CHECK_MS = 20 * 1000; // how often a game with a quiet connection asks whether the relay still hears it
+const NAMES_EACH = 3; // how many chosen names one game holds: the one it uses, and the last ones before it, which lead there
+const NAME_MS = 180 * 24 * 60 * 60 * 1000; // a chosen name whose game has not been here for this long goes to whoever asks next
 const QUIET_MS = 45 * 1000; // a connection that has heard nothing for this long is taken for dead and dialed again
 
 /** Headers that belong to one connection and are never passed on. */
@@ -94,16 +96,43 @@ export const siteBase = async (relay, id) => relayedBase(relay, await siteWords(
 /** The file in a host's store that says which ID holds each site name there. @param {string} store */
 export const siteNamesFile = (store) => join(store, "site-names.txt");
 
+/** The file in a host's store that says which ID holds each chosen name there. @param {string} store */
+export const chosenNamesFile = (store) => join(store, "chosen-names.json");
+
+/** Names that could pass for the relay's own pages, or for the EntryPortal. */
+const RESERVED = new Set("admin api board help host hosts login mail portal relay signin sign-in support www".split(" "));
+const RESERVED_PART = /endless-?mind|entry-?portal|eportal/;
+
 /**
- * @typedef {{ claim(id: string): Promise<string | null>, holder(name: string): string | undefined, of(id: string): string | undefined }} SiteNames
- * Which ID holds each site name at one host: the first ID that was given it, for good.
+ * Why a maker cannot have a name for their game's link, in words for the maker; or "" if they can.
+ * @param {unknown} name
+ */
+export function whyNotName(name) {
+  if (typeof name !== "string" || !/^[a-z](?:-?[a-z0-9])+$/.test(name) || name.length < 3 || name.length > 40) {
+    return "it needs 3 to 40 small letters, digits and single hyphens, starting with a letter and not ending with a hyphen";
+  }
+  if (isSiteWords(name)) return "it could be the four words of another game";
+  if (RESERVED.has(name) || RESERVED_PART.test(name)) return "that name is kept for the relay itself";
+  return "";
+}
+
+/**
+ * @typedef {{
+ *   claim(id: string): Promise<string | null>,
+ *   choose(id: string, name: string, still: (holder: string) => boolean | undefined): Promise<boolean>,
+ *   seen(id: string): Promise<void>,
+ *   holder(name: string): string | undefined,
+ *   of(id: string): string | undefined,
+ * }} SiteNames
+ * Which ID holds each name at one host: its site name, for good, and the names its maker chose.
  */
 
 /**
  * The site names a host has given. A game's site name is the words made from its ID, but two IDs can
  * make the same words, so the first ID given a name here holds it for good, and a later one with the
  * same words is given only its long address, `<ID>.<the host's name>`. With a store, the names are kept
- * in its site-names.txt, one "words ID" per line, so they outlive a restart.
+ * in its site-names.txt, one "words ID" per line, so they outlive a restart. The names makers chose
+ * are kept beside it, in chosen-names.json, each with its ID and when that game was last here.
  * @param {string} [store]
  * @returns {Promise<SiteNames>}
  */
@@ -129,8 +158,51 @@ export async function openSiteNames(store) {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
     }
   }
+  /** The chosen names, each game's newest last. @type {Map<string, { id: string, seen: number }>} */
+  const chosen = new Map();
+  if (store) {
+    try {
+      for (const [name, { id, seen }] of Object.entries(JSON.parse(await Deno.readTextFile(chosenNamesFile(store))))) {
+        if (!whyNotName(name) && isId(id) && Number.isFinite(seen)) chosen.set(name, { id, seen });
+      }
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
   let writing = Promise.resolve();
+  const keepChosen = () => (writing = writing.catch(() => {}).then(async () => {
+    if (!store) return;
+    await Deno.mkdir(store, { recursive: true });
+    await Deno.writeTextFile(chosenNamesFile(store) + ".new", JSON.stringify(Object.fromEntries(chosen), null, 1) + "\n");
+    await Deno.rename(chosenNamesFile(store) + ".new", chosenNamesFile(store));
+  }));
   return {
+    /**
+     * Give a name its maker chose to `id`, unless another game holds it. Returns whether `id` has it.
+     * `still` says of the holder that it is here now (true) or barred from here (false).
+     */
+    async choose(id, name, still) {
+      if (whyNotName(name)) return false;
+      const held = chosen.get(name);
+      if (held && held.id !== id) {
+        const keeps = still(held.id) ?? Date.now() - held.seen < NAME_MS;
+        if (keeps) return false;
+      }
+      chosen.delete(name);
+      chosen.set(name, { id, seen: Date.now() });
+      const own = [...chosen].filter(([, entry]) => entry.id === id).map(([each]) => each);
+      for (const old of own.slice(0, -NAMES_EACH)) chosen.delete(old);
+      for (const each of own.slice(-NAMES_EACH)) /** @type {{ seen: number }} */ (chosen.get(each)).seen = Date.now();
+      await keepChosen();
+      return true;
+    },
+    /** A game is here, or was until now: its chosen names stay its own. */
+    async seen(id) {
+      const own = [...chosen.values()].filter((entry) => entry.id === id);
+      if (!own.length) return;
+      for (const entry of own) entry.seen = Date.now();
+      await keepChosen();
+    },
     /** The site name `id` holds here, given to it now if no ID holds those words yet; or null if another ID does. */
     async claim(id) {
       const held = names.get(id);
@@ -148,19 +220,19 @@ export async function openSiteNames(store) {
       }
       return name;
     },
-    /** The ID that holds a site name here, if any. */
-    holder: (name) => holders.get(name),
+    /** The ID that holds a site name or a chosen name here, if any. */
+    holder: (name) => holders.get(name) ?? chosen.get(name)?.id,
     /** The site name an ID holds here, if any. */
     of: (id) => names.get(id),
   };
 }
 
 /**
- * A browser that opened a game's long address is sent to the same page at its site name, so that the
+ * A browser that opened a game at another of its names is sent to the same page at the one it uses, so that the
  * game has one site in the browser (one set of cookies and stored data). Only pages are sent on:
- * anything else, a display's line or a sign-in note among them, is answered at the long address too.
+ * anything else, a display's line or a sign-in note among them, is answered at every name of the game.
  * Returns null for a request that is answered where it is.
- * @param {Request} request @param {string} base the game's address with its site name
+ * @param {Request} request @param {string} base the address the game uses
  */
 export function toSiteName(request, base) {
   const get = request.method === "GET" || request.method === "HEAD";
@@ -254,8 +326,15 @@ export function openRelay(options) {
       // host program from before site names does not say it knows them, and expects its long address.
       /** @type {string | null} */
       let name = null;
+      /** Why the game's chosen name is not its own here. @type {string} */
+      let why = "";
       try {
         if (m.siteNames === true) name = await names.claim(signer);
+        if (m.siteNames === true && m.link !== undefined) {
+          const still = (/** @type {string} */ holder) => (options.allowed?.(holder) === false ? false : games.has(holder) || undefined);
+          why = whyNotName(m.link) || ((await names.choose(signer, m.link, still)) ? "" : "another game has it here");
+          if (!why) name = m.link;
+        } else await names.seen(signer);
       } catch (error) {
         log(`A site name could not be kept. ${error instanceof Error ? error.message : error}`);
         return socket.close(1011, "try again later");
@@ -271,11 +350,14 @@ export function openRelay(options) {
       before?.socket.close(1000, "the game connected again");
       games.set((id = signer), game);
       options.changed?.();
-      tell(game, { t: "ready", base: game.base });
+      tell(game, { t: "ready", base: game.base, ...(why ? { link: why } : {}) });
       log(`Relaying ${game.base}${name || m.siteNames !== true ? "" : " at its long address: another ID here holds the words made from its ID"}`);
     };
     socket.onclose = () => {
-      if (id && games.get(id) === game && games.delete(id)) options.changed?.();
+      if (id && games.get(id) === game && games.delete(id)) {
+        options.changed?.();
+        names.seen(id).catch((error) => log(`When a game was last here could not be kept. ${error instanceof Error ? error.message : error}`));
+      }
       drop(game);
     };
     return response;
@@ -411,17 +493,19 @@ export function openRelay(options) {
         return asks ? welcome(request) : null;
       }
       if (!host.endsWith("." + own.host)) return null;
-      // A game is at the address it was given, its site name or its long address. At its long address,
-      // a game given its site name sends browsers on there; a site name leads only to a game given it.
+      // A game is at the address it was given: the name its maker chose, its site name or its long
+      // address. Its other names send browsers on there. (A game given its long address alone does not
+      // know its site name, which leads nowhere then.)
       const label = host.slice(0, -own.host.length - 1);
-      const id = isSiteWords(label) ? names.holder(label) ?? "" : label;
+      const id = isId(label) ? label : names.holder(label) ?? "";
       const there = games.get(id);
-      const named = isId(label) ? names.of(label) : null;
-      if (named && (!there || there.base === relayedBase(own.href, named))) {
-        const elsewhere = toSiteName(request, relayedBase(own.href, named));
+      const words = names.of(id);
+      const at = there?.base ?? (isId(label) && words ? relayedBase(own.href, words) : null);
+      if (at && at !== relayedBase(own.href, label) && at !== relayedBase(own.href, id)) {
+        const elsewhere = toSiteName(request, at);
         if (elsewhere) return elsewhere;
       }
-      const game = there && (label === id || there.base === relayedBase(own.href, label)) ? there : null;
+      const game = there && (label === id || there.base !== relayedBase(own.href, id)) ? there : null;
       if (!game) return page("This game is not running now", "It runs on its maker's computer, so it is here only while that computer is on.", 503);
       return pass(game, request, url);
     },
@@ -443,6 +527,7 @@ export function openRelay(options) {
  * @param {{
  *   relay: string,
  *   signer: import("../shared/keys.js").Signer,
+ *   link?: string,
  *   answer: (request: Request) => Promise<Response>,
  *   seat: (request: Request) => Promise<Response | Seat>,
  *   patient?: boolean,
@@ -451,7 +536,7 @@ export function openRelay(options) {
  *   based?: (base: string) => void,
  *   log?: (text: string) => void,
  * }} options
- * `answer` answers a player's request; `seat` accepts or refuses a display's line. Unless `patient` is
+ * `link` is the name the maker chose for the game's address, used if the relay gives it. `answer` answers a player's request; `seat` accepts or refuses a display's line. Unless `patient` is
  * false, a relay that is full or not answering is tried again for as long as it takes; with it false,
  * the dialing ends there if the relay has never yet accepted this game. With `leaveAfter`, a relay that
  * accepted this game and has not answered for that many milliseconds since is left for good, and
@@ -465,7 +550,11 @@ export function dial(options) {
   const long = relayedBase(relay, options.signer.id);
   /** Its address at its site name, once the words are made. @type {string | null} */
   let named = null;
-  /** The address players use: the site name, unless the relay said another ID holds it there. */
+  /** Its address at the name its maker chose, if any. */
+  const chosen = options.link ? relayedBase(relay, options.link) : null;
+  /** What was last said about that name. */
+  let toldOfLink = "";
+  /** The address players use: the chosen name or the site name, or the long address if the relay said another ID holds the site name there. */
   let base = long;
   const log = options.log ?? ((text) => console.log(text));
   /** @type {WebSocket | undefined} */
@@ -525,9 +614,9 @@ export function dial(options) {
   function hear(mine, m) {
     if (m.t === "hello") {
       const note = { v: 1, type: "relay", signers: [options.signer.id], time: Date.now(), relay, nonce: m.nonce };
-      addSignature(note, options.signer).then((signed) => send(mine, { t: "note", note: signed, siteNames: true }));
+      addSignature(note, options.signer).then((signed) => send(mine, { t: "note", note: signed, siteNames: true, ...(options.link ? { link: options.link } : {}) }));
     } else if (m.t === "ready") {
-      if (m.base !== named && m.base !== long) {
+      if (m.base !== named && m.base !== long && (!chosen || m.base !== chosen)) {
         log(`The relay offered ${m.base}, not ${named}, so it is not used.`);
         stopped = true;
         isReady(false);
@@ -538,6 +627,11 @@ export function dial(options) {
         if (base === long) log(`Another game holds this game's site name at ${relay}, so it is played at ${long} there.`);
         options.based?.(base);
       }
+      if (chosen && base !== chosen) {
+        const why = typeof m.link === "string" ? m.link.slice(0, 200) : "this relay does not give chosen names";
+        if (why !== toldOfLink) log(`This game's link cannot be ${chosen}: ${why}. Choose another "link" in card.json, or leave it out.`);
+        toldOfLink = why;
+      } else toldOfLink = "";
       if (quiet) log("Connected to the relay again.");
       carrying = true;
       carriedAt = Date.now();
@@ -667,7 +761,7 @@ export function dial(options) {
   }, CHECK_MS / 4);
 
   return {
-    /** The address players use: the game's site name under the relay's, or its long address there. */
+    /** The address players use: the game's chosen name or its site name under the relay's, or its long address there. */
     get base() {
       return base;
     },

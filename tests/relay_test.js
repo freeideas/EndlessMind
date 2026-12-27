@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { runGame } from "../host/host.js";
 import { runHost } from "../host/hosting.js";
-import { openSiteNames, refuse, relayedBase, siteBase, siteNamesFile } from "../host/relay.js";
+import { chosenNamesFile, openSiteNames, refuse, relayedBase, siteBase, siteNamesFile, whyNotName } from "../host/relay.js";
 import { newWords, signerFromWords } from "../shared/keys.js";
 import { isSiteWords, siteWords } from "../shared/names.js";
 import { addSignature } from "../shared/signed.js";
@@ -32,7 +32,7 @@ async function relaying(games = 20, kept = "") {
 
 /**
  * A game reached through `relay`, made here unless `folder` names one. With `relay` true, it is found among `hosts`.
- * @param {string | true} relay @param {{ folder?: string, server?: string, data?: string, hosts?: { relays(): Promise<string[]> }, leaveRelay?: number }} [game]
+ * @param {string | true} relay @param {{ folder?: string, link?: unknown, server?: string, data?: string, hosts?: { relays(): Promise<string[]> }, leaveRelay?: number }} [game]
  */
 async function relayed(relay, game = {}) {
   const temp = await Deno.makeTempDir();
@@ -40,7 +40,7 @@ async function relayed(relay, game = {}) {
   if (!folder) {
     folder = join(temp, "game");
     await Deno.mkdir(folder);
-    await Deno.writeTextFile(join(folder, "card.json"), JSON.stringify({ name: "Test", description: "A test game." }));
+    await Deno.writeTextFile(join(folder, "card.json"), JSON.stringify({ name: "Test", description: "A test game.", link: game.link }));
     await Deno.writeTextFile(join(folder, "game.js"), game.server ?? `export default { message(game, player, data) { game.send(player, data === "who" ? player.who : data); } };`);
     await Deno.writeTextFile(join(folder, "index.html"), "<!doctype html><title>Test</title>");
     await Deno.writeFile(join(folder, "big.bin"), Uint8Array.from({ length: 300000 }, (_, i) => (i * 7) % 251));
@@ -469,5 +469,100 @@ Deno.test("a game whose relay was found moves to another once it is gone a while
     await found.stop();
     await named.stop();
     await second.relay.stop();
+  }
+});
+
+/** Where a page at an address leads. @param {string} address */
+async function leads(address) {
+  const answer = await fetch(address, { redirect: "manual" });
+  await answer.body?.cancel();
+  return answer.status === 302 ? answer.headers.get("location") : answer.status;
+}
+
+Deno.test("a maker names their game's link; its other names lead there, and nobody else gets it", async () => {
+  const temp = await Deno.makeTempDir();
+  const store = join(temp, "store");
+  const mine = join(temp, "mine");
+  let { relay, base } = await relaying(20, store);
+  /** @type {{ stop(): Promise<void> }[]} */
+  const open = [];
+  const start = async (/** @type {{ link?: unknown, data?: string }} */ game) => {
+    const started = await relayed(base, game);
+    open.push(started);
+    return started;
+  };
+  try {
+    let game = await start({ link: "tiny-tanks", data: mine });
+    const id = game.host.realm.id;
+    const words = await siteBase(base, id);
+    assert.equal(game.base, relayedBase(base, "tiny-tanks"));
+    assert.equal(await leads(game.base), 200);
+    assert.equal(await leads(words + "index.html?level=2"), game.base + "index.html?level=2");
+    assert.equal(await leads(relayedBase(base, id)), game.base);
+    const card = await (await fetch(game.base + "endlessmind-card.json")).json();
+    assert.deepEqual(card.play, [game.base], "sign-in goes by the chosen name");
+    // A display that still knows the four words keeps its line.
+    const line = await display(words);
+    line.send("who");
+    assert.match(String(await line.next()), /^guest:/);
+    await line.close();
+
+    // Someone else's game, or a copy of this one, asks for the same name.
+    const copy = await start({ link: "tiny-tanks" });
+    assert.equal(copy.base, await siteBase(base, copy.host.realm.id));
+    assert(copy.said.some((text) => text.includes("another game has it here")), copy.said.join("\n"));
+    const odd = await start({ link: "Tiny Tanks" });
+    assert.equal(odd.base, await siteBase(base, odd.host.realm.id));
+    assert(odd.said.some((text) => text.includes("cannot be used")), odd.said.join("\n"));
+
+    // Named again: the name before leads to the new one, after the relay restarts too.
+    await game.stop();
+    await relay.stop();
+    ({ relay, base } = await relaying(20, store));
+    assert.equal(await leads(relayedBase(base, "tiny-tanks")), 503);
+    const thief = await start({ link: "tiny-tanks" });
+    assert.equal(thief.base, await siteBase(base, thief.host.realm.id), "a game that is away keeps its name");
+    game = await start({ link: "big-tanks", data: mine });
+    assert.equal(game.base, relayedBase(base, "big-tanks"));
+    assert.equal(await leads(relayedBase(base, "tiny-tanks")), game.base);
+
+    // Without a name again, every name leads to the four words.
+    await game.stop();
+    game = await start({ data: mine });
+    assert.equal(game.base, await siteBase(base, id));
+    assert.equal(await leads(relayedBase(base, "big-tanks")), game.base);
+  } finally {
+    for (const each of open) await each.stop().catch(() => {});
+    await relay.stop();
+    await Deno.remove(temp, { recursive: true });
+  }
+});
+
+Deno.test("chosen names: which are fit, how many one game holds, and when one is free again", async () => {
+  for (const name of ["ai-meat-grinder", "abc", "maze3", "a1-b2-c3"]) assert.equal(whyNotName(name), "", name);
+  const words = await siteWords((await signerFromWords(await newWords())).id);
+  for (const name of ["", "ab", "a--b", "-abc", "abc-", "3maze", "Maze", "ma ze", "ma.ze", "xn--abc", "m\u00e4ze", "a".repeat(41), "www", "eportal", "my-entryportal", "endless-mind-login", words, null, 7, {}]) {
+    assert.notEqual(whyNotName(name), "", String(name));
+  }
+  const store = await Deno.makeTempDir();
+  const [a, b] = [(await signerFromWords(await newWords())).id, (await signerFromWords(await newWords())).id];
+  const unsure = () => undefined;
+  try {
+    let names = await openSiteNames(store);
+    for (const name of ["one", "two", "three", "four"]) assert(await names.choose(a, name, unsure));
+    assert.equal(names.holder("one"), undefined, "the oldest of four is let go");
+    assert.equal(names.holder("two"), a);
+    assert(!(await names.choose(b, "two", unsure)));
+    assert(await names.choose(b, "two", () => false), "a game that is barred here loses its names");
+    // Half a year away frees a name, unless the game is here.
+    const kept = JSON.parse(await Deno.readTextFile(chosenNamesFile(store)));
+    kept.three.seen -= 181 * 24 * 60 * 60 * 1000;
+    await Deno.writeTextFile(chosenNamesFile(store), JSON.stringify(kept));
+    names = await openSiteNames(store);
+    assert(!(await names.choose(b, "three", () => true)));
+    assert(await names.choose(b, "three", unsure));
+    assert(!(await names.choose(b, "four", unsure)));
+  } finally {
+    await Deno.remove(store, { recursive: true });
   }
 });

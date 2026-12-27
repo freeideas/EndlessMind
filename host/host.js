@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { extname, join, resolve, sep } from "node:path";
 import { isId, signerFromWords } from "../shared/keys.js";
 import { DEFAULT_PORTAL, openRealm, secretWords } from "../realm/realm.js";
-import { dial } from "./relay.js";
+import { dial, whyNotName } from "./relay.js";
 import { pack, serveRelease } from "./release.js";
 import { checkWasm } from "./sealed.js";
 
@@ -223,6 +223,12 @@ export async function openGame(options) {
   const leaveAfter = options.leaveRelay ?? LEAVE_MS;
   const signer = options.relay ? await signerFromWords(await secretWords(secretFile)) : null;
 
+  // The name the maker chose for the game's link. Someone else's copy, run from its release, does not ask for it.
+  /** @type {unknown} */
+  const link = options.relay && !release ? JSON.parse(await Deno.readTextFile(join(folder, "card.json"))).link : undefined;
+  const unfit = link === undefined ? "" : whyNotName(link);
+  if (unfit) log(`The "link" in card.json, ${JSON.stringify(link)}, cannot be used: ${unfit}. The game is at its four words.`);
+
   /**
    * Dial each relay in turn, and return the line to the first that takes this game, or null. A relay
    * that was named is waited for; one that was found and is full or gone gives way to the next.
@@ -233,6 +239,7 @@ export async function openGame(options) {
       const line = dial({
         relay,
         signer: /** @type {import("../shared/keys.js").Signer} */ (signer),
+        ...(typeof link === "string" && !unfit ? { link } : {}),
         patient: !found,
         // Only a relay that was found is ever left: a named one is the maker's choice.
         ...(found ? { leaveAfter, left: () => move(relay) } : {}),

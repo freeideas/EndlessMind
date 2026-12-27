@@ -16,7 +16,6 @@
 
 import { join } from "node:path";
 import { isId } from "../shared/keys.js";
-import { isSiteWords } from "../shared/names.js";
 import { DEFAULT_PORTAL, openRealm } from "../realm/realm.js";
 import { openBoard } from "./board.js";
 import { openDemand } from "./demand.js";
@@ -106,8 +105,8 @@ export async function runHost(options) {
   for (const id of options.load ?? []) if (!isId(id)) throw new Error(`${id} is not the ID of a realm.`);
   // Each game here, run or relayed, is at the site name made from its ID; the first ID given a name holds it.
   const names = await openSiteNames(store);
-  /** The ID of the game at a name under the host's own: a site name's holder, or the ID that is the name. @param {string} label */
-  const idAt = (label) => (isSiteWords(label) ? names.holder(label) ?? "" : label);
+  /** The ID of the game at a name under the host's own: the name's holder, or the ID that is the name. @param {string} label */
+  const idAt = (label) => (isId(label) ? label : names.holder(label) ?? "");
 
   const hosts = await openHosts({
     store,
