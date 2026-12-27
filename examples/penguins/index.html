@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ice Floe Shove</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #14466b; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none;
+           user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import { play } from './endlessmind/play.js';
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let state = null, myId = null, server = null, W = 0, H = 0;
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize);
+resize();
+
+function connect() {
+  server = play({
+    onMessage: msg => {
+      if (msg.type === 'hello') { myId = msg.id; sendInput(); }
+      else state = msg;
+    },
+    onClose: () => { state = null; },
+  });
+}
+
+// ---- input ----
+const keys = new Set();
+let drag = null;   // { id, x0, y0, x, y }
+const STICK = 60;  // drag distance for full speed, in screen pixels
+
+function sendInput() {
+  if (!server) return;
+  let x = keys.has('ArrowRight') - keys.has('ArrowLeft');
+  let y = keys.has('ArrowDown') - keys.has('ArrowUp');
+  if (drag) { x = (drag.x - drag.x0) / STICK; y = (drag.y - drag.y0) / STICK; }
+  server.send({ type: 'input', x, y });
+}
+addEventListener('keydown', e => {
+  if (!e.key.startsWith('Arrow')) return;
+  e.preventDefault();
+  if (!keys.has(e.key)) { keys.add(e.key); sendInput(); }
+});
+addEventListener('keyup', e => { if (keys.delete(e.key)) sendInput(); });
+addEventListener('blur', () => { keys.clear(); drag = null; sendInput(); });
+
+canvas.addEventListener('pointerdown', e => {
+  if (drag) return;
+  drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  // Let the stick's centre follow the finger, so reversing is quick.
+  const dx = drag.x - drag.x0, dy = drag.y - drag.y0, d = Math.hypot(dx, dy);
+  if (d > STICK) { drag.x0 += dx * (1 - STICK / d); drag.y0 += dy * (1 - STICK / d); }
+  sendInput();
+});
+for (const type of ['pointerup', 'pointercancel'])
+  canvas.addEventListener(type, e => {
+    if (drag && e.pointerId === drag.id) { drag = null; sendInput(); }
+  });
+
+// ---- drawing ----
+function ellipse(x, y, rx, ry, color, rot = 0) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function floePath(shape, r, dy) {
+  ctx.beginPath();
+  shape.forEach((k, i) => {
+    const t = (i / shape.length) * Math.PI * 2;
+    ctx.lineTo(Math.cos(t) * r * k, Math.sin(t) * r * k + dy);
+  });
+  ctx.closePath();
+}
+
+// Seen from above, turned to face the way it is heading. Body radius is 28.
+function penguin(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ellipse(3, 8, 29, 25, 'rgba(0,40,70,.25)');
+  if (p.id === myId) {
+    ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 0, 37, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.rotate(p.face);
+  ellipse(16, -13, 14, 7, '#f59a23');                   // feet
+  ellipse(16, 13, 14, 7, '#f59a23');
+  ellipse(-4, -26, 17, 7, '#1d2733', -0.35);            // flippers
+  ellipse(-4, 26, 17, 7, '#1d2733', 0.35);
+  ellipse(0, 0, 27, 26, '#1d2733');                     // body
+  ellipse(9, 0, 16, 18, '#fff');                        // belly
+  ellipse(8, 0, 15, 15, '#1d2733');                     // head
+  ellipse(16, -7, 4, 4, '#fff'); ellipse(17, -7, 2, 2, '#000');
+  ellipse(16, 7, 4, 4, '#fff'); ellipse(17, 7, 2, 2, '#000');
+  ctx.fillStyle = '#f59a23';                            // beak
+  ctx.beginPath(); ctx.moveTo(20, -6); ctx.lineTo(34, 0); ctx.lineTo(20, 6); ctx.fill();
+  ctx.fillStyle = p.color;                              // scarf
+  ctx.fillRect(-7, -17, 7, 34);
+  ctx.fillRect(-22, 8, 17, 7);
+  ctx.restore();
+  text(p.id === myId ? 'YOU' : p.name, p.x, p.y - 46, Math.max(20, 12000 / Math.min(W, H)), p.color);
+}
+
+function text(str, x, y, size, color = '#fff', align = 'center') {
+  ctx.font = `bold ${size}px system-ui, sans-serif`;
+  ctx.textAlign = align;
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(3, size / 6);
+  ctx.strokeStyle = color === '#fff' ? '#0b2438' : '#fff';
+  ctx.strokeText(str, x, y);
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+
+function draw(now) {
+  ctx.fillStyle = '#14466b';
+  ctx.fillRect(0, 0, W, H);
+  if (!state) {
+    text('Connecting…', W / 2, H / 2, 24);
+    return requestAnimationFrame(draw);
+  }
+  const scale = Math.min(W, H) / 1000;
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(scale, scale);
+
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (let i = 0; i < 24; i++) {                        // waves
+    const x = ((i * 397) % 1400) - 700 + Math.sin(now / 900 + i) * 20;
+    const y = ((i * 211) % 1100) - 550;
+    ctx.beginPath(); ctx.arc(x, y, 26, 0.3, Math.PI - 0.3); ctx.stroke();
+  }
+  if (state.radius > 0) {
+    floePath(state.shape, state.radius, 22); ctx.fillStyle = '#7fb8d6'; ctx.fill();
+    floePath(state.shape, state.radius, 0); ctx.fillStyle = '#eaf7fd'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.stroke();
+  }
+  state.players.filter(p => p.alive).sort((a, b) => a.y - b.y).forEach(penguin);
+  ctx.restore();
+
+  // Scoreboard and messages, in screen pixels.
+  state.players.forEach((p, i) => {
+    text(`${p.id === myId ? '▶ ' : ''}${p.name}  ${p.wins}`, 12, 18 + i * 22, 15, p.color, 'left');
+  });
+  const me = state.players.find(p => p.id === myId);
+  const big = Math.min(44, W / 11), small = Math.min(20, W / 22);
+  let title = '', sub = '';
+  if (myId === null) sub = 'The floe is full. You are watching.';
+  else if (state.phase === 'waiting') {
+    title = 'Waiting for another penguin';
+    sub = 'Send your friends the link to this page';
+  } else if (state.phase === 'countdown') {
+    title = String(Math.ceil(state.timer));
+    sub = 'Shove the others off!';
+  } else if (state.phase === 'over') {
+    const w = state.players.find(p => p.id === state.winner);
+    title = !w ? (state.winner ? 'Round over' : 'Everyone fell in!') : w.id === myId ? 'You win!' : `${w.name} wins!`;
+  } else if (me && !me.alive) sub = 'Splash! Watching until the next round.';
+  if (title) text(title, W / 2, H * 0.16, state.phase === 'waiting' ? Math.min(30, W / 16) : big);
+  if (sub) text(sub, W / 2, H * 0.16 + 40, small);
+  text('Arrow keys or drag to move', W / 2, H - 20, 14);
+
+  if (drag) {                                           // touch stick
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.6)';
+    ctx.beginPath(); ctx.arc(drag.x0, drag.y0, STICK, 0, Math.PI * 2); ctx.stroke();
+    ellipse(drag.x, drag.y, 22, 22, 'rgba(255,255,255,.6)');
+  }
+  requestAnimationFrame(draw);
+}
+
+connect();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
