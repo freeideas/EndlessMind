@@ -453,9 +453,21 @@ def main() -> None:
             expect(phone.locator("#message-title")).to_have_text("Already set up")
 
             print("pc: play as a guest, then sign in by scanning the QR code with the phone")
+            starts = []
+            pc.on("websocket", lambda ws: ws.on("framesent", lambda data: starts.append(data) if '"start"' in data else None))
             pc.goto(MAZE)
             expect(pc.get_by_text("Playing as a guest.")).to_be_visible()
+            expect(pc.locator("#note")).to_contain_text("first step")
+            pc.keyboard.press("ArrowUp")  # a wall
+            assert not starts
+            first = pc.evaluate("import('./maze.js').then(m => m.solution(m.makeMaze(1))[0])")
+            pc.keyboard.press("ArrowRight" if first == "R" else "ArrowDown")
+            expect(pc.locator("#clock")).to_contain_text("s")
+            assert len(starts) == 1
+            pc.get_by_role("button", name="Restart").click()
+            expect(pc.locator("#clock")).to_be_empty()
             run_level(pc, 1)
+            assert len(starts) == 2
             sign_in_by_code(pc, phone, PORTAL, f"localhost:{MAZE_PORT}", shot)
             expect(pc.locator(".em-name")).to_have_text("Moon Pie")
             assert player in pc.locator(".em-name").get_attribute("title")

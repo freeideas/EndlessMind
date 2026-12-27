@@ -41,10 +41,11 @@ footer { margin-top: 1.5rem; color: #7d8ea8; font-size: .9rem; }
     <button class="text" id="prev" aria-label="Previous level">&lsaquo;</button>
     <span id="level"></span>
     <button class="text" id="next" aria-label="Next level">&rsaquo;</button>
+    <button class="text" id="restart" disabled>Restart</button>
     <span id="clock"></span>
   </div>
   <canvas id="board" width="560" height="560" aria-label="The maze"></canvas>
-  <p id="note"></p>
+  <p id="note" role="status"></p>
   <div class="pad" aria-label="Arrow buttons">
     <button class="up" data-move="U" aria-label="Up">&uarr;</button>
     <button class="left" data-move="L" aria-label="Left">&larr;</button>
@@ -70,9 +71,8 @@ let level = 1;
 let maze = makeMaze(1);
 let cell = 0;
 let moves = "";
-let run = null; // a promise of the run ID the game server gives each attempt
-let asked = 0; // each attempt's own number, so the answer for an earlier attempt is not mistaken for this one's
-const waiting = new Map(); // attempts still waiting for their run ID, by number
+let run = null;
+let attempt = 0; // Ignore replies and timers left over from a different attempt.
 let started = 0;
 let finished = false;
 
@@ -111,6 +111,7 @@ function draw() {
 function drawBar() {
   $("level").textContent = `Level ${level}`;
   $("prev").disabled = level <= 1;
+  $("restart").disabled = !moves;
   $("next").disabled = level >= state.reached;
   const best = state.best[level];
   $("clock").textContent = (started && !finished ? seconds(performance.now() - started) : "") + (best ? `  best ${seconds(best)}` : "");
@@ -126,26 +127,32 @@ function play(n) {
   finished = false;
   started = 0;
   run = null;
-  $("note").textContent = "";
+  attempt++;
+  $("note").textContent = "Your first step starts the clock.";
   draw();
   drawBar();
-  // Moves count at once; finishing waits for the game server to have started the run.
-  const mine = ++asked;
-  run = new Promise((resolve) => waiting.set(mine, resolve));
-  server.send({ type: "start", n: mine, level });
 }
 
-async function move(letter) {
-  if (finished || !run) return;
+// A quick player may reach the exit before the server replies to the first step.
+function sendFinish() {
+  if (finished && run) server.send({ type: "finish", run, moves });
+}
+
+function move(letter) {
+  if (finished || shownFor === undefined) return;
   const to = step(maze, cell, letter);
   if (to === cell) return;
-  if (!started) started = performance.now();
+  if (!moves) {
+    started = performance.now();
+    $("note").textContent = "";
+    server.send({ type: "start", n: attempt, level });
+  }
   cell = to;
   moves += letter;
+  finished = cell === maze.exit;
   draw();
-  if (cell !== maze.exit) return;
-  finished = true;
-  server.send({ type: "finish", run: await run, moves });
+  drawBar();
+  sendFinish();
 }
 
 let shownFor;
@@ -159,16 +166,23 @@ function hear(answer) {
       play(state.reached);
     } else drawBar();
   } else if (answer.type === "run") {
-    if (!answer.run) $("note").textContent = answer.error ?? "";
-    waiting.get(answer.n)?.(answer.run);
-    waiting.delete(answer.n);
+    if (answer.n !== attempt) return;
+    if (!answer.run) {
+      finished = true;
+      $("note").textContent = answer.error;
+      return;
+    }
+    run = answer.run;
+    sendFinish();
   } else if (answer.type === "done") {
     state = { ...state, reached: answer.reached, best: answer.best };
-    $("note").textContent = `Level ${answer.level} done in ${seconds(answer.ms)}. Next one coming up...`;
     drawBar();
     signIn.refresh();
-    setTimeout(() => level === answer.level && play(answer.level + 1), 1500);
-  } else if (answer.type === "error") $("note").textContent = answer.error;
+    if (answer.run !== run) return;
+    $("note").textContent = `Level ${answer.level} done in ${seconds(answer.ms)}. Next one coming up...`;
+    const mine = attempt;
+    setTimeout(() => mine === attempt && play(answer.level + 1), 1500);
+  } else if (answer.type === "error" && answer.run === run) $("note").textContent = answer.error;
 }
 
 const KEYS = { ArrowUp: "U", ArrowRight: "R", ArrowDown: "D", ArrowLeft: "L", w: "U", d: "R", s: "D", a: "L", W: "U", D: "R", S: "D", A: "L" };
@@ -207,6 +221,7 @@ board.addEventListener("pointerup", (event) => {
   move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "R" : "L") : (dy > 0 ? "D" : "U"));
 });
 
+$("restart").onclick = () => play(level);
 $("prev").onclick = () => play(level - 1);
 $("next").onclick = () => play(level + 1);
 setInterval(drawBar, 100);

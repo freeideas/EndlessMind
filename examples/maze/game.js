@@ -89,7 +89,7 @@ export default {
       const { run: id, moves } = asked;
       const run = runs.get(id);
       /** @param {string} error */
-      const refuse = (error) => game.send(player, { type: "error", error });
+      const refuse = (error) => game.send(player, { type: "error", run: id, error });
       if (!run || run.who !== player.who) return refuse("That run is unknown here. Start the level again.");
       const ms = now - run.started;
       if (typeof moves !== "string" || !solves(makeMaze(run.level), moves)) return refuse("Those moves do not reach the exit.");
@@ -99,7 +99,7 @@ export default {
       if (run.level === mine.reached) mine.reached++;
       if (player.id) award(game, player, mine);
       game.save(player.who, mine);
-      return game.send(player, { type: "done", level: run.level, ms, reached: mine.reached, best: mine.best });
+      return game.send(player, { type: "done", run: id, level: run.level, ms, reached: mine.reached, best: mine.best });
     }
   },
 };
