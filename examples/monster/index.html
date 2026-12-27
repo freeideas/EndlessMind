@@ -37,6 +37,7 @@ canvas { display: block; width: 100%; touch-action: none; border-radius: 8px; ba
 .hold div { display: flex; gap: .5rem; pointer-events: auto; }
 .hold button { width: 3.8rem; height: 3.8rem; background: #0d142099; backdrop-filter: blur(2px); }
 a { color: #8fc3ff; }
+#more-games:not([hidden]) { display: block; width: fit-content; padding: .6rem 0; font-size: 1.1rem; }
 footer { margin-top: 1.5rem; color: #7d8ea8; font-size: .9rem; }
 /* After the fall, the maze is gone: only the view and its controls stay. */
 body.deep #board, body.deep .pad, body.deep .lead, body.deep footer { display: none; }
@@ -80,6 +81,7 @@ body.deep #signin { margin: .4rem 0; padding: .4rem .8rem; font-size: .9rem; }
     <button class="right" data-move="R" aria-label="Right">&rarr;</button>
   </div>
   <footer>
+    <a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
     Arrow keys or W, A, S, D work too, and you can swipe on the maze. An example realm for
     <a href="https://endlessmind.com/">Endless Mind</a>; a guest's progress belongs to this browser, so sign in to keep yours on any device.
   </footer>
@@ -463,6 +465,7 @@ setInterval(drawBar, 100);
 setInterval(() => server.send({ type: "ping", t: performance.now() }), 2000);
 
 const server = connect({
+  boardLink: document.getElementById("more-games"),
   onMessage: hear,
   onOpen: () => {
     server.send({ type: "ping", t: performance.now() });

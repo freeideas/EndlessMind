@@ -61,6 +61,7 @@ const TYPES = {
  *   release?: import("./release.js").Release,
  *   secretFile?: string,
  *   base?: string,
+ *   board?: string,
  *   relay?: string | true,
  *   hosts?: { relays(): Promise<string[]> },
  *   store?: string,
@@ -627,6 +628,11 @@ export async function openGame(options) {
     const handed = shared && options.store ? await serveRelease(options.store, [shared.id], request) : null;
     if (handed) return handed;
     const name = decodeURIComponent(url.pathname.slice(basePath.length));
+    if (name === "endlessmind/board-link") {
+      // A game can move to a different relay while it is running.
+      const board = relayed ? new URL("endlessmind/board", relayed.relay).href : options.board ?? null;
+      return Response.json(board, { headers: { "cache-control": "no-store" } });
+    }
     if (name === "endlessmind/play.js") {
       return new Response(await Deno.readFile(PLAY_JS), { headers: { "content-type": TYPES[".js"], "cache-control": "no-cache" } });
     }

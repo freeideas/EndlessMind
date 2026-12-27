@@ -131,6 +131,9 @@ Deno.test("a board adds up a realm's play across the hosts that run any release 
     const home = await runGame({ folder: await gameFolder(temp, "Cellar"), relay: true, hosts: await openHosts({ store: join(temp, "home"), start: [jane.base] }), store: join(temp, "home"), port: nextPort++, log() {} });
     try {
       const there = other.hosted()[0].base;
+      for (const [site, host] of [[jane.base, jane.base], [there, other.base], [home.base, jane.base]]) {
+        assert.equal(await (await fetch(site + "endlessmind/board-link")).json(), host + "endlessmind/board");
+      }
       const first = await newcomer(jane.base, "Lovely.");
       // The same player plays on the other host too, and so does a second one, who never plays where
       // Jane's host trusts the signer: her board leaves that player out.

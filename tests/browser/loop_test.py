@@ -368,8 +368,12 @@ def relayed_loop(browser, watch, maze: str, long: str, portal: str, host: str) -
     expect(pc.locator(".em-name")).to_have_text(name)
 
     # The host's board lists the game with its play on record and the player's public visit, and the player wishes for it.
-    pc.route("**/endlessmind/board.json", lambda route: route.fulfill(status=503), times=1)
-    pc.goto(host + "endlessmind/board")
+    pc.context.route("**/endlessmind/board.json", lambda route: route.fulfill(status=503), times=1)
+    with pc.context.expect_page() as opened:
+        pc.get_by_role("link", name="More games").click()
+    assert pc.url == maze
+    pc = opened.value
+    expect(pc).to_have_url(host + "endlessmind/board")
     expect(pc.locator("#results")).to_contain_text("Could not load")
     pc.get_by_role("button", name="Try again").click()
     game = pc.locator("#games li").filter(has_text="Endless Maze")
@@ -483,6 +487,7 @@ def main() -> None:
             pc.set_viewport_size({"width": 1280, "height": 900})
             run_level(pc, 1)
             assert len(starts) == 2
+            expect(pc.locator("#more-games")).to_be_hidden()  # a standalone game has no board
             sign_in_by_code(pc, phone, PORTAL, f"localhost:{MAZE_PORT}", shot)
             expect(pc.locator(".em-name")).to_have_text("Moon Pie")
             assert player in pc.locator(".em-name").get_attribute("title")

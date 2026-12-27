@@ -307,6 +307,8 @@ There is no call to load a value and none to list players: what was saved arrive
 | What it saved, as JSON                       | 4 MB                                     |
 | One message, as JSON                         | 64 KB                                    |
 
+**Finding the board from a game.** A GET of `endlessmind/board-link` under the game's address returns a JSON string containing the full URL of the board at the host or relay serving that game, or JSON `null` for a standalone game. The display can offer a link without guessing the host from the game's name. Play does not depend on this request.
+
 **The display's line.** The display opens a WebSocket to `endlessmind/play?guest=<32 random hex characters>` under the game's address and sends and receives JSON text messages. The host learns who is playing from the session the browser sends with that connection, so the display connects again after its player signs in or out. Hosts accept the connection only from the game's own pages, and serve a helper for all of this at `endlessmind/play.js`. A line can die without closing, so a display may send the text `ping` (not JSON); the host answers `pong` itself, and the game server never sees either. The helper asks after 15 quiet seconds and whenever the page comes back into view, and opens a new line when no answer comes within 5 seconds.
 
 ## Relays

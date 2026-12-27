@@ -16,6 +16,7 @@ button { font: inherit; }
 #stage { flex: 1; min-height: 0; position: relative; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #say { padding: .5rem; text-align: center; font-weight: 800; font-size: 1.25rem; min-height: 3.6rem; }
+#more-games { align-self: center; padding: .3rem .7rem .6rem; color: #ffd166; }
 #signin { touch-action: auto; font-size: .85rem; padding: .3rem .7rem .6rem; max-height: 60dvh; overflow: auto; }
 </style>
 </head>
@@ -24,6 +25,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 <div id="stage"><canvas id="c" aria-label="Grandma's living room"></canvas></div>
 <div id="say" aria-live="polite">Connecting...</div>
 <div id="signin"></div>
+<a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
 <script type="module">
 import { mountSignIn } from "./endlessmind/signin.js";
 import { play } from "./endlessmind/play.js";
@@ -33,6 +35,7 @@ let s = null, down = false, knownId, flash = 0, lastCaught = 0;
 const shown = new Map();
 
 const server = play({
+  boardLink: document.getElementById("more-games"),
   onMessage(m) {
     if (m.type !== "s") return;
     s = m; window.state = m;

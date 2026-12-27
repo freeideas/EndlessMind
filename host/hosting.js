@@ -118,6 +118,8 @@ export async function runHost(options) {
 
   /** The releases run here, by the ID of each one's realm. @type {Map<string, { release: import("./release.js").Release, game: Awaited<ReturnType<typeof openGame>> }>} */
   const hosted = new Map();
+  const boardUrl = new URL("endlessmind/board", own).href;
+
   /**
    * Run a release at the site name made from its realm's ID (or, if another ID holds those words here,
    * at the realm's ID), in place of any other release of that realm.
@@ -127,6 +129,7 @@ export async function runHost(options) {
     await close(release.realm);
     const game = await openGame({
       release,
+      board: boardUrl,
       base: relayedBase(own.href, (await names.claim(release.realm)) ?? release.realm),
       data: join(store, "games", release.realm),
       secretFile: join(store, "host-secret.txt"),
@@ -223,7 +226,7 @@ export async function runHost(options) {
     }
   }, REFUSED_MS);
   // The resident game is packed as it starts, so that others can host it from its ID.
-  const resident = options.game ? await openGame({ folder: options.game, base: own.href, data: options.data, portal: options.portal, store, log }) : null;
+  const resident = options.game ? await openGame({ folder: options.game, base: own.href, board: boardUrl, data: options.data, portal: options.portal, store, log }) : null;
 
   /** What this host's card says it runs: the resident game, then each release. @returns {import("./hosts.js").Run[]} */
   const runs = () => [

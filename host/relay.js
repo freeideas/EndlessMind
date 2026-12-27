@@ -761,6 +761,7 @@ export function dial(options) {
   }, CHECK_MS / 4);
 
   return {
+    relay,
     /** The address players use: the game's chosen name or its site name under the relay's, or its long address there. */
     get base() {
       return base;

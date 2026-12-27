@@ -29,6 +29,7 @@ h1 { margin: 0; font-size: 1.9rem; }
 button.text { font: inherit; border-radius: 8px; border: 1px solid #ffffff40; background: transparent; color: inherit; padding: .3rem .8rem; cursor: pointer; }
 button.text:disabled { opacity: .35; cursor: default; }
 a { color: #8fc3ff; }
+#more-games:not([hidden]) { display: block; width: fit-content; padding: .6rem 0; font-size: 1.1rem; }
 footer { margin-top: 1.5rem; color: #7d8ea8; font-size: .9rem; }
 </style>
 </head>
@@ -53,6 +54,7 @@ footer { margin-top: 1.5rem; color: #7d8ea8; font-size: .9rem; }
     <button class="right" data-move="R" aria-label="Right">&rarr;</button>
   </div>
   <footer>
+    <a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
     Arrow keys or W, A, S, D work too, and you can swipe on the maze. An example realm for
     <a href="https://endlessmind.com/">Endless Mind</a>; a guest's progress belongs to this browser, so sign in to keep yours on any device.
   </footer>
@@ -227,7 +229,10 @@ $("prev").onclick = () => play(level - 1);
 $("next").onclick = () => play(level + 1);
 setInterval(drawBar, 100);
 
-const server = connect({ onMessage: hear });
+const server = connect({
+  boardLink: document.getElementById("more-games"),
+  onMessage: hear,
+});
 // The game server learns who is playing when a display connects, so connect again after signing in or out.
 const signIn = mountSignIn($("signin"), { onChange: (me) => shownFor !== undefined && (me?.player ?? null) !== state.player && server.reconnect() });
 </script>

@@ -21,11 +21,15 @@ a { color: #8fc3ff; }
   <div id="count">...</div>
   <button id="press">Press</button>
   <p>Everyone who is here presses the same button. An example realm for <a href="https://endlessmind.com/">Endless Mind</a>.</p>
+  <a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
 </main>
 <script type="module">
 import { play } from "./endlessmind/play.js";
 const count = document.getElementById("count");
-const server = play({ onMessage: (data) => (count.textContent = String(data.count)) });
+const server = play({
+  boardLink: document.getElementById("more-games"),
+  onMessage: (data) => (count.textContent = String(data.count)),
+});
 document.getElementById("press").onclick = () => server.send("press");
 </script>
 </body>

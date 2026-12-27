@@ -21,7 +21,8 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: non
 <canvas id="sea" aria-label="The deck of the ship"></canvas>
 <div id="panel" hidden><div id="signin"></div></div>
 <div id="foot">
-  <a href="https://EndlessMind.com/?s=clown">Make your own game like this</a>
+  <a href="https://EndlessMind.com/?s=clown">Make a game</a>
+  <a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
   <button id="who" type="button">Sign in</button>
 </div>
 <script type="module">
@@ -404,6 +405,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 const server = connect({
+  boardLink: document.getElementById("more-games"),
   onMessage(m) {
     if (m.type === "you") {
       you = m;

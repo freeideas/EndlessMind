@@ -31,10 +31,21 @@ function guestName() {
 }
 
 /**
- * @param {{ onMessage: (data: any) => void, onOpen?: () => void, onClose?: () => void }} options
+ * @param {{ onMessage: (data: any) => void, onOpen?: () => void, onClose?: () => void, boardLink?: HTMLAnchorElement | null }} options
  * @returns {{ send(data: unknown): void, reconnect(): void }}
  */
 export function play(options) {
+  // Games choose where to put a hidden "More games" link. Play never waits for the board.
+  const link = options.boardLink;
+  if (link) {
+    fetch(BASE + "endlessmind/board-link").then(async (response) => {
+      if (!response.ok) return;
+      const board = await response.json();
+      if (typeof board !== "string" || !/^https?:\/\//.test(board)) return;
+      link.href = board;
+      link.hidden = false;
+    }).catch(() => {}); // The link stays hidden if the host is unreachable.
+  }
   const address = BASE.replace(/^http/, "ws") + "endlessmind/play?guest=" + guestName();
   /** @type {WebSocket} */
   let socket;
