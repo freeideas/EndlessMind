@@ -1,5 +1,6 @@
 {
   "name": "Ice Floe Shove",
+  "link": "ice-floe-shove",
   "description": "Penguins shove each other off a melting ice floe. Last penguin standing wins.",
   "tags": ["action", "multiplayer"]
 }

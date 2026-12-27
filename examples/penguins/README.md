@@ -18,4 +18,4 @@ It is the example of moving a game that already runs at localhost: an AI coding 
 
 Run it with `deno task penguins` and open `http://localhost:8000/`; add `--relay` to play with friends anywhere (see [the host program](../../host/README.md)).
 
-Ours is always on at https://bird-box-prefer-average.relay.endlessmind.com/ ([deploy/endless-penguins.service](../../deploy/endless-penguins.service)).
+Ours is always on at https://ice-floe-shove.relay.endlessmind.com/ ([deploy/endless-penguins.service](../../deploy/endless-penguins.service)).

@@ -16,4 +16,4 @@ A small party game for one player or many, in Grandma's living room. While her b
 
 Run it with `deno task grandma` and open `http://localhost:8000/`; add `--relay` to play with friends anywhere (see [the host program](../../host/README.md)).
 
-Ours is always on at https://celery-still-again-between.relay.endlessmind.com/ ([deploy/endless-grandma.service](../../deploy/endless-grandma.service)).
+Ours is always on at https://grandma-is-looking.relay.endlessmind.com/ ([deploy/endless-grandma.service](../../deploy/endless-grandma.service)).

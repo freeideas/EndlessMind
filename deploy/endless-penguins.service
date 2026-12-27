@@ -1,5 +1,5 @@
 # systemd unit for our example game Ice Floe Shove on ordinarydata, run the way any maker runs
-# one: `endlessmind run <folder> --relay`, at https://bird-box-prefer-average.relay.endlessmind.com/.
+# one: `endlessmind run <folder> --relay`, at https://ice-floe-shove.relay.endlessmind.com/.
 # The link is made from examples/penguins/.data/realm-secret.txt, which is not in Git: keep that file.
 # Install: sudo cp deploy/endless-penguins.service /etc/systemd/system/ && sudo systemctl enable --now endless-penguins
 
