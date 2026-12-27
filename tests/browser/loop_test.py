@@ -469,14 +469,18 @@ def main() -> None:
             pc.goto(MAZE)
             expect(pc.get_by_text("Playing as a guest.")).to_be_visible()
             expect(pc.locator("#note")).to_contain_text("first step")
+            pc.set_viewport_size({"width": 360, "height": 780})
+            board = pc.locator("#board").bounding_box()
             pc.keyboard.press("ArrowUp")  # a wall
             assert not starts
             first = pc.evaluate("import('./maze.js').then(m => m.solution(m.makeMaze(1))[0])")
             pc.keyboard.press("ArrowRight" if first == "R" else "ArrowDown")
             expect(pc.locator("#clock")).to_contain_text("s")
             assert len(starts) == 1
+            assert pc.locator("#board").bounding_box() == board  # the clock must not move the maze
             pc.get_by_role("button", name="Restart").click()
             expect(pc.locator("#clock")).to_be_empty()
+            pc.set_viewport_size({"width": 1280, "height": 900})
             run_level(pc, 1)
             assert len(starts) == 2
             sign_in_by_code(pc, phone, PORTAL, f"localhost:{MAZE_PORT}", shot)
