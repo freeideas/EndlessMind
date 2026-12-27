@@ -13,7 +13,7 @@ What is left to do. Everything in [specs/DESIGN.md](specs/DESIGN.md) is built. S
 ### 1. Finish publishing
 
 - **AUR.** The Arch package is only a `PKGBUILD` on the releases page. Putting it in the AUR as `endlessmind` needs an AUR account, which the owner makes. Then push `PKGBUILD` with its `.SRCINFO` (`makepkg --printsrcinfo > .SRCINFO`) to the AUR, and change the Arch rows in `README.md` and step 4 of "To publish a version" in [deploy/README.md](deploy/README.md).
-- **winget.** [The pull request](https://github.com/microsoft/winget-pkgs/pull/497954) waits on the owner accepting Microsoft's contributor agreement (a reply on the pull request, as its bot explains there), then on Microsoft's review. Once it is merged, change the Windows row in `README.md` to `winget install FreeIdeas.EndlessMind`.
+- **winget.** [The pull request](https://github.com/microsoft/winget-pkgs/pull/497954) has passed Microsoft's automatic checks and waits for one of their volunteer moderators to approve it. Once it is merged, change the Windows row in `README.md` to `winget install FreeIdeas.EndlessMind`.
 - **Install the untried downloads.** Only the macOS arm64 archive (through Homebrew), the Windows archive (through winget) and the amd64 `.deb` (on Debian 12) have been installed and run. Install the arm64 `.deb`, the `PKGBUILD` and the macOS x64 and Linux archives once each.
 
 ### 2. Decide

@@ -14,8 +14,6 @@ The cron line, for `crontab -e` as `ace` on ordinarydata (each run's lines go to
 */5 * * * * cd /home/ace/Desktop/prjx/EveryGame && /home/ace/.local/bin/uv run -q deploy/pull_news.py 2>&1 | logger -t endlessmind-news
 ```
 
-Not installed yet: the owner installs it. Until then a piece shows at the next deploy.
-
 ## The host
 
 One host runs at `https://relay.endlessmind.com/` as the systemd unit in [endless-host.service](endless-host.service), which says how to install it. After `git pull --ff-only`, `sudo systemctl restart endless-host`; relayed games reconnect by themselves.
