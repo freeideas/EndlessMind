@@ -8,6 +8,10 @@ In our own recording, Claude Code was given one request: make a game called Lant
 
 The same works with Codex, OpenCode and other AI coding agents: they all read [the same instructions](/agents/).
 
+## You already have a game
+
+If it is for one player, or for two on one keyboard, one sentence makes it multiplayer: [how do I make my Claude game multiplayer?](/make-my-game-multiplayer/)
+
 ## What you need
 
 - Claude Code (or another AI coding agent) on a Mac, Windows or Linux computer: [how to get one](/#no-agent).

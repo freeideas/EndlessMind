@@ -1,0 +1,23 @@
+# systemd unit for our example game Two Mice, One Cheese on ordinarydata, run the way any maker runs
+# one: `endlessmind run <folder> --relay`, at https://two-mice-one-cheese.relay.endlessmind.com/.
+# The link is made from examples/mice/.data/realm-secret.txt, which is not in Git: keep that file.
+# Install: sudo cp deploy/endless-mice.service /etc/systemd/system/ && sudo systemctl enable --now endless-mice
+
+[Unit]
+Description=Endless Mind example game: Two Mice, One Cheese, through the relay
+After=network-online.target endless-host.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ace
+Group=ace
+WorkingDirectory=/home/ace/Desktop/prjx/EveryGame
+Environment=HOME=/home/ace
+MemoryMax=512M
+ExecStart=/home/ace/.local/bin/deno run --allow-read --allow-write --allow-net --allow-run host/main.js run examples/mice --port 8801 --relay https://relay.endlessmind.com/ --store /home/ace/.endlessmind-mice
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

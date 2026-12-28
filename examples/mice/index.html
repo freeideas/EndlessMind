@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Two Mice, One Cheese</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #221a16; color: #f4e9d8;
+               font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #stage { flex: 1; min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none;
+           -webkit-touch-callout: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #more-games { padding: 4px 8px; border-radius: 8px; background: #46372f; color: #f4e9d8; }
+  body.playing #more-games { display: none; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+           padding: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game"></canvas></div>
+<footer><span>Drag, WASD or arrows to move. Bump the holder to steal.</span><div id="signin"></div><a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a></footer>
+<script type="module">
+import { play } from './endlessmind/play.js';
+import { mountSignIn } from './endlessmind/signin.js';
+import { W, H, WIN_TIME, MOUSE_R, CHEESE_R, OBSTACLES } from './rules.js';
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const COLORS = ['#6fc3ff', '#ff8f8f', '#8fe388', '#d6a2ff', '#ffb45c', '#5fe0d0', '#ff9ed2', '#e8e8e8'];
+const NAMES = ['Blue', 'Red', 'Green', 'Purple', 'Orange', 'Teal', 'Pink', 'White'];
+
+let state = null, shownMice = new Map();
+const nameOf = m => m.name || NAMES[m.seat];
+
+// ---- input ----
+const keys = new Set();
+let drag = null, sent = '';
+const STICK = 50;
+const KEYS = { KeyW: [0, -1], KeyS: [0, 1], KeyA: [-1, 0], KeyD: [1, 0],
+               ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+
+function sendInput(force) {
+  let x = 0, y = 0;
+  for (const k of keys) { x += KEYS[k][0]; y += KEYS[k][1]; }
+  if (drag) { x = (drag.x - drag.x0) / STICK; y = (drag.y - drag.y0) / STICK; }
+  const msg = { type: 'input', x: Math.max(-1, Math.min(1, +x.toFixed(2))), y: Math.max(-1, Math.min(1, +y.toFixed(2))) };
+  const text = msg.x + ',' + msg.y;
+  if (force || text !== sent) { sent = text; server.send(msg); }
+}
+
+const server = play({
+  boardLink: document.getElementById('more-games'),
+  onOpen: () => sendInput(true),
+  onMessage: msg => { 
+    if (msg.type !== 'state') return;
+    state = msg;
+    document.body.classList.toggle('playing', !['waiting', 'over'].includes(state.phase));
+  },
+  onClose: () => { state = null; },
+});
+mountSignIn(document.getElementById('signin'), { onChange: (() => {
+  let known;
+  return me => {
+    const id = me?.player ?? null;
+    if (known !== undefined && id !== known) server.reconnect();
+    known = id;
+  };
+})() });
+
+addEventListener('keydown', e => {
+  if (!KEYS[e.code] || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input')) return;
+  e.preventDefault();
+  keys.add(e.code);
+  sendInput();
+});
+addEventListener('keyup', e => { if (keys.delete(e.code)) sendInput(); });
+addEventListener('blur', () => { keys.clear(); drag = null; sendInput(); });
+
+stage.addEventListener('pointerdown', e => {
+  if (drag) return;
+  drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  const dx = drag.x - drag.x0, dy = drag.y - drag.y0, d = Math.hypot(dx, dy);
+  if (d > STICK) { drag.x0 += dx * (1 - STICK / d); drag.y0 += dy * (1 - STICK / d); }
+  sendInput();
+});
+for (const type of ['pointerup', 'pointercancel'])
+  stage.addEventListener(type, e => { if (drag?.id === e.pointerId) { drag = null; sendInput(); } });
+
+// ---- drawing ----
+function circle(x, y, r, fill) {
+  ctx.fillStyle = fill;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function text(str, x, y, size, color = '#fff', align = 'center') {
+  ctx.font = `700 ${size}px system-ui, sans-serif`;
+  ctx.textAlign = align;
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(3, size / 6);
+  ctx.strokeStyle = 'rgba(0,0,0,.7)';
+  ctx.strokeText(str, x, y);
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+}
+
+function drawFloor() {
+  for (let y = 0; y < H; y += 60) {
+    ctx.fillStyle = (y / 60) % 2 ? '#a9764a' : '#b07d50';
+    ctx.fillRect(0, y, W, 60);
+  }
+  for (const o of OBSTACLES) {
+    circle(o.x + 5, o.y + 7, o.r, 'rgba(0,0,0,.25)');
+    circle(o.x, o.y, o.r, '#e8e2d6');
+    circle(o.x, o.y, o.r - 9, '#6b4330');
+  }
+}
+
+function drawMouse(m, at, time) {
+  const color = COLORS[m.seat];
+  ctx.save();
+  ctx.translate(at.x, at.y);
+  circle(3, 6, MOUSE_R, 'rgba(0,0,0,.2)');
+  ctx.rotate(m.angle);
+  const wag = Math.sin(time * (m.moving ? 18 : 3) + m.seat) * 9;
+  ctx.strokeStyle = '#e7a9a0';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-20, 0);
+  ctx.quadraticCurveTo(-34, wag, -48, -wag * 0.5);
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 24, 17, 0, 0, Math.PI * 2);
+  ctx.fill();
+  for (const side of [-1, 1]) {
+    circle(6, side * 16, 10, color);
+    circle(6, side * 16, 5.5, '#f6c1bb');
+    circle(16, side * 6, 3, '#222');
+  }
+  circle(25, 0, 3.5, '#d9777f');
+  ctx.restore();
+}
+
+function drawCheese(x, y, scale) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
+  ctx.fillStyle = '#ffd23f';
+  ctx.strokeStyle = '#b8860b';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(-CHEESE_R, 12);
+  ctx.lineTo(CHEESE_R, 12);
+  ctx.lineTo(CHEESE_R, -4);
+  ctx.lineTo(8, -15);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-CHEESE_R, 12);
+  ctx.lineTo(CHEESE_R, -4);
+  ctx.stroke();
+  circle(5, 5, 3.5, '#e0a91b');
+  circle(3, -5, 2.5, '#e0a91b');
+  ctx.restore();
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  const dpr = devicePixelRatio || 1;
+  const cw = stage.clientWidth, ch = stage.clientHeight;
+  if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const scale = Math.min(cw / W, ch / H);
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (cw - W * scale) / 2, dpr * (ch - H * scale) / 2);
+  drawFloor();
+
+  if (!state) {
+    text('Connecting…', W / 2, H / 2, 40);
+    return requestAnimationFrame(frame);
+  }
+  if (state.holder === null && state.phase !== 'waiting')
+    drawCheese(state.cheese.x, state.cheese.y, 1 + Math.sin(now / 250) * 0.08);
+
+  const next = new Map();
+  for (const m of state.mice) {
+    // Ease toward the last position heard, so uneven networks look smoother.
+    const old = shownMice.get(m.seat);
+    const k = 1 - Math.exp(-25 * dt);
+    const at = old && Math.hypot(m.x - old.x, m.y - old.y) < 150
+      ? { x: old.x + (m.x - old.x) * k, y: old.y + (m.y - old.y) * k } : { x: m.x, y: m.y };
+    next.set(m.seat, at);
+    drawMouse(m, at, now / 1000);
+    text(m.seat === state.you ? 'YOU' : nameOf(m), at.x, at.y + 44, 18, COLORS[m.seat]);
+    if (state.holder === m.seat) {
+      if (state.protect > 0) {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(at.x, at.y, MOUSE_R + 12, 0, Math.PI * 2 * Math.min(1, state.protect));
+        ctx.stroke();
+      }
+      drawCheese(at.x, at.y - 30, 0.85);
+    }
+  }
+  shownMice = next;
+
+  state.mice.forEach((m, i) => {
+    const x = 12 + (i % 4) * 236, y = 24 + Math.floor(i / 4) * (H - 40);
+    text(`${m.seat === state.you ? '▶ ' : ''}${nameOf(m)} ${m.score.toFixed(1)}s`, x, y, 18, COLORS[m.seat], 'left');
+    ctx.fillStyle = COLORS[m.seat];
+    ctx.fillRect(x, y + 6, 200 * Math.min(1, m.score / WIN_TIME), 6);
+  });
+
+  const winner = state.mice.find(m => m.seat === state.winner);
+  if (state.phase === 'waiting') {
+    text('Waiting for a friend', W / 2, H / 2 - 20, 44, '#ffd23f');
+    text('Send them the link to this page', W / 2, H / 2 + 24, 24);
+  } else if (state.phase === 'countdown') {
+    text(String(Math.max(1, Math.ceil(state.clock))), W / 2, H / 2 - 40, 80, '#ffd23f');
+  } else if (state.phase === 'over') {
+    const who = state.winner === state.you ? 'You win!' : winner ? nameOf(winner) + ' wins!' : 'Round over';
+    text(who, W / 2, H / 2, 60, COLORS[state.winner]);
+  }
+  if (state.you === null) text('The floor is full. You are watching.', W / 2, H - 70, 22);
+
+  if (drag) {
+    const box = canvas.getBoundingClientRect();
+    ctx.setTransform(dpr, 0, 0, dpr, -box.left * dpr, -box.top * dpr);
+    ctx.strokeStyle = 'rgba(255,255,255,.6)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(drag.x0, drag.y0, STICK, 0, Math.PI * 2);
+    ctx.stroke();
+    circle(drag.x, drag.y, 20, 'rgba(255,255,255,.6)');
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@ With Endless Mind the game needs to be written for it, which your AI coding agen
 
 ## You already have the game
 
+If everybody has to share one keyboard, start with [making it multiplayer](/make-my-game-multiplayer/). If friends could already join on your own network:
+
 Open your AI coding agent in the folder with the game, and paste this:
 
 > My friends can't open localhost. Move this game to Endless Mind and give me a link I can send them: https://EndlessMind.com/agents

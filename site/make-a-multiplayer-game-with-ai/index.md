@@ -10,6 +10,10 @@ Describe the game to an AI coding agent such as Claude Code, Codex or OpenCode, 
 
 The agent follows [the instructions for AI coding agents](/agents/), which say every step. A game can be anything you can describe: a 3D shooter, a block-building game, an open world, a card game with your house rules.
 
+## You already have a game
+
+If it is for one player, or for two on one keyboard, one sentence makes it multiplayer: [how do I make my Claude game multiplayer?](/make-my-game-multiplayer/)
+
 ## Keeping your game up
 
 The link works while your computer is on and the program keeps running; to keep a game up for good, run the same program on a server of your own.
