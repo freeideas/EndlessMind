@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Two mice, one cheese: wide video</title>
+<!-- draw(t) draws the film at second t. Spoken words' times come from work/data.js (prepare.py). -->
+<style>
+@font-face { font-family: "Fraunces"; src: url("../../../site/fonts/fraunces-900.woff2") format("woff2"); font-weight: 900; }
+:root { --bg:#100f0d; --fg:#f1ece2; --muted:#a79f92; --accent:#f5a733; --paper:#f4ead4; --ink:#1b160e; --ink2:#5d5342; --red:#ff6b5e; --green:#5fd38a;
+  --display:"Fraunces",Georgia,serif; --sans:"Noto Sans","Liberation Sans",sans-serif; --mono:"DejaVu Sans Mono",monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--fg); font-family:var(--sans); }
+#film { position:absolute; inset:0; overflow:hidden; background:radial-gradient(1200px 700px at 88% -8%,rgba(245,167,51,.18),transparent 70%),radial-gradient(900px 700px at -8% 60%,rgba(255,107,94,.07),transparent 70%),var(--bg); }
+.scene,.abs { position:absolute; } .scene { inset:0; }
+.win { position:absolute; border-radius:20px; background:#1b1916; border:3px solid #3d3832; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5); }
+.bar { height:60px; display:flex; align-items:center; gap:11px; padding:0 22px; background:#26231f; }
+.bar i { width:15px; height:15px; border-radius:50%; background:#4a443c; }
+.bar b { margin-left:14px; flex:1; height:38px; border-radius:19px; background:#12110f; font:600 23px/38px var(--mono); padding:0 20px; white-space:nowrap; }
+canvas { display:block; }
+.phone { position:absolute; width:424px; border-radius:52px; background:#0b0a09; border:4px solid #4a443c; padding:17px; box-shadow:0 40px 70px rgba(0,0,0,.6); }
+.glass { position:relative; border-radius:36px; overflow:hidden; background:#fff; width:384px; }
+.pbar { height:52px; background:#e4dfd5; color:#3a3833; font:600 17px/52px var(--mono); text-align:center; white-space:nowrap; overflow:hidden; }
+.h { position:absolute; font:900 92px/1 var(--display); letter-spacing:-.03em; }
+.lab { position:absolute; font:700 27px/1.3 var(--mono); color:var(--muted); }
+.bubble { position:absolute; background:var(--accent); color:var(--ink); font:800 36px/1.25 var(--sans); padding:20px 30px; border-radius:30px 30px 6px 30px; box-shadow:0 12px 26px rgba(0,0,0,.45); }
+.card { position:absolute; left:140px; width:1640px; height:220px; background:var(--paper); color:var(--ink); border-radius:24px; padding:36px 48px 0 170px; box-shadow:0 20px 40px rgba(0,0,0,.45); }
+.card .n { position:absolute; left:52px; top:38px; font:900 130px/1 var(--display); color:#c98a26; }
+.card h2 { font:900 62px/1.05 var(--display); letter-spacing:-.02em; } .card p { font:600 34px/1.35 var(--sans); color:var(--ink2); margin-top:12px; }
+.tile { position:absolute; width:400px; height:230px; background:var(--paper); color:var(--ink); border-radius:22px; font:900 92px/220px var(--display); letter-spacing:-.03em; text-align:center; }
+.step { font:700 34px/1 var(--sans); padding:19px 0; color:#5b554b; } .step.on { color:var(--fg); } .step s { text-decoration:none; color:var(--green); display:inline-block; width:50px; }
+.ticket { position:absolute; left:140px; width:1640px; background:var(--paper); color:var(--ink); border-radius:26px; padding:44px 56px; font:600 47px/1.42 var(--mono); letter-spacing:-.02em; box-shadow:0 26px 50px rgba(245,167,51,.2); }
+.chip { display:inline-block; background:#23201c; border:3px solid #332e27; border-radius:40px; padding:17px 34px; margin-right:22px; font:800 37px/1 var(--sans); }
+#cap { position:absolute; left:0; right:0; bottom:34px; text-align:center; font:700 38px/1.2 var(--sans); z-index:40; }
+#cap span { background:rgba(10,9,8,.86); padding:8px 24px; border-radius:12px; }
+.key { position:absolute; width:104px; height:104px; border-radius:20px; background:#2a2621; border:4px solid #4a443c; font:900 46px/94px var(--sans); text-align:center; }
+.key.b { color:#6fc3ff; } .key.r { color:#ff8f8f; } .key.b.on { background:#6fc3ff; color:#0e2333; } .key.r.on { background:#ff8f8f; color:#380f0f; }
+.wide { position:absolute; border-radius:34px; background:#0b0a09; border:4px solid #4a443c; padding:14px 26px; box-shadow:0 24px 44px rgba(0,0,0,.55); } .wide canvas { border-radius:10px; }
+.ref { position:absolute; background:var(--accent); color:var(--ink); border-radius:30px; text-align:center; box-shadow:0 26px 50px rgba(245,167,51,.25); }
+.say { position:absolute; background:var(--paper); color:var(--ink); font:800 30px/1.2 var(--sans); padding:14px 22px; border-radius:20px; white-space:nowrap; }
+</style></head><body><div id="film">
+<div class="scene" id="A"><div class="win" style="left:70px;top:90px;width:1240px;height:829px"><div class="bar"><i></i><i></i><i></i><b>http://localhost:3000</b></div><canvas id="Ag" style="width:1234px"></canvas></div>
+  <div class="lab" style="left:1392px;top:300px;font-size:32px" id="Al">ONE KEYBOARD</div><div id="Ak"></div><div class="bubble" id="Ab" style="left:1500px;top:760px;background:var(--red);color:#fff;border-radius:30px">Ow!</div>
+  <div class="h" id="Ac" style="left:1390px;top:110px;font-size:120px;color:var(--accent)">0:56</div></div>
+<div class="scene" id="B"><div class="h" style="left:140px;top:110px;width:1640px;font-size:104px;line-height:1.08">How do you make it <span style="color:var(--accent)">really</span> multiplayer?</div><div id="Bp"></div></div>
+<div class="scene" id="C"><div class="h" id="C1" style="left:140px;top:70px">One page = one game</div>
+  <div class="wide" id="Cl" style="left:90px;top:270px;width:840px"><canvas id="Cg" style="width:780px"></canvas></div><div class="wide" id="Cr" style="left:990px;top:270px;width:840px"><canvas id="Ch" style="width:780px"></canvas></div>
+  <div class="lab" id="C2" style="left:120px;top:820px;font-size:36px">Your phone: your cheese</div><div class="lab" id="C3" style="left:1020px;top:820px;font-size:36px">Your friend's phone: another cheese</div></div>
+<div class="scene" id="D"><div class="ref" id="Dr" style="left:660px;top:90px;width:600px;height:270px;padding-top:40px"><div style="font:900 96px/1 var(--display);letter-spacing:-.03em">Referee</div><div id="Ds" style="font:700 34px/1.3 var(--mono);margin-top:18px">a game server</div></div>
+  <div id="Dp"></div></div>
+<div class="scene" id="E"><div class="h" style="left:140px;top:70px">Where does the referee run?</div>
+  <div class="card" id="E1" style="top:240px;height:270px"><div class="n">1</div><h2>A server you rent</h2><p style="font-size:42px">Somewhere every phone can reach.</p></div>
+  <div class="card" id="E2" style="top:560px;height:300px;background:var(--accent)"><div class="n" style="color:#7a4b06">2</div><h2>Endless Mind <span style="font-size:42px">(we make this one)</span></h2><p style="color:#3b2a0c;font-size:42px" id="E2p">Free and open source.<br><span id="E2q">The referee runs on your own computer.</span></p></div></div>
+<div class="scene" id="F"><div class="lab" style="left:100px;top:96px;color:var(--accent)">THE REAL SCREEN, CLAUDE CODE</div>
+  <div class="win" style="left:60px;top:160px;width:1800px;height:190px;background:#15130f"><img id="Fi" style="position:absolute;left:-10px;top:-850px;width:1820px"></div><div class="ticket" id="Ft" style="top:440px"></div></div>
+<div class="scene" id="G"><div class="win" style="left:60px;top:80px;width:1220px;height:760px;background:#15130f"><div class="bar"><i></i><i></i><i></i><b>Claude Code</b></div><img id="Gi" style="width:1214px;margin-top:2px"></div>
+  <div class="h" id="Gc" style="left:1340px;top:90px;font-size:150px;color:var(--accent)"></div><div class="lab" style="left:1346px;top:256px">REAL TIME, SPED UP</div><div class="abs" id="Gs" style="left:1346px;top:340px"></div></div>
+<div class="scene" id="H"><div class="win" style="left:60px;top:90px;width:1800px;height:290px;background:#15130f"><img src="work/term/answer.jpg" style="position:absolute;left:0;top:0;width:1800px"></div><div id="Ht"></div></div>
+<div class="scene" id="I"><div class="win" style="left:60px;top:110px;width:1130px;height:763px"><div class="bar"><i></i><i></i><i></i><b style="font-size:20px">onion-collect-vintage-broken.relay.endlessmind.com</b></div><canvas id="Ig" style="width:1124px"></canvas></div><div class="lab" style="left:66px;top:890px">You</div><div id="Ip"></div></div>
+<div class="scene" id="J"><div class="h" style="left:140px;top:110px">One thing to know</div><div class="card" id="J1" style="top:300px;height:420px;padding:60px 60px 0 80px"><h2 style="font-size:84px">Computer asleep, mice asleep.</h2><p id="J1p" style="font-size:50px;margin-top:34px">To keep the game up all the time,<br>run the same program on a server.</p></div></div>
+<div class="scene" id="K"><div class="lab" style="left:144px;top:80px;color:var(--accent)">PASTE THIS IN THE FOLDER WITH YOUR GAME</div><div class="ticket" style="top:140px" id="Kt"></div><div class="abs" id="Kc" style="left:140px;top:560px"><span class="chip">Claude Code</span><span class="chip">Codex</span><span class="chip">OpenCode</span></div></div>
+<div class="scene" id="L"><div class="h" style="left:140px;right:140px;top:230px;font-size:98px;line-height:1.1" id="L1">Describe a game to your AI coding agent tonight, and send your friends the link.</div><div class="h" style="left:140px;top:690px;font-size:128px;color:var(--accent)" id="L2">EndlessMind.com</div></div>
+<div id="cap"><span></span></div></div>
+<script src="work/data.js"></script><script>
+const VOICE_AT = .2, $ = i => document.getElementById(i), at = i => WORDS[i][0] + VOICE_AT;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ease = x => 1 - (1 - clamp(x)) ** 3;
+const back = x => { x = clamp(x); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2; };
+const rise = (el, t, t0, d = 40) => { const p = ease((t - t0) / .45); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * d}px)`; };
+const pop = (el, t, t0) => { el.style.opacity = t >= t0 ? 1 : 0; el.style.transform = `scale(${back((t - t0) / .35)})`; };
+const near = (log, t) => { let lo = 0, hi = log.length - 1; while (lo < hi) { const k = (lo + hi + 1) >> 1; log[k][0] <= t ? lo = k : hi = k - 1; } const [a, s] = log[lo], n = log[lo + 1]; if (!n) return s;
+  const f = clamp((t - a) / (n[0] - a)); return { ...s, mice: s.mice.map(m => { const q = n[1].mice.find(o => o.seat === m.seat); return q && Math.hypot(q.x - m.x, q.y - m.y) < 60 ? { ...m, x: m.x + (q.x - m.x) * f, y: m.y + (q.y - m.y) * f } : m; }) }; };
+const SENT = 'Make this game multiplayer, so every friend plays on their own phone or computer. Use Endless Mind and give me a link I can send them: https://EndlessMind.com/agents';
+$('Kt').textContent = SENT; $('Ft').style.fontSize = $('Kt').style.fontSize = '45px';
+const COL = ['#6fc3ff', '#ff8f8f', '#8fe388', '#d6a2ff'];
+$('Ak').innerHTML = [['W', 1, 0, 'b', 0, -1], ['A', 0, 1, 'b', -1, 0], ['S', 1, 1, 'b', 0, 1], ['D', 2, 1, 'b', 1, 0], ['↑', 3.2, 1.35, 'r', 0, -1], ['←', 2.2, 2.35, 'r', -1, 0], ['↓', 3.2, 2.35, 'r', 0, 1], ['→', 4.2, 2.35, 'r', 1, 0]].map(([c, x, y, k, dx, dy]) => `<div class="key ${k}" data-d="${dx},${dy}" style="left:${1370 + x * 100}px;top:${370 + y * 112}px;width:92px">${c}</div>`).join('');
+$('Bp').innerHTML = COL.map((c, i) => `<div class="phone" style="left:${230 + i * 380}px;top:440px;width:270px;height:440px"><div style="height:398px;border-radius:32px;background:#1b1916;color:${c};font:900 190px/390px var(--display);text-align:center">?</div></div>`).join('');
+$('Dp').innerHTML = ['YOU', 'FRIEND', 'COUSIN'].map((n, i) => `<div class="phone" style="left:${250 + i * 590}px;top:560px;width:240px;height:330px"><div style="height:288px;border-radius:32px;background:${COL[i]};color:#1b160e;font:900 44px/280px var(--sans);text-align:center">${n}</div></div>`).join('') + ['up0', 'up1', 'up2', 'dn0', 'dn1', 'dn2', 'mine', 'no'].map(i => `<div class="say" id="${i}"></div>`).join('');
+$('Ht').innerHTML = ['onion', 'collect', 'vintage', 'broken'].map((w, i) => `<div class="tile" style="left:${100 + i * 440}px;top:500px;font-size:84px">${w}</div>`).join('');
+$('Ip').innerHTML = [0, 1, 2].map(i => `<div class="wide" style="left:1270px;top:${50 + i * 290}px;width:530px;height:282px;padding:8px 40px"><canvas id="Ic${i}" style="width:410px;margin:3px auto 0;display:block"></canvas><div class="abs" id="Im${i}" style="inset:8px 40px;border-radius:10px;background:#efe9dd;padding:44px 26px"><div style="background:#fff;border-radius:18px;padding:18px 22px;color:var(--ink);font:600 21px/1.4 var(--sans)">Cheese. Now.<br><u style="color:#1c5fc4;word-break:break-all">https://onion-collect-vintage-broken .relay.endlessmind.com</u></div></div><div class="abs" id="It${i}" style="width:70px;height:70px;border-radius:50%;background:rgba(245,167,51,.55);left:230px;top:120px"></div></div>`).join('');
+const gA = gameScreen($('Ag'), 1234), gC = gameScreen($('Cg'), 780), gD = gameScreen($('Ch'), 780), gI = gameScreen($('Ig'), 1124), gP = [0, 1, 2].map(i => gameScreen($('Ic' + i), 410));
+const CUTS = { A: 0, B: at(32) - .1, C: at(49) - .15, D: at(77) - .15, E: at(114) - .15, F: at(162) - .15, G: at(205) - .1, H: at(256) - .1, I: at(271) - .1, J: at(289) - .15, K: at(324) - .15, L: at(347) - .15 };
+const NAMES = Object.keys(CUTS), LENGTH = 124.4;
+const LINES = []; { let cur = []; const left = i => { let n = 0; for (let j = i + 1; j < WORDS.length; j++) if (WORDS[j][1]) { n++; if (/[.?!:]$/.test(WORDS[j][1])) break; } return n; };
+  WORDS.forEach(([s, w], i) => { if (!w) return; cur.push(i); const stop = /[.?!:]$/.test(w); if (stop && (cur.length > 2 || left(i) > 3 || (WORDS[i + 1] || [0])[0] - s > .9) || !stop && (cur.length >= 8 && left(i) > 2 || /,$/.test(w) && cur.length > 5)) { LINES.push(cur); cur = []; } }); if (cur.length) LINES.push(cur); }
+const TEXT = LINES.map(l => l.map(i => WORDS[i][1]).join(' '));
+const pic = (el, src) => { if (el.dataset.s !== src) { el.dataset.s = src; el.src = src; } return el.decode().catch(() => {}); }, pad = n => String(n).padStart(4, '0');
+const fly = (el, txt, x0, y0, x1, y1, p) => { el.textContent = txt; el.style.opacity = p > 0 && p < 1 ? 1 : 0; const q = ease(p * 1.15); el.style.left = x0 + (x1 - x0) * q + 'px'; el.style.top = y0 + (y1 - y0) * q + 'px'; el.style.transform = 'translateX(-50%)'; };
+window.draw = async t => {
+  let now = NAMES[0]; for (const n of NAMES) if (t >= CUTS[n]) now = n;
+  for (const n of NAMES) $(n).style.display = n === now ? '' : 'none';
+  const s0 = CUTS[now], waits = [];
+  if (now !== 'A' && now !== 'L') { const p = ease((t - s0) / .3); $(now).style.opacity = .25 + .75 * p; $(now).style.transform = `translateX(${(1 - p) * 40}px)`; }
+  if (now === 'A') { const s = near(LOCAL[0], t + .6); gA(s, null, t);
+    [...$('Ak').children].forEach(k => { const [dx, dy] = k.dataset.d.split(',').map(Number), i = s.keys[k.classList.contains('b') ? 0 : 1]; k.classList.toggle('on', dx ? i.x === dx : i.y === dy); });
+    pop($('Ab'), t, at(9)); if (t > at(13)) $('Ab').style.opacity = 0; pop($('Ac'), t, at(18)); $('Ac').style.transformOrigin = '0 50%'; }
+  if (now === 'B') [...$('Bp').children].forEach((p, i) => pop(p, t, at(40) + i * .22));
+  if (now === 'C') { gC(near(LOCAL[0], 5 + t - s0), null, t); gD(near(LOCAL[1], 9 + t - s0), null, t); $('Cl').style.left = $('C2').style.left = ''; pop($('Cr'), t, at(64)); $('Cl').style.left = '90px'; $('C2').style.left = '120px';
+    $('C1').textContent = t > at(71) ? 'Two phones. Two games. Two cheeses.' : 'One page = one game'; $('C2').style.opacity = $('C3').style.opacity = t > at(71) ? 1 : 0; }
+  if (now === 'D') { pop($('Dr'), t, at(80)); [...$('Dp').querySelectorAll('.phone')].forEach((p, i) => rise(p, t, at(88) + i * .12));
+    const X = [370, 960, 1550]; [0, 1, 2].forEach(i => { fly($('up' + i), ["I'm running left", "I'm running up", "I'm running right"][i], X[i], 640, [440, 960, 1480][i], 385, (t - at(91) - i * .25) / 1.5); fly($('dn' + i), 'Blue has the cheese', [440, 960, 1480][i], 385, X[i], 640, (t - at(102)) / 1.7); });
+    $('Ds').textContent = t > at(98) && t < at(105) ? 'Blue has the cheese.' : t > at(112) + .5 ? 'No.' : 'a game server';
+    const m = $('mine'); m.textContent = "It's MINE!"; m.style.left = '1440px'; m.style.top = '480px'; pop(m, t, at(110)); m.style.background = 'var(--red)'; m.style.color = '#fff'; m.style.fontSize = '44px'; $('no').style.opacity = 0; }
+  if (now === 'E') { rise($('E1'), t, at(130)); rise($('E2'), t, at(142)); $('E2p').style.opacity = ease((t - at(147)) / .4); $('E2q').style.opacity = ease((t - at(154)) / .4); if (t > at(142)) $('E1').style.opacity = .4; }
+  if (now === 'F') { waits.push(pic($('Fi'), `work/term/type${pad(1 + Math.round(clamp((t - at(168)) / 9) * 119))}.jpg`)); const n = Math.round(clamp((t - at(169)) / (at(204) - at(169))) * SENT.length); $('Ft').textContent = SENT.slice(0, n) + '\u00a0'; $('Ft').style.opacity = n ? 1 : 0; }
+  if (now === 'G') { const K = [[s0, 0], [at(209), 40], [at(222), 96], [at(228), 108], [at(240), 116], [at(250), 173]]; let v = 173; for (let i = 0; i + 1 < K.length; i++) if (t >= K[i][0] && t < K[i + 1][0]) v = K[i][1] + (K[i + 1][1] - K[i][1]) * (t - K[i][0]) / (K[i + 1][0] - K[i][0]);
+    waits.push(pic($('Gi'), `work/term/work${pad(1 + Math.round(v))}.jpg`)); const c = Math.round(v) + 1; $('Gc').textContent = `${Math.floor(c / 60)}:${String(c % 60).padStart(2, '0')}`;
+    $('Gs').innerHTML = [['reads the page', 206], ['writes the referee', 210], ['adds touch controls', 214], ['room for 8 mice', 220], ['tests it: a bug', 230], ['fixes the bug', 241]].map(([x, w]) => `<div class="step ${t > at(w) ? 'on' : ''}"><s>${t > at(w) ? '✓' : '·'}</s>${x}</div>`).join(''); }
+  if (now === 'H') [...$('Ht').children].forEach((e, i) => pop(e, t, at(260 + i)));
+  if (now === 'I') { const m = t < at(282) ? 4.3 + clamp((t - at(274)) / (at(282) - at(274))) * 2.9 : t < at(284) ? 7.4 + (t - at(282)) * 1.5 : 10.4 + (t - at(284)) * 1.45, s = near(ONLINE, m); 
+    gI(t < at(274) ? { ...s, phase: 'waiting', mice: s.mice.slice(0, 1) } : s, 0, t, 24); const T = [at(274), at(282), at(284)];
+    [0, 1, 2].forEach(i => { const on = t >= T[i]; $('Im' + i).style.display = on ? 'none' : ''; $('It' + i).style.opacity = t > T[i] - .35 && t < T[i] + .12 ? 1 : 0; if (on) gP[i](s, i + 1, t, 34); }); }
+  if (now === 'J') { rise($('J1'), t, at(293)); $('J1').querySelector('h2').style.opacity = ease((t - at(299)) / .4) * .75 + .25; $('J1p').style.opacity = ease((t - at(309)) / .4); }
+  if (now === 'K') [333, 335, 337].forEach((w, i) => pop($('Kc').children[i], t, at(w)));
+  if (now === 'L') { rise($('L1'), t, s0); pop($('L2'), t, at(362)); $('L2').style.transformOrigin = '0 50%'; }
+  let line = ''; LINES.forEach((l, i) => { if (t >= at(l[0]) - .05) { const end = i + 1 < LINES.length ? at(LINES[i + 1][0]) - .05 : 999; line = t < Math.min(end, at(l[l.length - 1]) + 1.9) ? TEXT[i] : ''; } });
+  $('cap').firstElementChild.textContent = line; $('cap').style.opacity = line && now !== 'L' ? 1 : 0;
+  await Promise.all(waits);
+};
+window.ready = async () => { await document.fonts.load('900 40px Fraunces'); await Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {}))); return { LENGTH, CUTS, TEXT }; };
+</script></body></html>

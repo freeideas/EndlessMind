@@ -1,0 +1,21 @@
+[excited] Two mice. One cheese. One keyboard. [deadpan] And your friend's elbow, in your ribs. [warmly] Claude made this game in fifty-six seconds. It's brilliant. [mischievously] As long as your friend is sitting in your lap.
+
+[pause] [curious] So how do you make it really multiplayer? Everyone on their own phone, in their own house?
+
+[warmly] Here's the problem. Right now, the whole game lives inside one page. Open it on two phones, and you get two games. Two cheeses. [deadpan] Nobody is stealing anything.
+
+[pause] [warmly] You need a referee. One small program, called a game server. Each phone only says: I'm running left. The referee decides who has the cheese, and tells everybody. [mischievously] So your cousin can't just announce that it's his.
+
+[pause] [warmly] Claude can write the referee. But it has to run somewhere all the phones can reach. You can rent a server for that. Or you can use the thing we make: Endless Mind. It's free, it's open source, and it lets the referee run on your own computer.
+
+[pause] This is the real screen. You type: make this game multiplayer, so every friend plays on their own phone or computer. Use Endless Mind, and give me a link I can send them. And you add one address: EndlessMind dot com, slash agents.
+
+[pause] Claude reads the page. It writes the referee. It adds touch controls, and room for eight mice. [curious] Then it tests the game, and finds a bug: one phone drops out, and both scores are gone. [deadpan] It fixes that too. [warmly] We sped this up. It really took two minutes and fifty-four seconds.
+
+[pause] [excited] And there's the link! Onion. Collect. Vintage. Broken. [deadpan] It sounds like a very sad shop.
+
+[pause] [mischievously] Your friends tap it. Nothing to install. No account. Two mice. Three mice. Four mice. [pause] [deadpan] Still one cheese.
+
+[pause] [warmly] One thing to know. The referee is on your computer. So when your computer sleeps, the mice go to bed. To keep the game up all the time, run the same program on a server.
+
+[pause] [cheerful] The sentence is under this video. Paste it into Claude Code, Codex, or OpenCode, in the folder with your game. No game yet? Describe a game to your AI coding agent tonight, and send your friends the link. EndlessMind dot com.

@@ -65,6 +65,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `clown`        | the "Make your own game like this" link inside Clown Sausage Hen Vessel |
 | `itch-ra`      | our topic on itch.io's Release Announcements board |
 | `itch-devlog`  | the devlog on our itch.io page                         |
+| `itch-devlog-mice` | the devlog of 2026-12-28 on our itch.io page |
 | `gh-about`     | the website link beside the GitHub repository          |
 | `gh-readme`    | the project README on GitHub                           |
 | `hn`           | Hacker News (Show HN)                                  |

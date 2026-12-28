@@ -121,3 +121,10 @@ About 125 results from this week in 5 languages; nobody with both the problem an
 
 - **Dark** (German, 1,810): "2 Wochen lang habe ich mit Claude ein Spiel gebaut" https://www.youtube.com/watch?v=hP_VnUKER2c (2026-12-25), Heerbann, a medieval strategy game to download. Its multiplayer failed over the internet, then worked. No email in the description, so one comment. If he answers, help him there; part 2 is announced.
 - **Not written to:** Dockhold (104; sells hosting), Glowbugs TV (2,570; made on Stash, a rival), The AI Engineer Interview (6; two players on one keyboard, already online).
+
+## Seen 2026-12-28
+
+About 800 result rows from this week in 5 languages; nobody with both the problem and an email.
+
+- **Sup Bro Programming** (12): "Claude Opus 5.6 Built Me a Multiplayer Shooter" https://www.youtube.com/watch?v=fe95O7JGvJA (2026-12-28). A browser game for eight, no link given, no email, so one comment. If they answer, help them there.
+- **Not written to:** The_Chad (2,950; a story horror game shared as a download, no multiplayer), Marvin Makes (33; already online at islandfortuna.com), Kaykonvo (13.6K; family games, no browser game shown).

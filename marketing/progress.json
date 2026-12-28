@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "ready": {
   "use": true,
   "counted": true,
@@ -30,7 +30,7 @@
       "link": "https://youtu.be/mTOLDlYX_WQ",
       "code": "yt-saddestlink",
       "got": {
-       "views": 743,
+       "views": 744,
        "likes": 3,
        "comments": 1
       }
@@ -61,7 +61,7 @@
       "link": "https://youtu.be/_Q0-657EB7g",
       "code": "yt-hen",
       "got": {
-       "views": 1229,
+       "views": 1230,
        "likes": 3
       }
      },
@@ -71,7 +71,7 @@
       "link": "https://youtu.be/2ziaCJHo-rw",
       "code": "yt-freeze",
       "got": {
-       "views": 198,
+       "views": 211,
        "likes": 1,
        "comments": 1
       }
@@ -80,7 +80,16 @@
       "date": "2026-12-27",
       "what": "How do my friends play the game Claude Code made? (a wide video in place of a Short)",
       "link": "https://youtu.be/0OCarqL9IdM",
-      "code": "yt-localhost"
+      "code": "yt-localhost",
+      "got": {
+       "views": 4
+      }
+     },
+     {
+      "date": "2026-12-28",
+      "what": "How do I make my Claude game multiplayer? (a wide video in place of a Short)",
+      "link": "https://youtu.be/eLC0OtX1iV0",
+      "code": "yt-multiplayer"
      }
     ]
    },

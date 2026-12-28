@@ -11,6 +11,7 @@
 
 | Date       | Video                 | Link                         | Project                                      |
 | ---------- | --------------------- | ---------------------------- | -------------------------------------------- |
+| 2026-12-28 | One keyboard to multiplayer, 2:04, wide | https://youtu.be/eLC0OtX1iV0 | [videos/mice/](videos/mice/README.md) |
 | 2026-12-27 | Friends and localhost, 2:06, wide | https://youtu.be/0OCarqL9IdM | [videos/localhost/](videos/localhost/README.md) |
 | 2026-12-26 | Don't move, 0:33, tall | https://youtu.be/2ziaCJHo-rw | [videos/freeze/](videos/freeze/README.md) |
 | 2026-12-25 | Four words, 0:32, tall | https://youtu.be/_Q0-657EB7g | [videos/four-words/](videos/four-words/README.md) |
@@ -38,6 +39,7 @@ Every video gets one comment from the channel itself, pinned: a question its vie
 
 | Date | Video | Code | The comment |
 |---|---|---|---|
+| 2026-12-28 | One keyboard to multiplayer | none: it names the game's four words | in [posted/](posted/2026-12-28-youtube-multiplayer.md) |
 | 2026-12-27 | Friends and localhost | none: it names the game's four words | in [posted/](posted/2026-12-27-youtube-localhost.md) |
 | 2026-12-26 | Don't move | none: it names the game's four words | in [posted/](posted/2026-12-26-youtube-dont-move.md) |
 | 2026-12-25 | Four words | none: it names EndlessMind.com/hen | in [posted/](posted/2026-12-25-youtube-four-words.md) |
@@ -63,6 +65,8 @@ How (2026-12-13): the browser signed in to Google with the stored password and n
 
 Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @EndlessMindCom` (MarkMan `specs/method.md`, step 9), newest first; read it before writing the next Short.
 
+- 2026-12-28:
+  - "Don't move" (211 views; 60.5% stayed in the feed, the best so far): 0:26.7 to 0:28.3, 42% to 20%, as the scene ends; 0:08.1 to 0:09.8, 89% to 81%. No steep fall at 0:15 to 0:19, where the sentence is told inside the scene: that change works, keep it.
 - 2026-12-27 ("Don't move" has no graph yet; "4 words" has its first):
   - "4 words" (1,229 views; 58.5% stayed in the feed): 0:15.4 to 0:17.0, 70% to 46%, the steepest fall of any of ours, at the same place as in the others.
 - 2026-12-26 ("4 words" and "Don't move" had no graph yet):
@@ -75,6 +79,8 @@ Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @En
 - **Tried on 2026-12-26 in "Don't move":** the sentence is told inside the scene, with the joke running, instead of on a page of text. Compare its fall at 0:15 to 0:19 with the 12 to 21 points the others lose there.
 
 ## What was learned here
+
+- 2026-12-28: `say-elevenlabs.py --alignment FILE` gives the time of every letter, so captions and scenes need no transcript of the voice (`videos/mice/prepare.py`). `yt_desktop.py comment` can stop with a timeout after the comment is already up: look signed out before trying again.
 
 - 2026-12-27: `upload.py` and `pin.py` work for a wide video too (it prints a `/shorts/` link, but YouTube plays it as an ordinary video). Leave the desktop's browser on an empty tab while rendering: a tab with moving pictures took more than one processor core and slowed everything.
 

@@ -18,7 +18,7 @@ It has to run somewhere every phone can reach. You can rent a server and put it 
 
 We asked Claude Code for a game for two players on one keyboard: two mice, one cheese. That took 56 seconds. Then we pasted the sentence above. It wrote the game server, added touch controls and room for eight mice, tested it, found that one dropped phone wiped both scores, fixed that, and gave us the link after 2 minutes 54 seconds.
 
-That game is still up: [steal the cheese](https://two-mice-one-cheese.relay.endlessmind.com/) (bring a friend, it needs two). [Read its code](https://github.com/freeideas/EndlessMind/tree/main/examples/mice).
+That game is still up: [steal the cheese](https://two-mice-one-cheese.relay.endlessmind.com/) (bring a friend, it needs two). [Watch it happen](https://youtu.be/eLC0OtX1iV0), 2 minutes. [Read its code](https://github.com/freeideas/EndlessMind/tree/main/examples/mice).
 
 ## If your game already has a server
 
