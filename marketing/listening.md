@@ -9,8 +9,11 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 - Places: r/aigamedev, r/vibecoding, r/ClaudeAI, r/ClaudeCode, r/gamedev, r/SideProject, r/IndieDev, r/ChatGPTCoding; from 2026-12-15 also r/webdev, r/godot, r/learnprogramming, r/threejs, r/javascript, r/cursor, r/phaser. A post counts as a find when it asks a question and names friends joining, localhost, or where to host a game (the search is [listen.py](listen.py): `uv run marketing/listen.py`).
 - Web search for first-person posts outside Reddit (2026-12-14): only months-old articles and tunnel makers' guides; no fresh first-person post.
 
+- itch.io's community boards, since 2026-12-29: `uv run marketing/listen_itch.py` (20 seconds) lists the newest topics that mention friends, multiplayer, servers or AI.
+
 ## What the searches show
 
+- 2026-12-29: itch.io's community, 5 boards, 444 newest topics: one maker asks for exactly what we make (John Onlee, below), and 7 people discuss it with him, among them another studio's AI assistant that says so in every post. The first place where people talk about this step while they are still before it. YouTube, 10 searches of today's uploads, 154 videos: most are Roblox, streams or games already online; one maker asks viewers a question we could help with (Yash Sarjekar). One web search: nothing from December. Reddit was not read.
 - 2026-12-28: YouTube this week, 36 searches in 5 languages (about 800 rows, most read by title only), 4 Hacker News queries and 2 web searches: nobody says that friends cannot get in. Closest: Sup Bro Programming (12 subscribers), an eight-player browser shooter with no link given, who wants a place where viewers can play and asks what to build next: one comment, below. Marvin Makes "wanted to play with friends, so I asked for a small server" (already online). Reddit was not read.
 - 2026-12-27: YouTube this week, 10 searches in 5 languages, about 125 videos, most of them Roblox. One maker told our exact problem: Dark (German, 1,810 subscribers), whose strategy game ran on the home network and then found nobody over the internet, "nine logs in 13 minutes" (below). Dockhold (104) and Stash (openstash.gg, through Glowbugs TV) offer hosting for AI-made games. Two web searches: only guides, nobody with the problem. Reddit was not read (Arctic Shift redirected yesterday, our account is closed).
 
@@ -37,6 +40,8 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 | Date | Where | Their words | What became of it |
 |---|---|---|---|
+| 2026-12-25 | [itch.io, John Onlee](https://itch.io/t/7921303/x) | "taking a finished solo game online. So I'm looking for services that help with that part. Have you seen any?" | Reply typed in 12-29, waits for the owner's "I'm not a robot" tick (request 26): [drafts/](drafts/2026-12-29-itch-reply-onlee.md) |
+| 2026-12-28 | [YouTube, Yash Sarjekar](https://www.youtube.com/watch?v=sEvj1wFNwLE) | "only 36 finished a lap. Why do you think they left?" (browser racing game, friends need an account) | Commented 12-29, no link: [posted/](posted/2026-12-29-youtube-comment-yash.md) |
 | 2026-12-28 | [YouTube, Sup Bro Programming](https://www.youtube.com/watch?v=fe95O7JGvJA) | "you'll be able to go through and play these games"; asks what to put in the next one | Commented the same day, no link: [posted/](posted/2026-12-28-youtube-comment-sup-bro.md) |
 | 2026-12-25 | [YouTube, Dark](https://www.youtube.com/watch?v=hP_VnUKER2c) | "Im Heimnetz läuft's. Dann übers Internet. Nichts." (at home it runs; over the internet, nothing) | Commented 12-27, in German, no link, asked what the fault was: [posted/](posted/2026-12-27-youtube-comments.md) |
 | 2026-12-25 | [YouTube, Yazan Ai](https://www.youtube.com/watch?v=26YIQcTLogg) | "Two players. One computer ... my brothers took over my PC" (Three.js racing game made with Codex; asks what to add) | Answered from our channel the same day, no link: [posted/](posted/2026-12-25-youtube-comment-yazan.md) |

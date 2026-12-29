@@ -80,6 +80,7 @@ Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @En
 
 ## What was learned here
 
+- 2026-12-29: the two wide videos have 5 views after two days and 4 after one: YouTube's search does not show a channel this new, so no more of them for now. A comment under another maker's video did more: yesterday's to Sup Bro Programming (208 views) brought the first answer.
 - 2026-12-28: `say-elevenlabs.py --alignment FILE` gives the time of every letter, so captions and scenes need no transcript of the voice (`videos/mice/prepare.py`). `yt_desktop.py comment` can stop with a timeout after the comment is already up: look signed out before trying again.
 
 - 2026-12-27: `upload.py` and `pin.py` work for a wide video too (it prints a `/shorts/` link, but YouTube plays it as an ordinary video). Leave the desktop's browser on an empty tab while rendering: a tab with moving pictures took more than one processor core and slowed everything.

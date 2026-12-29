@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "ready": {
   "use": true,
   "counted": true,
@@ -71,7 +71,7 @@
       "link": "https://youtu.be/2ziaCJHo-rw",
       "code": "yt-freeze",
       "got": {
-       "views": 211,
+       "views": 215,
        "likes": 1,
        "comments": 1
       }
@@ -82,14 +82,22 @@
       "link": "https://youtu.be/0OCarqL9IdM",
       "code": "yt-localhost",
       "got": {
-       "views": 4
+       "views": 5
       }
      },
      {
       "date": "2026-12-28",
       "what": "How do I make my Claude game multiplayer? (a wide video in place of a Short)",
       "link": "https://youtu.be/eLC0OtX1iV0",
-      "code": "yt-multiplayer"
+      "code": "yt-multiplayer",
+      "got": {
+       "views": 4
+      }
+     },
+     {
+      "date": "2026-12-29",
+      "what": "Quora answer: the simplest way to build an online multiplayer game (in place of a Short)",
+      "link": "https://www.quora.com/Whats-the-simplest-way-to-build-a-real-time-online-multiplayer-game-in-HTML5/answer/Endless-Mind-2"
      }
     ]
    },

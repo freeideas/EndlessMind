@@ -7,3 +7,7 @@ For the city: one taxi anybody can drive and everybody else can climb into. With
 And for the place where people can play your games: the shooter already takes eight, so I'd put a playable link under this video first and polish the arms later. Strangers in a match will tell you what to fix faster than Claude will.
 
 (I make Endless Mind, a free tool for giving a browser game a link like that, so I'm biased.)
+
+**They answered the same day:** "Eight people crammed in one taxi would be chaos, love that 😂 Who's driving though, first one in or do they fight for the wheel?"
+
+**Our answer, 2026-12-29** (https://www.youtube.com/watch?v=fe95O7JGvJA&lc=UgxVnhjCG7LwkqOnaR14AaABAg.Aexdct9ogVgAf-H4Cof0a7): first one in drives. everyone else shouts directions, and the driver isn't allowed to kick anyone out 😂

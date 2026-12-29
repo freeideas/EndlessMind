@@ -64,28 +64,29 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-28)
+## Daily run: status (2026-12-29)
 
-- **Done today:** A second wide video that answers a search: "How do I make my Claude game multiplayer?" (https://youtu.be/eLC0OtX1iV0). It shows a real recording: Claude Code makes a game for two on one keyboard in 56 seconds, then one sentence gives everybody their own phone in 2 minutes 54 seconds. That game, Two Mice, One Cheese, is now an example of ours and stays on at two-mice-one-cheese.relay.endlessmind.com. The site has a new page for the same question, EndlessMind.com/make-my-game-multiplayer. A devlog on our itch.io page tells the story, and the downloads there are now 0.1.6. One comment, to a maker who asked viewers what to build next. No email: nobody who fits gives an address. Yesterday's wide video has 4 views after a day. Counted (30 days): 239 visitors, 93 did more than land, 2 Copy (none new), 0 strangers' games.
-- **Waiting on the owner:** nothing.
-- **Next run:** The working files of today's video (marketing/videos/mice/work) are only on this VM, not yet on the Google Drive with the others. Read the views of both wide videos and whether they came from search, and any visit by `yt-multiplayer`, `yt-localhost` or `itch-devlog-mice`. See whether Sup Bro Programming, Dark, WillMakesTV or Yazan Ai answered. 4 videos and 3 emails left in the plan. If both wide videos stay under 20 views, search does not know a channel this new: put the next answers where people already look (itch.io's community, pages for Google) instead of more video. On 31 December close the rows of Captain Greybox and Sebastian Hardy. On 5 January read the experiment. Home page slogan after 6 January. Winget pull request for 0.1.6 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+- **Done today:** The first maker answered us: Sup Bro Programming, on YouTube, replied to yesterday's comment with a question, and got an answer. Found the best fit so far, on itch.io's community: John Onlee asked for "services that help" take a finished solo game online. Our reply is typed in and waits for one tick (below). New Quora account in the product's name, and a first answer to "What's the simplest way to build a real-time online multiplayer game in HTML5?", where older answers have thousands of readers. One comment to a maker who asks why players left his game. EndlessMind.com/compare now covers Colyseus, Playroom Kit and PartyKit, whose hosting closed in October. No email: nobody who fits gives an address. The two wide videos have 5 and 4 views. Counted (30 days): 249 visitors, 100 did more than land, 2 Copy (none new), 0 strangers' games.
+- **Waiting on the owner:**
+  1. Tick "I'm not a robot" and press Post on itch.io, so that our answer reaches John Onlee (request 26, in your Drafts: the link opens the page with the words already typed; about 1 minute).
+- **Next run:** If the itch.io reply is up, check it signed out, move its file to `posted/`, log it, count it in the plan and answer what comes back. If it still waits, read the thread again: if John Onlee has moved on, take request 26 back. Run `marketing/listen_itch.py` first: itch.io's community is where people talk about this step, and itch.io's "Favorite Game Making Tools" topic (48,000 views) is worth reading for whether a maker may name his own tool. Read the Quora answer's views, then answer one more, choosing by readers ("How do I vibe code a game?" has no answer yet; "How can I make a multiplayer online card game with HTML5?" has readers); no link from that account before 5 January. See whether Sup Bro Programming, Yash Sarjekar, Dark, WillMakesTV or Yazan Ai answered. 3 pieces and 3 emails left in the plan; no more wide videos while the two stay under 20 views. On 31 December close the rows of Captain Greybox and Sebastian Hardy. On 5 January read the experiment. Home page slogan after 6 January. Winget pull request for 0.1.6 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-28)
+## Where it stands (2026-12-29)
 
-### Scorecard (30 days to 2026-12-28)
+### Scorecard (30 days to 2026-12-29)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 239 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 93 (came by a link 66, second page 12, took a step 21; many are link checkers) |
-| Came by a link we placed | 9 people: YouTube 2 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1 |
-| Steps | `copy` 2, `short` 8, `video` 10, `github` 8, `release` 5, `hen` 1 (our own test) |
-| GitHub | 0 stars, 5 views in 14 days; downloads: 10 of v0.1.6, 18 of v0.1.5, 18 of v0.1.4; itch.io 11 views, 5 downloads |
-| Sent or posted | 10 videos, pinned questions; 4 YouTube comments; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 2 itch.io devlogs, 1 itch.io topic |
+| Visitors, all | 249 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 100 (came by a link 71, second page 13, took a step 22; many are link checkers) |
+| Came by a link we placed | 10 people: YouTube 3 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1 |
+| Steps | `copy` 2, `short` 8, `video` 10, `github` 8, `release` 5, `hen` 2 (our own tests) |
+| GitHub | 0 stars, 5 views in 14 days; downloads: 16 of v0.1.6, 18 of v0.1.5, 18 of v0.1.4; itch.io 11 views, 5 downloads |
+| Sent or posted | 10 videos, pinned questions; 5 YouTube comments; 1 Quora answer; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 2 itch.io devlogs, 1 itch.io topic |
 | Emails | 12 sent by the owner (12-12, 12-17, 12-19, 12-21, 12-24, 12-26), no answer yet |
-| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 211, "Dad" 161, Bob 21, explainer 18, localhost 4 (one day); 2 viewer comments |
+| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 215, "Dad" 161, Bob 21, explainer 18, localhost 5, multiplayer 4; 2 viewer comments, 1 answer from a maker |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Twelve emails, no answer yet.
@@ -158,11 +159,15 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
-| 2026-12-28 | Wide video "How do I make my Claude game multiplayer?" (2:04) | yt-multiplayer | $0 | 60 views, 3 visits, 1 Copy in 14 days | live, https://youtu.be/eLC0OtX1iV0 |
+| 2026-12-29 | Quora: simplest way to build online multiplayer | none | $0 | 50 views, 1 comment or upvote in 14 days | live, seen signed in |
+| 2026-12-29 | Reply to John Onlee on itch.io | itch-onlee | $0 | 1 answer, 3 visits in 7 days | waits for a human check |
+| 2026-12-29 | Comment to Yash Sarjekar on YouTube | none | $0 | 1 reply in 7 days | live |
+| 2026-12-29 | Colyseus, Playroom Kit, PartyKit on /compare/ | own | $0 | Not a campaign: findability | live |
+| 2026-12-28 | Wide video "How do I make my Claude game multiplayer?" (2:04) | yt-multiplayer | $0 | 60 views, 3 visits, 1 Copy in 14 days | day 1: 4 views; https://youtu.be/eLC0OtX1iV0 |
 | 2026-12-28 | itch.io devlog "Two players, one keyboard..." | itch-devlog-mice | $0 | 3 visits, 1 comment in 14 days | live |
 | 2026-12-28 | Page /make-my-game-multiplayer/ | own | $0 | 5 visitors from a search in 30 days | live |
-| 2026-12-28 | Comment to Sup Bro Programming on YouTube | none | $0 | 1 reply in 7 days | live |
-| 2026-12-27 | Wide video "How do my friends play..." (2:06; real screen) | yt-localhost | $0 | 60 views, 3 visits, 1 Copy in 14 days | day 1: 4 views; https://youtu.be/0OCarqL9IdM |
+| 2026-12-28 | Comment to Sup Bro Programming on YouTube | none | $0 | 1 reply in 7 days | **Hit**: answered the same day |
+| 2026-12-27 | Wide video "How do my friends play..." (2:06; real screen) | yt-localhost | $0 | 60 views, 3 visits, 1 Copy in 14 days | day 2: 5 views; https://youtu.be/0OCarqL9IdM |
 | 2026-12-27 | Sentence for people who already have a game, 2 pages and /agents | own | $0 | Not a campaign: a gap | live |
 | 2026-12-27 | Comment to Dark on YouTube (German) | none | $0 | 1 reply in 7 days | live |
 | 2026-12-26 | Short "Don't move" (33 s; the sentence told inside the scene) | yt-freeze | $0 | 1,200 views, 60% stay, 2 comments in 14 days | day 2: 211 views, 1 comment; https://youtu.be/2ziaCJHo-rw |
@@ -208,6 +213,9 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-29: the people we look for talk on itch.io's community, before they are stuck.** Seen: after three weeks of Reddit, YouTube and web searches that found almost nobody, one 20-second look through itch.io's boards found a maker asking for services that take a finished solo game online, and seven others discussing how hard that is ("everything has to be redone"). Their fear is the splitting of the game, not the hosting. Do: look there every run, and tell first how the splitting went (2 minutes 54 seconds, one bug), then the link.
+- **2026-12-29: a comment that asks nothing got an answer; two well-made search videos got 9 views.** Seen: 5 comments to makers, 1 answer and 1 heart; two wide videos, 5 and 4 views. Do: put the time into answering makers where they speak, and leave wide videos until the channel is known.
+
 - **2026-12-28: telling the sentence inside the running scene stops people leaving there.** Seen in YouTube Studio: every Short that showed the sentence on a page of text lost 12 to 24 points at that spot (0:11 to 0:17); "Don't move", which told it with the joke still running, shows no such fall, held 67% to half way (the others 45% to 63%), and lost its viewers at 0:27 instead, as the scene ended. It still had only 211 views, so holding people did not make YouTube show it. Do: never stop the scene to explain; end soon after the last joke.
 - **2026-12-28: a one-page game is the commonest case, and our words skipped it.** Seen: the page for AI agents told how to move a game that already has a server; most games an AI makes have none. Given one sentence, Claude Code worked out the server, touch controls and eight places by itself in 2 minutes 54 seconds, and found and fixed a real bug. Do: lead with "make this game multiplayer" for people who have a game.
 
@@ -234,4 +242,4 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Working video files
 
-The files of `marketing/videos/` that are not in Git (screen recordings, voice takes, drafts and finished films, up to 2026-12-27) are on the owner's Google Drive: `My Drive/EndlessMind/endlessmind-videos-2026-12.tar.zst`. To bring them back, from the project folder: `zstd -dc FILE | tar -xf -`. Add a new archive beside it when a video is finished.
+The files of `marketing/videos/` that are not in Git (screen recordings, voice takes, drafts and finished films) are saved to the owner's Google Drive every night by `DriveLfs/save.py`, except what [.drivesave-skip](../.drivesave-skip) lists. To bring them back: `uv run save.py restore EndlessMind` in `../DriveLfs`. The files up to 2026-12-27 are also in one archive there: `My Drive/EndlessMind/endlessmind-videos-2026-12.tar.zst`.

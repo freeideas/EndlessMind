@@ -128,3 +128,10 @@ About 800 result rows from this week in 5 languages; nobody with both the proble
 
 - **Sup Bro Programming** (12): "Claude Opus 5.6 Built Me a Multiplayer Shooter" https://www.youtube.com/watch?v=fe95O7JGvJA (2026-12-28). A browser game for eight, no link given, no email, so one comment. If they answer, help them there.
 - **Not written to:** The_Chad (2,950; a story horror game shared as a download, no multiplayer), Marvin Makes (33; already online at islandfortuna.com), Kaykonvo (13.6K; family games, no browser game shown).
+
+## Seen 2026-12-29
+
+154 videos uploaded in the last day, 10 searches in 4 languages; one address, and it does not fit.
+
+- **Yash Sarjekar** (8): Take Pole, a browser racing game with friends by link; no email, so one comment ([posted/](posted/2026-12-29-youtube-comment-yash.md)).
+- **Not written to:** GameNoob (65; has an address, but the video is about buying 3D art), Jarods Journey (43.6K; multiplayer already working, no email in the description), WhiteTech (218K; a remake of someone else's game), AdistoAndhikaAdiraja (11.1K; "2D HTML Multiplayer Game", no words about how, no email), 52in1 (2; own online games).
