@@ -2,7 +2,7 @@
 
 For a multiplayer game that your friends play together from a link tonight, Endless Mind is the shortest road, because it runs the game's server on your own computer and gives it a public link; for selling a game or finding strangers to play it, itch.io is the better choice, and for a game that must stay up while your computer is off, a host is.
 
-Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20, Rocketcrab Nova's on 2026-12-21, antics's on 2026-12-23). Services change their plans, so check the linked page before you decide.
+Every fact about another service below was read on its own pages on 2026-12-06 (Rosebud's on 2026-12-20, Rocketcrab Nova's on 2026-12-21, antics's on 2026-12-23, those of Colyseus, Playroom Kit and PartyKit on 2026-12-29). Services change their plans, so check the linked page before you decide.
 
 ## The short answer
 
@@ -13,6 +13,7 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 | A browser game hosted for you, moved into its own editor  | Rosebud                            |
 | A party game that is one HTML file, played peer to peer   | Rocketcrab Nova                    |
 | A small multiplayer game that stays up with your computer off | antics                         |
+| Your own multiplayer code, to grow over months            | Colyseus or Playroom Kit           |
 | A single-player browser game online for good, for free    | a free web host                    |
 | Any local web page shown to someone for an hour           | a tunnel                           |
 
@@ -46,6 +47,16 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 - Free without an account: 8 players in a room, and rooms end after 24 hours. Free with a Google sign-in: 16 players in a room, and links that do not expire. A game whose rules run on its own server needs the Pro plan, which has a waiting list and no price yet ([pricing](https://antics.gg/pricing)).
 - **Where it is better:** the game stays up when your computer is off, with no program to run and no server to look after.
 - **Where it differs:** the game is written for antics's library and lives on antics's servers, and on the free plans the players' own browsers run it. Endless Mind runs the game server your agent writes on your own computer, its program is open source, and players can carry one name and their records from game to game.
+
+## A multiplayer library (Colyseus, Playroom Kit, PartyKit)
+
+These are parts for building multiplayer into your game, not a place that takes a finished game and puts it online. With each of them, somebody (you or your AI coding agent) still has to split the game: the rules in one place, the drawing on each player's screen.
+
+- **Colyseus** is "an open-source Node.js framework for building authoritative game servers" ([documentation](https://docs.colyseus.io/)): one server decides what happens, and every player's screen is told. Free to run on a server of your own; its own hosting starts at $15 a month for each location ([pricing](https://colyseus.io/pricing/)).
+- **Playroom Kit** gives a game rooms, players and shared state "without running your own backend" ([documentation](https://docs.joinplayroom.com/)). Free for games that make no money, up to 10 players a day; $10 a month for up to 10,000 players a month ([pricing](https://joinplayroom.com/pricing/)).
+- **PartyKit's own hosting has closed.** Its documentation says the platform "shuts down on 23 October 2026" and sends makers to PartyServer, which runs in your own Cloudflare account ([PartyKit](https://docs.partykit.io/)). A guide or an AI that tells you to deploy to PartyKit is out of date.
+- **Where they are better:** a game you mean to grow, with many rooms and players at all hours. Playroom Kit also needs no computer of yours to stay on.
+- **Where they differ:** you still need somewhere to put the game's page, and with Colyseus its server too. Endless Mind is the shorter road when the aim is friends in the game tonight: your agent does the splitting, and the server runs on your own computer behind a link.
 
 ## A free web host (GitHub Pages, Netlify, Cloudflare)
 
