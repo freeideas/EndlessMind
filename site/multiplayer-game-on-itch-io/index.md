@@ -21,13 +21,11 @@ You need Endless Mind 0.1.7 or later, and a game that already runs with `endless
    ```
    "pages": ["https://html-classic.itch.zone"]
    ```
-
 2. In the copy of `index.html` for itch.io, import the connection by its full address:
 
    ```
    import { play } from "https://tiny-tanks.relay.endlessmind.com/endlessmind/play.js";
    ```
-
 3. Leave out the sign-in box in that copy. Players on itch.io are always guests; those who want to keep their name and records use your own link.
 4. If the page has an "Invite friends" button, let it copy your own link, not the address of the page it is on.
 5. Stop the program and start it again, so that it reads `card.json`.
