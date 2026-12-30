@@ -443,6 +443,13 @@ def main() -> None:
     (docs / "index.html").write_text(page(home, "docs/", "docs/index.md", docs_md), encoding="utf-8")
     pages.insert(2, ("docs/", (REPO / "specs",)))
 
+    # /llms-full.txt, which AI readers ask for: llms.txt, then the agents' page and every written page in full.
+    written = [folder.parent for folder in sorted((REPO / "site").rglob("index.md")) if folder.parent.name not in ("site", "agents", "privacy")]
+    (staging / "llms-full.txt").write_text("\n\n---\n\n".join(
+        [(REPO / "site" / "llms.txt").read_text(encoding="utf-8").strip(), f"Source: {SITE}agents/\n\n{agents.strip()}"]
+        + [f"Source: {SITE}{folder.relative_to(REPO / 'site').as_posix()}/\n\n" + (folder / "index.md").read_text(encoding="utf-8").strip()
+           for folder in written]) + "\n", encoding="utf-8")
+
     # news/, from the pieces in news/ at the top of the repository.
     pages += publish_news(home, staging)
 

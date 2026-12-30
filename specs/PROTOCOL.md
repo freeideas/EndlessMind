@@ -230,7 +230,7 @@ A reader counts a visit only if it is a sign-in note completely signed by its `p
 
 ## Game servers
 
-A game is a folder: `game.js` or `game.wasm` (the game server, one of them), `card.json` (the realm card's `name`, `description` and optional `tags` and `picture`, and the game's optional `confirmSignIn`: `true` to ask for a number from the phone at sign-in, see "Signing in") and the display's files, starting at `index.html`. A file or folder whose name starts with a dot is never served to players and never loaded.
+A game is a folder: `game.js` or `game.wasm` (the game server, one of them), `card.json` (the realm card's `name`, `description` and optional `tags` and `picture`, and the game's optional `confirmSignIn`: `true` to ask for a number from the phone at sign-in, see "Signing in", and optional `pages`: other sites whose copy of the display may connect, see "The display's line") and the display's files, starting at `index.html`. A file or folder whose name starts with a dot is never served to players and never loaded.
 
 **The calls.** `game.js` is a JavaScript module whose default export is an object with any of these functions. The host calls them one at a time, in order, and waits for each to finish:
 
@@ -309,7 +309,7 @@ There is no call to load a value and none to list players: what was saved arrive
 
 **Finding the board from a game.** A GET of `endlessmind/board-link` under the game's address returns a JSON string containing the full URL of the board at the host or relay serving that game, or JSON `null` for a standalone game. The display can offer a link without guessing the host from the game's name. Play does not depend on this request.
 
-**The display's line.** The display opens a WebSocket to `endlessmind/play?guest=<32 random hex characters>` under the game's address and sends and receives JSON text messages. The host learns who is playing from the session the browser sends with that connection, so the display connects again after its player signs in or out. Hosts accept the connection only from the game's own pages, and serve a helper for all of this at `endlessmind/play.js`. A line can die without closing, so a display may send the text `ping` (not JSON); the host answers `pong` itself, and the game server never sees either. The helper asks after 15 quiet seconds and whenever the page comes back into view, and opens a new line when no answer comes within 5 seconds.
+**The display's line.** The display opens a WebSocket to `endlessmind/play?guest=<32 random hex characters>` under the game's address and sends and receives JSON text messages. The host learns who is playing from the session the browser sends with that connection, so the display connects again after its player signs in or out. Hosts accept the connection only from the game's own pages and from the sites the game's `card.json` lists under `pages` (each an origin, such as `https://html-classic.itch.zone`), whose players are always guests, and serve a helper for all of this at `endlessmind/play.js`. A line can die without closing, so a display may send the text `ping` (not JSON); the host answers `pong` itself, and the game server never sees either. The helper asks after 15 quiet seconds and whenever the page comes back into view, and opens a new line when no answer comes within 5 seconds.
 
 ## Relays
 

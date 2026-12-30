@@ -13,6 +13,7 @@ The project's website, served as plain files by Caddy on `ordinarydata.com` from
 | `/docs/`            | Written at deploy time from `specs/`                                                      |
 | `/news/`            | Written at deploy time from the repository's `news/` folder: the list and a page per piece |
 | `/llms.txt`         | What Endless Mind is, for AI readers, with the pages worth reading                        |
+| `/llms-full.txt`    | Written at deploy time: `llms.txt`, `/agents/` and the written pages, in one file         |
 | `/robots.txt`       | Lets every reader in, AI readers by name; keeps out only `/go/`                           |
 | `/sitemap.xml`      | Written at deploy time: every page, with the day it last changed in Git                   |
 

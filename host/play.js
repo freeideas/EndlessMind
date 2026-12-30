@@ -8,6 +8,10 @@
 // then sees the player leave and join again. Call `server.reconnect()` after the player signs in or
 // out, so the game server learns who they now are.
 //
+// The line goes to wherever this file came from. So a copy of the display on another site, such as
+// itch.io, imports this file by the game's full address, and the game's card.json names that site
+// under "pages". Players there are guests.
+//
 // A line can also die without closing, when a network between here and the host forgets it: a page
 // left open for an hour, or a laptop that slept. It still looks open, and whatever is sent on it is
 // lost. So the line asks the host "ping" now and then, and when the page comes back into view, and

@@ -27,8 +27,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 <div id="signin"></div>
 <a id="more-games" hidden target="_blank" rel="noopener noreferrer">More games</a>
 <script type="module">
-import { mountSignIn } from "./endlessmind/signin.js";
-import { play } from "./endlessmind/play.js";
+// This same page is also on itch.io, where it plays in our always-on game, as a guest.
+const away = location.hostname.endsWith(".itch.zone");
+const HOME = away ? "https://grandma-is-looking.relay.endlessmind.com/" : new URL(".", location.href).href;
+const { play } = await import(HOME + "endlessmind/play.js");
 const $ = (id) => document.getElementById(id);
 const c = $("c"), g = c.getContext("2d");
 let s = null, down = false, knownId, flash = 0, lastCaught = 0;
@@ -52,7 +54,7 @@ const server = play({
   onOpen() { down = false; },
   onClose() { $("say").textContent = "Connection lost. Coming back..."; },
 });
-mountSignIn($("signin"), { onChange: (me) => knownId !== undefined && (me?.player ?? null) !== knownId && server.reconnect() });
+if (!away) (await import(HOME + "endlessmind/signin.js")).mountSignIn($("signin"), { onChange: (me) => knownId !== undefined && (me?.player ?? null) !== knownId && server.reconnect() });
 
 function hold(v) { if (v === down) return; down = v; server.send({ type: "hold", down: v }); }
 const ui = (e) => e.target.closest?.("#signin, button, input, a");
@@ -64,11 +66,11 @@ addEventListener("keydown", (e) => { if (ui(e) || !KEYS.includes(e.code)) return
 addEventListener("keyup", (e) => { if (KEYS.includes(e.code)) hold(false); });
 document.addEventListener("visibilitychange", () => document.hidden && hold(false));
 $("invite").onclick = async () => {
-  const url = location.origin + location.pathname;
+  const url = HOME;
   try {
     if (navigator.share) await navigator.share({ title: "Grandma Is Looking", text: "Nobody move. Come play:", url });
     else { await navigator.clipboard.writeText(url); $("invite").textContent = "Link copied"; }
-  } catch { $("invite").textContent = "Copy the address bar"; }
+  } catch { $("invite").textContent = away ? "Tell them: " + new URL(HOME).host : "Copy the address bar"; }
 };
 
 const disc = (x, y, r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };

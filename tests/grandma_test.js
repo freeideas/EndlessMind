@@ -43,6 +43,12 @@ Deno.test("run, freeze in time or go back, win once, no timer with nobody there"
     check(timers.at(-1) === null, "timer at start");
     server.join(game, player);
     check(timers.at(-1) === 100, "no timer with a player");
+    check(last.all.length === 3 && last.all[1][0] < 0 && last.all[2][0] < 0, "one player should race two runners of the computer's");
+    const friends = [2, 3].map((conn) => ({ ...player, conn, who: "guest:" + conn, id: null, name: "Guest" }));
+    for (const friend of friends) server.join(game, friend);
+    check(last.all.length === 3 && last.all.every((/** @type {any[]} */ r) => r[0] > 0), "the computer's runners did not make room");
+    for (const friend of friends) server.leave(game, friend);
+    check(last.all.length === 3, "the computer's runners did not come back");
 
     server.message(game, player, { type: "hold", down: true });
     until("looking");

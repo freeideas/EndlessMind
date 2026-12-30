@@ -313,6 +313,8 @@ export async function openGame(options) {
 
   // card.json holds the card's words and the game's own choices; a release carries it unchanged.
   const cardFile = JSON.parse(await Deno.readTextFile(join(folder, "card.json")));
+  // Other sites that hold a copy of the display, such as itch.io, and may connect it to this game server.
+  const elsewhere = new Set(Array.isArray(cardFile.pages) ? cardFile.pages : []);
   const realm = await openRealm({
     base,
     portal: options.portal ?? DEFAULT_PORTAL,
@@ -566,12 +568,11 @@ export async function openGame(options) {
     const guest = url.searchParams.get("guest") ?? "";
     if (!/^[a-f0-9]{32}$/.test(guest)) return new Response("Bad guest name", { status: 400 });
     // Browsers send the player's session with a connection opened by any page, so only this game's own
-    // pages may connect.
+    // pages may connect as the player. A page on a site that card.json names under "pages" plays as a guest.
     const origin = request.headers.get("origin");
-    if (origin && origin !== new URL(base).origin && new URL(origin).host !== request.headers.get("host")) {
-      return new Response("Not from this game's pages", { status: 403 });
-    }
-    const id = await realm.player(request);
+    const own = !origin || origin === new URL(base).origin || (URL.canParse(origin) && new URL(origin).host === request.headers.get("host"));
+    if (!own && !elsewhere.has(origin)) return new Response("Not from this game's pages", { status: 403 });
+    const id = own ? await realm.player(request) : null;
     const conn = ++connections;
     let open = true;
     /** @type {Line | null} */
@@ -634,7 +635,7 @@ export async function openGame(options) {
       return Response.json(board, { headers: { "cache-control": "no-store" } });
     }
     if (name === "endlessmind/play.js") {
-      return new Response(await Deno.readFile(PLAY_JS), { headers: { "content-type": TYPES[".js"], "cache-control": "no-cache" } });
+      return new Response(await Deno.readFile(PLAY_JS), { headers: { "content-type": TYPES[".js"], "cache-control": "no-cache", "access-control-allow-origin": "*" } });
     }
     return (await file(name)) ?? new Response("Not found", { status: 404 });
   }

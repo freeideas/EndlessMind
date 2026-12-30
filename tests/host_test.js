@@ -120,6 +120,31 @@ Deno.test("Endless Maze plays through the seal, and keeps a guest's progress", a
   assert.equal(game.said.join("\n"), "");
 });
 
+Deno.test("a copy of the display on a site card.json names may connect, and no other site's page may", async () => {
+  const game = await running({ folder: "examples/grandma" });
+  /** What the game server first says to a page on `origin`, or null if the host refuses the line. @param {string} origin @returns {Promise<any>} */
+  const from = (origin) =>
+    new Promise((done) => {
+      const socket = new WebSocket(`ws://localhost:${game.port}/endlessmind/play?guest=${"a".repeat(32)}`, /** @type {any} */ ({ headers: { origin } }));
+      socket.onerror = () => done(null);
+      socket.onmessage = (event) => {
+        socket.onclose = () => done(JSON.parse(event.data));
+        socket.close();
+      };
+    });
+  try {
+    const guest = await from("https://html-classic.itch.zone");
+    assert.ok(guest?.type === "s" && guest.id === null, "a named site's page plays, as a guest");
+    assert.equal((await from(`http://localhost:${game.port}`))?.type, "s", "the game's own page plays");
+    for (const other of ["https://example.com", "https://itch.io", "http://html-classic.itch.zone", "null"]) assert.equal(await from(other), null, `${other} is refused`);
+    const helper = await fetch(`http://localhost:${game.port}/endlessmind/play.js`);
+    await helper.body?.cancel();
+    assert.equal(helper.headers.get("access-control-allow-origin"), "*", "a page elsewhere may import the line");
+  } finally {
+    await game.stop();
+  }
+});
+
 Deno.test("a sealed game server cannot reach files, the network, other programs or its surroundings", async () => {
   const game = await running({
     server: `

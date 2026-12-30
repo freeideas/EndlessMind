@@ -57,6 +57,8 @@ A file or folder whose name starts with a dot is never served and never loaded.
 
 `card.json` may also hold `"confirmSignIn": true`, a stronger defense against someone who shows a player the game's sign-in code to be signed in as them: after the player signs in with their phone, the phone shows a two-digit number, and the game's screen lets them in only once they type it there. It is off unless the game turns it on, since every player then has one more thing to type. A release carries the choice to every host that runs it.
 
+**The display on another site, such as itch.io.** `"pages": ["https://html-classic.itch.zone"]` in `card.json` lets a copy of the display on that site play in the same game as everyone at the game's own link. Name the site the page is really served from, with no path and no slash at the end: itch.io serves uploaded HTML games from `https://html-classic.itch.zone`, not from `itch.io`. In that copy, import the line by its full address, `import { play } from "https://tiny-tanks.relay.example/endlessmind/play.js"`, and leave out `signin.js`: players there are always guests. No other site's pages may connect. [Grandma Is Looking](../examples/grandma/README.md) does this with one `index.html` for both places.
+
 The display imports two files the host serves: `./endlessmind/play.js` for its line to the game server, and `./endlessmind/signin.js` for the sign-in box (see [realm/README.md](../realm/README.md)).
 
 ## Releases
