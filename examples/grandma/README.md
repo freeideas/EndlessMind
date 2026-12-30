@@ -17,6 +17,6 @@ A small party game for one player or many, in Grandma's living room. While her b
 
 Run it with `deno task grandma` and open `http://localhost:8000/`; add `--relay` to play with friends anywhere (see [the host program](../../host/README.md)).
 
-**On itch.io too.** `index.html` is uploaded there as it is. On itch.io it opens its line to our always-on game, so players on both sites are in one room; `pages` in `card.json` allows it.
+**On itch.io too.** `index.html` is uploaded there as it is ([endlessmind.itch.io/grandma-is-looking](https://endlessmind.itch.io/grandma-is-looking)); after a change, upload it again under the same name and tick "This file will be played in the browser" once more. On itch.io it opens its line to our always-on game, so players on both sites are in one room; `pages` in `card.json` allows it.
 
 Ours is always on at https://grandma-is-looking.relay.endlessmind.com/ ([deploy/endless-grandma.service](../../deploy/endless-grandma.service)).

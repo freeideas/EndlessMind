@@ -26,6 +26,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 - [How do I make a multiplayer game with AI?](https://endlessmind.com/make-a-multiplayer-game-with-ai/)
 - [How do I put a game my AI made online so my friends can play?](https://endlessmind.com/put-your-ai-game-online/)
 - [How do I make my Claude game multiplayer?](https://endlessmind.com/make-my-game-multiplayer/)
+- [How do I put a multiplayer game on itch.io?](https://endlessmind.com/multiplayer-game-on-itch-io/)
 - [How do I share a localhost game with friends?](https://endlessmind.com/share-a-localhost-game/)
 - [Can Claude Code make a multiplayer game?](https://endlessmind.com/claude-code-multiplayer-game/)
 - [How do I change my game after my friends have played it?](https://endlessmind.com/change-your-game/)

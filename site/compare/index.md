@@ -26,7 +26,7 @@ Every fact about another service below was read on its own pages on 2026-12-06 (
 ## itch.io
 
 - Free for makers: it "costs nothing to use" ([itch.io creators FAQ](https://itch.io/docs/creators/faq)). You choose the share itch.io takes, from 0% to 100%, 10% by default; payment companies take their own fee ([payments](https://itch.io/docs/creators/payments)).
-- Browser games are uploaded as a ZIP with an `index.html`: up to 1,000 files, 500 MB unpacked, 200 MB per file ([HTML5 games](https://itch.io/docs/creators/html5)). The files are served for you; the page describes no way to run a game server of your own there, so a real-time multiplayer game needs its server somewhere else (our reading of that page).
+- Browser games are uploaded as a ZIP with an `index.html`: up to 1,000 files, 500 MB unpacked, 200 MB per file ([HTML5 games](https://itch.io/docs/creators/html5)). The files are served for you; the page describes no way to run a game server of your own there, so a real-time multiplayer game needs its server somewhere else (our reading of that page). The two go together: [the page on itch.io, the server on Endless Mind](/multiplayer-game-on-itch-io/).
 - **Where it is better:** an existing audience of players, a page people can find, and selling or taking donations. For a single-player game, or one whose server already runs elsewhere, it is the natural home.
 
 ## Rosebud

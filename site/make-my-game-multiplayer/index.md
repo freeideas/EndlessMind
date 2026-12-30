@@ -20,6 +20,10 @@ We asked Claude Code for a game for two players on one keyboard: two mice, one c
 
 That game is still up: [steal the cheese](https://two-mice-one-cheese.relay.endlessmind.com/) (bring a friend, it needs two). [Watch it happen](https://youtu.be/eLC0OtX1iV0), 2 minutes. [Read its code](https://github.com/freeideas/EndlessMind/tree/main/examples/mice).
 
+## If your game is on itch.io
+
+It can stay there: [the page on itch.io plays in the same game as your link](/multiplayer-game-on-itch-io/).
+
 ## If your game already has a server
 
 Then it only needs a way out of your computer: [share a localhost game with friends](/share-a-localhost-game/).
