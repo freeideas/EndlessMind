@@ -1,5 +1,6 @@
 Drafted: 2026-12-30T08:48Z
-Ref: 9c31a29b4f
+Sent: 2026-12-30T14:14Z
+From: Carl Free <carl@endlessmind.com>
 To: TJ Robertson <tj@tjrobertson.com>
 Subject: SAK Arcade, and the friend who moved away
 

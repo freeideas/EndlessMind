@@ -41,7 +41,7 @@ The problem Endless Mind solves, in people's words: "my AI made a multiplayer ga
 
 | Date | Where | Their words | What became of it |
 |---|---|---|---|
-| 2026-12-29 | [YouTube, TJ Robertson](https://www.youtube.com/watch?v=xMu8CBkoSXo) | "the only thing that's more fun than playing games with your friends is making games with your friends" | Email in the owner's Drafts 12-30: [drafts/](drafts/2026-12-30-email-tj-robertson.md) |
+| 2026-12-29 | [YouTube, TJ Robertson](https://www.youtube.com/watch?v=xMu8CBkoSXo) | "the only thing that's more fun than playing games with your friends is making games with your friends" | Email sent 12-30: [posted/](posted/2026-12-30-email-tj-robertson.md) |
 | 2026-12-29 | [YouTube, AEtheric](https://www.youtube.com/watch?v=5cXuuvujevc) | "My buddy and I used to share one keyboard ... Grab a friend" | Comment written, waits for the Google sign-in: [drafts/](drafts/2026-12-30-youtube-replies.md) |
 | 2026-12-25 | [itch.io, John Onlee](https://itch.io/t/7921303/x) | "taking a finished solo game online. So I'm looking for services that help with that part. Have you seen any?" | [Replied](https://itch.io/post/18461756) 12-30: [posted/](posted/2026-12-30-itch-reply-onlee.md) |
 | 2026-12-28 | [YouTube, Yash Sarjekar](https://www.youtube.com/watch?v=sEvj1wFNwLE) | "only 36 finished a lap. Why do you think they left?" (browser racing game, friends need an account) | Commented 12-29, no link: [posted/](posted/2026-12-29-youtube-comment-yash.md) |
