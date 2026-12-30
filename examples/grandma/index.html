@@ -58,7 +58,7 @@ if (!away) (await import(HOME + "endlessmind/signin.js")).mountSignIn($("signin"
 
 function hold(v) { if (v === down) return; down = v; server.send({ type: "hold", down: v }); }
 const ui = (e) => e.target.closest?.("#signin, button, input, a");
-addEventListener("pointerdown", (e) => { if (ui(e)) return; e.preventDefault(); hold(true); });
+addEventListener("pointerdown", (e) => { if (ui(e)) return; e.preventDefault(); focus(); hold(true); }); // inside another page, the keys need the focus
 for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, () => hold(false));
 addEventListener("contextmenu", (e) => e.preventDefault());
 const KEYS = ["Space", "ArrowUp", "KeyW"];
@@ -68,7 +68,14 @@ document.addEventListener("visibilitychange", () => document.hidden && hold(fals
 $("invite").onclick = async () => {
   const url = HOME;
   try {
-    if (navigator.share) await navigator.share({ title: "Grandma Is Looking", text: "Nobody move. Come play:", url });
+    if (away) { // another site's frame may not use the clipboard the new way
+      const box = document.body.appendChild(document.createElement("textarea"));
+      box.value = url; box.select();
+      const copied = document.execCommand("copy");
+      box.remove();
+      if (!copied) throw new Error("not copied");
+      $("invite").textContent = "Link copied";
+    } else if (navigator.share) await navigator.share({ title: "Grandma Is Looking", text: "Nobody move. Come play:", url });
     else { await navigator.clipboard.writeText(url); $("invite").textContent = "Link copied"; }
   } catch { $("invite").textContent = away ? "Tell them: " + new URL(HOME).host : "Copy the address bar"; }
 };
