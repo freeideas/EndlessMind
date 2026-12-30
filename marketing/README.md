@@ -64,29 +64,31 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2026-12-29)
+## Daily run: status (2026-12-30)
 
-- **Done today:** The first maker answered us: Sup Bro Programming, on YouTube, replied to yesterday's comment with a question, and got an answer. Found the best fit so far, on itch.io's community: John Onlee asked for "services that help" take a finished solo game online. Our reply is typed in and waits for one tick (below). New Quora account in the product's name, and a first answer to "What's the simplest way to build a real-time online multiplayer game in HTML5?", where older answers have thousands of readers. One comment to a maker who asks why players left his game. EndlessMind.com/compare now covers Colyseus, Playroom Kit and PartyKit, whose hosting closed in October. No email: nobody who fits gives an address. The two wide videos have 5 and 4 views. Counted (30 days): 249 visitors, 100 did more than land, 2 Copy (none new), 0 strangers' games.
+- **Done today:** Our example game Grandma Is Looking is on itch.io, playable in the page, where people come to find games (https://endlessmind.itch.io/grandma-is-looking); players there and at our own link are in the same room, and two computer runners race whoever arrives alone. That needed a new ability in the program, which any maker can use, so version 0.1.7 is out (GitHub and Homebrew), with a page on how to put a multiplayer game on itch.io. First answer to "How do I vibe code a game?" on Quora. The site now gives AI readers the one-file version they had asked for 12 times. An email to TJ Robertson (3,820 subscribers, 30 party games made over Christmas) is in your Drafts. Yash Sarjekar answered our comment on YouTube; our reply could not go out, because Google wanted a tap on your phone. That prompt this morning was from this run, by mistake: ignore it. Counted (30 days): 269 visitors, 104 did more than land, 2 Copy (none new), 0 strangers' games.
 - **Waiting on the owner:**
   1. Tick "I'm not a robot" and press Post on itch.io, so that our answer reaches John Onlee (request 26, in your Drafts: the link opens the page with the words already typed; about 1 minute).
-- **Next run:** If the itch.io reply is up, check it signed out, move its file to `posted/`, log it, count it in the plan and answer what comes back. If it still waits, read the thread again: if John Onlee has moved on, take request 26 back. Run `marketing/listen_itch.py` first: itch.io's community is where people talk about this step, and itch.io's "Favorite Game Making Tools" topic (48,000 views) is worth reading for whether a maker may name his own tool. Read the Quora answer's views, then answer one more, choosing by readers ("How do I vibe code a game?" has no answer yet; "How can I make a multiplayer online card game with HTML5?" has readers); no link from that account before 5 January. See whether Sup Bro Programming, Yash Sarjekar, Dark, WillMakesTV or Yazan Ai answered. 3 pieces and 3 emails left in the plan; no more wide videos while the two stay under 20 views. On 31 December close the rows of Captain Greybox and Sebastian Hardy. On 5 January read the experiment. Home page slogan after 6 January. Winget pull request for 0.1.6 once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
+  2. Send, edit or delete the email to TJ Robertson in your Drafts.
+  3. One tap on "Yes" on your phone to sign our browser in to Google, so that we can answer on YouTube again. Nothing to do yet: it gets its own request in your Drafts once number 1 is settled.
+- **Next run:** Read the itch.io game page's views, plays and comments (https://itch.io/game/summary/5839392), whether it shows in itch.io's lists and search (not yet, minutes after publishing), and visits with `itch-grandma`; answer comments the same day. If people play it, put Clown Sausage Hen Vessel there next, never several at once. If request 26 is settled, ask for the Google tap (`--kind phone`), and do not run `signin.py` before he has sent it; then post [the two replies](drafts/2026-12-30-youtube-replies.md) if they still fit. If the itch.io reply is up, move its file to `posted/` and count it. itch.io devlog on the 0.1.7 ability. Read the Quora views (2 on the first answer after a day); no link there before 5 January. 1 piece and 2 emails left in the plan, so write the next plan. On 31 December close the rows of Captain Greybox and Sebastian Hardy. On 5 January read the experiment. Home page slogan after 6 January. Winget pull request for the newest version once Microsoft merges 0.1.4 (microsoft/winget-pkgs#497954).
 
-## Where it stands (2026-12-29)
+## Where it stands (2026-12-30)
 
-### Scorecard (30 days to 2026-12-29)
+### Scorecard (30 days to 2026-12-30)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 249 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 100 (came by a link 71, second page 13, took a step 22; many are link checkers) |
+| Visitors, all | 269 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 104 (came by a link 73, second page 13, took a step 24; many are link checkers) |
 | Came by a link we placed | 10 people: YouTube 3 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1 |
-| Steps | `copy` 2, `short` 8, `video` 10, `github` 8, `release` 5, `hen` 2 (our own tests) |
+| Steps | `copy` 2, `short` 9, `video` 10, `github` 9, `release` 5, `hen` 2 (our own tests) |
 | GitHub | 0 stars, 5 views in 14 days; downloads: 16 of v0.1.6, 18 of v0.1.5, 18 of v0.1.4; itch.io 11 views, 5 downloads |
-| Sent or posted | 10 videos, pinned questions; 5 YouTube comments; 1 Quora answer; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 2 itch.io devlogs, 1 itch.io topic |
+| Sent or posted | 10 videos, pinned questions; 5 YouTube comments; 2 Quora answers; 1 game on itch.io; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 2 itch.io devlogs, 1 itch.io topic |
 | Emails | 12 sent by the owner (12-12, 12-17, 12-19, 12-21, 12-24, 12-26), no answer yet |
-| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 215, "Dad" 161, Bob 21, explainer 18, localhost 5, multiplayer 4; 2 viewer comments, 1 answer from a maker |
+| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 215, "Dad" 161, Bob 22, explainer 18, localhost 6, multiplayer 5; 2 viewer comments, 2 makers answered |
 | Waiting on the owner | see "Daily run: status" above |
 
 **Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Twelve emails, no answer yet.
@@ -95,7 +97,7 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 
 ### Detail
 
-- **The product works and is published.** Version 0.1.6 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
+- **The product works and is published.** Version 0.1.7 is on the GitHub releases page and in Homebrew (`brew install freeideas/tap/endlessmind`). The winget pull request (microsoft/winget-pkgs#497954) waits on Microsoft. Clean tests passed on Linux, Windows and macOS, and a sign-in on a real iPhone.
 - **Two videos are public** on the channel EndlessMind (@EndlessMindCom): the 4:44 explainer, https://youtu.be/fQEZpryDQ1Y (a new cut posted 2026-12-07 that points agents at https://EndlessMind.com/agents; the first cut, https://youtu.be/Pr8rEnrSkzg, is now unlisted), and since 2026-12-07 the Bob Short, "Bob made the best multiplayer game in the world", https://youtube.com/shorts/qtMEb9UAXTQ, a less technical way in ([videos/bob/script.md](videos/bob/script.md)). Each description has a sentence ready to paste into an AI coding agent. The channel is phone-verified since 2026-12-12: the descriptions carry tagged links and each video has a pinned question from the channel ([youtube.md](youtube.md)).
 - **First counts (2026-12-06, read with `gh api`):** the GitHub repository had 2 views by 2 people in the last 14 days, one from claude.ai; no stars, no forks. Release downloads: 32 for v0.1.0, 17 for v0.1.1, 14 for v0.1.2, 15 for v0.1.3 (many of these are our own tests). Video views are in YouTube Studio and were not read today.
 - **Visits to EndlessMind.com are counted since 2026-12-06** ([specs/marketing.md](../specs/marketing.md)): page views, AI readers by name, and the steps `copy`, `video`, `short`, `github` and `release`. The new home page went live on 2026-12-07, approved by the owner: a game-night poster whose first screen shows the need (a game at localhost, friends shut out, then let in by a four-word link) beside the sentence to copy. It runs for a week before any campaign, to give a baseline, and is not changed for 30 days except to fix a fault.
@@ -159,9 +161,13 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2026-12-30 | Grandma Is Looking on itch.io, played in the page | itch-grandma | $0 | 50 plays, 3 visits, 1 comment in 14 days | live |
+| 2026-12-30 | Quora: How do I vibe code a game? | none | $0 | 50 views, 1 upvote in 14 days | live, seen signed in |
+| 2026-12-30 | Page /multiplayer-game-on-itch-io/ | own | $0 | 5 visitors from a search in 30 days | live |
+| 2026-12-30 | Email to TJ Robertson (draft) | c-tjrobertson | $0 | 1 reply in 14 days | waiting for the owner |
 | 2026-12-29 | Quora: simplest way to build online multiplayer | none | $0 | 50 views, 1 comment or upvote in 14 days | live, seen signed in |
 | 2026-12-29 | Reply to John Onlee on itch.io | itch-onlee | $0 | 1 answer, 3 visits in 7 days | waits for a human check |
-| 2026-12-29 | Comment to Yash Sarjekar on YouTube | none | $0 | 1 reply in 7 days | live |
+| 2026-12-29 | Comment to Yash Sarjekar on YouTube | none | $0 | 1 reply in 7 days | **Hit**: answered the same day |
 | 2026-12-29 | Colyseus, Playroom Kit, PartyKit on /compare/ | own | $0 | Not a campaign: findability | live |
 | 2026-12-28 | Wide video "How do I make my Claude game multiplayer?" (2:04) | yt-multiplayer | $0 | 60 views, 3 visits, 1 Copy in 14 days | day 1: 4 views; https://youtu.be/eLC0OtX1iV0 |
 | 2026-12-28 | itch.io devlog "Two players, one keyboard..." | itch-devlog-mice | $0 | 3 visits, 1 comment in 14 days | live |
@@ -213,6 +219,8 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2026-12-30: itch.io cannot run a game's server, and our program can.** Seen: itch.io serves only files, and people there ask where a multiplayer game's server should go; our own program refused a page on another site until today. With one line in `card.json` the same page plays from itch.io and from our link in one room. Do: pitch "the page on itch.io, the server here" beside "send a link", and bring example games to where players already are instead of only linking to them.
+- **2026-12-30: a game must be fun for the first stranger, who comes alone.** Seen: Grandma Is Looking had been up four days, and someone alone in it had nobody to race. Do: give every example computer players before sending strangers to it.
 - **2026-12-29: the people we look for talk on itch.io's community, before they are stuck.** Seen: after three weeks of Reddit, YouTube and web searches that found almost nobody, one 20-second look through itch.io's boards found a maker asking for services that take a finished solo game online, and four others discussing how hard that is ("everything has to be redone"). Their fear is the splitting of the game, not the hosting. Do: look there every run, and tell first how the splitting went (2 minutes 54 seconds, one bug), then the link.
 - **2026-12-29: a comment that asks nothing got an answer; two well-made search videos got 9 views.** Seen: 5 comments to makers, 1 answer and 1 heart; two wide videos, 5 and 4 views. Do: put the time into answering makers where they speak, and leave wide videos until the channel is known.
 

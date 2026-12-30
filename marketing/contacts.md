@@ -135,3 +135,10 @@ About 800 result rows from this week in 5 languages; nobody with both the proble
 
 - **Yash Sarjekar** (8): Take Pole, a browser racing game with friends by link; no email, so one comment ([posted/](posted/2026-12-29-youtube-comment-yash.md)).
 - **Not written to:** GameNoob (65; has an address, but the video is about buying 3D art), Jarods Journey (43.6K; multiplayer already working, no email in the description), WhiteTech (218K; a remake of someone else's game), AdistoAndhikaAdiraja (11.1K; "2D HTML Multiplayer Game", no words about how, no email), 52in1 (2; own online games).
+
+## Seen 2026-12-30
+
+163 videos uploaded in the last day, 22 descriptions read.
+
+- **TJ Robertson** (3,820): "SAK Arcade: Over 30 Vibe Coded Party Games in One Weekend" https://www.youtube.com/watch?v=xMu8CBkoSXo (2026-12-29), games for one room with phones as controllers. Email tj@tjrobertson.com, on the TJ Robertson site. Draft: [drafts/2026-12-30-email-tj-robertson.md](drafts/2026-12-30-email-tj-robertson.md), code `c-tjrobertson`.
+- **Not written to:** Nikhil Malankar (117K; a phone-first game with a chapter "Can a friend open the link?", no email found), Gürkan Hodja (110; multiplayer already working), Hatchline (39; single player), Weegloo (18; a rival).
