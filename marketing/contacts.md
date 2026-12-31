@@ -142,3 +142,12 @@ About 800 result rows from this week in 5 languages; nobody with both the proble
 
 - **TJ Robertson** (3,820): "SAK Arcade: Over 30 Vibe Coded Party Games in One Weekend" https://www.youtube.com/watch?v=xMu8CBkoSXo (2026-12-29), games for one room with phones as controllers. Email tj@tjrobertson.com, on the TJ Robertson site. Sent 12-30: [posted/2026-12-30-email-tj-robertson.md](posted/2026-12-30-email-tj-robertson.md), code `c-tjrobertson`.
 - **Not written to:** Nikhil Malankar (117K; a phone-first game with a chapter "Can a friend open the link?", no email found), Gürkan Hodja (110; multiplayer already working), Hatchline (39; single player), Weegloo (18; a rival).
+
+## Seen 2026-12-31
+
+432 videos in 22 searches, 37 descriptions read.
+
+- **ARKIV** (10): "I Made 31 Games in One App. Then I Tried Multiplayer." https://www.youtube.com/watch?v=Mu3WQ2b57Js (2026-12-25). RIGGED, an Android app made in Flutter; 23 games work across phones on the same Wi-Fi. Email arkiv.games.studio@gmail.com, on the app's Google Play page. Draft: [drafts/2026-12-31-email-arkiv.md](drafts/2026-12-31-email-arkiv.md), code `c-arkiv`.
+- **Captain Red** (32): "I Made a Game for My Friends. It Was Not Ready" https://www.youtube.com/watch?v=tIGAGg-Pu5k (2026-12-30). Cupcake Protocol, a Godot shooter for eight on one Wi-Fi. Email sherifthecoder07@gmail.com, in the channel's description. Draft: [drafts/2026-12-31-email-captain-red.md](drafts/2026-12-31-email-captain-red.md), code `c-captainred`.
+- **Future Flynn** (885): vibe codes Three.js games live and lets viewers join; only a Discord, no email, so a comment is written.
+- **Not written to:** Daniel Rappuhn (17; house game for the family, single player, no email), KazKalur (449; a demo, no email), Night Hawk Bros (6,360; single player tank game), Biskey Games (1,390; Godot, single player), Josh Faulks (8,910; Unreal, multiplayer working), Console Kits (12K), BenioStudio (6) and User Software (192), all already online.

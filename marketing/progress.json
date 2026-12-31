@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "ready": {
   "use": true,
   "counted": true,
@@ -41,7 +41,7 @@
       "link": "https://youtu.be/4qbChye0uHk",
       "code": "yt-dadmonster",
       "got": {
-       "views": 161,
+       "views": 162,
        "likes": 2
       }
      },
@@ -82,7 +82,7 @@
       "link": "https://youtu.be/0OCarqL9IdM",
       "code": "yt-localhost",
       "got": {
-       "views": 6
+       "views": 7
       }
      },
      {
@@ -91,7 +91,7 @@
       "link": "https://youtu.be/eLC0OtX1iV0",
       "code": "yt-multiplayer",
       "got": {
-       "views": 5
+       "views": 12
       }
      },
      {
@@ -106,12 +106,22 @@
       "date": "2026-12-30",
       "what": "Grandma Is Looking, a game to play on itch.io (in place of a Short)",
       "link": "https://endlessmind.itch.io/grandma-is-looking",
-      "code": "itch-grandma"
+      "code": "itch-grandma",
+      "got": {
+       "views": 5,
+       "comments": 0
+      }
      },
      {
       "date": "2026-12-30",
       "what": "Quora answer: How do I vibe code a game? (in place of a Short)",
       "link": "https://www.quora.com/How-do-I-vibe-code-a-game/answer/Endless-Mind-2"
+     },
+     {
+      "date": "2026-12-31",
+      "what": "itch.io devlog: two living rooms, two Grandmas, and a Quora answer on hosting (in place of a Short)",
+      "link": "https://endlessmind.itch.io/grandma-is-looking/devlog/1944714/two-living-rooms-two-grandmas-why-your-multiplayer-game-is-lonely-on-itchio",
+      "code": "itch-devlog-grandma"
      }
     ]
    },
@@ -175,8 +185,8 @@
  ],
  "money": null,
  "last_move": {
-  "date": "2026-12-23",
-  "what": "A viewer of the explainer pressed Copy, and 13 minutes later the Claude app read our page for AI agents"
+  "date": "2026-12-31",
+  "what": "Yash Sarjekar, who makes a racing game, built the idea we gave them in a comment and wrote back to say so"
  },
  "experiment": {
   "id": "2026-12-08",

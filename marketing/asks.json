@@ -408,5 +408,14 @@
   "answer": null,
   "done": false,
   "details": "Your iPhone will show a Google prompt asking if it is you signing in: tap Yes. It signs in Endless Mind's own browser on the AgentVM as freeideas@gmail.com. With it I answer Yash Sarjekar on YouTube, who built the idea we gave them for their racing game and wrote back today, and two other game makers. Nothing else is needed."
+ },
+ {
+  "n": null,
+  "kind": "note",
+  "title": "New itch.io story and Quora answer; the site's /agents link no longer breaks for programs reading llms-full.txt",
+  "file": "",
+  "sent": "2026-12-31T13:16:39+00:00",
+  "answer": "",
+  "done": true
  }
 ]

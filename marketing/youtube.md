@@ -80,6 +80,7 @@ Read weekly with `uv run ../MarkMan/tools/retention.py --port 9238 --channel @En
 
 ## What was learned here
 
+- 2026-12-31: yt-dlp gets no captions from the AgentVM; `uv run scripts/transcript.py <url>` in BaitBuster does, a three-hour stream included.
 - 2026-12-30: Google had signed the browser out again, and this time the password was not enough: it sent a prompt to the owner's iPhone. So `signin.py` can set off a prompt nobody sees; ask with `ask.py send --kind phone` first.
 - 2026-12-29: the two wide videos have 5 views after two days and 4 after one: YouTube's search does not show a channel this new, so no more of them for now. A comment under another maker's video did more: yesterday's to Sup Bro Programming (208 views) brought the first answer.
 - 2026-12-28: `say-elevenlabs.py --alignment FILE` gives the time of every letter, so captions and scenes need no transcript of the voice (`videos/mice/prepare.py`). `yt_desktop.py comment` can stop with a timeout after the comment is already up: look signed out before trying again.
