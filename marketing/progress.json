@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "ready": {
   "use": true,
   "counted": true,
@@ -41,7 +41,7 @@
       "link": "https://youtu.be/4qbChye0uHk",
       "code": "yt-dadmonster",
       "got": {
-       "views": 162,
+       "views": 163,
        "likes": 2
       }
      },
@@ -82,7 +82,7 @@
       "link": "https://youtu.be/0OCarqL9IdM",
       "code": "yt-localhost",
       "got": {
-       "views": 7
+       "views": 12
       }
      },
      {
@@ -91,7 +91,7 @@
       "link": "https://youtu.be/eLC0OtX1iV0",
       "code": "yt-multiplayer",
       "got": {
-       "views": 12
+       "views": 14
       }
      },
      {
@@ -108,7 +108,7 @@
       "link": "https://endlessmind.itch.io/grandma-is-looking",
       "code": "itch-grandma",
       "got": {
-       "views": 5,
+       "views": 6,
        "comments": 0
       }
      },
@@ -171,6 +171,23 @@
       "what": "Release announcement",
       "link": "https://itch.io/t/7902761",
       "code": "itch-ra"
+     }
+    ]
+   },
+   {
+    "what": "Answers and pages for people with the problem",
+    "who": "agent",
+    "total": 2,
+    "done": [
+     {
+      "date": "2027-01-01",
+      "what": "Quora answer: the best tool to build a game from a prompt",
+      "link": "https://www.quora.com/Whats-the-best-vibe-coding-tool-to-build-my-video-game-from-a-simple-text-prompt/answer/Endless-Mind-2"
+     },
+     {
+      "date": "2027-01-01",
+      "what": "Page for parents whose kid made a game with AI",
+      "link": "https://endlessmind.com/my-kid-made-a-game-with-ai/"
      }
     ]
    }

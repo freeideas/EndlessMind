@@ -6,6 +6,10 @@ Nobody has been written to yet. Each note is written for one person, drafted in 
 
 Something that makes a good video, not a request for a mention: "make a game on camera and have your viewers playing in it before the video ends." Write to them now, up to 3 new emails a day, each written for the person (the owner, 2026-12-09: attention first; MarkMan `specs/agent.md`). Each goes to his Gmail Drafts folder and he sends it himself.
 
+## Written to 2027-01-01 (draft in the owner's Drafts folder)
+
+- **Beau Johnson** (YouTube @buildnpublic, 15,400): "I Gave My Kids Claude. Look What They Built" https://www.youtube.com/watch?v=iWQajcX8qWE (2026-12-30). Email beau@nightcrew.studio, on the page of their own product, https://www.nightcrew.studio. Draft: [drafts/2027-01-01-email-beau-johnson.md](drafts/2027-01-01-email-beau-johnson.md), code `c-beaujohnson`.
+
 ## Creators who already make videos on AI and games
 
 | Creator                  | Size  | Why them                                        | Route                      |

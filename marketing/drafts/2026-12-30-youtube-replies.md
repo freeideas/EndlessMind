@@ -1,10 +1,18 @@
-# Three YouTube comments, not posted: Google asks for a tap on the owner's phone
+# Four YouTube comments, not posted: this browser is not signed in to Google
 
-Delete this page when they are up or no longer fit. Post from @EndlessMindCom once the browser is signed in to Google (the owner's Send on the `phone` request), after reading the threads again. Most important first.
+Delete this page when they are up or no longer fit. Post from @EndlessMindCom once the browser is signed in to Google (the owner's Send on the `phone` request), after reading the threads again. Most important first, at most three in one day.
 
 ## Answer to Yash Sarjekar, who built our idea: at the second corner "the crowd cheers, they see their time and their boost fills up", and joining friends without an account is "next on my list" https://www.youtube.com/watch?v=sEvj1wFNwLE&lc=UgyC8vVr_BBmMute1cN4AaABAg
 
 you built it in two days?! a cheering crowd is better than anything I suggested. really curious how many make it to that corner now
+
+## Obleth, who made a party game multiplayer with a local AI model and says "in the next part, I want to put this on Kubernetes and give it a real address so you can play it, too" https://www.youtube.com/watch?v=eqRYDi_qCEE
+
+The server throwing you out for winning is the best bug I've heard of this week. And six test players who never press a key: no wonder everything passed.
+
+One idea before Kubernetes: give it a throwaway address first and get two real friends in for ten minutes. Real people leave in the middle of a shove, lock their phone and come back, and no test of the model's will think of that.
+
+(I make Endless Mind, a free tool for giving a game on your own computer a link, so I always start with the friends.)
 
 ## Future Flynn, whose viewers asked on 30 December "make it so we can all join Ochre together" https://www.youtube.com/watch?v=5YglAl9vakY
 
