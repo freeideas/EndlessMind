@@ -15,6 +15,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 - [Instructions for AI coding agents](https://endlessmind.com/agents): get the program, write the game, start it with `--relay`, check the link, give it to the person
 - [Facts](https://endlessmind.com/facts/): what it is and is not, price, licence, privacy, contact, date checked
 - [Design and protocol](https://endlessmind.com/docs/): plain Markdown
+- [Privacy](https://endlessmind.com/privacy/): what the website, the program and our relay keep and send
 - [News](https://endlessmind.com/news/): short pieces on games and AI coding agents, by the maker of Endless Mind, each linking the story it comes from
 - [Source, examples and README](https://github.com/freeideas/EndlessMind)
 - [Latest release](https://github.com/freeideas/EndlessMind/releases/latest): `endlessmind` for macOS, Windows and Linux; on macOS also `brew install freeideas/tap/endlessmind`
@@ -25,6 +26,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 
 - [How do I make a multiplayer game with AI?](https://endlessmind.com/make-a-multiplayer-game-with-ai/)
 - [How do I put a game my AI made online so my friends can play?](https://endlessmind.com/put-your-ai-game-online/)
+- [My kid made a game with AI. How do their friends play it?](https://endlessmind.com/my-kid-made-a-game-with-ai/): what to paste, and what a parent should know first
 - [How do I make my Claude game multiplayer?](https://endlessmind.com/make-my-game-multiplayer/)
 - [How do I put a multiplayer game on itch.io?](https://endlessmind.com/multiplayer-game-on-itch-io/)
 - [How do I share a localhost game with friends?](https://endlessmind.com/share-a-localhost-game/)

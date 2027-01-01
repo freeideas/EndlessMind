@@ -39,6 +39,7 @@ ssh ordinarydata.com 'journalctl -q -u endless-host --since 2026-12-09 --no-page
 - Since 2026-12-26 our example Grandma Is Looking (https://grandma-is-looking.relay.endlessmind.com/) is always on too. So is AI Meat Grinder (https://ai-meat-grinder.relay.endlessmind.com/, also at its four words, panther-solar-alter-someone), in its own repository, github.com/CarlFreeAiEngineer/AiMeatGrinder. All three are ours, not strangers'.
 - Since 2026-12-27 our example Ice Floe Shove (https://ice-floe-shove.relay.endlessmind.com/) is always on too, and ours.
 - Since 2026-12-28 our example Two Mice, One Cheese (https://two-mice-one-cheese.relay.endlessmind.com/, also at its four words, onion-collect-vintage-broken) is always on too, and ours.
+- The long address `3gbpmj6krb6e...`, which has joined since 2026-12-05 and comes back many times a day, is ours too.
 - `actual-demand-gap-ripple`, first seen 2026-12-30, is our own test of version 0.1.7.
 - Not counted yet: whether a game's link was opened by anyone but its maker. The relay keeps no count of who opens a game, and Caddy does not log the relay's names. Until it does, "sent the link to someone" cannot be read.
 - `https://relay.endlessmind.com/endlessmind/host.json` lists the games relayed at this moment, and `endlessmind/board.json` every game with its players on record.
@@ -68,6 +69,7 @@ Every link we post carries `?s=<code>`, one code per place. Add a row before pos
 | `itch-grandma` | our example game Grandma Is Looking on itch.io, the link under its text |
 | `c-tjrobertson` | an email to TJ Robertson |
 | `c-arkiv`, `c-captainred` | emails to ARKIV and Captain Red |
+| `c-beaujohnson` | an email to Beau Johnson, to /my-kid-made-a-game-with-ai/ |
 | `itch-devlog`  | the devlog on our itch.io page                         |
 | `itch-devlog-mice` | the devlog of 2026-12-28 on our itch.io page |
 | `itch-devlog-grandma` | the devlog of 2026-12-31 on Grandma Is Looking's itch.io page |

@@ -335,7 +335,7 @@ def winget(version, archive):
         f"{base}.locale.en-US.yaml": (
             f"# yaml-language-server: $schema={schema % 'defaultLocale'}\n{head}PackageLocale: en-US\n"
             "Publisher: Endless Mind\nPackageName: Endless Mind\nLicense: MIT OR Apache-2.0\n"
-            f"ShortDescription: Run and host Endless Mind games\nPackageUrl: {HOMEPAGE}\n"
+            f"ShortDescription: Run and host Endless Mind games\nPackageUrl: {HOMEPAGE}\nPrivacyUrl: {HOMEPAGE}privacy/\n"
             f"ManifestType: defaultLocale\n{foot}"
         ),
     }
