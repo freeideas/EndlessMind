@@ -26,6 +26,7 @@ If a person asked you to make a game with Endless Mind, read https://endlessmind
 
 - [How do I make a multiplayer game with AI?](https://endlessmind.com/make-a-multiplayer-game-with-ai/)
 - [How do I put a game my AI made online so my friends can play?](https://endlessmind.com/put-your-ai-game-online/)
+- [How do I let friends test my game jam game before the deadline?](https://endlessmind.com/test-your-jam-game-with-friends/): what to paste, how to run the test, and what one jam's rules allow
 - [My kid made a game with AI. How do their friends play it?](https://endlessmind.com/my-kid-made-a-game-with-ai/): what to paste, and what a parent should know first
 - [How do I make my Claude game multiplayer?](https://endlessmind.com/make-my-game-multiplayer/)
 - [How do I put a multiplayer game on itch.io?](https://endlessmind.com/multiplayer-game-on-itch-io/)

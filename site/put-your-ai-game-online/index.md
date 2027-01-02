@@ -24,6 +24,8 @@ Open your AI coding agent in the folder with the game, and paste this:
 
 When we tried it with a penguin game Claude Code had made at `localhost:3000`, it kept the game's rules as they were, and the link came after 3 minutes 54 seconds. That game is still up: [shove a penguin](https://ice-floe-shove.relay.endlessmind.com/) (bring a friend, it needs two). [Watch it happen](https://youtu.be/0OCarqL9IdM), 2 minutes.
 
+In a game jam? [Let friends test the game before the deadline](/test-your-jam-game-with-friends/).
+
 Was it your child who made the game? [What a parent should know before sending the link](/my-kid-made-a-game-with-ai/).
 
 ## Try it tonight

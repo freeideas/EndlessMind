@@ -161,6 +161,9 @@ One row per thing tried. Write the expected result before it starts and the real
 
 | Date       | What                              | Code | Cost | Expected                      | Result       |
 | ---------- | --------------------------------- | ---- | ---- | ----------------------------- | ------------ |
+| 2027-01-02 | Comments to Still Hope Games, 42 Graffiti Rizz (AI Game Jam) and Obleth | none | $0 | 1 reply in 7 days | live |
+| 2027-01-02 | Page /test-your-jam-game-with-friends/ | own | $0 | 10 visitors, 1 Copy by 28 January | live |
+| 2027-01-02 | Answer to Captain Red (draft) | none | $0 | They try it and write back in 7 days | waiting for the owner |
 | 2027-01-01 | Comments to Future Flynn and AEtheric on YouTube | none | $0 | 1 reply in 7 days | live, seen signed out |
 | 2027-01-01 | Quora: best vibe coding tool for a game? | none | $0 | 50 views, 1 upvote in 14 days | live, seen signed in |
 | 2027-01-01 | Page /my-kid-made-a-game-with-ai/ | own | $0 | 5 visitors from a search in 30 days | live |
