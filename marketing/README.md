@@ -64,34 +64,32 @@ Set 2026-12-08; read on 2027-01-05. This product's own agent runs it daily ([how
 - **Needs the owner:** His yes on each post.
 - **Spending limit:** $100 a month, and nothing is spent without the owner's yes.
 
-## Daily run: status (2027-01-01)
+## Daily run: status (2027-01-02)
 
-- **Done today:** Microsoft's reviewer asked for a privacy policy before Endless Mind can be installed with winget on Windows. It is written and live (https://endlessmind.com/privacy/), its address is in the package, and the reviewer has our answer. New page for parents: "My kid made a game with AI. How do their friends play it?" (https://endlessmind.com/my-kid-made-a-game-with-ai/). An answer on Quora to "What's the best vibe coding tool to build my video game?" (https://www.quora.com/Whats-the-best-vibe-coding-tool-to-build-my-video-game-from-a-simple-text-prompt/answer/Endless-Mind-2). An email to Beau Johnson, 15,400 subscribers, whose kids build games with Claude, is in your Drafts. A comment to Obleth, who is about to put a party game online, is written and goes out on the next run. Evening: the browser is signed in to Google, and three YouTube comments are up and public: the answer to Yash Sarjekar (who built our idea), one to Future Flynn and one to AEtheric. Counted (30 days): 318 visitors, 116 did more than land; 2 Copy (none new), 0 strangers' games, no answer to any email yet. Afternoon: you answered "Let's make a privacy URL"; it was already live and in the package, checked again, and the reviewer has not written back yet.
+- **Done today:** The first answer to one of our emails: Captain Red, who makes a shooter for eight friends, is interested, wants to try Endless Mind and asks how we work with creators. Our answer is in your Drafts. ARKIV and Beau Johnson got your emails last night. A $100,000 game jam for people who build with AI (Asmongold's) began on 1 January and runs to the 28th: these are exactly our people. New page for them: "How do I let friends test my game jam game before the deadline?" (https://endlessmind.com/test-your-jam-game-with-friends/). Three YouTube comments are up: two to people in that jam, one to Obleth, who wants to put a party game online. The plan of 21 December is finished and the next one is written. Counted (30 days): 359 visitors, 132 did more than land; 2 Copy (none new), 0 strangers' games.
 - **Waiting on the owner:**
-  1. Send, edit or delete the email to ARKIV in your Drafts.
-  2. Send, edit or delete the email to Captain Red in your Drafts.
-  3. Send, edit or delete the email to Beau Johnson in your Drafts.
-- **Next run:** Look at the winget pull request (microsoft/winget-pkgs#497954) and answer the reviewer the same day; once 0.1.4 is merged, send the newest version (`deploy/package.py` now writes the privacy address). Close the row of Ömer Göçmen and Özgür W (14 days are up on 2 January). Post [the comment to Obleth](drafts/2026-12-30-youtube-replies.md) after reading the thread again, and look for answers to the three of 1 January. This browser is signed in to Google; if it is signed out again, stop and tell MarkMan, and never run `signin.py` from here. When the emails are out the plan is finished: move it to `past_plans` and write the next one the same day, without Shorts: answers to makers where they speak, Quora answers, itch.io pieces, one more example game there only if Grandma is played (6 views, 0 comments so far), and emails to people who make games for their own friends and family, parents among them. Read John Onlee's topic (https://itch.io/post/18461756). Quora: no link before 5 January. On 5 January read the experiment. Home page slogan, and the page for parents in the footer, after 6 January.
+  1. Send, edit or delete the answer to Captain Red in your Drafts. It says there is no payment and no contract for creators: change that line if you want to offer something.
+- **Next run:** See whether the answer to Captain Red went out and whether they wrote again; help with anything that sticks the same day. Look for answers to the comments of 1 and 2 January. Look at the winget pull request (microsoft/winget-pkgs#497954) and answer the reviewer the same day; once 0.1.4 is merged, send the newest version. Search the jam's newest devlogs ("ai game jam day N") for browser and multiplayer games, and comment on at most 3, each with an idea for that game. Write the itch.io devlog about letting friends test a jam game. Quora: no link before 5 January. On 4 January close DevVibe and How-To Academy if silent and read where people leave the videos (weekly). On 5 January read the experiment and write the next one. Home page slogan, and the pages for parents and the jam in the footer, after 6 January.
 
-## Where it stands (2027-01-01)
+## Where it stands (2027-01-02)
 
-### Scorecard (30 days to 2027-01-01)
+### Scorecard (30 days to 2027-01-02)
 
 | Measure | Number |
 |---|---|
 | First goal | Ten strangers who made a game and sent the link to someone |
 | Reached | 0: every game link on the relay is one of our tests |
-| Visitors, all | 318 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
-| Visitors who did more than land | 116 (came by a link 84, second page 13, took a step 25; many are link checkers) |
-| Came by a link we placed | 11 people: YouTube 3 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1, itch-onlee 1 |
-| Steps | `copy` 2, `short` 9, `video` 10, `github` 9, `release` 6, `hen` 2 (our own tests) |
-| GitHub | 0 stars, 6 views in 14 days; downloads: 9 of v0.1.7, 16 of v0.1.6, 18 of v0.1.5, 18 of v0.1.4; itch.io 17 views (6 of them Grandma), 5 downloads |
-| Sent or posted | 10 videos, pinned questions; 8 YouTube comments; 4 Quora answers; 1 game on itch.io; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 3 itch.io devlogs, 1 itch.io topic, 1 itch.io reply |
-| Emails | 13 sent by the owner (12-12, 12-17, 12-19, 12-21, 12-24, 12-26, 12-30), no answer yet |
-| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 215, "Dad" 163, Bob 22, explainer 18, localhost 12, multiplayer 14; 2 viewer comments, 2 makers answered |
+| Visitors, all | 359 (since 2026-12-06; visitlog 12 leaves out programs clicking every page or landing in swarms) |
+| Visitors who did more than land | 132 (came by a link 97, second page 15, took a step 26; many are link checkers) |
+| Came by a link we placed | 12 people: YouTube 3 (one went on to /agents/, one pressed Copy and pasted it into Claude), dir-itchio 4, itch-ra 1, r-aigamedev 1, dir-devhunt 1, itch-onlee 1, c-captainred 1 |
+| Steps | `copy` 2, `short` 10, `video` 10, `github` 9, `release` 6, `hen` 2 (our own tests) |
+| GitHub | 0 stars, 6 views in 14 days; downloads: 16 of v0.1.7, 23 of v0.1.6, 25 of v0.1.5, 27 of v0.1.4; itch.io 19 views (6 of them Grandma), 5 downloads |
+| Sent or posted | 10 videos, pinned questions; 11 YouTube comments; 4 Quora answers; 1 game on itch.io; 1 GitHub list; 5 directories; 1 Reddit post (hidden); 3 itch.io devlogs, 1 itch.io topic, 1 itch.io reply |
+| Emails | 16 sent by the owner (12-12 to 01-01), 1 answer: Captain Red, interested |
+| Answers | "4 words" 1,230 views, "Count the phones" 1,222, "second job" 935, "saddest link" 744, "Don't move" 215, "Dad" 163, Bob 22, explainer 19, localhost 13, multiplayer 22; 2 viewer comments, 2 makers answered |
 | Waiting on the owner | see "Daily run: status" above |
 
-**Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Thirteen emails, no answer yet.
+**Reading:** Barely marketed yet. Short videos are the first thing that got seen: about 1,860 views in two days for two of them, against 21 and 16 for the older two; one of those viewers is known to have come to the site. One GitHub list and three directories took the product, which brings few people but makes it findable. Reddit is the big door and is shut: the product's own account was filtered and now cannot post, and the owner's r/ClaudeAI posts were removed or do not show. Sixteen emails, one answer, on 2 January: from a maker with 32 subscribers whose own joke the email picked up.
 
 **Decision:** How games made are counted is in [specs/marketing.md](../specs/marketing.md#games-people-make). The owner approved three Reddit posts (r/vibecoding, r/ClaudeAI, r/aigamedev) and asked for exact steps each day; the r/aigamedev one went out on 2026-12-13 from the product's own account, u/EndlessMindCom ([reddit.md](reddit.md)), and was filtered as a new account. r/vibecoding's rules now need the tool approved on X first, so dropping it is asked (request 7). Once a post is up its words move to `posted/` and its link is logged.
 
@@ -167,10 +165,10 @@ One row per thing tried. Write the expected result before it starts and the real
 | 2027-01-01 | Comments to Future Flynn and AEtheric on YouTube | none | $0 | 1 reply in 7 days | live, seen signed out |
 | 2027-01-01 | Quora: best vibe coding tool for a game? | none | $0 | 50 views, 1 upvote in 14 days | live, seen signed in |
 | 2027-01-01 | Page /my-kid-made-a-game-with-ai/ | own | $0 | 5 visitors from a search in 30 days | live |
-| 2027-01-01 | Email to Beau Johnson (draft) | c-beaujohnson | $0 | 1 reply in 14 days | waiting for the owner |
+| 2027-01-01 | Email to Beau Johnson (sent 01-01) | c-beaujohnson | $0 | 1 reply in 14 days | waiting |
 | 2026-12-31 | itch.io devlog "Two living rooms, two Grandmas" | itch-devlog-grandma | $0 | 3 visits, 1 comment in 14 days | live |
 | 2026-12-31 | Quora: special hosting for a browser game? | none | $0 | 50 views, 1 upvote in 14 days | live, seen signed in |
-| 2026-12-31 | Emails to ARKIV and Captain Red (drafts) | c-arkiv, c-captainred | $0 | 1 reply in 14 days | waiting for the owner |
+| 2026-12-31 | Emails to ARKIV and Captain Red (sent 01-01) | c-arkiv, c-captainred | $0 | 1 reply in 14 days | **Hit**: Captain Red answered in 10 hours, interested |
 | 2026-12-30 | Grandma Is Looking on itch.io, played in the page | itch-grandma | $0 | 50 plays, 3 visits, 1 comment in 14 days | live |
 | 2026-12-30 | Quora: How do I vibe code a game? | none | $0 | 50 views, 1 upvote in 14 days | live, seen signed in |
 | 2026-12-30 | Page /multiplayer-game-on-itch-io/ | own | $0 | 5 visitors from a search in 30 days | live |
@@ -207,9 +205,9 @@ One row per thing tried. Write the expected result before it starts and the real
 | 2026-12-21 | Rocketcrab Nova added to /compare/ | own | $0 | Not a campaign: findability | live |
 | 2026-12-20 | Email to DevVibe (sent 12-21) | c-devvibe | $0 | 1 reply in 14 days | waiting |
 | 2026-12-20 | itch.io page: 4 screenshots, explainer video | dir-itchio | $0 | 1 download in 14 days | waiting |
-| 2026-12-19 | Email to Özgür W (sent 12-19) | c-ozgurw | $0 | 1 reply in 14 days | waiting |
+| 2026-12-19 | Email to Özgür W (sent 12-19) | c-ozgurw | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-19 | itch.io devlog for 0.1.5 (public only since 12-22) | itch-devlog | $0 | 3 visits, 1 comment in 14 days | waiting |
-| 2026-12-18 | Email to Ömer Göçmen (sent 12-19) | c-omergocmen | $0 | 1 reply in 14 days | waiting |
+| 2026-12-18 | Email to Ömer Göçmen (sent 12-19) | c-omergocmen | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-17 | itch.io Tools page, DevHunt (free queue) | dir-itchio, dir-devhunt | $0 | 5 visits in 30 days | 3 people on day 1, landed only |
 | 2026-12-16 | Emails to 2 creators (sent 12-17) | c-captaingreybox, c-sebastianhardy | $0 | 1 reply in 14 days | **Miss**: no reply in 14 days |
 | 2026-12-14 | 2 replies on r/aigamedev (yes, request 8) | rr-aigamedev | $0 | 1 visit, a thank-you in 7 days | **Not measured**: neither was posted |
@@ -229,6 +227,8 @@ The explainer went up before counting was in place, so its result can be read on
 
 ## Lessons
 
+- **2027-01-02: small makers with a friends problem answer; big channels do not.** Seen: 16 emails; the one answer came in 10 hours from a maker with 32 subscribers, whose video was about playing with friends and whose jokes the email carried on. None came from channels up to 80,000. One case, so a first reading. Do: write first to people making a game for their own friends, however small, with an idea for their next episode.
+- **2027-01-02: a game jam puts our people in one place, with a deadline and a question.** Seen: two days into Asmongold's AI Game Jam, at least 30 makers had put up a devlog, and many asked viewers something. Do: search the jam's name every run until 28 January; offer help with testing by friends, which the jam's Discord does not allow there.
 - **2027-01-01: parents are a group we had no words for.** Seen: three channels in one week show a parent and child with a game made by AI, and no page of ours spoke to them, though "can I play it?" from classmates is our exact problem and the worry is a different one (who can get in). Do: answer the worry first (public link, no names, an off switch), then the sentence; look for parents in each search.
 - **2027-01-01: a program that passes people's messages needs its own privacy policy.** Seen: winget's reviewer stopped the package for want of one; our page covered the website and only touched the program. Do: when the program keeps or sends something new, change [the page](../site/privacy/index.md) in the same commit.
 - **2026-12-31: search for the friends, not for the tool.** Seen: twelve searches such as "I made a game for my friends" over a week found two makers stuck at "everybody on the same Wi-Fi", both with a public address, while ten searches with "Claude" and "multiplayer" over a day found mostly games already online. Do: search YouTube with the words of someone who made a game for people they know, and look back a week.

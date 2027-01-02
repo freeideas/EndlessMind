@@ -41,6 +41,7 @@ ssh ordinarydata.com 'journalctl -q -u endless-host --since 2026-12-09 --no-page
 - Since 2026-12-28 our example Two Mice, One Cheese (https://two-mice-one-cheese.relay.endlessmind.com/, also at its four words, onion-collect-vintage-broken) is always on too, and ours.
 - The long address `3gbpmj6krb6e...`, which has joined since 2026-12-05 and comes back many times a day, is ours too.
 - `actual-demand-gap-ripple`, first seen 2026-12-30, is our own test of version 0.1.7.
+- `bird-box-prefer-average` and `celery-still-again-between` are the four-word links of Ice Floe Shove and Grandma Is Looking: ours.
 - Not counted yet: whether a game's link was opened by anyone but its maker. The relay keeps no count of who opens a game, and Caddy does not log the relay's names. Until it does, "sent the link to someone" cannot be read.
 - `https://relay.endlessmind.com/endlessmind/host.json` lists the games relayed at this moment, and `endlessmind/board.json` every game with its players on record.
 

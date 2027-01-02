@@ -1,14 +1,14 @@
 # Contacts: creators and people to reach
 
-Nobody has been written to yet. Each note is written for one person, drafted in `drafts/`, approved by the owner, and logged in [log.md](log.md) when sent. Rules for sending mail as the product: `FrontDesk/specs/accounts.md`. Every line below is **found in a source**, 2026-12-06, not seen by us.
+Each note is written for one person, drafted in `drafts/`, approved by the owner, and logged in [log.md](log.md) when sent. Rules for sending mail as the product: `FrontDesk/specs/accounts.md`. Every line below is **found in a source**, 2026-12-06, not seen by us.
 
 ## What we offer a creator
 
 Something that makes a good video, not a request for a mention: "make a game on camera and have your viewers playing in it before the video ends." Write to them now, up to 3 new emails a day, each written for the person (the owner, 2026-12-09: attention first; MarkMan `specs/agent.md`). Each goes to his Gmail Drafts folder and he sends it himself.
 
-## Written to 2027-01-01 (draft in the owner's Drafts folder)
+## Written to 2027-01-01
 
-- **Beau Johnson** (YouTube @buildnpublic, 15,400): "I Gave My Kids Claude. Look What They Built" https://www.youtube.com/watch?v=iWQajcX8qWE (2026-12-30). Email beau@nightcrew.studio, on the page of their own product, https://www.nightcrew.studio. Draft: [drafts/2027-01-01-email-beau-johnson.md](drafts/2027-01-01-email-beau-johnson.md), code `c-beaujohnson`.
+- **Beau Johnson** (YouTube @buildnpublic, 15,400): "I Gave My Kids Claude. Look What They Built" https://www.youtube.com/watch?v=iWQajcX8qWE (2026-12-30). Email beau@nightcrew.studio, on the page of their own product, https://www.nightcrew.studio. Sent 2027-01-01: [posted/2027-01-01-email-beau-johnson.md](posted/2027-01-01-email-beau-johnson.md), code `c-beaujohnson`.
 
 ## Creators who already make videos on AI and games
 
@@ -151,7 +151,7 @@ About 800 result rows from this week in 5 languages; nobody with both the proble
 
 432 videos in 22 searches, 37 descriptions read.
 
-- **ARKIV** (10): "I Made 31 Games in One App. Then I Tried Multiplayer." https://www.youtube.com/watch?v=Mu3WQ2b57Js (2026-12-25). RIGGED, an Android app made in Flutter; 23 games work across phones on the same Wi-Fi. Email arkiv.games.studio@gmail.com, on the app's Google Play page. Draft: [drafts/2026-12-31-email-arkiv.md](drafts/2026-12-31-email-arkiv.md), code `c-arkiv`.
-- **Captain Red** (32): "I Made a Game for My Friends. It Was Not Ready" https://www.youtube.com/watch?v=tIGAGg-Pu5k (2026-12-30). Cupcake Protocol, a Godot shooter for eight on one Wi-Fi. Email sherifthecoder07@gmail.com, in the channel's description. Draft: [drafts/2026-12-31-email-captain-red.md](drafts/2026-12-31-email-captain-red.md), code `c-captainred`.
+- **ARKIV** (10): "I Made 31 Games in One App. Then I Tried Multiplayer." https://www.youtube.com/watch?v=Mu3WQ2b57Js (2026-12-25). RIGGED, an Android app made in Flutter; 23 games work across phones on the same Wi-Fi. Email arkiv.games.studio@gmail.com, on the app's Google Play page. Sent 2027-01-01: [posted/2026-12-31-email-arkiv.md](posted/2026-12-31-email-arkiv.md), code `c-arkiv`.
+- **Captain Red** (32): "I Made a Game for My Friends. It Was Not Ready" https://www.youtube.com/watch?v=tIGAGg-Pu5k (2026-12-30). Cupcake Protocol, a Godot shooter for eight on one Wi-Fi. Email sherifthecoder07@gmail.com, in the channel's description. Sent 2027-01-01: [posted/2026-12-31-email-captain-red.md](posted/2026-12-31-email-captain-red.md), code `c-captainred`. **Answered 2027-01-02, the first maker to answer an email:** interested, will try it alone first, thinks of devlog 3, asks what we want shown and how we work with creators. Our answer: [drafts/2027-01-02-email-captain-red.md](drafts/2027-01-02-email-captain-red.md).
 - **Future Flynn** (885): vibe codes Three.js games live and lets viewers join; only a Discord, no email, so one comment ([posted/](posted/2027-01-01-youtube-comments.md)).
 - **Not written to:** Daniel Rappuhn (17; house game for the family, single player, no email), KazKalur (449; a demo, no email), Night Hawk Bros (6,360; single player tank game), Biskey Games (1,390; Godot, single player), Josh Faulks (8,910; Unreal, multiplayer working), Console Kits (12K), BenioStudio (6) and User Software (192), all already online.

@@ -1,199 +1,285 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "ready": {
   "use": true,
   "counted": true,
   "note": "Live. Reddit is closed to its account."
  },
  "plan": {
-  "start": "2026-12-21",
-  "aim": "Short, funny videos bring people who like making games; tutorial makers bring theirs.",
+  "start": "2027-01-02",
+  "aim": "Makers who want friends in their game get an idea or an answer from us where they already speak, above all during the big AI game jam of January.",
   "steps": [
    {
-    "what": "YouTube Shorts",
+    "what": "Comments to people in Asmongold's AI Game Jam",
     "who": "agent",
     "total": 12,
+    "by": "2027-01-28",
+    "because": "entries to the jam close that day",
     "done": [
      {
-      "date": "2026-12-21",
-      "what": "Second job",
-      "link": "https://youtu.be/IxQ-QfyvRAM",
-      "code": "yt-secondjob",
-      "got": {
-       "views": 935,
-       "likes": 2
-      }
+      "date": "2027-01-02",
+      "what": "Still Hope Games: couples game or single player?",
+      "link": "https://www.youtube.com/watch?v=4VkA72dYk3E&lc=UgzX-aDw9oHB_5hQC-x4AaABAg"
      },
      {
-      "date": "2026-12-22",
-      "what": "The saddest link you can send your friends",
-      "link": "https://youtu.be/mTOLDlYX_WQ",
-      "code": "yt-saddestlink",
-      "got": {
-       "views": 744,
-       "likes": 3,
-       "comments": 1
-      }
-     },
-     {
-      "date": "2026-12-23",
-      "what": "Dad is the monster",
-      "link": "https://youtu.be/4qbChye0uHk",
-      "code": "yt-dadmonster",
-      "got": {
-       "views": 163,
-       "likes": 2
-      }
-     },
-     {
-      "date": "2026-12-24",
-      "what": "Christmas dinner. Count the phones.",
-      "link": "https://youtu.be/ePcYGmYVnCY",
-      "code": "yt-sprouts",
-      "got": {
-       "views": 1222,
-       "likes": 5
-      }
-     },
-     {
-      "date": "2026-12-25",
-      "what": "Say these 4 words out loud",
-      "link": "https://youtu.be/_Q0-657EB7g",
-      "code": "yt-hen",
-      "got": {
-       "views": 1230,
-       "likes": 3
-      }
-     },
-     {
-      "date": "2026-12-26",
-      "what": "Don't move. Grandma is looking.",
-      "link": "https://youtu.be/2ziaCJHo-rw",
-      "code": "yt-freeze",
-      "got": {
-       "views": 215,
-       "likes": 1,
-       "comments": 1
-      }
-     },
-     {
-      "date": "2026-12-27",
-      "what": "How do my friends play the game Claude Code made? (a wide video in place of a Short)",
-      "link": "https://youtu.be/0OCarqL9IdM",
-      "code": "yt-localhost",
-      "got": {
-       "views": 12
-      }
-     },
-     {
-      "date": "2026-12-28",
-      "what": "How do I make my Claude game multiplayer? (a wide video in place of a Short)",
-      "link": "https://youtu.be/eLC0OtX1iV0",
-      "code": "yt-multiplayer",
-      "got": {
-       "views": 14
-      }
-     },
-     {
-      "date": "2026-12-29",
-      "what": "Quora answer: the simplest way to build an online multiplayer game (in place of a Short)",
-      "link": "https://www.quora.com/Whats-the-simplest-way-to-build-a-real-time-online-multiplayer-game-in-HTML5/answer/Endless-Mind-2",
-      "got": {
-       "views": 2
-      }
-     },
-     {
-      "date": "2026-12-30",
-      "what": "Grandma Is Looking, a game to play on itch.io (in place of a Short)",
-      "link": "https://endlessmind.itch.io/grandma-is-looking",
-      "code": "itch-grandma",
-      "got": {
-       "views": 6,
-       "comments": 0
-      }
-     },
-     {
-      "date": "2026-12-30",
-      "what": "Quora answer: How do I vibe code a game? (in place of a Short)",
-      "link": "https://www.quora.com/How-do-I-vibe-code-a-game/answer/Endless-Mind-2"
-     },
-     {
-      "date": "2026-12-31",
-      "what": "itch.io devlog: two living rooms, two Grandmas, and a Quora answer on hosting (in place of a Short)",
-      "link": "https://endlessmind.itch.io/grandma-is-looking/devlog/1944714/two-living-rooms-two-grandmas-why-your-multiplayer-game-is-lonely-on-itchio",
-      "code": "itch-devlog-grandma"
+      "date": "2027-01-02",
+      "what": "42 Graffiti Rizz: a tag game where you draw your character",
+      "link": "https://www.youtube.com/watch?v=NU6TBvd08zA&lc=UgypAxM0BijILQVCbBF4AaABAg"
      }
     ]
    },
    {
-    "what": "Emails to video makers",
-    "who": "you",
+    "what": "Comments to other makers",
+    "who": "agent",
     "total": 8,
     "done": [
      {
-      "date": "2026-12-21",
-      "what": "DevVibe"
-     },
-     {
-      "date": "2026-12-21",
-      "what": "How-To Academy",
-      "code": "c-howtoacademy"
-     },
-     {
-      "date": "2026-12-24",
-      "what": "Le Déclic",
-      "code": "c-ledeclic"
-     },
-     {
-      "date": "2026-12-24",
-      "what": "Keeran Jagadesan",
-      "code": "c-keeran"
-     },
-     {
-      "date": "2026-12-26",
-      "what": "Easy AI Coding",
-      "code": "c-easyaicoding"
-     },
-     {
-      "date": "2026-12-30",
-      "what": "TJ Robertson",
-      "code": "c-tjrobertson"
+      "date": "2027-01-02",
+      "what": "Obleth: a party game going online",
+      "link": "https://www.youtube.com/watch?v=eqRYDi_qCEE&lc=UgyFx-2Ga-YZRm103aZ4AaABAg"
      }
     ]
    },
    {
-    "what": "itch.io release announcement",
+    "what": "Pages for people with the problem",
     "who": "agent",
-    "total": 1,
+    "total": 3,
     "done": [
      {
-      "date": "2026-12-24",
-      "what": "Release announcement",
-      "link": "https://itch.io/t/7902761",
-      "code": "itch-ra"
+      "date": "2027-01-02",
+      "what": "Let friends test a game jam game before the deadline",
+      "link": "https://endlessmind.com/test-your-jam-game-with-friends/"
      }
     ]
    },
    {
-    "what": "Answers and pages for people with the problem",
+    "what": "Quora answers",
     "who": "agent",
-    "total": 2,
-    "done": [
-     {
-      "date": "2027-01-01",
-      "what": "Quora answer: the best tool to build a game from a prompt",
-      "link": "https://www.quora.com/Whats-the-best-vibe-coding-tool-to-build-my-video-game-from-a-simple-text-prompt/answer/Endless-Mind-2"
-     },
-     {
-      "date": "2027-01-01",
-      "what": "Page for parents whose kid made a game with AI",
-      "link": "https://endlessmind.com/my-kid-made-a-game-with-ai/"
-     }
-    ]
+    "total": 5,
+    "done": []
+   },
+   {
+    "what": "itch.io devlogs",
+    "who": "agent",
+    "total": 3,
+    "done": []
+   },
+   {
+    "what": "Emails to people who make games for their friends and family",
+    "who": "you",
+    "total": 6,
+    "done": []
    }
   ]
  },
- "past_plans": [],
+ "past_plans": [
+  {
+   "start": "2026-12-21",
+   "aim": "Short, funny videos bring people who like making games; tutorial makers bring theirs.",
+   "steps": [
+    {
+     "what": "YouTube Shorts",
+     "who": "agent",
+     "total": 12,
+     "done": [
+      {
+       "date": "2026-12-21",
+       "what": "Second job",
+       "link": "https://youtu.be/IxQ-QfyvRAM",
+       "code": "yt-secondjob",
+       "got": {
+        "views": 935,
+        "likes": 2
+       }
+      },
+      {
+       "date": "2026-12-22",
+       "what": "The saddest link you can send your friends",
+       "link": "https://youtu.be/mTOLDlYX_WQ",
+       "code": "yt-saddestlink",
+       "got": {
+        "views": 744,
+        "likes": 3,
+        "comments": 1
+       }
+      },
+      {
+       "date": "2026-12-23",
+       "what": "Dad is the monster",
+       "link": "https://youtu.be/4qbChye0uHk",
+       "code": "yt-dadmonster",
+       "got": {
+        "views": 163,
+        "likes": 2
+       }
+      },
+      {
+       "date": "2026-12-24",
+       "what": "Christmas dinner. Count the phones.",
+       "link": "https://youtu.be/ePcYGmYVnCY",
+       "code": "yt-sprouts",
+       "got": {
+        "views": 1222,
+        "likes": 5
+       }
+      },
+      {
+       "date": "2026-12-25",
+       "what": "Say these 4 words out loud",
+       "link": "https://youtu.be/_Q0-657EB7g",
+       "code": "yt-hen",
+       "got": {
+        "views": 1230,
+        "likes": 3
+       }
+      },
+      {
+       "date": "2026-12-26",
+       "what": "Don't move. Grandma is looking.",
+       "link": "https://youtu.be/2ziaCJHo-rw",
+       "code": "yt-freeze",
+       "got": {
+        "views": 215,
+        "likes": 1,
+        "comments": 1
+       }
+      },
+      {
+       "date": "2026-12-27",
+       "what": "How do my friends play the game Claude Code made? (a wide video in place of a Short)",
+       "link": "https://youtu.be/0OCarqL9IdM",
+       "code": "yt-localhost",
+       "got": {
+        "views": 13
+       }
+      },
+      {
+       "date": "2026-12-28",
+       "what": "How do I make my Claude game multiplayer? (a wide video in place of a Short)",
+       "link": "https://youtu.be/eLC0OtX1iV0",
+       "code": "yt-multiplayer",
+       "got": {
+        "views": 22
+       }
+      },
+      {
+       "date": "2026-12-29",
+       "what": "Quora answer: the simplest way to build an online multiplayer game (in place of a Short)",
+       "link": "https://www.quora.com/Whats-the-simplest-way-to-build-a-real-time-online-multiplayer-game-in-HTML5/answer/Endless-Mind-2",
+       "got": {
+        "views": 2
+       }
+      },
+      {
+       "date": "2026-12-30",
+       "what": "Grandma Is Looking, a game to play on itch.io (in place of a Short)",
+       "link": "https://endlessmind.itch.io/grandma-is-looking",
+       "code": "itch-grandma",
+       "got": {
+        "views": 6,
+        "comments": 0
+       }
+      },
+      {
+       "date": "2026-12-30",
+       "what": "Quora answer: How do I vibe code a game? (in place of a Short)",
+       "link": "https://www.quora.com/How-do-I-vibe-code-a-game/answer/Endless-Mind-2"
+      },
+      {
+       "date": "2026-12-31",
+       "what": "itch.io devlog: two living rooms, two Grandmas, and a Quora answer on hosting (in place of a Short)",
+       "link": "https://endlessmind.itch.io/grandma-is-looking/devlog/1944714/two-living-rooms-two-grandmas-why-your-multiplayer-game-is-lonely-on-itchio",
+       "code": "itch-devlog-grandma"
+      }
+     ]
+    },
+    {
+     "what": "Emails to video makers",
+     "who": "you",
+     "total": 8,
+     "done": [
+      {
+       "date": "2026-12-21",
+       "what": "DevVibe"
+      },
+      {
+       "date": "2026-12-21",
+       "what": "How-To Academy",
+       "code": "c-howtoacademy"
+      },
+      {
+       "date": "2026-12-24",
+       "what": "Le Déclic",
+       "code": "c-ledeclic"
+      },
+      {
+       "date": "2026-12-24",
+       "what": "Keeran Jagadesan",
+       "code": "c-keeran"
+      },
+      {
+       "date": "2026-12-26",
+       "what": "Easy AI Coding",
+       "code": "c-easyaicoding"
+      },
+      {
+       "date": "2026-12-30",
+       "what": "TJ Robertson",
+       "code": "c-tjrobertson"
+      },
+      {
+       "date": "2027-01-01",
+       "what": "ARKIV",
+       "code": "c-arkiv"
+      },
+      {
+       "date": "2027-01-01",
+       "what": "Captain Red",
+       "code": "c-captainred",
+       "got": {
+        "answers": 1
+       }
+      },
+      {
+       "date": "2027-01-01",
+       "what": "Beau Johnson",
+       "code": "c-beaujohnson"
+      }
+     ]
+    },
+    {
+     "what": "itch.io release announcement",
+     "who": "agent",
+     "total": 1,
+     "done": [
+      {
+       "date": "2026-12-24",
+       "what": "Release announcement",
+       "link": "https://itch.io/t/7902761",
+       "code": "itch-ra"
+      }
+     ]
+    },
+    {
+     "what": "Answers and pages for people with the problem",
+     "who": "agent",
+     "total": 2,
+     "done": [
+      {
+       "date": "2027-01-01",
+       "what": "Quora answer: the best tool to build a game from a prompt",
+       "link": "https://www.quora.com/Whats-the-best-vibe-coding-tool-to-build-my-video-game-from-a-simple-text-prompt/answer/Endless-Mind-2"
+      },
+      {
+       "date": "2027-01-01",
+       "what": "Page for parents whose kid made a game with AI",
+       "link": "https://endlessmind.com/my-kid-made-a-game-with-ai/"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "response": [
   {
    "what": "strangers who make a game and share it",
@@ -202,8 +288,8 @@
  ],
  "money": null,
  "last_move": {
-  "date": "2026-12-31",
-  "what": "Yash Sarjekar, who makes a racing game, built the idea we gave them in a comment and wrote back to say so"
+  "date": "2027-01-02",
+  "what": "Captain Red, who makes a shooter for eight friends, answered our email: interested, and wants to try it"
  },
  "experiment": {
   "id": "2026-12-08",
