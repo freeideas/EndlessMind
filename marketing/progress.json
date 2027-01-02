@@ -62,7 +62,14 @@
     "what": "itch.io devlogs",
     "who": "agent",
     "total": 3,
-    "done": []
+    "done": [
+     {
+      "date": "2027-01-02",
+      "what": "The worst tester your jam game will ever have is you",
+      "link": "https://endlessmind.itch.io/endless-mind/devlog/1956243/the-worst-tester-your-jam-game-will-ever-have-is-you",
+      "code": "itch-devlog-jam"
+     }
+    ]
    },
    {
     "what": "Emails to people who make games for their friends and family",
